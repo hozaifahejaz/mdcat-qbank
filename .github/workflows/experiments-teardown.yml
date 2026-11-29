@@ -1,0 +1,68 @@
+name: Remove experiments site (one-off)
+
+on:
+  push:
+    branches: [claude/project-thread-ipr8ci]
+    paths: [.github/workflows/experiments-teardown.yml]
+
+jobs:
+  teardown:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+      EXP_SHA: 3bbd41bb720088b5a054bb21208dae54f18a8868
+      EXP_DB_ID: e5e57138-f221-43a3-9e1e-e423b4be5040
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Keep the experiments branch as a tag, then delete the branch
+        run: |
+          git config user.name hozaifahejaz
+          git config user.email hozaiphaa@gmail.com
+          git fetch origin experiments
+          test "$(git rev-parse FETCH_HEAD)" = "$EXP_SHA" || { echo "experiments branch moved, stopping"; exit 1; }
+          git tag -a archive/experiments "$EXP_SHA" -m "Experiments branch before removal: per-exam landing pages, climb redesign, migration 0110 (waitlist.exams)"
+          git push origin refs/tags/archive/experiments
+          git ls-remote --tags origin archive/experiments | grep -q . || { echo "tag not on origin, stopping"; exit 1; }
+          git push origin --delete experiments
+      - name: Remove experiments.markhorprep.com, its DNS record, the experiments deployments and database
+        run: |
+          set -euo pipefail
+          API=https://api.cloudflare.com/client/v4
+          A="$API/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          H=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
+          echo "--- Pages custom domain"
+          curl -sS "${H[@]}" -X DELETE "$A/pages/projects/mdcat-qbank/domains/experiments.markhorprep.com" | jq -c '{success, errors}'
+          echo "--- DNS record"
+          ZONE=$(curl -sS "${H[@]}" "$API/zones?name=markhorprep.com" | jq -r '.result[0].id')
+          for REC in $(curl -sS "${H[@]}" "$API/zones/$ZONE/dns_records?name=experiments.markhorprep.com" | jq -r '.result[] | select(.name == "experiments.markhorprep.com") | .id'); do
+            curl -sS "${H[@]}" -X DELETE "$API/zones/$ZONE/dns_records/$REC" | jq -c '{success, errors}'
+          done
+          echo "--- Preview deployments of the experiments branch"
+          IDS=""
+          for PAGE in $(seq 1 40); do
+            R=$(curl -sS "${H[@]}" "$A/pages/projects/mdcat-qbank/deployments?env=preview&page=$PAGE&per_page=25")
+            N=$(echo "$R" | jq '.result | length')
+            IDS="$IDS $(echo "$R" | jq -r '.result[] | select(.environment == "preview" and .deployment_trigger.metadata.branch == "experiments") | .id')"
+            [ "$N" -lt 25 ] && break
+          done
+          for D in $IDS; do
+            echo -n "$D "; curl -sS "${H[@]}" -X DELETE "$A/pages/projects/mdcat-qbank/deployments/$D?force=true" | jq -c '{success, errors}'
+          done
+          echo "--- D1 database"
+          NAME=$(curl -sS "${H[@]}" "$A/d1/database/$EXP_DB_ID" | jq -r '.result.name // empty')
+          echo "found: $NAME"
+          if [ "$NAME" = "mdcat-qbank-experiments" ]; then
+            curl -sS "${H[@]}" -X DELETE "$A/d1/database/$EXP_DB_ID" | jq -c '{success, errors}'
+          fi
+          echo "--- What is left"
+          curl -sS "${H[@]}" "$A/pages/projects/mdcat-qbank/domains" | jq -c '[.result[] | {name, status}]'
+          curl -sS "${H[@]}" "$A/d1/database?per_page=100" | jq -c '[.result[] | {name, uuid}]'
+          curl -sS "${H[@]}" "$A/pages/projects/mdcat-qbank" | jq -c '.result.deployment_configs | {production: .production.d1_databases, preview: .preview.d1_databases}'
+          echo "--- Live site"
+          curl -sS -o /dev/null -w "markhorprep.com %{http_code}\n" https://markhorprep.com/
+          curl -sS -o /dev/null -w "markhorprep.com/api %{http_code}\n" https://markhorprep.com/api/app/config || true
