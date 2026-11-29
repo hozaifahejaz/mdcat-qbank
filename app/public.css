@@ -70,7 +70,7 @@
 .pub-qs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 760px; }
 .pq { padding: 22px; display: grid; gap: 14px; }
 .pub .pq h3 { display: flex; gap: 10px; align-items: baseline; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; letter-spacing: -0.005em; }
-.pq h3 span { flex: none; font-size: .8125rem; font-weight: 700; color: var(--x-blue); font-variant-numeric: tabular-nums; }
+.pq h3 span:first-child { flex: none; font-size: .8125rem; font-weight: 700; color: var(--x-blue); font-variant-numeric: tabular-nums; }
 .pub .pq ol { display: grid; gap: 8px; }
 .pq ol li { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--x-line); font-size: 1rem; line-height: 1.5; }
 .pq ol li b { flex: none; width: 1ch; color: var(--x-mute); font-weight: 600; }
