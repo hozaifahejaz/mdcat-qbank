@@ -9,8 +9,8 @@ import { signupHref } from "@/lib/exams";
 const p = data.paper;
 
 export const metadata = pageMeta({
-  title: `UHS MDCAT ${p.year} Past Paper: Chapter-wise Analysis and Solved Questions`,
-  description: `Which chapters the ${p.total} questions of the UHS (Punjab) MDCAT ${p.year} paper came from, subject by subject, with ${p.samples.length} solved questions and explanations.`,
+  title: `UHS MDCAT ${p.year} Question Paper with Answers (Chapter-wise)`,
+  description: `The UHS (Punjab) MDCAT ${p.year} paper: pattern, which chapters its ${p.total} questions came from, and ${p.samples.length} solved questions with answers and explanations.`,
   path: "/mdcat/past-paper-2026",
 });
 
@@ -20,9 +20,10 @@ export default function Paper() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>UHS MDCAT {p.year} past paper: where the questions came from</h1>
+        <h1>UHS MDCAT {p.year} question paper with answers</h1>
         <p className="lede">
           We sorted all <b>{p.total} questions of the UHS MDCAT {p.year} paper</b>, the one sat in Punjab, by syllabus chapter.
+          The paper followed the PMDC pattern: {mdcat.mcqs} MCQs in {mdcat.hours} hours ({subjects.map((s) => `${s.name} ${s.count}`).join(", ")}), with no negative marking.
           The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
         </p>
         <div className="pub-acts">

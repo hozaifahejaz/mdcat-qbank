@@ -1,23 +1,39 @@
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import { checkedText, mdcat, subjects } from "@/lib/public";
+import { checkedText, faqData, ld, mdcat, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../../landing-new.css";
 import "../../public.css";
 
 export const metadata = pageMeta({
-  title: `MDCAT Syllabus and Paper Pattern ${site.season}`,
-  description: `The PMDC MDCAT paper pattern: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, difficulty split and every chapter on the syllabus, with practice MCQs for each.`,
+  title: `MDCAT Syllabus 2026 (PMDC) and Paper Pattern`,
+  description: `The PMDC MDCAT syllabus chapter by chapter: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, difficulty split, how the pattern changed since 2022, and practice MCQs for every chapter.`,
   path: "/mdcat/syllabus",
 });
+
+/* How the paper changed. 2022 and 2023 (same split): PMC's published pattern, news reports of June 2022 and June 2023.
+   2025: UHS MDCAT 2025 Information Guide. 2026: lib/public.ts. 2024 is left out until it is checked. Subjects are in
+   the order of lib/banks.ts mdcatSyllabus. Laid out with years as columns so it fits a phone. */
+const history = [
+  { year: "2022 and 2023", total: 200, time: "3½ hours", split: [68, 54, 54, 18, 6] },
+  { year: "2025", total: 180, time: "3 hours", split: [81, 45, 36, 9, 9] },
+];
+
+const faqs = [
+  { q: "What is the MDCAT syllabus for 2026?", a: `PMDC's MDCAT curriculum has five subjects: ${subjects.map((s) => `${s.name} (${s.chapters.length} chapters)`).join(", ")}. The paper is ${mdcat.mcqs} MCQs: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}.` },
+  { q: "Has the MDCAT syllabus changed since 2022 and 2023?", a: "Yes. The 2022 and 2023 papers had 200 MCQs, with Biology 68, Chemistry 54, Physics 54, English 18 and Logical Reasoning 6. The 2025 and 2026 papers had 180 MCQs in 3 hours, with a bigger share for Biology and Logical Reasoning and a smaller one for Physics and English. PMDC issued its current syllabus in June 2025." },
+  { q: "Is there negative marking in the MDCAT?", a: "No. There was no negative marking in the 2025 or 2026 MDCAT, so never leave a question blank." },
+  { q: "Where can I download the official MDCAT syllabus PDF?", a: "PMDC publishes the official syllabus as a PDF on pmdc.pk, and the admitting university of each province (UHS in Punjab, for example) publishes an information guide before the test. The chapter list on this page follows that syllabus." },
+  { q: "Is the syllabus the same in every province?", a: "Yes. Every province sets its own paper, but all of them follow the same PMDC syllabus and the same marks per subject." },
+];
 
 export default function Syllabus() {
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: "Syllabus", href: "/mdcat/syllabus" }];
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT syllabus and paper pattern</h1>
+        <h1>MDCAT syllabus 2026 and paper pattern</h1>
         <p className="lede">
           The PMDC MDCAT is <b>{mdcat.mcqs} MCQs in {mdcat.hours} hours</b> on paper, in English, with one mark per question and no negative marking.
           It covers five subjects: {subjects.map((s) => `${s.name} (${s.count})`).join(", ")}.
@@ -47,6 +63,21 @@ export default function Syllabus() {
         </div>
       </div>
 
+      <h2>How the paper pattern changed</h2>
+      <table className="pub-table">
+        <thead><tr><th>MCQs</th>{history.map((h) => <th key={h.year} className="n">{h.year}</th>)}<th className="n">2026</th></tr></thead>
+        <tbody>
+          {subjects.map((s, i) => (
+            <tr key={s.slug}><td>{s.name}</td>{history.map((h) => <td key={h.year} className="n">{h.split[i]}</td>)}<td className="n">{s.count}</td></tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr><td>Total</td>{history.map((h) => <td key={h.year} className="n">{h.total}</td>)}<td className="n">{mdcat.mcqs}</td></tr>
+          <tr><td>Time</td>{history.map((h) => <td key={h.year} className="n">{h.time}</td>)}<td className="n">{mdcat.hours} hours</td></tr>
+        </tfoot>
+      </table>
+      <p className="note">If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
+
       {subjects.map((s) => (
         <section key={s.slug}>
           <h2 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}: {s.chapters.length} chapters</h2>
@@ -62,6 +93,12 @@ export default function Syllabus() {
         Chapter names follow the PMDC MDCAT curriculum. PMDC publishes the official syllabus on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> and can revise it for {site.season}.
         Always check the latest official document before you plan your revision.
       </p>
+
+      <h2>Common questions</h2>
+      <div className="pub-faq">
+        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
     </Shell>
   );
 }

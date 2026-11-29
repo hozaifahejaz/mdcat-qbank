@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import Question from "@/components/public/Question";
-import { subjectBySlug, subjects } from "@/lib/public";
+import { data, ld, abs, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import "../../../landing-new.css";
 import "../../../public.css";
@@ -16,15 +16,20 @@ const find = async (params: Params) => {
   const p = await params;
   const s = subjectBySlug(p.subject);
   const c = s?.chapters.find((x) => x.slug === p.chapter);
-  return s && c ? { s, c } : null;
+  return s && c ? { s, c, inPaper: data.paper.chapters[s.name]?.find((x) => x.chapter === c.name)?.n ?? 0 } : null;
 };
+
+/* One line on how much of the UHS paper this chapter carried: the fact a student most wants before choosing what to
+   revise, and one no other page states in these words. */
+const paperLine = (n: number, subject: string) =>
+  n > 0 ? `${n} ${n === 1 ? "question" : "questions"} in the ${subject} section of the UHS MDCAT ${data.paper.year} paper came from this chapter.` : "";
 
 export async function generateMetadata({ params }: { params: Params }) {
   const f = await find(params);
   if (!f) return {};
   return pageMeta({
-    title: `${f.c.name} MCQs for MDCAT (${f.s.name})`,
-    description: `${f.c.name} MCQs for the MDCAT with answers and full explanations. ${f.c.samples.length} free sample questions here, ${f.c.total} in the full ${f.s.name} bank.`,
+    title: `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`,
+    description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
     path: `/mdcat/${f.s.slug}/${f.c.slug}`,
   });
 }
@@ -32,7 +37,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function Chapter({ params }: { params: Params }) {
   const f = await find(params);
   if (!f) notFound();
-  const { s, c } = f;
+  const { s, c, inPaper } = f;
   const trail = [
     { name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" },
     { name: s.name, href: `/mdcat/${s.slug}` }, { name: c.name, href: `/mdcat/${s.slug}/${c.slug}` },
@@ -48,6 +53,7 @@ export default async function Chapter({ params }: { params: Params }) {
           {c.name} is chapter {at + 1} of {s.chapters.length} in the PMDC MDCAT {s.name} syllabus.
           Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>. The full bank has {c.total} questions on this chapter.
         </p>
+        {inPaper > 0 && <p className="lede">{paperLine(inPaper, s.name).replace(/\.$/, "")}: see the <a href="/mdcat/past-paper-2026">full {data.paper.year} paper analysis</a>.</p>}
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
         </div>
@@ -65,6 +71,29 @@ export default async function Chapter({ params }: { params: Params }) {
           <a key={x.slug} className="tile" href={`/mdcat/${s.slug}/${x.slug}`}><b>{x.name}</b><em>{x.total} MCQs</em></a>
         ))}
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(quizData(c.name, s.name, `/mdcat/${s.slug}/${c.slug}`, c.samples))} />
     </Shell>
   );
+}
+
+/* The sample questions as a schema.org Quiz, so search engines can read them as practice questions. */
+/* Question text for structured data: the bank's _{…} and ^{…} marks become plain characters. */
+const plain = (t: string) => { let o = t, prev = ""; while (o !== prev) { prev = o; o = o.replace(/_\{([^{}]*)\}/g, "$1").replace(/\^\{([^{}]*)\}/g, "^$1"); } return o; };
+
+function quizData(chapter: string, subject: string, path: string, qs: { stem: string; options: string[]; answer: number; why: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    name: `${chapter} MCQs for MDCAT`,
+    url: abs(path),
+    educationalLevel: "FSc / pre-medical",
+    about: { "@type": "Thing", name: `${subject}: ${chapter}` },
+    hasPart: qs.map((q) => ({
+      "@type": "Question",
+      eduQuestionType: "Multiple choice",
+      text: plain(q.stem),
+      suggestedAnswer: q.options.filter((_, i) => i !== q.answer).map((o) => ({ "@type": "Answer", text: plain(o) })),
+      acceptedAnswer: { "@type": "Answer", text: plain(q.options[q.answer]), answerExplanation: { "@type": "Comment", text: plain(q.why) } },
+    })),
+  };
 }
