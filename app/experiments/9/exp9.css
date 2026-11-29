@@ -95,22 +95,25 @@ html.x9-locked { overflow: hidden; }
 .x9-sheetfoot { margin-top: auto; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
 .x9-sheetfoot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9375rem; color: var(--x-mute); }
 
-/* ---------- Hero ---------- */
-.x9-hero { padding-block: 84px 72px; background: radial-gradient(50% 60% at 78% 40%, color-mix(in srgb, var(--x-blue) 7%, transparent), transparent 70%); }
-.x9-heroin { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
-.x9-copy h1 { font-size: clamp(2.1rem, .9rem + 2.9vw, 3.5rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; }
+/* ---------- Hero: centred copy, then the answered question between two small cards ---------- */
+.x9-hero { padding-block: 88px 40px; overflow: hidden; background: radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--x-blue) 8%, transparent), transparent 70%); }
+.x9-copy { display: grid; justify-items: center; text-align: center; }
+.x9-copy h1 { font-size: clamp(2.3rem, 1rem + 3.9vw, 4.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.03; }
 .x9-copy h1 span { display: block; color: var(--x-faint); }
-.x9-copy > p { margin: 22px 0 30px; font-size: 1.125rem; color: var(--x-mute); max-width: 30em; }
-.x9-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.x9-copy > p { margin: 22px 0 30px; font-size: 1.1875rem; color: var(--x-mute); max-width: 40em; }
+.x9-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .x9 .x9-ghost { background: var(--x-card); color: var(--x-ink); box-shadow: inset 0 0 0 1px var(--x-line); }
-.x9 .x9-strip-marks { display: flex; gap: 8px; margin-top: 36px; }
-.x9-strip-marks li { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: color-mix(in srgb, currentColor 9%, var(--x-card)); }
+.x9 .x9-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 34px; max-width: 760px; }
+.x9-chips a { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px 0 10px; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: var(--x-mute); background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); transition: transform .2s var(--x9-ease), color .15s; }
+.x9-chips a svg { color: var(--c); }
+@media (hover: hover) { .x9-chips a:hover { color: var(--x-ink); transform: translateY(-2px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, var(--x-line)); } }
 
-.x9-q { margin: 0; padding: 26px; border-radius: 22px; background: var(--x-card); box-shadow: var(--x-shadow-lg); rotate: 1.2deg; }
+.x9-stage { position: relative; max-width: 620px; margin: 64px auto 0; }
+.x9-q { position: relative; z-index: 1; margin: 0; padding: 26px; border-radius: 22px; background: var(--x-card); box-shadow: var(--x-shadow-lg); text-align: left; }
 .x9-q figcaption { display: flex; align-items: center; gap: 10px; font-size: .8125rem; color: var(--x-mute); }
 .x9-q figcaption span { font-weight: 600; font-size: .75rem; color: #11804a; background: color-mix(in srgb, #11804a 11%, transparent); padding: 3px 9px; border-radius: 6px; }
 .x9-stem { margin: 14px 0 16px !important; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
-.x9-q ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.x9 .x9-q ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .x9-q li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; font-size: .9375rem; box-shadow: inset 0 0 0 1px var(--x-line); }
 .x9-q li i { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 7px; background: var(--x-bg); font-style: normal; font-size: .75rem; font-weight: 700; color: var(--x-mute); }
 .x9-q li svg { margin-left: auto; }
@@ -122,17 +125,43 @@ html.x9-locked { overflow: hidden; }
 .x9-why { margin-top: 16px !important; padding: 14px 16px; border-radius: 12px; background: var(--x-bg); font-size: .875rem; line-height: 1.55; color: var(--x-mute); }
 .x9-why b { display: block; margin-bottom: 2px; color: var(--x-ink); font-size: .8125rem; }
 
+/* The two small cards either side of the question, gently bobbing (transform only). */
+.x9-float { position: absolute; z-index: 2; display: grid; gap: 4px; padding: 18px; border-radius: 18px; background: var(--x-card); box-shadow: var(--x-shadow-lg); text-align: left; animation: x9-bob 6s ease-in-out infinite alternate; }
+@keyframes x9-bob { to { translate: 0 -10px; } }
+.x9-float small { font-size: .75rem; color: var(--x-mute); }
+.x9-fl-mock { left: -230px; top: 40px; width: 200px; rotate: -3deg; }
+.x9-fl-mock b { font-size: 1rem; }
+.x9-fl-mock span { font-size: .8125rem; color: var(--x-mute); }
+.x9-fl-mock em { margin-top: 10px; justify-self: start; font-style: normal; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--x-blue); background: color-mix(in srgb, var(--x-blue) 10%, transparent); padding: 4px 12px; border-radius: 10px; }
+.x9-fl-week { right: -240px; bottom: 60px; width: 210px; gap: 10px; rotate: 2.5deg; animation-delay: -3s; animation-duration: 7s; }
+.x9-wk { display: grid; grid-template-columns: 1fr auto; gap: 5px; font-size: .8125rem; }
+.x9-wk em { font-style: normal; font-weight: 600; }
+.x9-wk u, .x9-rrow u { grid-column: 1 / -1; height: 5px; border-radius: 9px; background: var(--x-line); overflow: hidden; }
+.x9-wk s, .x9-rrow s { display: block; height: 100%; border-radius: 9px; background: var(--x-blue); transform-origin: left; transform: scaleX(var(--w)); }
+@media (max-width: 1140px) { .x9-float { display: none; } }
+
+/* The bank in numbers, right under the hero */
+.x9-stats { padding-block: 40px 8px; }
+.x9 .x9-stats ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 880px; margin-inline: auto; }
+.x9-stats li { display: grid; justify-items: center; gap: 2px; padding: 8px; }
+.x9-stats li + li { border-left: 1px solid var(--x-line); }
+.x9-stats b { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.25rem); font-weight: 800; letter-spacing: -0.04em; }
+.x9-stats span { font-size: .875rem; color: var(--x-mute); }
+
 @media (max-width: 900px) {
-  .x9-hero { padding-block: 44px 40px; }
-  .x9-heroin { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .x9-q { rotate: none; }
+  .x9-hero { padding-block: 48px 24px; }
+  .x9-stage { margin-top: 44px; }
+}
+@media (max-width: 600px) {
+  .x9 .x9-stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .x9-stats li:nth-child(3) { border-left: 0; }
 }
 @media (max-width: 520px) {
+  .x9-copy h1 { font-size: clamp(1.95rem, 8.6vw, 2.5rem); }
+  .x9-copy > p { font-size: 1.0625rem; }
   .x9-q { padding: 20px 18px; }
-  .x9 .x9-strip-marks { margin-top: 28px; gap: 6px; }
-  .x9-copy h1 { font-size: clamp(1.9rem, 8.4vw, 2.4rem); }
-  .x9-strip-marks li { width: 34px; height: 34px; }
   .x9-ctas .x3-btn { flex: 1; }
+  .x9 .x9-chips { margin-top: 26px; gap: 6px; }
 }
 
 /* ---------- Sections ---------- */
@@ -163,15 +192,52 @@ html.x9-locked { overflow: hidden; }
 :root[data-theme="dark"] .x9-lead .x9-cardtop em.open, :root[data-theme="dark"] .x9-big { filter: brightness(1.25); }
 
 @media (max-width: 960px) { .x9-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x9-lead { grid-column: span 2; grid-row: auto; } }
-@media (max-width: 560px) { .x9-grid { grid-template-columns: minmax(0, 1fr); } .x9-lead { grid-column: auto; } .x9-sec { padding-block: 56px; } }
+@media (max-width: 560px) {
+  .x9-sec { padding-block: 56px; }
+  .x9-grid { gap: 10px; }
+  .x9-lead { padding: 22px; }
+  .x9-card:not(.x9-lead) { padding: 16px; border-radius: 16px; }
+  .x9-card:not(.x9-lead) p { display: none; }
+  .x9-card:not(.x9-lead) .x9-cardtop { margin-bottom: 10px; }
+  .x9-card:not(.x9-lead) .x9-cardtop i { width: 38px; height: 38px; }
+  .x9-card:not(.x9-lead) .x9-cardtop em { font-size: .625rem; padding: 2px 7px; }
+  .x9-card:not(.x9-lead) h3 { font-size: .9375rem; }
+  .x9-card:not(.x9-lead) .x9-go { padding-top: 10px; font-size: .8125rem; }
+}
 
+/* How practice works: four points beside an example mock result */
 .x9-gets { background: var(--x-card); border-block: 1px solid var(--x-line); }
-.x9-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; max-width: 920px; margin-inline: auto; }
-.x9-three li { display: grid; justify-items: center; text-align: center; gap: 8px; }
-.x9-three span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: var(--x-blue); background: color-mix(in srgb, var(--x-blue) 9%, var(--x-card)); margin-bottom: 6px; }
-.x9-three b { font-size: 1.0625rem; letter-spacing: -0.01em; }
-.x9-three p { font-size: .9375rem; color: var(--x-mute); max-width: 22em; }
-@media (max-width: 720px) { .x9-three { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
+.x9-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: center; }
+.x9-split h2 { font-size: clamp(1.9rem, 1.1rem + 2.4vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 30px; }
+.x9 .x9-feats { display: grid; gap: 22px; }
+.x9-feats li { display: flex; gap: 16px; }
+.x9-feats span { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--x-blue); background: color-mix(in srgb, var(--x-blue) 9%, var(--x-card)); }
+.x9-feats b { font-size: 1.0625rem; letter-spacing: -0.01em; }
+.x9-feats p { font-size: .9375rem; color: var(--x-mute); margin-top: 2px; }
+.x9-result { padding: 26px; border-radius: 22px; background: var(--x-bg); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow-lg); display: grid; gap: 14px; }
+.x9-rtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.x9-rtop > div:first-child { display: grid; gap: 2px; }
+.x9-rtop small { font-size: .8125rem; color: var(--x-mute); }
+.x9-rtop b { font-size: 1.25rem; letter-spacing: -0.02em; }
+.x9-ring { --p: .8; width: 84px; height: 84px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--x-bg) 78%, transparent 79%), conic-gradient(var(--x-blue) calc(var(--p) * 360deg), var(--x-line) 0); }
+.x9-ring b { font-size: 1.375rem; line-height: 1; }
+.x9-ring small { font-size: .6875rem; }
+.x9-rrow { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: .875rem; }
+.x9-rrow em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.x9-rnote { margin-top: 4px !important; padding: 12px 14px; border-radius: 12px; background: var(--x-card); font-size: .8125rem; color: var(--x-mute); }
+.x9-rnote b { color: var(--x-ink); }
+@media (max-width: 900px) { .x9-split { grid-template-columns: minmax(0, 1fr); gap: 40px; } .x9-result { max-width: 460px; width: 100%; margin-inline: auto; } }
+
+/* Closing call to start */
+.x9-cta { padding-block: 24px 96px; }
+.x9-ctain { position: relative; overflow: hidden; display: grid; justify-items: center; text-align: center; gap: 12px; padding: 64px 24px; border-radius: 28px; color: #fff; background: radial-gradient(70% 90% at 50% 0%, #4d6cff, #2342d6 70%); }
+.x9-ctain::before { content: ""; position: absolute; inset: auto -10% -60% -10%; height: 90%; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 40px rgba(255,255,255,.04), 0 0 0 80px rgba(255,255,255,.03); }
+.x9-ctain h2 { position: relative; font-size: clamp(1.8rem, 1rem + 2.4vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; }
+.x9-ctain p { position: relative; color: rgba(255,255,255,.8); margin-bottom: 16px !important; }
+.x9-ctain .x9-ctas { position: relative; }
+.x9 .x9-ghostw { color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+@media (max-width: 560px) { .x9-ctain { padding: 48px 20px; border-radius: 22px; } .x9-cta { padding-bottom: 64px; } }
+
 
 @media (prefers-reduced-motion: reduce) {
   .x9 *, .x9 *::after { animation: none !important; transition: none !important; }

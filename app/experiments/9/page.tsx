@@ -13,8 +13,8 @@ import "../../landing-new.css";
 import "./exp9.css";
 
 /* Experiment 9: the landing page with a top bar that lists every exam by area (a wide drop-down panel per area, like
-   the big test-prep sites). Under it, a short hero with one answered question, every area as a card, what each
-   question comes with, and the FAQ. Not linked from anywhere and kept out of search engines; the live home page at /
+   the big test-prep sites). Under it, a centred hero with one answered question, the bank in numbers, every area as
+   a card, how practice works with an example mock result, the FAQ and a closing call to start free. Not linked from anywhere and kept out of search engines; the live home page at /
    is untouched. */
 export const metadata: Metadata = { title: `Experiment 9 · ${site.name}`, robots: { index: false, follow: false } };
 
@@ -38,6 +38,14 @@ const areas: MenuArea[] = ORDER.map((id) => {
 });
 
 const sample = tracks[0].sample;
+/* An example mock result for the drawing, split like the PMDC paper (81, 45, 36, 9 and 9 questions). */
+const RESULT = [
+  { name: "Biology", got: 68, of: 81 },
+  { name: "Chemistry", got: 37, of: 45 },
+  { name: "Physics", got: 26, of: 36 },
+  { name: "English", got: 8, of: 9 },
+  { name: "Reasoning", got: 7, of: 9 },
+];
 const faqs = medicalFaqs();
 
 export default function Experiment9() {
@@ -47,7 +55,7 @@ export default function Experiment9() {
       <MegaNav areas={areas} />
 
       <header className="x9-hero">
-        <div className="x3-wrap x9-heroin">
+        <div className="x3-wrap">
           <div className="x9-copy">
             <h1>Pakistan&apos;s entrance exams,<span>one question at a time.</span></h1>
             <p>Original MCQs with a full explanation on every one, timed mocks and past papers.</p>
@@ -55,26 +63,53 @@ export default function Experiment9() {
               <a className="x3-btn x3-blue x3-big" href="/signup">Start free</a>
               <a className="x3-btn x3-big x9-ghost" href="#exams">Browse exams</a>
             </div>
-            <ul className="x9-strip-marks" aria-label="Areas">
-              {areas.map((a) => <li key={a.id} style={{ color: a.colour }} title={a.name}><TrackMark id={a.id} size={20} /></li>)}
+            <ul className="x9-chips" aria-label="Exam areas">
+              {areas.map((a) => (
+                <li key={a.id}><a href={a.href} style={{ ["--c" as string]: a.colour }}><TrackMark id={a.id} size={16} />{a.short}</a></li>
+              ))}
             </ul>
           </div>
 
-          <figure className="x9-q" aria-label="A sample question">
-            <figcaption><span>PMDC MDCAT</span>{sample.tag}</figcaption>
-            <p className="x9-stem">{sample.stem}</p>
-            <ol>
-              {sample.options.map((o, i) => (
-                <li key={o} className={i === sample.answer ? "right" : i === 1 ? "picked" : ""}>
-                  <i>{"ABCD"[i]}</i>{o}
-                  {i === sample.answer && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
-                </li>
+          <div className="x9-stage">
+            <div className="x9-float x9-fl-mock" aria-hidden="true">
+              <small>Full mock</small>
+              <b>PMDC MDCAT</b>
+              <span>180 MCQs · 3 hours</span>
+              <em>2:41:08</em>
+            </div>
+
+            <figure className="x9-q" aria-label="A sample question">
+              <figcaption><span>PMDC MDCAT</span>{sample.tag}</figcaption>
+              <p className="x9-stem">{sample.stem}</p>
+              <ol>
+                {sample.options.map((o, i) => (
+                  <li key={o} className={i === sample.answer ? "right" : i === 1 ? "picked" : ""}>
+                    <i>{"ABCD"[i]}</i>{o}
+                    {i === sample.answer && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
+                  </li>
+                ))}
+              </ol>
+              <p className="x9-why"><b>Why</b>{sample.why}</p>
+            </figure>
+
+            <div className="x9-float x9-fl-week" aria-hidden="true">
+              <small>This week</small>
+              {[["Biology", 0.82], ["Chemistry", 0.71], ["Physics", 0.6]].map(([n, w]) => (
+                <span key={n as string} className="x9-wk"><b>{n}</b><em>{Math.round((w as number) * 100)}%</em><u><s style={{ ["--w" as string]: w as number }} /></u></span>
               ))}
-            </ol>
-            <p className="x9-why"><b>Why</b>{sample.why}</p>
-          </figure>
+            </div>
+          </div>
         </div>
       </header>
+
+      <section className="x9-stats" aria-label="In numbers">
+        <ul className="x3-wrap">
+          <li><b>{bankSize}</b><span>original MCQs</span></li>
+          <li><b>100</b><span>free questions</span></li>
+          <li><b>3</b><span>tests open now</span></li>
+          <li><b>8</b><span>exam areas</span></li>
+        </ul>
+      </section>
 
       <main>
         <section id="exams" className="x3-sec x9-sec">
@@ -113,27 +148,42 @@ export default function Experiment9() {
         </section>
 
         <section className="x3-sec x9-sec x9-gets">
-          <div className="x3-wrap">
-            <div className="x9-head">
-              <h2>Every question comes with</h2>
+          <div className="x3-wrap x9-split">
+            <div>
+              <h2>Practice like the real paper</h2>
+              <ul className="x9-feats">
+                <li>
+                  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" opacity=".2" fill="currentColor" stroke="none" /><path d="M5 4h11l3 3v13H5zM8.5 10h7M8.5 13.5h7M8.5 17h4" /></svg></span>
+                  <div><b>A full explanation</b><p>Why the answer is right, and why each other option is wrong.</p></div>
+                </li>
+                <li>
+                  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" opacity=".2" fill="currentColor" stroke="none" /><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2.5h5" /></svg></span>
+                  <div><b>Timed mocks</b><p>The real paper&apos;s length, subject mix and clock.</p></div>
+                </li>
+                <li>
+                  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /><path d="M4 10h0M10 4h0M16 13h0" /></svg></span>
+                  <div><b>Know your weak chapters</b><p>Every answer counts toward your marks by subject and chapter.</p></div>
+                </li>
+                <li>
+                  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" opacity=".2" fill="currentColor" stroke="none" /><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg></span>
+                  <div><b>Any phone</b><p>Built for phones first, in any browser.</p></div>
+                </li>
+              </ul>
             </div>
-            <ul className="x9-three">
-              <li>
-                <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" opacity=".2" fill="currentColor" stroke="none" /><path d="M5 4h11l3 3v13H5zM8.5 10h7M8.5 13.5h7M8.5 17h4" /></svg></span>
-                <b>A full explanation</b>
-                <p>Why the answer is right, and why each other option is wrong.</p>
-              </li>
-              <li>
-                <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" opacity=".2" fill="currentColor" stroke="none" /><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2.5h5" /></svg></span>
-                <b>Timed mocks</b>
-                <p>The real paper&apos;s length, mix and clock.</p>
-              </li>
-              <li>
-                <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" opacity=".2" fill="currentColor" stroke="none" /><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg></span>
-                <b>Any phone</b>
-                <p>Built for phones first, in any browser.</p>
-              </li>
-            </ul>
+
+            <div className="x9-result" aria-hidden="true">
+              <div className="x9-rtop">
+                <div><small>Mock 3 · PMDC MDCAT</small><b>Result</b></div>
+                <div className="x9-ring" style={{ ["--p" as string]: 146 / 180 }}><b>146</b><small>/180</small></div>
+              </div>
+              {RESULT.map((r) => (
+                <div key={r.name} className="x9-rrow">
+                  <span>{r.name}</span><em>{r.got}/{r.of}</em>
+                  <u><s style={{ ["--w" as string]: r.got / r.of }} /></u>
+                </div>
+              ))}
+              <p className="x9-rnote">Weakest: <b>Physics · Waves</b></p>
+            </div>
           </div>
         </section>
 
@@ -149,6 +199,18 @@ export default function Experiment9() {
                   <p>{f.a}</p>
                 </details>
               ))}
+            </div>
+          </div>
+        </section>
+        <section className="x9-cta">
+          <div className="x3-wrap">
+            <div className="x9-ctain">
+              <h2>Start with 100 free questions</h2>
+              <p>No card needed. Every one comes with its explanation.</p>
+              <div className="x9-ctas">
+                <a className="x3-btn x3-big x3-white" href="/signup">Start free</a>
+                <a className="x3-btn x3-big x9-ghostw" href="#exams">Browse exams</a>
+              </div>
             </div>
           </div>
         </section>
