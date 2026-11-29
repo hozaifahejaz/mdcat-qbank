@@ -3,6 +3,7 @@ import Ahead from "@/components/Ahead";
 import { PublicFooter } from "@/components/public/Frame";
 import MegaNav, { type MenuArea } from "@/components/experiment9/MegaNav";
 import TrackMark from "@/components/experiment4/TrackMark";
+import HeroTry, { type TryArea } from "@/components/experiment9/HeroTry";
 import { tracks, type TrackId } from "@/lib/catalogue";
 import { areaHref } from "@/lib/area-slugs";
 import { isOpen, medicalFaqs } from "@/lib/area-pages";
@@ -37,7 +38,11 @@ const areas: MenuArea[] = ORDER.map((id) => {
   };
 });
 
-const sample = tracks[0].sample;
+/* One real question per area for the hero, captioned with the area's first test. */
+const tryAreas: TryArea[] = areas.map((a) => {
+  const t = tracks.find((x) => x.id === a.id)!;
+  return { id: a.id, short: a.short, colour: a.colour, href: a.href, open: a.open, exam: t.exams[0].name, sample: t.sample };
+});
 /* An example mock result for the drawing, split like the PMDC paper (81, 45, 36, 9 and 9 questions). */
 const RESULT = [
   { name: "Biology", got: 68, of: 81 },
@@ -63,42 +68,23 @@ export default function Experiment9() {
               <a className="x3-btn x3-blue x3-big" href="/signup">Start free</a>
               <a className="x3-btn x3-big x9-ghost" href="#exams">Browse exams</a>
             </div>
-            <ul className="x9-chips" aria-label="Exam areas">
-              {areas.map((a) => (
-                <li key={a.id}><a href={a.href} style={{ ["--c" as string]: a.colour }}><TrackMark id={a.id} size={16} />{a.short}</a></li>
-              ))}
-            </ul>
           </div>
 
-          <div className="x9-stage">
+          <HeroTry areas={tryAreas} left={
             <div className="x9-float x9-fl-mock" aria-hidden="true">
               <small>Full mock</small>
               <b>PMDC MDCAT</b>
               <span>180 MCQs · 3 hours</span>
               <em>2:41:08</em>
             </div>
-
-            <figure className="x9-q" aria-label="A sample question">
-              <figcaption><span>PMDC MDCAT</span>{sample.tag}</figcaption>
-              <p className="x9-stem">{sample.stem}</p>
-              <ol>
-                {sample.options.map((o, i) => (
-                  <li key={o} className={i === sample.answer ? "right" : i === 1 ? "picked" : ""}>
-                    <i>{"ABCD"[i]}</i>{o}
-                    {i === sample.answer && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>}
-                  </li>
-                ))}
-              </ol>
-              <p className="x9-why"><b>Why</b>{sample.why}</p>
-            </figure>
-
+          } right={
             <div className="x9-float x9-fl-week" aria-hidden="true">
               <small>This week</small>
               {[["Biology", 0.82], ["Chemistry", 0.71], ["Physics", 0.6]].map(([n, w]) => (
                 <span key={n as string} className="x9-wk"><b>{n}</b><em>{Math.round((w as number) * 100)}%</em><u><s style={{ ["--w" as string]: w as number }} /></u></span>
               ))}
             </div>
-          </div>
+          } />
         </div>
       </header>
 
