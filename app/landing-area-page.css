@@ -1,10 +1,9 @@
 /* The area pages (/pre-medical, /law...): the home page's hero pinned to one area, plus a question to try. */
 
-/* Hero: the area's name above the headline, the blank already filled in and underlined solid, who it's for */
+/* Hero: who the area is for, then the area's name as the headline (no picker here; that is only on the home page) */
 .x4 .x4-areatag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; font-weight: 700; font-size: .875rem; background: color-mix(in srgb, currentColor 10%, var(--x-card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, var(--x-line)); }
-.x4-set { cursor: default; border-bottom-style: solid; border-bottom-width: 4px; padding-inline: 2px; }
-@media (hover: hover) { .x4-set:hover { transform: none; } }
-.x4 .x4-who { margin-top: 18px; color: var(--x-mute); font-size: 1.0625rem; animation: x4-rise .9s var(--x4-ease) .2s backwards; }
+.x4-areah1 span { display: block; }
+.x4-areah1 span:first-child { letter-spacing: -0.05em; }
 .x4-pinned .x4-under { margin-top: 36px; }
 
 /* Try one: the question on the left, the answer opening on the right (stacked on phones) */

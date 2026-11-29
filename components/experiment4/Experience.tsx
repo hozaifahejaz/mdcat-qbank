@@ -17,17 +17,16 @@ import { areaHref } from "@/lib/area-slugs";
 export default function Experience({ soon = false }: { soon?: boolean }) {
   const { shown, touched, open, setOpen, choose, fixed } = useArea();
 
-  /* An area page: the area is the page, so the blank is filled in and can't be changed. */
+  /* An area page is about its one area, so there is nothing to choose: no picker, just the area's own headline. */
   if (fixed) return (
     <header className="x4-hero x4-pinned" style={{ ["--x4-c" as string]: shown.colour }}>
       <Contours />
       <div className="x3-wrap">
-        <p className="x4-kicker x4-areatag" style={{ color: shown.colour }}><TrackMark id={shown.id} size={16} />{shown.name}</p>
-        <h1>
-          I&apos;m preparing for
-          <span className="x4-pickwrap"><span className="x4-pick x4-set" style={{ color: shown.colour }}><Phrase text={shown.page.phrase} /></span></span>
+        <p className="x4-kicker x4-areatag" style={{ color: shown.colour }}><TrackMark id={shown.id} size={16} />{shown.who}</p>
+        <h1 className="x4-areah1">
+          <span style={{ color: shown.colour }}>{shown.name}</span>
+          <span>question bank</span>
         </h1>
-        <p className="x4-who">{shown.who}</p>
         <AreaCard area={shown} soon={soon} pinned />
       </div>
     </header>
