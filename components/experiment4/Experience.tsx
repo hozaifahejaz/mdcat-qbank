@@ -6,6 +6,7 @@ import { useArea, type Area } from "./ExamState";
 import TrackMark from "./TrackMark";
 import { ExamMark } from "@/components/Marks";
 import { startHref } from "@/lib/exams";
+import { areaHref } from "@/lib/area-slugs";
 
 /* The heart of experiment 4: "I'm preparing for ___". The blank is an area (medical college, engineering university,
    residency...). Until the visitor touches it, it turns through the areas so they can see the page adapt. Picking one
@@ -14,7 +15,22 @@ import { startHref } from "@/lib/exams";
 /* soon: the live landing page passes it so tests and areas that aren't open yet say "Coming soon" (experiment 4
    shows every area as done). */
 export default function Experience({ soon = false }: { soon?: boolean }) {
-  const { shown, touched, open, setOpen, choose } = useArea();
+  const { shown, touched, open, setOpen, choose, fixed } = useArea();
+
+  /* An area page is about its one area, so there is nothing to choose: no picker, just the area's own headline. */
+  if (fixed) return (
+    <header className="x4-hero x4-pinned" style={{ ["--x4-c" as string]: shown.colour }}>
+      <Contours />
+      <div className="x3-wrap">
+        <p className="x4-kicker x4-areatag" style={{ color: shown.colour }}><TrackMark id={shown.id} size={16} />{shown.who}</p>
+        <h1 className="x4-areah1">
+          <span style={{ color: shown.colour }}>{shown.name}</span>
+          <span>question bank</span>
+        </h1>
+        <AreaCard area={shown} soon={soon} pinned />
+      </div>
+    </header>
+  );
 
   return (
     <header className="x4-hero" style={{ ["--x4-c" as string]: shown.colour }}>
@@ -111,7 +127,7 @@ const facts = (e: AnyExam): [string, string][] => {
   return time ? [["Paper", paper], ["Time", time]] : [["Paper", paper]];
 };
 
-function AreaCard({ area, soon }: { area: Area; soon: boolean }) {
+function AreaCard({ area, soon, pinned = false }: { area: Area; soon: boolean; pinned?: boolean }) {
   const n = area.exams.length;
   const start = Math.max(0, palette.indexOf(area.colour));
   return (
@@ -127,7 +143,7 @@ function AreaCard({ area, soon }: { area: Area; soon: boolean }) {
                   <small>No. {String(i + 1).padStart(2, "0")}</small>
                   <span className="x4-tk-mark">{marks.has(e.id) ? <ExamMark id={e.id} size={18} /> : <TrackMark id={area.id} size={18} />}</span>
                 </span>
-                <b>{e.name}</b>
+                <b>{e.live && e.href ? <a className="x4-tk-link" href={e.href}>{e.name}</a> : e.name}</b>
                 {later && <em className="x4-soonstamp">Coming soon</em>}
               </div>
               <div className="x4-tk-cut" aria-hidden="true" />
@@ -145,7 +161,8 @@ function AreaCard({ area, soon }: { area: Area; soon: boolean }) {
       </ul>
       <div className="x4-go">
         <a className="x3-btn x3-blue x3-big" href={startHref(area.id)}>Start free</a>
-        <small className="x3-proof">{soon && !area.exams.some((e) => e.live) ? `${area.name} is coming soon. Pre-medical is open now, with 100 questions free.` : "100 questions free. No card needed."}</small>
+        <small className="x3-proof">{soon && !area.exams.some((e) => e.live) ? (pinned ? `${area.name} is coming soon. Sign up free and start the day it opens.` : `${area.name} is coming soon. Pre-medical is open now, with 100 questions free.`) : "100 questions free. No card needed."}</small>
+        {!pinned && <a className="x4-more" href={areaHref(area.id)}>Everything for {area.name.toLowerCase()}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>}
       </div>
     </div>
   );

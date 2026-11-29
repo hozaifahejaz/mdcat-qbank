@@ -26,14 +26,16 @@ type State = {
   setOpen: (v: boolean) => void;
   choose: (id: TrackId) => void;
   openPicker: () => void;
+  fixed: boolean;   // an area page: the area can't be changed here
 };
 
 const Ctx = createContext<State | null>(null);
 const toTop = () => document.getElementById("top")?.scrollIntoView({ behavior: still() ? "auto" : "smooth" });
 
-export function ExamProvider({ children }: { children: React.ReactNode }) {
-  const [id, setId] = useState<string>(FALLBACK);
-  const [touched, setTouched] = useState(false);
+/* fixed: an area page (/pre-medical, /law...) pins the whole page to its one area: no tour, no picker, nothing saved. */
+export function ExamProvider({ children, fixed }: { children: React.ReactNode; fixed?: TrackId }) {
+  const [id, setId] = useState<string>(fixed ?? FALLBACK);
+  const [touched, setTouched] = useState(!!fixed);
   const [settled, setSettled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -52,11 +54,12 @@ export function ExamProvider({ children }: { children: React.ReactNode }) {
 
   // A returning visitor sees the area they picked last time.
   useEffect(() => {
+    if (fixed) return;
     try {
       const saved = localStorage.getItem(KEY);
       if (saved && tracks.some((t) => t.id === saved)) { setId(saved); setTouched(true); }
     } catch {}
-  }, []);
+  }, [fixed]);
 
   // The tour, until the visitor touches anything or scrolls on.
   useEffect(() => {
@@ -75,7 +78,7 @@ export function ExamProvider({ children }: { children: React.ReactNode }) {
 
   const shown = withPage(id);
   const area = touched || settled ? shown : withPage(FALLBACK);
-  return <Ctx.Provider value={{ shown, area, touched, open, setOpen, choose, openPicker }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ shown, area, touched, open, setOpen, choose, openPicker, fixed: !!fixed }}>{children}</Ctx.Provider>;
 }
 
 export function useArea() {

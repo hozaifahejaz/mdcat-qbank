@@ -18,7 +18,7 @@ const Check = () => (
 
 /* soon: on the live landing an area with no open test shows a "coming soon" card in place of its plans. */
 export default function Pricing({ payments, soon = false }: { payments: boolean; soon?: boolean }) {
-  const { area } = useArea();
+  const { area, fixed } = useArea();
   const id = area.id as TrackId;
   const page = trackPages[id];
   const { month, three } = page.price;
@@ -34,7 +34,7 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
           <div className="x3-card x8-later" key={id}>
             <span className="x8-soonbadge">Coming soon</span>
             <h3>{area.name} opens soon.</h3>
-            <p>Its prices will show here when it opens. Pre-medical is open now, with 100 questions free.</p>
+            <p>{fixed ? "Its prices will show here when it opens. You'll pay only for the tests you sit." : "Its prices will show here when it opens. Pre-medical is open now, with 100 questions free."}</p>
             <a className="x3-btn x3-blue" href={startHref(id)}>Start free</a>
           </div>
         ) : (

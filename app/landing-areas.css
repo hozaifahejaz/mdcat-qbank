@@ -47,3 +47,14 @@
 @keyframes x8-in { from { scale: .5; translate: 0 24px; } }
 @media (max-width: 1180px) { .x8-floats { display: none; } }
 @media (prefers-reduced-motion: reduce) { .x8-obj, .x8-bob, .x8-spin { animation: none; } }
+
+/* A live test's ticket opens its own page: the name is the link, stretched over the whole ticket */
+.x4-tk-link { color: inherit; }
+.x4-tk-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.x4-tk-link:focus-visible { outline: none; }
+.x4-ticket:has(.x4-tk-link:focus-visible) { box-shadow: var(--x-shadow-lg), 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); }
+
+/* Home page: the way on to the picked area's own page, under Start free */
+.x4 .x4-more { display: inline-flex; align-items: center; gap: 6px; font-size: .9375rem; font-weight: 600; color: var(--x4-c, var(--x-blue)); transition: color .7s ease; }
+.x4-more svg { width: 16px; height: 16px; transition: transform .2s; }
+@media (hover: hover) { .x4-more:hover svg { transform: translateX(3px); } }

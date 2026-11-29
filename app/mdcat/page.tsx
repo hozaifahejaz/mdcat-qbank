@@ -8,8 +8,8 @@ import "../public.css";
 import { signupHref } from "@/lib/exams";
 
 export const metadata = pageMeta({
-  title: `MDCAT MCQs ${site.season}: Chapter-wise Practice for PMDC MDCAT`,
-  description: `Chapter-wise MDCAT MCQs for all 5 subjects on the PMDC syllabus, each with the answer and a full explanation. Free sample questions for every chapter.`,
+  title: `MDCAT MCQs ${site.season}: ${bankSize} Chapter-wise Questions and Mock Tests`,
+  description: `MDCAT question bank with ${bankSize} chapter-wise MCQs for all 5 PMDC subjects, each with the answer and a full explanation, plus timed online mock tests. Free sample MCQs for every chapter.`,
   path: "/mdcat",
 });
 
@@ -17,6 +17,8 @@ const faqs = [
   { q: "How many MCQs are in the MDCAT?", a: `The PMDC MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
   { q: "Which subjects are in the MDCAT?", a: "Biology, Chemistry, Physics, English and Logical Reasoning. Biology is the largest part at 45% of the paper." },
   { q: "Are these MCQs free?", a: "The sample questions on these pages are free to read. A free account opens 100 questions in the app with timed practice and progress tracking, and a paid plan opens the whole bank." },
+  { q: "Is there an online MDCAT mock test?", a: `Yes. Full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, timed and marked like the real paper, and every question is explained after you finish. A free account includes one mini mock.` },
+  { q: "Which MDCAT MCQs are the most important?", a: "Biology is 45% of the paper, so its chapters matter most. The 2026 paper analysis shows which chapters the questions came from, and the bank lets you practice those chapters first." },
   { q: "Where do the questions come from?", a: "Every question is written for this bank from the PMDC syllabus and the FSc textbooks, then checked against the textbook. None are copied from other books or banks." },
 ];
 
@@ -26,7 +28,7 @@ export default function Mdcat() {
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark exam="mdcat" size="lg" />
-        <h1>MDCAT MCQs for {site.season}, chapter by chapter</h1>
+        <h1>MDCAT MCQs for {site.season}: {bankSize} questions, chapter by chapter</h1>
         <p className="lede">
           {site.name} is an online question bank for the PMDC MDCAT with <b>{bankSize} original MCQs</b>, each with a full explanation.
           Pick a subject below to read free sample questions for every chapter on the syllabus.
