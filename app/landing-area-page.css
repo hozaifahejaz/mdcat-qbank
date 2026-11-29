@@ -1,0 +1,45 @@
+/* The area pages (/pre-medical, /law...): the home page's hero pinned to one area, plus a question to try. */
+
+/* Hero: the area's name above the headline, the blank already filled in and underlined solid, who it's for */
+.x4 .x4-areatag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; font-weight: 700; font-size: .875rem; background: color-mix(in srgb, currentColor 10%, var(--x-card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, var(--x-line)); }
+.x4-set { cursor: default; border-bottom-style: solid; border-bottom-width: 4px; padding-inline: 2px; }
+@media (hover: hover) { .x4-set:hover { transform: none; } }
+.x4 .x4-who { margin-top: 18px; color: var(--x-mute); font-size: 1.0625rem; animation: x4-rise .9s var(--x4-ease) .2s backwards; }
+.x4-pinned .x4-under { margin-top: 36px; }
+
+/* Try one: the question on the left, the answer opening on the right (stacked on phones) */
+.xa-try { --c: var(--x-blue); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; max-width: 980px; margin-inline: auto; align-items: stretch; }
+.xa-q, .xa-why { padding: 28px; border-radius: 20px; }
+.xa-tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 80%, var(--x-ink)); background: color-mix(in srgb, var(--c) 10%, var(--x-card)); padding: 4px 10px; border-radius: 6px; }
+.xa-q h3 { margin: 16px 0 20px; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+.xa-opts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.xa-opts button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--x-bg); box-shadow: inset 0 0 0 1px var(--x-line); color: var(--x-ink); font: inherit; font-size: .9375rem; text-align: left; line-height: 1.4; cursor: pointer; transition: box-shadow .15s, background .15s, transform .15s; }
+.xa-opts button:disabled { cursor: default; }
+.xa-opts b { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; font-size: .8125rem; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); transition: background .15s, color .15s; }
+.xa-opts span { flex: 1; }
+@media (hover: hover) { .xa-opts button:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--c); transform: translateX(2px); } .xa-opts button:not(:disabled):hover b { background: var(--c); color: #fff; box-shadow: none; } }
+.xa-opts button.right { background: color-mix(in srgb, #11804a 10%, var(--x-card)); box-shadow: inset 0 0 0 1.5px #11804a; }
+.xa-opts button.right b { background: #11804a; color: #fff; box-shadow: none; }
+.xa-opts button.wrong { background: color-mix(in srgb, #d4483b 9%, var(--x-card)); box-shadow: inset 0 0 0 1.5px #d4483b; }
+.xa-opts button.wrong b { background: #d4483b; color: #fff; box-shadow: none; }
+.xa-opts button.dim { color: var(--x-mute); }
+.xa-mk { flex: none; width: 18px; height: 18px; }
+.right .xa-mk { color: #11804a; } .wrong .xa-mk { color: #d4483b; }
+.xa-why { display: grid; align-content: start; gap: 12px; line-height: 1.6; font-size: .9375rem; background: color-mix(in srgb, var(--c) 4%, var(--x-card)); }
+.xa-why:not(.open) { align-content: center; justify-items: center; text-align: center; background: transparent; box-shadow: inset 0 0 0 1.5px var(--x-line); border: 0; }
+.xa-why:not(.open) { background-image: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--x-line) 50%, transparent) 10px 11px); }
+.xa-wait { font-weight: 700; font-size: 1.0625rem; }
+.xa-why.open { animation: xa-open .45s var(--x8-ease, ease) backwards; }
+.xa-verdict { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: #d4483b; }
+.xa-verdict.ok { color: #11804a; }
+.xa-mute { color: var(--x-mute); }
+.xa-try .xa-again { justify-self: start; margin-top: 4px; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--c); cursor: pointer; }
+@keyframes xa-open { from { transform: translateY(10px) scale(.98); } }
+@media (max-width: 760px) { .xa-try { grid-template-columns: minmax(0, 1fr); } .xa-q, .xa-why { padding: 20px; } .xa-why:not(.open) { padding-block: 22px; } }
+@media (prefers-reduced-motion: reduce) { .xa-why.open { animation: none; } .xa-opts button { transition: none; } }
+:root[data-theme="dark"] .xa-opts button.right { background: color-mix(in srgb, #2fbf71 14%, var(--x-card)); box-shadow: inset 0 0 0 1.5px #2fbf71; }
+:root[data-theme="dark"] .xa-opts button.right b { background: #2fbf71; color: #0c0d0f; }
+:root[data-theme="dark"] .right .xa-mk, :root[data-theme="dark"] .xa-verdict.ok { color: #2fbf71; }
+:root[data-theme="dark"] .xa-opts button.wrong { box-shadow: inset 0 0 0 1.5px #ef6a5c; }
+:root[data-theme="dark"] .wrong .xa-mk, :root[data-theme="dark"] .xa-verdict { color: #ef6a5c; }
+:root[data-theme="dark"] .xa-verdict.ok { color: #2fbf71; }
