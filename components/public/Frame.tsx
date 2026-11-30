@@ -14,12 +14,12 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
   return (
     <footer className="x3-foot">
       <div className="x3-wrap">
-        <div className={area ? (medical ? "x3-footin wide" : "x3-footin") : "x3-footin wider"}>
+        <div className={area ? (medical ? "x3-footin wide" : "x3-footin") : tracks.length > 1 ? "x3-footin wider" : "x3-footin wide"}>
           <div>
             <Logo href={home} size={22} />
             <p>Start practicing<br />today.</p>
           </div>
-          {!area && (
+          {!area && tracks.length > 1 && (
             <ul>
               <li><b>Exams</b></li>
               {tracks.map((t) => <li key={t.id}><a href={areaHref(t.id)}>{t.name}</a></li>)}

@@ -6,7 +6,7 @@ import { AreaOptions, ExamOptions, type Picked, nothingPicked, toSave } from "@/
 import Logo from "@/components/Logo";
 import { go } from "@/components/Nav";
 import { friendlyError, signOut } from "@/lib/auth";
-import { type AreaId, areaById, examById, examsIn } from "@/lib/exams";
+import { type AreaId, areaById, examById, examsIn, shownAreas } from "@/lib/exams";
 import { useNarrow } from "@/lib/narrow";
 import { examYears, examsSaved, saveExams } from "@/lib/prefs";
 import { testHref } from "@/lib/study";
@@ -25,14 +25,17 @@ export default function WelcomeScreen() {
 
 type Step = "area" | "exam" | "when";
 /* Only addresses on this site, so ?next= can't send anyone elsewhere. */
+/* With only one area on the site there is nothing to choose: the welcome screen starts at its exams. */
+const onlyArea: AreaId | null = shownAreas.length === 1 && shownAreas[0]!.open ? shownAreas[0]!.id : null;
+
 const safe = (raw: string | null) => (raw && /^\/(?![\/\\])[^\s\\]*$/.test(raw) ? raw : null);
 
 function Welcome({ user }: { user: AccountUser }) {
   const narrow = useNarrow();
-  const [area, setArea] = useState<AreaId | null>(null);
+  const [area, setArea] = useState<AreaId | null>(onlyArea);
   const [picked, setPicked] = useState<Picked>(nothingPicked);
   const [year, setYear] = useState<number | null | undefined>(undefined);
-  const [step, setStep] = useState<Step>("area");
+  const [step, setStep] = useState<Step>(onlyArea ? "exam" : "area");
   const [after, setAfter] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -59,7 +62,8 @@ function Welcome({ user }: { user: AccountUser }) {
   const choice = area ? toSave(area, picked) : null;
   // The date question is for an entrance test; the textbooks on their own have no test day.
   const asksWhen = !!choice && !examById(choice.main)?.group;
-  const steps: Step[] = asksWhen || !choice ? ["area", "exam", "when"] : ["area", "exam"];
+  const steps: Step[] = (asksWhen || !choice ? ["area", "exam", "when"] as Step[] : ["area", "exam"] as Step[]).filter((s) => !(onlyArea && s === "area"));
+  const num = (k: number) => (onlyArea ? k - 1 : k);
   const at = Math.max(0, steps.indexOf(step));
   const last = at === steps.length - 1;
   useEffect(() => { if (!steps.includes(step)) setStep("exam"); }, [steps, step]);
@@ -98,14 +102,14 @@ function Welcome({ user }: { user: AccountUser }) {
   );
   const examCard = area && (
     <section className="dcard panel wel-step" aria-labelledby="wel-exam">
-      <h2 id="wel-exam"><span className="wel-n">2</span>{many ? "Which tests will you sit?" : "Which test will you sit?"}</h2>
+      <h2 id="wel-exam"><span className="wel-n">{num(2)}</span>{many ? "Which tests will you sit?" : "Which test will you sit?"}</h2>
       {many && <p className="muted small wel-hint">Tick every one you plan to sit.</p>}
       <ExamOptions area={area} value={picked} onChange={setPicked} labelledBy="wel-exam" />
     </section>
   );
   const whenCard = choice && asksWhen && (
     <section className="dcard panel wel-step" aria-labelledby="wel-year">
-      <h2 id="wel-year"><span className="wel-n">3</span>When do you sit {choice.exams.length > 1 ? "them" : "it"}?</h2>
+      <h2 id="wel-year"><span className="wel-n">{num(3)}</span>When do you sit {choice.exams.length > 1 ? "them" : "it"}?</h2>
       <div className="wel-opts three" role="radiogroup" aria-labelledby="wel-year">
         {examYears.map((y, i) => (
           <button key={y} type="button" role="radio" aria-checked={year === y} className="wel-opt" onClick={() => setYear(y)}>
@@ -148,7 +152,7 @@ function Welcome({ user }: { user: AccountUser }) {
       ) : (
         <main className="onb-main">
           <div className="onb-hello"><h1>Welcome{first ? `, ${first}` : ""}</h1><p className="muted">A couple of quick choices and you are in.</p></div>
-          {areaCard}
+          {!onlyArea && areaCard}
           {examCard}
           {whenCard}
           {error && <p className="note-bad" role="alert">{error}</p>}

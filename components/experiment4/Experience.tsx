@@ -14,6 +14,9 @@ import { areaHref } from "@/lib/area-slugs";
 
 /* soon: the live landing page passes it so tests and areas that aren't open yet say "Coming soon" (experiment 4
    shows every area as done). */
+/* With only one area on the site (lib/on-site.ts) there is nothing to pick: the phrase stands on its own. */
+const single = tracks.length < 2;
+
 export default function Experience({ soon = false }: { soon?: boolean }) {
   const { shown, touched, open, setOpen, choose, fixed } = useArea();
 
@@ -39,15 +42,19 @@ export default function Experience({ soon = false }: { soon?: boolean }) {
         <p className="x4-kicker">Question banks for Pakistan&apos;s exams</p>
         <h1>
           I&apos;m preparing for
-          <span className="x4-pickwrap">
+          {single ? (
+            <span className="x4-pickwrap">
+              <span className="x4-pick x4-fixedpick" style={{ color: shown.colour }}><Phrase text={shown.page.phrase} /></span>
+            </span>
+          ) : <span className="x4-pickwrap">
             <button type="button" className={touched ? "x4-pick" : "x4-pick idle"} style={{ color: shown.colour }} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)}>
               <Phrase key={shown.id} text={shown.page.phrase} />
               <svg className="x4-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
             {open && <Picker current={shown.id} onPick={choose} onClose={() => setOpen(false)} />}
-          </span>
+          </span>}
         </h1>
-        {!touched && <p className="x4-hint">Tap to choose yours</p>}
+        {!touched && !single && <p className="x4-hint">Tap to choose yours</p>}
         <AreaCard key={shown.id} area={shown} soon={soon} />
       </div>
     </header>
