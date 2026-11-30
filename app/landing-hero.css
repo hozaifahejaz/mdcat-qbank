@@ -420,3 +420,7 @@
   .x4-progress { display: none; }
 }
 @media (max-width: 640px) { .x4-fan { padding: 18px 16px 24px; margin-top: -10px; } }
+
+/* One area on the site: the phrase is plain text, not a button. */
+.x4-pick.x4-fixedpick { cursor: default; border-bottom: 0; padding-bottom: 0; }
+@media (hover: hover) { .x4-pick.x4-fixedpick:hover { transform: none; } }
