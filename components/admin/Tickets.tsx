@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/components/admin/Ask";
 import { useCallback, useEffect, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
@@ -157,7 +158,7 @@ function Detail({ id, me, onClose, onChanged }: { id: number; me: AccountUser; o
           {t.status === "open"
             ? <button type="button" className="dpill light small" disabled={busy} onClick={() => act(() => setTicketStatus(id, "closed"), "Ticket closed.")}>Close without answering</button>
             : <button type="button" className="dpill light small" disabled={busy} onClick={() => act(() => setTicketStatus(id, "open"), "Ticket reopened.")}>Reopen</button>}
-          <button type="button" className="dpill light small" disabled={busy} onClick={() => { if (confirm(`Delete ticket #${id} for good? Use this for spam only.`)) act(() => deleteTicket(id), "Ticket deleted.", true); }}>Delete as spam</button>
+          <button type="button" className="dpill light small" disabled={busy} onClick={async () => { if (await ask(`Delete ticket #${id} for good? Use this for spam only.`, "Delete", true)) act(() => deleteTicket(id), "Ticket deleted.", true); }}>Delete as spam</button>
         </div>
       </div>
     </aside>

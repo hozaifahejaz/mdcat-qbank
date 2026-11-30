@@ -1,5 +1,6 @@
 "use client";
 
+import { AskHost } from "@/components/admin/Ask";
 import { Fragment, createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { AppFrame, type Nav, type NavGroup } from "@/components/app/AppShell";
 import { usePageTurn } from "@/components/Nav";
@@ -70,7 +71,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <AdminContext value={ctx}>
-      <AppFrame user={user} active={active} nav={adminNav(user)}><Fragment key={turn}>{children}</Fragment></AppFrame>
+      <AppFrame user={user} active={active} nav={adminNav(user)}><Fragment key={turn}>{children}</Fragment><AskHost /></AppFrame>
     </AdminContext>
   );
 }

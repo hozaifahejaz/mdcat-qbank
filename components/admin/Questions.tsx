@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/components/admin/Ask";
 import { Figure } from "@/components/test/Figure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
@@ -248,11 +249,12 @@ function Editor({ user, q, spread, onChanged }: {
   };
 
   const save = () => run(async () => {
-    if (q && stage !== "draft" && !confirm(
+    if (q && stage !== "draft" && !(await ask(
       q.liveCopy || stage === "beta" || stage === "live"
         ? `Saving sends ${q.id} back to draft to be checked again. Students keep seeing the version that passed until the new one goes live. Save anyway?`
         : `Saving changes sends ${q.id} back to draft, and it goes through every check again. Save anyway?`,
-    )) return;
+      "Save",
+    ))) return;
     const saved = await saveQuestion({ ...f, id: q?.id });
     await onChanged(saved, q ? (saved.stage === stage ? "Saved." : `Saved. ${saved.id} is back in draft.`) : `${saved.id} created as a draft.`);
   });
@@ -275,13 +277,13 @@ function Editor({ user, q, spread, onChanged }: {
   });
 
   const discard = () => run(async () => {
-    if (!confirm(`Throw away the edit to ${q!.id} and put back the ${stageLabel(q!.liveCopy!)} version students see?`)) return;
+    if (!(await ask(`Throw away the edit to ${q!.id} and put back the ${stageLabel(q!.liveCopy!)} version students see?`, "Discard edit", true))) return;
     const res = await discardEdit(q!.id);
     await onChanged(res, `Edit discarded. ${res.id} is back to ${stageLabel(res.stage)}.`);
   });
 
   const remove = () => run(async () => {
-    if (!confirm(`Delete ${q!.id}? This can't be undone.`)) return;
+    if (!(await ask(`Delete ${q!.id}? This can't be undone.`, "Delete", true))) return;
     await deleteQuestion(q!.id);
     await onChanged(null, `${q!.id} deleted.`);
   });
