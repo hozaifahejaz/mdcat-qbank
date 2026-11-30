@@ -12,7 +12,7 @@ export const isOpen = (t: Track) => t.exams.some((e) => e.live);
 
 const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 const pay = () => (site.payments
-  ? `JazzCash, Easypaisa, card or bank transfer. Nothing is charged automatically, and renewing costs ${prices.renewOff}% less.`
+  ? `By debit or credit card, or by a transfer to our bank account from any bank app, Raast, JazzCash or Easypaisa. Card payments open your plan straight away; a transfer opens it once we have checked your screenshot. Nothing is charged automatically, and renewing costs ${prices.renewOff}% less.`
   : `Payments open soon: JazzCash, Easypaisa, card or bank transfer. Nothing is charged automatically, and renewing costs ${prices.renewOff}% less. The free questions are open now.`);
 
 /* Pre-medical is open, so its FAQ is the one the home page has always had (the home page reads it from here). */
@@ -36,7 +36,7 @@ export function areaFaqs(t: Track) {
     { q: "Which tests will it cover?", a: `${list(names)}.` },
     ...trackPages[t.id].faqs,
     { q: "Do I pay for the whole area?", a: "No. You pay only for the tests you sit, and you can add another test from this area later." },
-    { q: "How will I pay?", a: `JazzCash, Easypaisa, card or bank transfer. Nothing is charged automatically, and renewing costs ${prices.renewOff}% less.` },
+    { q: "How will I pay?", a: `By card, or by a bank transfer from any bank app, Raast, JazzCash or Easypaisa. Nothing is charged automatically, and renewing costs ${prices.renewOff}% less.` },
     { q: "Does it work on a phone?", a: "Yes. The site is built for phones first and works in any browser. iOS and Android apps are coming soon." },
   ];
 }

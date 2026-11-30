@@ -735,3 +735,35 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* End test, in the top bar of timed tests and mocks. */
 .pbtn.pend { margin: 0; border: 1px solid var(--line); }
 @media (max-width: 420px) { .pbtn.pend { padding-inline: 8px; font-size: .8125rem; } }
+
+/* Checkout: what opens under the chosen way to pay. On phones the order comes first, so the price is seen before the steps. */
+.paybody { display: grid; gap: 14px; padding: 2px 16px 16px; }
+.paynum { margin: 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 18px; }
+.paynum > li { counter-increment: p; display: grid; gap: 8px; padding-left: 34px; position: relative; min-width: 0; }
+.paynum > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .8125rem; font-weight: 800; background: var(--ink); color: var(--card); }
+.bank { margin: 0; display: grid; gap: 8px; }
+.bank-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.bank-row dt { grid-column: 1; font-size: .75rem; font-weight: 600; color: var(--muted); }
+.bank-row dd { grid-column: 1; margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all; }
+.bank-row button { grid-column: 2; grid-row: 1 / span 2; }
+.drop { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 96px; border-radius: var(--r-md); border: 2px dashed var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.drop:hover { border-color: var(--blue); }
+.drop:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.proof { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.proof img { width: 132px; max-height: 220px; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px var(--line); }
+.checkout .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.checkout .fld input { min-height: 44px; }
+@media (max-width: 960px) { .checkout .cols > .summary { order: -1; } }
+@media (max-width: 640px) { .paybody { padding: 2px 14px 14px; } }
+
+/* /admin/payments: transfers waiting for a decision. */
+.xfers { display: grid; gap: 12px; }
+.xfer { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-md); background: var(--bg); min-width: 0; }
+.xfer-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.xfer-top b { font-size: 1.0625rem; }
+.xfer-who { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.xfer-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.xfer-proof img { max-width: min(100%, 420px); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+.xfer-no { display: grid; gap: 8px; }
+.xfer-no textarea { min-height: 72px; }
+.dpill.danger { background: var(--bad); color: #fff; }

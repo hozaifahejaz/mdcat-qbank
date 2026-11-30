@@ -45,6 +45,13 @@ export interface Env {
   WHOP_API_KEY?: string;
   WHOP_WEBHOOK_SECRET?: string;
 
+  /* Payments sent to our bank account (server/pay.ts). The account the checkout page shows to a signed-in student.
+     Kept as settings on the Pages project so the numbers are never in the repository. BANK_IBAN turns transfers on. */
+  BANK_NAME?: string;    // e.g. "Meezan Bank"
+  BANK_TITLE?: string;   // the account holder's name
+  BANK_ACCOUNT?: string; // the account number
+  BANK_IBAN?: string;
+
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
 }

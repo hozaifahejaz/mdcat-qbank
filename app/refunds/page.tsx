@@ -29,7 +29,7 @@ export default function Page() {
 
       <h2>How to ask</h2>
       <p>Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from the email on your account with the date you paid and how you paid. We reply within 2 working days.</p>
-      <p>Approved refunds go back the way you paid (JazzCash, Easypaisa, card or bank) within 14 working days. Your plan ends when the refund is made.</p>
+      <p>Approved refunds go back to the card or account you paid from within 14 working days. Your plan ends when the refund is made.</p>
     </LegalPage>
   );
 }

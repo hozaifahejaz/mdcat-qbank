@@ -19,7 +19,7 @@ export default function Page() {
         <li><b>Your account:</b> your name, email address and your password (stored only as a one-way hash, never in readable form). If you sign in with Google, we get your name and email from Google.</li>
         <li><b>Your sign-ins:</b> the devices and browsers you sign in from and when, so you can see them on your Account page and keep your account safe.</li>
         <li><b>Your practice:</b> the tests you take, your answers, bookmarks and reports, so we can show your results, mistakes and progress.</li>
-        <li><b>Payments:</b> which plan you bought, when, and the amount. Card and wallet details are handled by the payment provider; we never see or store your card number or PIN.</li>
+        <li><b>Payments:</b> which plan you bought, when, and the amount. Card payments are taken by our payment provider, Whop; we never see or store your card number or PIN. If you pay by bank transfer, we keep the screenshot you upload so we can match your payment.</li>
         <li><b>Messages to support:</b> what you write on the contact page, with your name and email, so we can answer you.</li>
         <li><b>On your device:</b> your browser keeps a sign-in cookie and a small saved copy of pages and of your last results, so the site opens quickly.</li>
         <li><b>Visits:</b> we count page visits without cookies and without storing your IP address. We keep only the page, the site you came from, your rough location (country and city) and your type of device and browser. Each day&apos;s count can&apos;t be linked to the next day&apos;s or to you.</li>
@@ -35,7 +35,7 @@ export default function Page() {
       <p>We don&apos;t sell your information, and we don&apos;t show you ads from other companies.</p>
 
       <h2>Who else handles it</h2>
-      <p>We use a small number of providers to run {site.name}: Cloudflare (hosting, database, email and anonymous visit statistics), Google (only if you choose Google sign-in) and our payment provider. They process data only to provide their service to us.</p>
+      <p>We use a small number of providers to run {site.name}: Cloudflare (hosting, database, email and anonymous visit statistics), Google (only if you choose Google sign-in) and Whop (card payments). They process data only to provide their service to us.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep your account and practice history while your account is open. If you delete your account, it is removed straight away, except payment records we must keep by law.</p>

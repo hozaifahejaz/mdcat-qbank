@@ -1,6 +1,6 @@
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import { bankSize, checkedText, data, faqData, ld, mdcat, subjects } from "@/lib/public";
+import { mdcatSize as bankSize, checkedText, data, faqData, ld, mdcat, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../landing-new.css";

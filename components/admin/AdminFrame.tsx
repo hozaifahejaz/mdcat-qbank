@@ -23,6 +23,7 @@ function adminNav(user: AccountUser): Nav {
       label: "Accounts",
       links: [
         { href: "/admin/users", label: "Users and plans", icon: "account", short: "Users" },
+        { href: "/admin/payments", label: "Payments", icon: "paper" },
         { href: "/admin/tickets", label: "Support tickets", icon: "help", short: "Tickets" },
         { href: "/admin/visitors", label: "Visitors", icon: "results" },
         { href: "/admin/test", label: "Test as a student", icon: "play", short: "Test" },

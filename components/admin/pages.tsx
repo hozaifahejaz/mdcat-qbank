@@ -9,6 +9,7 @@ import Tickets from "@/components/admin/Tickets";
 import Users from "@/components/admin/Users";
 import Visitors from "@/components/admin/Visitors";
 import Waitlist from "@/components/admin/Waitlist";
+import Payments from "@/components/admin/Payments";
 import RevealScreen from "@/components/screens/RevealScreen";
 import TestAsStudent from "@/components/admin/TestAsStudent";
 
@@ -23,3 +24,4 @@ export const ReportsPage = () => <AdminFrame active="/admin/reports" reviewerOnl
 export const WaitlistPage = () => <AdminFrame active="/admin/waitlist" adminOnly>{() => <Waitlist />}</AdminFrame>;
 export const BankPage = () => <AdminFrame active="/admin/bank">{(user) => <Bank user={user} />}</AdminFrame>;
 export const TicketsPage = () => <AdminFrame active="/admin/tickets" adminOnly>{(user) => <Tickets user={user} />}</AdminFrame>;
+export const PaymentsPage = () => <AdminFrame active="/admin/payments" adminOnly>{() => <Payments />}</AdminFrame>;

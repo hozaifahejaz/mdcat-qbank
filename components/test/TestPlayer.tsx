@@ -443,7 +443,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>. There&apos;s no negative marking, so an answer on every question can only help.
+            <b>{flagged.filter(Boolean).length} flagged</b>. {attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
           <div className="dlg-actions">
             <button type="button" className="dpill light" onClick={() => setDialog(null)}>Keep going</button>
@@ -507,7 +507,7 @@ export function ReportDialog({ q, onClose }: { q: Pick<Question, "id" | "subject
     <Dialog title={sent ? "Thanks, we'll check it" : "Report a problem"} onClose={onClose}>
       {sent ? (
         <>
-          <p className="muted">A subject reviewer looks at every report within 48 hours. If the question changes, your stats are corrected.</p>
+          <p className="muted">We check every report. If the question changes, your stats are corrected.</p>
           <div className="dlg-actions"><button type="button" className="dpill dark" onClick={onClose}>Done</button></div>
         </>
       ) : (
