@@ -18,8 +18,31 @@ const medicalOuter: Sat[] = [
 const markName = (s: string) => (s === "Maths" ? "Mathematics" : s);
 
 /* soon: on the live landing an area with no open test says so under its orbit. */
-export default function Orbit({ links, soon = false }: { links: React.ReactNode; soon?: boolean }) {
+/* counts: pre-medical's five subjects with their page and question count. Given, the orbit is just those five on
+   one ring, each a link to its MCQ page (no tests, no tools), and the links row under it gives way to one syllabus
+   link. */
+type Counted = { name: string; href: string; count: string };
+export default function Orbit({ links, soon = false, counts }: { links: React.ReactNode; soon?: boolean; counts?: Counted[] }) {
   const { area } = useArea();
+  if (counts && area.id === "medical") return (
+    <>
+      <div className="orbit x8-orbit5" aria-label={`${area.name} subjects`}>
+        <div className="orb r2">
+          {counts.map((s, i) => (
+            <span key={s.name} className="sat" style={{ ["--a" as string]: `${(360 / counts.length) * i - 90}deg` }}>
+              <a href={s.href}>
+                <em style={{ color: area.page.subjects.find((x) => x.name === s.name)?.c }}>{hasSubjectMark(markName(s.name)) ? <SubjectMark subject={markName(s.name)} size={18} /> : null}</em>
+                <span><b>{s.name}</b><small>{s.count} MCQs</small></span>
+              </a>
+            </span>
+          ))}
+        </div>
+        <div className="orb r1" />
+        <div className="core"><Markhor height={52} /></div>
+      </div>
+      {links}
+    </>
+  );
   const subjects = area.page.subjects;
   const outer: Sat[] = area.id === "medical" ? medicalOuter : [...area.exams.slice(0, 6).map((e) => ({ name: e.name, id: e.id })), ...tools];
   const examMark = (id: string) => ExamMark({ id, size: 16 }) ?? <TrackMark id={area.id} size={16} />;

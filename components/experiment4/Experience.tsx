@@ -17,7 +17,8 @@ import { areaHref } from "@/lib/area-slugs";
 /* With only one area on the site (lib/on-site.ts) there is nothing to pick: the phrase stands on its own. */
 const single = tracks.length < 2;
 
-export default function Experience({ soon = false }: { soon?: boolean }) {
+/* cards: the live landing passes its own exam cards, shown in place of the ticket fan. */
+export default function Experience({ soon = false, cards }: { soon?: boolean; cards?: React.ReactNode }) {
   const { shown, touched, open, setOpen, choose, fixed } = useArea();
 
   /* An area page is about its one area, so there is nothing to choose: no picker, just the area's own headline. */
@@ -55,7 +56,7 @@ export default function Experience({ soon = false }: { soon?: boolean }) {
           </span>}
         </h1>
         {!touched && !single && <p className="x4-hint">Tap to choose yours</p>}
-        <AreaCard key={shown.id} area={shown} soon={soon} />
+        <AreaCard key={shown.id} area={shown} soon={soon} cards={cards} />
       </div>
     </header>
   );
@@ -134,12 +135,12 @@ const facts = (e: AnyExam): [string, string][] => {
   return time ? [["Paper", paper], ["Time", time]] : [["Paper", paper]];
 };
 
-function AreaCard({ area, soon, pinned = false }: { area: Area; soon: boolean; pinned?: boolean }) {
+function AreaCard({ area, soon, pinned = false, cards }: { area: Area; soon: boolean; pinned?: boolean; cards?: React.ReactNode }) {
   const n = area.exams.length;
   const start = Math.max(0, palette.indexOf(area.colour));
   return (
     <div className="x4-under">
-      <ul className="x4-fan" aria-label={`Tests in ${area.name}`}>
+      {cards ?? <ul className="x4-fan" aria-label={`Tests in ${area.name}`}>
         {area.exams.map((e, i) => {
           const c = palette[(start + i) % palette.length];
           const later = soon && !e.live;
@@ -165,7 +166,7 @@ function AreaCard({ area, soon, pinned = false }: { area: Area; soon: boolean; p
             </li>
           );
         })}
-      </ul>
+      </ul>}
       <div className="x4-go">
         <a className="x3-btn x3-blue x3-big" href={startHref(area.id)}>Start free</a>
         <small className="x3-proof">{soon && !area.exams.some((e) => e.live) ? (pinned ? `${area.name} is coming soon. Sign up free and start the day it opens.` : `${area.name} is coming soon. Pre-medical is open now, with 100 questions free.`) : "100 questions free. No card needed."}</small>

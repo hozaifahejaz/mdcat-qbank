@@ -9,20 +9,34 @@ import Pricing from "@/components/experiment8/Pricing";
 import AppStory from "@/components/experiment8/AppStory";
 import Orbit from "@/components/experiment8/Orbit";
 import HeroIcons from "@/components/experiment8/HeroIcons";
-import { abs, bankSize, faqData, ld, subjects as subjectPages } from "@/lib/public";
+import ExamCards from "@/components/landing/ExamCards";
+import { abs, bankSize, data, faqData, ld, round, subjects as subjectPages } from "@/lib/public";
+import { areaHref } from "@/lib/area-slugs";
 import { site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
 import "./landing-new.css";
 import "./landing-hero.css";
 import "./landing-story.css";
 import "./landing-areas.css";
+import "./landing-exams.css";
 
-/* The landing page (from experiment 8): the "I'm preparing for ___" hero with the area's tests as admit tickets, the
+/* The landing page (from experiment 8): the "I'm preparing for ___" hero with the exam cards under it, the
    subjects orbit, pricing and the app walkthrough, each following the area picked in the hero, then the FAQ. Anything
    not open yet (tests, and every area but pre-medical) says "Coming soon". */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const faqs = medicalFaqs();
+
+/* The exam cards under the hero: who sets each test and how many questions its bank holds. */
+const exams = [
+  { id: "mdcat", mark: "mdcat", name: "MDCAT", by: "Set by PMDC", count: round(data.banks.mdcat ?? 0), href: "/mdcat", colour: "#11804a" },
+  { id: "nums", mark: "nums", name: "NUMS MDCAT", by: "Set by NUMS", count: round(data.banks.nums ?? 0), href: "/nums-mdcat", colour: "#2445ff" },
+  { id: "aku", mark: "aku", name: "AKU test", by: "Aga Khan University", count: round(data.banks.aku ?? 0), href: "/aku-test", colour: "#b06a00" },
+  { id: "fsc", mark: "fsc1", name: "FSc Pre-Medical", by: "Part 1 and Part 2", count: round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0)), href: areaHref("medical"), colour: "#8a63ff" },
+];
+
+/* The five subjects in the orbit: each links to its MCQ page and shows how many questions it has. */
+const counts = subjectPages.map((x) => ({ name: x.name, href: `/mdcat/${x.slug}`, count: round(x.total) }));
 
 /* Who the site is, in the form search engines read: the organisation and the website. */
 const who = {
@@ -59,7 +73,7 @@ export default function Home() {
 
       <div className="x8-herowrap">
         <HeroIcons />
-        <Experience soon />
+        <Experience soon cards={<ExamCards exams={exams} />} />
       </div>
 
       <main>
@@ -68,10 +82,9 @@ export default function Home() {
             <div className="x3-head">
               <h2>Every subject.<br />One bank.</h2>
             </div>
-            <Orbit soon links={
-              <p className="x3-links">
-                {subjectPages.map((x) => <a key={x.slug} href={`/mdcat/${x.slug}`}>{x.name} MCQs</a>)}
-                <a href="/mdcat/syllabus">Syllabus</a>
+            <Orbit soon counts={counts} links={
+              <p className="x8-syllabus">
+                <a className="x4-more" href="/mdcat/syllabus">See the full syllabus<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
               </p>
             } />
           </div>

@@ -1,0 +1,44 @@
+/* The exam cards under the home page's hero (components/landing/ExamCards.tsx): four flat cards in a straight row,
+   white with a thin line, the exam's colour only on its mark. Two by two on phones, so nothing scrolls sideways. */
+.x8-exams { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: min(880px, 100%); text-align: left; }
+.x8-exams li { animation: x4-rise .8s var(--x4-ease) calc(.3s + var(--d)) backwards; }
+.x8-exams a { display: grid; height: 100%; padding: 18px 18px 16px; border-radius: 18px; background: var(--x-card); box-shadow: var(--x-shadow), inset 0 0 0 1px var(--x-line); transition: transform .25s var(--x4-ease), box-shadow .25s; }
+.x8-ex-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.x8-ex-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: var(--c); background: color-mix(in srgb, var(--c) 11%, var(--x-card)); }
+.x8-ex-go { color: var(--x-faint); transition: transform .25s var(--x4-ease), color .25s; }
+.x8-exams b { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--x-ink); }
+.x8-exams small { margin-top: 4px; font-size: .8125rem; color: var(--x-mute); }
+.x8-exams em { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--x-line); font-style: normal; font-size: .8125rem; font-weight: 600; color: var(--x-ink); }
+@media (hover: hover) {
+  .x8-exams a:hover { transform: translateY(-4px); box-shadow: var(--x-shadow-lg), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, var(--x-line)); }
+  .x8-exams a:hover .x8-ex-go { color: var(--c); transform: translateX(3px); }
+}
+@media (max-width: 720px) {
+  .x8-exams { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .x8-exams a { padding: 14px 14px 12px; border-radius: 16px; }
+  .x8-ex-top { margin-bottom: 16px; }
+  .x8-ex-mark { width: 34px; height: 34px; }
+  .x8-exams b { font-size: 1rem; }
+  .x8-exams em { margin-top: 12px; padding-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .x8-exams li { animation: none; } .x8-exams a, .x8-ex-go { transition: none; } }
+
+/* The subjects orbit on the home page: only the five subjects, on the outer ring, each a link with its question count.
+   The inner ring stays as a plain circle for depth. */
+.x8-orbit5 .orb.r1 { animation: none; }
+.x8-orbit5 .sat a { position: absolute; translate: -50% -50%; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding: 10px 16px 10px 12px; border-radius: 14px; background: var(--x-card); box-shadow: var(--x-shadow-lg); animation: spin 80s linear infinite reverse; transition: box-shadow .2s; }
+.x8-orbit5 .sat a em { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: color-mix(in srgb, currentColor 10%, var(--x-card)); }
+.x8-orbit5 .sat a span { display: grid; gap: 1px; text-align: left; }
+.x8-orbit5 .sat a b { font-size: .875rem; font-weight: 700; color: var(--x-ink); }
+.x8-orbit5 .sat a small { font-size: .75rem; color: var(--x-mute); }
+@media (hover: hover) { .x8-orbit5 .sat a:hover { box-shadow: var(--x-shadow-lg), inset 0 0 0 1.5px var(--x-blue); } }
+@media (max-width: 560px) {
+  .x8-orbit5 .orb.r2 { --r: calc(var(--o) * .36); }
+  .x8-orbit5 .orb.r1 { --r: calc(var(--o) * .18); }
+  .x8-orbit5 .sat a { gap: 7px; padding: 7px 10px 7px 8px; border-radius: 11px; }
+  .x8-orbit5 .sat a em { display: none; }
+  .x8-orbit5 .sat a b { font-size: .75rem; }
+  .x8-orbit5 .sat a small { font-size: .6875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .x8-orbit5 .sat a { animation: none; } }
+.x8-syllabus { display: flex; justify-content: center; margin-top: 28px; }

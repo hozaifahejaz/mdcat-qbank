@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Phone, { SCREENS } from "@/components/experiment7/Phone";
+import Phone from "@/components/experiment7/Phone";
 
 /* The app section of landing experiment 8, taken from experiment 7's story: on wide screens one phone sits beside the
    text and stays there while the visitor scrolls; each step of practicing scrolls past and the phone moves to that
@@ -9,24 +9,23 @@ import Phone, { SCREENS } from "@/components/experiment7/Phone";
    place of the live landing's apps card, so it opens with a section heading (not the page's h1) and keeps the
    "apps coming soon" line. */
 
+/* Three steps, each on its own screen of the phone (components/experiment7/Phone.tsx numbers them 0 to 5: home,
+   chapters, question, mock, mistakes, progress). The intro shows home. */
 const steps = [
-  { h: "Open a chapter.", m: "Start in one tap.", p: "Every chapter of your syllabus, in the order you study it. Pick one and go." },
-  { h: "Answer.", m: "Then see why.", p: "Each answer shows why it's right, and why the other options aren't." },
-  { h: "Sit the real paper.", m: "Same count, same clock.", p: "Full mocks timed like the exam you're taking, with every question marked." },
-  { h: "Miss one?", m: "It comes back.", p: "Wrong answers wait in My mistakes until you get them right. Then they leave." },
-  { h: "Watch yourself", m: "climb.", p: "Every subject's progress, week by week, so you know where to spend tonight." },
+  { screen: 2, h: "Answer.", m: "Then see why.", p: "Each answer shows why it's right, and why the other options aren't." },
+  { screen: 3, h: "Sit the real paper.", m: "Same count, same clock.", p: "Full mocks timed like the exam you're taking, with every question marked." },
+  { screen: 4, h: "Miss one?", m: "It comes back.", p: "Wrong answers wait in My mistakes until you get them right. Then they leave." },
 ];
+const shown = [0, ...steps.map((s) => s.screen)];
 
-/* A small card that floats beside the phone, one per step, in the way the live landing floats cards around its
-   headline: it names the detail worth noticing on that screen. */
-const floats = [
-  { t: "Every answer explained", s: "In every subject" },
-  { t: "Syllabus order", s: "Pick up where you stopped" },
-  { t: "Why B, and why not A, C, D", s: "A reason for each option" },
-  { t: "Real count, real clock", s: "MDCAT: 180 MCQs in 3 hours" },
-  { t: "18 mistakes cleared", s: "This week" },
-  { t: "Biology up 9%", s: "Since last week" },
-];
+/* A small card that floats beside the phone, one per screen shown, in the way the live landing floats cards around
+   its headline: it names the detail worth noticing on that screen. */
+const floats: Record<number, { t: string; s: string }> = {
+  0: { t: "MDCAT, NUMS and AKU", s: "FSc Part 1 and 2 too" },
+  2: { t: "Why B, and why not A, C, D", s: "A reason for each option" },
+  3: { t: "Real count, real clock", s: "MDCAT: 180 MCQs in 3 hours" },
+  4: { t: "18 mistakes cleared", s: "This week" },
+};
 
 export default function AppStory() {
   const [active, setActive] = useState(0);
@@ -57,10 +56,10 @@ export default function AppStory() {
             <div className="x7-inline"><Phone active={seen.includes(0) ? 0 : -1} only={0} /></div>
           </div>
           {steps.map((s, k) => {
-            const i = k + 1;
+            const i = s.screen;
             return (
               <div key={s.h} className={active === i ? "x7-step on" : "x7-step"} data-step={i}>
-                <span className="x7-num">{String(i).padStart(2, "0")}</span>
+                <span className="x7-num">{String(k + 1).padStart(2, "0")}</span>
                 <h2>{s.h}<span>{s.m}</span></h2>
                 <p>{s.p}</p>
                 <div className="x7-inline"><Phone active={seen.includes(i) ? i : -1} only={i} /></div>
@@ -71,10 +70,10 @@ export default function AppStory() {
         <div className="x7-stage">
           <div className="x7-sticky">
             <ol className="x7-rail" aria-hidden="true">
-              {Array.from({ length: SCREENS }, (_, i) => <li key={i} className={i === active ? "on" : i < active ? "past" : ""} />)}
+              {shown.map((i) => <li key={i} className={i === active ? "on" : i < active ? "past" : ""} />)}
             </ol>
             <Phone active={active} />
-            <div key={active} className={active % 2 ? "x7-float low" : "x7-float"} aria-hidden="true">
+            <div key={active} className={shown.indexOf(active) % 2 ? "x7-float low" : "x7-float"} aria-hidden="true">
               <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></i>
               <span><b>{floats[active].t}</b><small>{floats[active].s}</small></span>
             </div>
