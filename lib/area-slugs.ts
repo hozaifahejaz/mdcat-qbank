@@ -13,5 +13,6 @@ export const areaSlugs: Record<TrackId, string> = {
   abroad: "study-abroad",
 };
 
-export const areaHref = (id: string) => `/${areaSlugs[id as TrackId] ?? ""}`;
+/* While only one area is on the site, its page would repeat the home page, so links to it go to the home page. */
+export const areaHref = (id: string) => (tracks.length === 1 ? "/" : `/${areaSlugs[id as TrackId] ?? ""}`);
 export const areaBySlug = (slug: string): Track | undefined => tracks.find((t) => areaSlugs[t.id] === slug);

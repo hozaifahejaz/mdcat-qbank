@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
-import Logo from "@/components/Logo";
 import Ahead, { AheadReading } from "@/components/Ahead";
-import ThemeToggle from "@/components/ThemeToggle";
-import { PublicFooter } from "@/components/public/Frame";
+import { PublicFooter, PublicNav } from "@/components/public/Frame";
 import Experience from "@/components/experiment4/Experience";
 import { ExamProvider } from "@/components/experiment4/ExamState";
 import Pricing from "@/components/experiment8/Pricing";
@@ -32,6 +30,9 @@ export const generateStaticParams = () => tracks.map((t) => ({ area: areaSlugs[t
 export async function generateMetadata({ params }: { params: Promise<{ area: string }> }) {
   const t = areaBySlug((await params).area);
   if (!t) return {};
+  // With one area on the site its page would only repeat the home page, so it is kept out of search and the address
+  // is sent to the home page (public/_redirects).
+  if (tracks.length === 1) return { ...pageMeta({ ...areaMeta(t), path: `/${areaSlugs[t.id]}` }), robots: { index: false } };
   return pageMeta({ ...areaMeta(t), path: `/${areaSlugs[t.id]}` });
 }
 
@@ -43,22 +44,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
   return (
     <div className="x3 x4 x8 xa" id="top" style={{ ["--xa-c" as string]: t.colour }}>
       <ExamProvider fixed={t.id}>
-      <nav className="x3-nav">
-        <div className="x3-wrap x3-navin">
-          <Logo href="/" size={22} />
-          <ul>
-            <li><a href="#try">Try one</a></li>
-            <li><a href="#subjects">Subjects</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-          <div className="x3-navend">
-            <ThemeToggle />
-            <a className="x3-signin" href="/signin">Sign in</a>
-            <a className="x3-btn x3-dark" href={startHref(t.id)}>Start free</a>
-          </div>
-        </div>
-      </nav>
+      <PublicNav start={startHref(t.id)} />
 
       <div className="x8-herowrap">
         <HeroIcons />

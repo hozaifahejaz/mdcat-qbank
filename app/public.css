@@ -1,9 +1,9 @@
 /* The public study pages (/mdcat, /nums-mdcat, /aku-test, /guides, /about). They sit in the landing page's frame
    (.x3, app/landing-new.css) and use the full width on a wide screen: text on the left, lists and cards in a grid. */
 .pub-main { padding-block: 28px 72px; }
-.pub .crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: .8125rem; color: var(--x-mute); margin-bottom: 22px; }
+.pub .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .8125rem; color: var(--x-mute); margin-bottom: 22px; }
 @media (hover: hover) { .pub .crumbs a:hover { color: var(--x-ink); } }
-.pub .crumbs i { font-style: normal; margin-left: 8px; color: var(--x-faint); }
+.pub .crumbs i { font-style: normal; margin-left: 8px; color: var(--x-mute); }
 .pub .crumbs [aria-current] { color: var(--x-ink); }
 @media (pointer: coarse) { .pub .crumbs a { padding-block: 10px; margin-block: -10px; } .pub-table td a { display: inline-block; padding-block: 10px; margin-block: -10px; } }
 
@@ -80,7 +80,7 @@
 .pq summary::after { content: "+"; margin-left: auto; font-size: 1.25rem; font-weight: 400; }
 .pq details[open] summary::after { content: "\2212"; }
 .pq details p { font-size: 1rem; line-height: 1.7; margin-top: 10px; }
-.pq details .ans { color: #11804a; }
+.pq details .ans { color: var(--x-green, #11804a); }
 :root[data-theme="dark"] .pq details .ans { color: #4ec98a; }
 .pub .pq details ul { display: grid; gap: 8px; margin-top: 12px; font-size: .875rem; line-height: 1.6; color: var(--x-mute); }
 .pq details ul b { color: var(--x-ink); font-weight: 600; }
@@ -162,11 +162,11 @@
 .pq ol.pick button:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 1px; }
 .pq ol.pick button b { flex: none; width: 1ch; color: var(--x-mute); font-weight: 600; }
 .pq ol.pick button.on { box-shadow: inset 0 0 0 2px var(--x-blue); }
-.pq ol.pick button.right { box-shadow: inset 0 0 0 2px #11804a; }
+.pq ol.pick button.right { box-shadow: inset 0 0 0 2px var(--x-green, #11804a); }
 .pq ol.pick button.wrong { box-shadow: inset 0 0 0 2px #d23c3c; }
 .pq ol.pick button:disabled { cursor: default; }
 .pq .why { border-top: 1px solid var(--x-line); padding-top: 12px; display: grid; gap: 8px; line-height: 1.7; }
-.pq .why .ans { color: #11804a; }
+.pq .why .ans { color: var(--x-green, #11804a); }
 :root[data-theme="dark"] .pq .why .ans, :root[data-theme="dark"] .pq ol.pick button.right { color: inherit; }
 :root[data-theme="dark"] .pq .why .ans { color: #4ec98a; }
 @media (max-width: 560px) { .mock-bar { top: 64px; } .mock { padding: 20px; } }
@@ -177,3 +177,9 @@
 .pub-box p { color: var(--x-mute); line-height: 1.65; }
 .pub-box b { color: var(--x-ink); }
 .pub-box a { color: var(--x-blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Finger-sized targets on phones: the trail of links above a page and chapter links inside tables. */
+@media (max-width: 860px) {
+  .pub .crumbs a { display: inline-flex; align-items: center; min-height: 40px; }
+  .pub table a { display: inline-flex; align-items: center; min-height: 40px; }
+}

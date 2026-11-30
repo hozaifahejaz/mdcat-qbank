@@ -1,7 +1,7 @@
 /* Landing page experiment 7 (app/experiments/7). Built on the live landing's .x3 look (landing-new.css): same colours,
    type, cards, buttons and tags. Everything new is scoped under .x7. Motion is transforms only, never an opacity fade,
    and it rests for people who ask for reduced motion. */
-.x7 { --x7-ease: cubic-bezier(.22, .8, .24, 1); --x7-green: #11804a; }
+.x7 { --x7-ease: cubic-bezier(.22, .8, .24, 1); --x7-green: var(--x-green, #11804a); }
 .x7 p { margin: 0; }
 
 /* The story: steps on the left, one phone on the right that stays while the steps scroll past */
@@ -16,7 +16,7 @@
 .x7-how::after { content: " ↓"; display: inline-block; transition: transform .25s var(--x7-ease); }
 @media (hover: hover) { .x7 .x7-how:hover { color: var(--x-ink); } }
 @media (hover: hover) { .x7-how:hover::after { transform: translateY(3px); } }
-.x7 .x3-proof { color: var(--x-faint); font-size: .875rem; }
+.x7 .x3-proof { color: var(--x-mute); font-size: .875rem; }
 .x7-num { font-size: .8125rem; font-weight: 700; letter-spacing: .12em; color: var(--x-blue); }
 .x7-step h2 { margin: 0; font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; transition: color .4s; }
 .x7-step > p { max-width: 26em; font-size: 1.125rem; line-height: 1.55; color: var(--x-mute); }
@@ -52,7 +52,7 @@
 .x7-status i { width: 4px; height: 9px; border-radius: 2px; background: var(--x-ink); }
 .x7-track { position: relative; flex: 1; overflow: hidden; }
 .x7-scr { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 9px; padding: 6px 16px 12px; transform: translateX(calc(var(--o) * 104%)); transition: transform .65s var(--x7-ease); }
-.x7-tabs { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); height: 62px; padding-top: 9px; border-top: 1px solid var(--x-line); background: var(--x-card); font-size: 10px; font-weight: 600; color: var(--x-faint); }
+.x7-tabs { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); height: 62px; padding-top: 9px; border-top: 1px solid var(--x-line); background: var(--x-card); font-size: 10px; font-weight: 600; color: var(--x-mute); }
 .x7-tabs span { display: grid; justify-items: center; align-content: start; gap: 4px; transition: color .3s; }
 .x7-tabs i { width: 18px; height: 18px; border-radius: 6px; background: var(--x-line); transition: background .3s; }
 .x7-tabs .on { color: var(--x-blue); }
@@ -84,9 +84,9 @@
 .x7-opts { display: grid; gap: 7px; }
 .x7-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); }
 .x7-opt > i { width: 22px; height: 22px; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--x-bg); font-size: 11px; font-weight: 700; font-style: normal; color: var(--x-mute); }
-.x7-opt em { margin-left: auto; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--x7-green); color: #fff; }
+.x7-opt em { margin-left: auto; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--x7-green); color: var(--x-on-green, #fff); }
 .x7-opt.ok { background: color-mix(in srgb, var(--x7-green) 10%, var(--x-card)); box-shadow: inset 0 0 0 1.5px var(--x7-green); font-weight: 700; }
-.x7-opt.ok > i { background: var(--x7-green); color: #fff; }
+.x7-opt.ok > i { background: var(--x7-green); color: var(--x-on-green, #fff); }
 .x7-why { margin-top: auto; padding: 14px; border-radius: 16px; background: var(--x-card); box-shadow: var(--x-shadow), inset 0 0 0 1px var(--x-line); }
 .x7-why b { color: var(--x7-green); font-size: 12px; }
 .x7-why p { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--x-mute); }

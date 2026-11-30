@@ -46,6 +46,10 @@ const css = `
 .nf-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
 .nf-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--r-btn, 999px); font-size: .9375rem; font-weight: 600; transition: transform .15s; }
 @media (hover: hover) { .nf-btn:hover { transform: translateY(-1px); } }
+/* Signed in (the mark on <html>): the dashboard. Otherwise a way into the study pages. */
+.nf-btn.nf-in { display: none; }
+:root[data-in] .nf-btn.nf-in { display: inline-flex; }
+:root[data-in] .nf-btn.nf-out { display: none; }
 .nf-btn.is-main { background: var(--cta, var(--ink)); color: var(--on-cta, var(--bg)); }
 .nf-btn.is-alt { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
 
@@ -99,7 +103,8 @@ export default function NotFoundPage() {
         <p className="nf-sub">There&apos;s nothing at this address.</p>
         <div className="nf-btns">
           <a className="nf-btn is-main" href="/">Go home</a>
-          <a className="nf-btn is-alt" href="/dashboard">Your dashboard</a>
+          <a className="nf-btn is-alt nf-in" href="/dashboard">Your dashboard</a>
+          <a className="nf-btn is-alt nf-out" href="/mdcat">MDCAT MCQs</a>
         </div>
       </div>
     </main>
