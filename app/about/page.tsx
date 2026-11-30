@@ -46,7 +46,7 @@ export default function About() {
 
         <h2>How questions are written</h2>
         <ul>
-          <li>Every question is written for this bank from the official syllabus and the FSc textbooks it is based on. Nothing is copied from textbooks, prep books or other question banks.</li>
+          <li>Every question is written in our own words from the official syllabus and the FSc textbooks it is based on, then checked against the textbook.</li>
           <li>Each question is filed under the syllabus chapter it tests, separately for the PMDC, NUMS and AKU chapter lists, so practice by chapter matches the test you are sitting.</li>
           <li>Past paper questions are rewritten in our own words, with our own worked answers and explanations.</li>
         </ul>

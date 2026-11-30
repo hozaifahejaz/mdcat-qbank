@@ -23,6 +23,7 @@ function AccountBody({ me }: { me: AccountUser }) {
   const [saved, setSaved] = useState("");
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState("");
+  const [askId, setAskId] = useState("");
   const [pw, setPw] = useState({ current: "", next: "", note: "", bad: "", busy: false });
 
   useEffect(() => {
@@ -58,8 +59,7 @@ function AccountBody({ me }: { me: AccountUser }) {
   }
 
   async function remove(d: Device) {
-    if (!window.confirm(`Remove ${d.label}? It will be signed out, and you can only swap a device once every 30 days.`)) return;
-    setBusyId(d.id); setError("");
+    setAskId(""); setBusyId(d.id); setError("");
     try {
       const res = await removeDevice(d.id);
       if (res.status === "removed") setDevices(res.devices);
@@ -120,7 +120,9 @@ function AccountBody({ me }: { me: AccountUser }) {
             devices={devices}
             action={(d) => d.active
               ? <span className="muted small">This device</span>
-              : <button type="button" className="dpill light small" disabled={busyId === d.id} onClick={() => remove(d)}>{busyId === d.id ? "Removing" : "Remove"}</button>}
+              : askId === d.id
+                ? <span className="ask-row"><span className="muted small">It will be signed out. You can swap a device once every 30 days.</span><button type="button" className="dpill danger small" onClick={() => remove(d)}>Remove</button><button type="button" className="dpill light small" onClick={() => setAskId("")}>Keep</button></span>
+                : <button type="button" className="dpill light small" disabled={busyId === d.id} onClick={() => setAskId(d.id)}>{busyId === d.id ? "Removing" : "Remove"}</button>}
           />
         ) : !error && <div className="sk" style={{ height: 120 }} />}
         {error && <p className="note-bad" role="alert">{error}</p>}

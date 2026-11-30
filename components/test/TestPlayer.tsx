@@ -8,7 +8,6 @@ import Protected from "@/components/test/Protected";
 import ThemeToggle from "@/components/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
-import { subjects } from "@/lib/bank";
 import { clock, letters, script } from "@/lib/format";
 import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, setBookmark } from "@/lib/study";
 import type { Question } from "@/lib/bank";
@@ -267,7 +266,16 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     shown.current = reveal;
   }, [reveal, i]);
 
-  const groups = useMemo(() => subjects.map((s) => ({ s, idx: items.flatMap((x, k) => (x.q.subject === s ? [k] : [])) })).filter((g) => g.idx.length), [items]);
+  // The navigator runs in question order. A paper set out subject by subject gets a heading over each block; a mixed
+  // set is one plain grid, so the numbers never jump about.
+  const groups = useMemo(() => {
+    const runs: { s: string; idx: number[] }[] = [];
+    items.forEach((x, k) => {
+      const last = runs[runs.length - 1];
+      if (last && last.s === x.q.subject) last.idx.push(k); else runs.push({ s: x.q.subject, idx: [k] });
+    });
+    return runs.length === new Set(runs.map((r) => r.s)).size ? runs : [{ s: "", idx: items.map((_, k) => k) }];
+  }, [items]);
   const low = left !== null && left < 5 * 60;
   const cellState = (k: number) => {
     if (!tutor) return answers[k] !== null ? " done" : "";
@@ -443,7 +451,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>. There&apos;s no negative marking, so an answer on every question can only help.
+            <b>{flagged.filter(Boolean).length} flagged</b>. {attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
           <div className="dlg-actions">
             <button type="button" className="dpill light" onClick={() => setDialog(null)}>Keep going</button>
@@ -507,7 +515,7 @@ export function ReportDialog({ q, onClose }: { q: Pick<Question, "id" | "subject
     <Dialog title={sent ? "Thanks, we'll check it" : "Report a problem"} onClose={onClose}>
       {sent ? (
         <>
-          <p className="muted">A subject reviewer looks at every report within 48 hours. If the question changes, your stats are corrected.</p>
+          <p className="muted">We check every report. If the question changes, your stats are corrected.</p>
           <div className="dlg-actions"><button type="button" className="dpill dark" onClick={onClose}>Done</button></div>
         </>
       ) : (

@@ -38,7 +38,7 @@
   .x8-orbit5 .sat a { gap: 7px; padding: 7px 10px 7px 8px; border-radius: 11px; }
   .x8-orbit5 .sat a em { display: none; }
   .x8-orbit5 .sat a b { font-size: .75rem; }
-  .x8-orbit5 .sat a small { font-size: .6875rem; }
+  .x8-orbit5 .sat a small { font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .x8-orbit5 .sat a { animation: none; } }
 .x8-syllabus { display: flex; justify-content: center; margin-top: 28px; }

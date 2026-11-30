@@ -1,7 +1,9 @@
 import { prices, site } from "../lib/site";
 import { timingSafeEqual } from "./crypto";
 import type { Env } from "./env";
+import { requireRole } from "./admin";
 import { body, fail, json, str } from "./http";
+import { mailConfigured, messageEmail, sendMail } from "./mail";
 import { forgetReusedSessions, requireSession } from "./session";
 import { effectivePlan, userById } from "./users";
 
@@ -29,6 +31,13 @@ const plans: Record<PlanId, { name: string; price: number; days: number }> = {
 type Ctx = { env: Env; request: Request; db: D1Database; origin: string };
 
 export const cardConfigured = (env: Env) => Boolean(env.WHOP_API_KEY);
+/* Transfers to our own bank account are on once the account is set on the Pages project. */
+export const transferConfigured = (env: Env) => Boolean(env.BANK_IBAN || env.BANK_ACCOUNT);
+const VIAS = ["bank", "raast", "jazzcash", "easypaisa"] as const;
+type Via = (typeof VIAS)[number];
+const VIA_NAMES: Record<Via, string> = { bank: "bank transfer", raast: "Raast", jazzcash: "JazzCash", easypaisa: "Easypaisa" };
+/* A screenshot is shrunk in the browser before it is sent; this is the most the server keeps (about 500 KB of picture). */
+const PROOF_MAX = 700_000;
 
 async function whop<T>(env: Env, path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const res = await fetch(`${API}${path}`, {
@@ -68,7 +77,16 @@ async function settle(env: Env, db: D1Database, paymentId: string, forUser?: str
 
   const now = Date.now();
   if (p.refunded_at) {
-    await db.prepare("UPDATE payments SET status = 'refunded', refunded_at = coalesce(refunded_at, ?) WHERE id = ?").bind(now, p.id).run();
+    // A refund takes back the days that payment added (once), then marks the payment refunded.
+    await db.batch([
+      db.prepare(
+        `UPDATE users SET plan_expires_at = max(?1, plan_expires_at - ?2)
+         WHERE id = ?3 AND plan != 'free' AND plan_expires_at IS NOT NULL
+           AND EXISTS (SELECT 1 FROM payments WHERE id = ?4 AND status = 'paid' AND granted_at IS NOT NULL)`,
+      ).bind(now, (planId ? plans[planId].days : 0) * DAY, userId, p.id),
+      db.prepare("UPDATE payments SET status = 'refunded', refunded_at = coalesce(refunded_at, ?) WHERE id = ?").bind(now, p.id),
+    ]);
+    forgetReusedSessions();
     return false;
   }
   if (p.status !== "paid") return false;
@@ -88,7 +106,19 @@ async function settle(env: Env, db: D1Database, paymentId: string, forUser?: str
     db.prepare("UPDATE payments SET granted_at = ? WHERE id = ? AND granted_at IS NULL").bind(now, p.id),
   ]);
   forgetReusedSessions();
-  return (marked?.meta.changes ?? 0) > 0;
+  const opened = (marked?.meta.changes ?? 0) > 0;
+  // A receipt by email, once, when the payment opens the plan. A failed email never undoes the payment.
+  if (opened && mailConfigured(env)) {
+    try {
+      const u = await db.prepare("SELECT email, plan_expires_at FROM users WHERE id = ?").bind(userId).first<{ email: string | null; plan_expires_at: number | null }>();
+      if (u?.email) {
+        const until = u.plan_expires_at ? ` It runs until ${new Date(u.plan_expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" })} and does not renew by itself.` : "";
+        const m = messageEmail("Your plan is open", `We received your card payment of Rs. ${Math.round(amount).toLocaleString("en-GB")} for the ${plans[planId].name} plan.${until}\n\nYour receipts are under Plan and billing in your account.`, "Start practicing", `${site.url}/dashboard`, site.name);
+        await sendMail(env, u.email, `Your ${site.name} receipt`, m.text, m.html, { replyTo: env.SUPPORT_EMAIL ?? site.supportEmail });
+      }
+    } catch (e) { console.error("receipt email failed", e); }
+  }
+  return opened;
 }
 
 /* Standard Webhooks signature (webhook-id, webhook-timestamp, webhook-signature: "v1,<base64>"). Whop's secret is used
@@ -128,7 +158,7 @@ export async function whopWebhook(env: Env, request: Request, db: D1Database): P
 }
 
 export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
-  "GET /api/pay/config": async ({ env }) => json({ card: cardConfigured(env) }),
+  "GET /api/pay/config": async ({ env }) => json({ card: cardConfigured(env), transfer: transferConfigured(env) }),
 
   /* A Whop payment page for this account and plan. */
   "POST /api/pay/start": async ({ env, request, db, origin }) => {
@@ -172,17 +202,136 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     return json({ paid: row?.status === "paid" });
   },
 
+  /* Every payment of this account: card payments and approved transfers from the payments table, and transfers
+     still being checked or not accepted from the transfers table. */
   "GET /api/pay/receipts": async ({ request, db }) => {
     const s = await requireSession(db, request);
-    const { results } = await db
-      .prepare("SELECT id, plan, amount, method, status, created_at FROM payments WHERE user_id = ? ORDER BY created_at DESC LIMIT 50")
-      .bind(s.user_id)
-      .all<{ id: string; plan: PlanId; amount: number; method: string; status: string; created_at: number }>();
+    const [paid, sent] = await db.batch([
+      db.prepare("SELECT id, plan, amount, method, status, created_at FROM payments WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(s.user_id),
+      db.prepare("SELECT id, plan, amount, via AS method, status, note, created_at FROM transfers WHERE user_id = ? AND status != 'approved' ORDER BY created_at DESC LIMIT 20").bind(s.user_id),
+    ]).catch(async () => [
+      // Before the transfers table exists (the deploy applies database changes just after the code).
+      await db.prepare("SELECT id, plan, amount, method, status, created_at FROM payments WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(s.user_id).all(),
+      { results: [] },
+    ]);
+    type Row = { id: string; plan: PlanId; amount: number; method: string; status: string; note?: string; created_at: number };
+    const rows = [...(paid!.results as Row[]), ...(sent!.results as Row[])].sort((a, b) => b.created_at - a.created_at);
     return json({
-      receipts: results.map((r) => ({
-        id: r.id, item: plans[r.plan]?.name ?? r.plan, method: r.method, amount: r.amount, status: r.status,
+      receipts: rows.map((r) => ({
+        id: r.id, item: plans[r.plan]?.name ?? r.plan, method: r.method, amount: r.amount, status: r.status, note: r.note || undefined,
         date: new Date(r.created_at).toISOString(),
       })),
     });
+  },
+
+  /* The account to send money to, shown only to a signed-in student, with what each plan costs them today. */
+  "GET /api/pay/transfer": async ({ env, request, db }) => {
+    if (!transferConfigured(env)) throw fail(503, "pay_closed", "Bank transfers aren't open yet.");
+    const s = await requireSession(db, request);
+    const u = await userById(db, s.user_id);
+    if (!u) throw fail(401, "signed_out", "Please sign in.");
+    const current = effectivePlan({ ...u, test: null });
+    const waiting = await db.prepare("SELECT count(*) AS n FROM transfers WHERE user_id = ? AND status = 'pending'").bind(u.id).first<{ n: number }>();
+    return json({
+      account: { bank: env.BANK_NAME ?? "", title: env.BANK_TITLE ?? "", number: env.BANK_ACCOUNT ?? "", iban: env.BANK_IBAN ?? "" },
+      amounts: { season: priceFor("season", current), monthly: priceFor("monthly", current) },
+      waiting: waiting?.n ?? 0,
+    });
+  },
+
+  /* The student says they have sent the money and uploads the screenshot. Nothing opens until an admin approves it. */
+  "POST /api/pay/transfer": async ({ env, request, db, origin }) => {
+    if (!transferConfigured(env)) throw fail(503, "pay_closed", "Bank transfers aren't open yet.");
+    const s = await requireSession(db, request);
+    const b = await body(request);
+    const planId = b.plan === "monthly" || b.plan === "season" ? (b.plan as PlanId) : null;
+    if (!planId) throw fail(400, "bad_plan", "Please pick a plan.");
+    const via = VIAS.find((v) => v === b.via);
+    if (!via) throw fail(400, "bad_via", "Please pick how you sent the money.");
+    const proof = typeof b.proof === "string" ? b.proof : "";
+    if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(proof)) throw fail(400, "bad_proof", "Please add a screenshot of your payment.");
+    if (proof.length > PROOF_MAX) throw fail(413, "big_proof", "That picture is too large. Please try a smaller screenshot.");
+    const u = await userById(db, s.user_id);
+    if (!u) throw fail(401, "signed_out", "Please sign in.");
+    if (u.plan !== "free" && u.plan_expires_at === null) throw fail(409, "lifetime", "Your account already has lifetime access.");
+    const now = Date.now();
+    const recent = await db.prepare("SELECT sum(status = 'pending') AS waiting, count(*) AS today FROM transfers WHERE user_id = ? AND created_at > ?").bind(u.id, now - DAY).first<{ waiting: number | null; today: number }>();
+    if ((recent?.waiting ?? 0) >= 2) throw fail(429, "waiting", "We are already checking a payment from you. Your plan opens as soon as it is approved.");
+    if ((recent?.today ?? 0) >= 5) throw fail(429, "too_many", "That's a lot of uploads for one day. Please message support.");
+    const amount = priceFor(planId, effectivePlan({ ...u, test: null }));
+    const id = `tr_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    await db.prepare("INSERT INTO transfers (id, user_id, plan, amount, via, reference, proof, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(id, u.id, planId, amount, via, str(b.reference, 80), proof, now).run();
+    // Tell the support inbox there is a payment to check. Never fails the upload.
+    if (mailConfigured(env)) {
+      const m = messageEmail("A payment to check", `${u.name || "A student"} (${u.email ?? u.phone ?? u.id}) says they sent Rs. ${amount.toLocaleString("en-GB")} for ${plans[planId].name} by ${VIA_NAMES[via]}.`, "Open payments", `${origin}/admin/payments`, site.name);
+      await sendMail(env, env.SUPPORT_EMAIL ?? site.supportEmail, `Payment to check · Rs. ${amount.toLocaleString("en-GB")}`, m.text, m.html).catch((e) => console.error("transfer email failed", e));
+    }
+    return json({ id });
+  },
+
+  /* ---------- Admin: /admin/payments ---------- */
+
+  "GET /api/admin/transfers": async ({ request, db }) => {
+    await requireRole({ db, request }, ["admin"]);
+    const status = new URL(request.url).searchParams.get("status");
+    const want = status === "approved" || status === "rejected" ? status : "pending";
+    const [list, counts] = await db.batch([
+      db.prepare(
+        `SELECT t.id, t.user_id, t.plan, t.amount, t.via, t.reference, t.status, t.note, t.created_at, t.decided_at,
+                u.name, u.email, u.phone, u.plan AS user_plan, u.plan_expires_at
+         FROM transfers t LEFT JOIN users u ON u.id = t.user_id WHERE t.status = ? ORDER BY t.created_at ${want === "pending" ? "ASC" : "DESC"} LIMIT 100`,
+      ).bind(want),
+      db.prepare("SELECT status, count(*) AS n FROM transfers GROUP BY status"),
+    ]);
+    return json({ transfers: list!.results, counts: Object.fromEntries((counts!.results as { status: string; n: number }[]).map((r) => [r.status, r.n])) });
+  },
+
+  /* The screenshot, fetched only when the admin opens it. */
+  "GET /api/admin/transfers/proof": async ({ request, db }) => {
+    await requireRole({ db, request }, ["admin"]);
+    const row = await db.prepare("SELECT proof FROM transfers WHERE id = ?").bind(new URL(request.url).searchParams.get("id") ?? "").first<{ proof: string }>();
+    if (!row) throw fail(404, "not_found", "That payment wasn't found.");
+    return json({ proof: row.proof });
+  },
+
+  /* Approve (the plan opens, extended from its end date if one is running) or turn down with a reason. Once only. */
+  "POST /api/admin/transfers/decide": async ({ env, request, db, origin }) => {
+    const me = await requireRole({ db, request }, ["admin"]);
+    const b = await body(request);
+    const t = await db.prepare("SELECT id, user_id, plan, amount, via, status FROM transfers WHERE id = ?").bind(str(b.id, 64)).first<{ id: string; user_id: string; plan: PlanId; amount: number; via: Via; status: string }>();
+    if (!t) throw fail(404, "not_found", "That payment wasn't found.");
+    if (t.status !== "pending") throw fail(409, "decided", "This payment has already been decided.");
+    const approve = b.approve === true;
+    const note = str(b.note, 300);
+    if (!approve && note.length < 3) throw fail(400, "bad_note", "Write a short reason the student will see.");
+    const now = Date.now();
+    const mark = db.prepare("UPDATE transfers SET status = ?, note = ?, decided_at = ?, decided_by = ? WHERE id = ? AND status = 'pending'").bind(approve ? "approved" : "rejected", approve ? "" : note, now, me.id, t.id);
+    const logged = db.prepare("INSERT INTO admin_log (actor_id, action, target, detail, created_at) VALUES (?, ?, ?, ?, ?)").bind(me.id, approve ? "payment.approve" : "payment.reject", t.user_id, `${plans[t.plan].name} · Rs. ${t.amount} · ${VIA_NAMES[t.via]}${approve ? "" : ` · ${note}`}`, now);
+    if (approve) {
+      await db.batch([
+        db.prepare("INSERT OR IGNORE INTO payments (id, user_id, plan, amount, currency, method, status, created_at) VALUES (?, ?, ?, ?, 'pkr', ?, 'paid', ?)").bind(t.id, t.user_id, t.plan, t.amount, t.via, now),
+        db.prepare(
+          `UPDATE users SET plan = ?1,
+             plan_expires_at = (CASE WHEN plan != 'free' AND plan_expires_at > ?2 THEN plan_expires_at ELSE ?2 END) + ?3
+           WHERE id = ?4 AND NOT (plan != 'free' AND plan_expires_at IS NULL)
+             AND EXISTS (SELECT 1 FROM payments WHERE id = ?5 AND granted_at IS NULL)`,
+        ).bind(t.plan, now, plans[t.plan].days * DAY, t.user_id, t.id),
+        db.prepare("UPDATE payments SET granted_at = ? WHERE id = ? AND granted_at IS NULL").bind(now, t.id),
+        mark, logged,
+      ]);
+    } else {
+      await db.batch([mark, logged]);
+    }
+    forgetReusedSessions();
+    // Let the student know, when we can email them. Never fails the decision.
+    const u = await userById(db, t.user_id);
+    if (u?.email && mailConfigured(env)) {
+      const m = approve
+        ? messageEmail("Your plan is open", `We received your payment of Rs. ${t.amount.toLocaleString("en-GB")}. Your ${plans[t.plan].name} plan is open now.`, "Start practicing", `${origin}/dashboard`, site.name)
+        : messageEmail("We couldn't confirm your payment", `We couldn't match your payment of Rs. ${t.amount.toLocaleString("en-GB")}.\n\n${note}\n\nYou can upload it again from checkout, or reply to this email.`, "Open checkout", `${origin}/checkout?plan=${t.plan}`, site.name);
+      await sendMail(env, u.email, approve ? `Your ${site.name} plan is open` : `About your ${site.name} payment`, m.text, m.html, { replyTo: env.SUPPORT_EMAIL ?? site.supportEmail }).catch((e) => console.error("decision email failed", e));
+    }
+    return json({ ok: true });
   },
 };

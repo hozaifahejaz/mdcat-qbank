@@ -57,25 +57,45 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
   );
 }
 
-/* The bar at the top of every public page. A visitor this browser knows is signed in gets a way back to the app. */
-export function PublicNav({ inside = false, start = "/signup" }: { inside?: boolean; start?: string }) {
+const navLinks = [
+  { href: "/mdcat", label: "MDCAT" },
+  { href: "/nums-mdcat", label: "NUMS" },
+  { href: "/aku-test", label: "AKU" },
+  { href: "/guides", label: "Guides" },
+  { href: "/pricing", label: "Pricing" },
+];
+
+/* The one bar at the top of every public page, the home page included. A visitor this browser knows is signed in
+   (the data-in mark on <html>, set before the first paint) gets "Open the app" in place of Sign in and Start free.
+   On phones the page links and Sign in sit in a small menu. `inside` forces the signed-in bar. */
+export function PublicNav({ inside = false, start = "/signup", home = "/" }: { inside?: boolean; start?: string; home?: string }) {
   return (
     <nav className="x3-nav">
       <div className="x3-wrap x3-navin">
-        <Logo href="/" size={22} />
+        <Logo href={home} size={22} />
         <ul>
-          <li><a href="/mdcat">MDCAT</a></li>
-          <li><a href="/nums-mdcat">NUMS</a></li>
-          <li><a href="/aku-test">AKU</a></li>
-          <li><a href="/guides">Guides</a></li>
-          <li><a href="/pricing">Pricing</a></li>
+          {navLinks.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
         </ul>
         <div className="x3-navend">
           <ThemeToggle />
-          {inside ? <a className="x3-btn x3-dark" href="/dashboard">Dashboard</a> : <>
-            <a className="x3-signin" href="/signin">Sign in</a>
-            <a className="x3-btn x3-dark" href={start}>Start free</a>
+          {inside ? <a className="x3-btn x3-dark" href="/dashboard">Open the app</a> : <>
+            <a className="x3-signin nav-out" href="/signin">Sign in</a>
+            <a className="x3-btn x3-dark nav-out" href={start}>Start free</a>
+            <a className="x3-btn x3-dark nav-in" href="/dashboard">Open the app</a>
           </>}
+          <details className="x3-menu">
+            <summary aria-label="Menu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </summary>
+            <div>
+              {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+              <hr />
+              {inside ? <a href="/dashboard">Open the app</a> : <>
+                <a className="nav-out" href="/signin">Sign in</a>
+                <a className="nav-in" href="/dashboard">Open the app</a>
+              </>}
+            </div>
+          </details>
         </div>
       </div>
     </nav>

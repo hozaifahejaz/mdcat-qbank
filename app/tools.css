@@ -1,6 +1,6 @@
 /* The tool pages: MDCAT 2027, the free mock test, past papers and the aggregate calculators. Same look as the home
    page (centred heads, white cards on the soft grey, line drawings in the pre-medical green), with little text. */
-.tl { --g: #11804a; --g-soft: var(--x-mint); }
+.tl { --g: var(--x-green, #11804a); --g-soft: var(--x-mint); }
 :root[data-theme="dark"] .tl { --g: #4ec98a; }
 
 /* Hero */
@@ -42,7 +42,7 @@
 .tl-steps::before { content: ""; position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: repeating-linear-gradient(90deg, var(--x-line) 0 8px, transparent 8px 16px); }
 .tl-steps li { position: relative; display: grid; gap: 10px; align-content: start; }
 .tl-steps i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; background: var(--x-card); box-shadow: var(--x-shadow), inset 0 0 0 2px var(--g); color: var(--g); }
-.tl-steps li:last-child i { background: var(--g); color: #fff; }
+.tl-steps li:last-child i { background: var(--g); color: var(--x-on-green, #fff); }
 .tl-steps small { color: var(--g); font-weight: 700; font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; }
 .tl-steps b { font-size: 1.0625rem; letter-spacing: -0.015em; }
 .tl-steps p { color: var(--x-mute); font-size: .9375rem; line-height: 1.5; }
@@ -108,7 +108,7 @@
 .tl-sum b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
 .tl-sum span { color: var(--x-mute); font-size: .8125rem; }
 .tl-sum > i { font-style: normal; font-size: 1.5rem; color: var(--x-faint); font-weight: 300; }
-.tl-sum .total { background: var(--g); color: #fff; }
+.tl-sum .total { background: var(--g); color: var(--x-on-green, #fff); }
 .tl-sum .total small, .tl-sum .total span { color: rgba(255,255,255,.8); }
 .tl .tl-note { text-align: center; color: var(--x-mute); font-size: .875rem; max-width: 60ch; margin: 18px auto 0; }
 @media (max-width: 560px) {

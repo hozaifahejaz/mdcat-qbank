@@ -53,7 +53,7 @@ function Body({ me }: { me: AccountUser }) {
           {error && <p className="note-bad" role="alert">{error}</p>}
           <div className="inline">
             <a className="dpill light small" href="/account">Keep my account</a>
-            <button className="dpill dark small" disabled={busy}>{busy ? "Deleting" : "Delete my account"}</button>
+            <button className="dpill danger small" disabled={busy}>{busy ? "Deleting" : "Delete my account"}</button>
           </div>
         </form>
       </section>

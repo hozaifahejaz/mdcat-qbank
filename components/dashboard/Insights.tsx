@@ -7,7 +7,7 @@ import { banks, toneOf } from "@/lib/banks";
 import { useMyBanks } from "@/lib/my-banks";
 import { warm } from "@/lib/cache";
 import { type ChapterStat, type Dashboard, ESTIMATE_AFTER, estimateScore, getDashboard } from "@/lib/dashboard-data";
-import { band, pct } from "@/lib/format";
+import { band, ENOUGH, pct } from "@/lib/format";
 import { examDateFor, goalChoices, savePrefs } from "@/lib/prefs";
 import { paper } from "@/lib/site";
 
@@ -133,7 +133,7 @@ export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: st
           const acc = pct(t.correct, t.answered);
           const tone = toneOf(s.subject);
           const onPaper = bankId === "mdcat" ? paper.find((x) => x.subject === s.subject)?.count : undefined;
-          const b = t.answered ? band(acc) : { cls: "", word: t.available ? "Not started" : "Coming soon" };
+          const b = t.answered >= ENOUGH ? band(acc) : t.answered ? { cls: "", word: "Just started" } : { cls: "", word: t.available ? "Not started" : "Coming soon" };
           const isOpen = open === s.subject;
           return (
             <li key={s.subject} className={isOpen ? "open" : undefined}>

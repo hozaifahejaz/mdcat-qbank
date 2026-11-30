@@ -80,6 +80,8 @@ export const nums = {
 
 export const round = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString("en-GB")}+`;
 export const bankSize = round(data.bank);
+/* The MDCAT bank alone, for pages about the MDCAT only (the whole bank also holds NUMS and AKU questions). */
+export const mdcatSize = round((data.banks as Record<string, number>).mdcat ?? data.bank);
 export const abs = (path: string) => `${site.url}${path}`;
 
 /* The trail of links above a page, as the page shows it and as search engines read it. */

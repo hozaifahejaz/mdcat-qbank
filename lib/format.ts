@@ -23,6 +23,10 @@ export function band(p: number) {
   return p >= 75 ? { cls: "good", word: "Strong" } : p >= 60 ? { cls: "warn", word: "Getting there" } : { cls: "bad", word: "Needs work" };
 }
 
+/* A score is only judged once there are enough answers behind it; three right out of five says little. */
+export const ENOUGH = 10;
+export const judged = (answered: number) => answered >= ENOUGH;
+
 /* 4210 seconds → "1:10:10"; under an hour → "12:05". */
 export function clock(sec: number) {
   const s = Math.max(0, Math.round(sec));

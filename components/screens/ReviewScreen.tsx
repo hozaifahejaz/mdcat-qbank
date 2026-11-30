@@ -116,7 +116,8 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
         <ul className="bys">
           {bySubject.map((x) => {
             const sp = pct(x.right, x.n);
-            const c = paper.find((pp) => pp.subject === x.s)!;
+            // A subject outside the MDCAT paper (AKU Mathematics) has no paper colour, so it takes the blue.
+            const c = paper.find((pp) => pp.subject === x.s) ?? { solid: "var(--blue)" };
             return (
               <li key={x.s} style={{ ["--c" as string]: c.solid }}>
                 <span className="subj-name"><i />{x.s}</span>
@@ -168,7 +169,7 @@ function ReviewItem({ r, n, open, saved, onSave, onReport }: { r: Scored & { sta
           <AnsweredOptions q={r.q} chosen={r.chosen} stats={r.stats} />
           <ResultStrip q={r.q} chosen={r.chosen} stats={r.stats} seconds={r.seconds} />
           <Explanation q={r.q} chosen={r.chosen} onReport={onReport} />
-          <button type="button" className={`tool${saved ? " on" : ""}`} aria-pressed={saved} onClick={onSave}>{saved ? "Bookmarked" : "Bookmark"}</button>
+          <button type="button" className="dpill light small" aria-pressed={saved} onClick={onSave}>{saved ? "Bookmarked" : "Bookmark"}</button>
         </div>
       </details>
     </li>

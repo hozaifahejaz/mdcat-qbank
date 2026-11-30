@@ -81,6 +81,10 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
     : admin ? <span className="plan-chip">{roleNames[user.role]}</span>
     : user.plan === "free" ? <span className="plan-chip free">Free</span>
     : <span className="plan-chip" title={planNames[user.plan]}>Paid</span>;
+  /* A paid plan in its last week: the days left, with the way to renew. Nothing is charged by itself, so this is the reminder. */
+  const ending = user && (user.plan === "season" || user.plan === "monthly") && user.planExpiresAt
+    ? ((d) => (d <= 7 ? Math.max(0, d) : null))(Math.ceil((new Date(user.planExpiresAt).getTime() - Date.now()) / 86_400_000))
+    : null;
   /* From the student app to the admin panel for staff, and back again from the admin panel. */
   const switchLink = admin ? { href: "/dashboard", label: "Student view", icon: "home" } : isStaff(user?.role) ? { href: "/admin", label: "Admin panel", icon: "shield" } : null;
 
@@ -118,6 +122,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
         </nav>
         <div className="side-foot">
           {!admin && user?.plan === "free" && <a className="dpill dark small" href="/pricing">Upgrade</a>}
+          {!admin && ending !== null && <a className="dpill light small" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>}
           <ul>
             {switchLink && <li><a href={switchLink.href}><Icon name={switchLink.icon} />{switchLink.label}</a></li>}
             <li><a href={supportHref}><Icon name="help" />Help</a></li>
@@ -192,6 +197,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
               <li><button type="button" className="danger" onClick={async () => { await signOut(); window.location.replace("/"); }}><Icon name="signout" />Sign out</button></li>
             </ul>
             {!admin && user?.plan === "free" && <a className="dpill dark block" href="/pricing">Upgrade</a>}
+            {!admin && ending !== null && <a className="dpill light block" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>}
           </div>
         </>
       )}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { plainMeta } from "@/lib/public-meta";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/site";
 import "@/app/auth.css";
@@ -7,7 +8,7 @@ import "@/app/app.css";
 import "@/app/landing-new.css";
 import "@/app/public.css";
 
-export const metadata: Metadata = { title: `Refunds · ${site.name}`, description: "When and how Markhor Prep refunds a paid plan.", alternates: { canonical: "/refunds" } };
+export const metadata: Metadata = plainMeta("Refunds", "When and how Markhor Prep refunds a paid plan.", "/refunds");
 
 export default function Page() {
   return (
@@ -29,7 +30,7 @@ export default function Page() {
 
       <h2>How to ask</h2>
       <p>Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from the email on your account with the date you paid and how you paid. We reply within 2 working days.</p>
-      <p>Approved refunds go back the way you paid (JazzCash, Easypaisa, card or bank) within 14 working days. Your plan ends when the refund is made.</p>
+      <p>Approved refunds go back to the card or account you paid from within 14 working days. Your plan ends when the refund is made.</p>
     </LegalPage>
   );
 }

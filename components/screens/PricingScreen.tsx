@@ -54,7 +54,7 @@ export default function PricingScreen() {
         <div className="dgrid">
           <section className="price-head">
             <h1>Pricing</h1>
-            <p className="muted">One payment, no automatic charges. {site.payments ? "Pay with JazzCash, Easypaisa or card." : "Payments open soon. The free questions are open now."}</p>
+            <p className="muted">One payment, no automatic charges. {site.payments ? "Pay by card, or send a bank transfer from any bank app, Raast, JazzCash or Easypaisa." : "Payments open soon. The free questions are open now."}</p>
           </section>
           <section className="price-grid">
             {cards.map((c) => (
@@ -74,7 +74,7 @@ export default function PricingScreen() {
             ))}
           </section>
           <section className="pay-strip" aria-label="Ways to pay">
-            {(["jazzcash", "easypaisa", "visa", "mastercard", "unionpay", "raast"] as const).map((b) => <PayLogo key={b} brand={b} />)}
+            {(["visa", "mastercard", "raast", "jazzcash", "easypaisa"] as const).map((b) => <PayLogo key={b} brand={b} />)}
           </section>
           <p className="muted small center">{site.name} · iOS and Android apps coming soon</p>
         </div>

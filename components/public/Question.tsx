@@ -12,8 +12,8 @@ export default function Question({ q, n }: { q: PublicQuestion; n: number }) {
     <article className="pq x3-card">
       <h3><span>Q{n}</span><span {...script(q.stem)}>{rich(q.stem)}</span></h3>
       <Figure svg={q.figure} />
-      <ol>
-        {q.options.map((o, i) => <li key={i}><b>{letters[i]}</b><span {...script(o)}>{rich(o)}</span></li>)}
+      <ol className="pick" data-a={q.answer}>
+        {q.options.map((o, i) => <li key={i}><button type="button"><b>{letters[i]}</b><span {...script(o)}>{rich(o)}</span></button></li>)}
       </ol>
       <details>
         <summary>Show the answer and explanation</summary>
@@ -25,6 +25,11 @@ export default function Question({ q, n }: { q: PublicQuestion; n: number }) {
           </ul>
         )}
       </details>
+      {n === 1 && <script dangerouslySetInnerHTML={{ __html: PICK }} />}
     </article>
   );
 }
+
+/* Tapping an option marks it right or wrong, shows the right one and opens the explanation. These pages carry no
+   framework script, so this is the whole of it; without it the answer still opens from its own line. */
+const PICK = `window.__pq||(window.__pq=1,document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".pq ol.pick button");if(!b)return;var ol=b.closest("ol"),bs=ol.querySelectorAll("button"),a=+ol.dataset.a;if(ol.dataset.done)return;ol.dataset.done=1;bs.forEach(function(x,i){if(i===a)x.classList.add("right");else if(x===b)x.classList.add("wrong");x.disabled=true});var d=ol.parentNode.querySelector("details");if(d)d.open=true}))`;

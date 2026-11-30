@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AppShell, { AccountTabs, PageHead } from "@/components/app/AppShell";
-import { cardOpen, confirmPayment, getReceipts, isRenewal, methodNames, money, plans, type Receipt, renewOff, renewPrice } from "@/lib/billing";
+import { confirmPayment, getReceipts, isRenewal, money, paidWith, payConfig, plans, type Receipt, renewOff, renewPrice } from "@/lib/billing";
 import { day, fullDay, planNames } from "@/lib/format";
 import { site, supportHref } from "@/lib/site";
 import { type AccountUser, forgetUser } from "@/lib/user";
@@ -15,15 +15,17 @@ const statusNames: Record<Receipt["status"], { word: string; cls: string }> = {
   paid: { word: "Paid", cls: "good" },
   pending: { word: "Checking", cls: "warn" },
   refunded: { word: "Refunded", cls: "" },
+  rejected: { word: "Not accepted", cls: "bad" },
 };
 
 /* After paying, Whop sends the student back here with ?payment=pay_...&status=... */
-type Back = "checking" | "paid" | "waiting" | "failed";
+type Back = "checking" | "paid" | "waiting" | "failed" | "sent";
 const backWords: Record<Back, string> = {
   checking: "Checking your payment…",
   paid: "Payment received. Your plan is open.",
   waiting: "Your payment is still going through. Your plan opens as soon as it does, usually within a few minutes.",
   failed: "The payment didn't go through, so nothing was charged. You can try again from checkout.",
+  sent: "Thank you. We have your screenshot and will check the payment. Your plan opens as soon as it is approved, usually within a few hours.",
 };
 
 /* /account/billing — the plan and every payment. */
@@ -32,21 +34,31 @@ function Billing({ user }: { user: AccountUser }) {
   const [card, setCard] = useState(false);
   const [back, setBack] = useState<Back | null>(null);
   useEffect(() => { getReceipts(user).then(setReceipts); }, [user]);
-  useEffect(() => { cardOpen().then(setCard); }, []);
+  useEffect(() => { payConfig().then((c) => setCard(c.card || c.transfer)); }, []);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const payment = q.get("payment");
+    if (q.get("sent")) { window.history.replaceState(null, "", window.location.pathname); setBack("sent"); return; }
     if (!payment) return;
     window.history.replaceState(null, "", window.location.pathname);
     if (q.get("status") === "failed" || q.get("status") === "canceled") { setBack("failed"); return; }
     setBack("checking");
-    confirmPayment(payment).then(({ paid }) => {
-      if (!paid) { setBack("waiting"); return; }
-      // The plan changed: draw the page again with the account as it is now.
-      forgetUser();
-      window.location.reload();
-    }, () => setBack("waiting"));
+    // Ask now, then every few seconds for about a minute, so a payment that clears slowly opens the plan by itself.
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const ask = () => confirmPayment(payment).then(({ paid }) => paid, () => false).then((paid) => {
+      if (paid) {
+        // The plan changed: draw the page again with the account as it is now.
+        forgetUser();
+        window.location.reload();
+        return;
+      }
+      setBack("waiting");
+      if (++tries < 12) timer = setTimeout(ask, 5000);
+    });
+    ask();
+    return () => clearTimeout(timer);
   }, []);
   const open = site.payments || card;
 
@@ -55,7 +67,7 @@ function Billing({ user }: { user: AccountUser }) {
     <div className="dgrid">
       <PageHead title="Plan and billing" />
       <AccountTabs active="/account/billing" />
-      {back && <p className={`demo${back === "failed" ? "" : " good"}`} role="status"><i />{backWords[back]}</p>}
+      {back && <p className={back === "failed" ? "note-bad" : "note-good"} role="status">{backWords[back]}</p>}
 
       <div className="cols even">
         <section className={`dcard panel plan${paid ? "" : " free"}`} aria-labelledby="plan-h">
@@ -66,7 +78,7 @@ function Billing({ user }: { user: AccountUser }) {
           <p className="plan-name">{planNames[user.plan]}</p>
           <p className="muted">
             {paid
-              ? <>Full access{user.planExpiresAt ? <> until <b>{fullDay(user.planExpiresAt)}</b>. Nothing is charged automatically. Renew for {renewOff}% less</> : null}.</>
+              ? (user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. Nothing is charged automatically. Renew for {renewOff}% less.</> : "Every question bank, mock and past paper, with no end date.")
               : "100 free questions, one mini mock and every answer explained."}
           </p>
           <div className="hello-ctas">
@@ -79,7 +91,7 @@ function Billing({ user }: { user: AccountUser }) {
 
         {open && <section className="dcard panel" aria-labelledby="help-h">
           <h2 id="help-h" className="panel-title">Paid but not showing?</h2>
-          <p className="muted">Card payments switch your plan on straight away. If yours hasn&apos;t opened after a few minutes, send us the payment&apos;s receipt number.</p>
+          <p className="muted">Card payments open your plan straight away. A bank transfer opens it once we have checked your screenshot, usually within a few hours. If yours is taking longer, message us.</p>
           <a className="link" href={site.whatsapp ? supportHref : "/contact?topic=payment"}>Message support</a>
         </section>}
       </div>
@@ -99,11 +111,11 @@ function Billing({ user }: { user: AccountUser }) {
                   <tr key={r.id}>
                     <th scope="row"><code>{r.id}</code></th>
                     <td>{r.item}</td>
-                    <td>{methodNames[r.method]}</td>
+                    <td>{paidWith[r.method] ?? r.method}</td>
                     <td>{day(r.date)}</td>
                     <td className="num"><b>{money(r.amount)}</b></td>
-                    <td><span className={`acc ${statusNames[r.status].cls}`}>{statusNames[r.status].word}</span></td>
-                    <td className="num"><button type="button" className="link" onClick={() => window.print()}>Print</button></td>
+                    <td><span className={`acc ${statusNames[r.status].cls}`}>{statusNames[r.status].word}</span>{r.note && <span className="muted small"> {r.note}</span>}</td>
+                    <td className="num">{r.status === "paid" && <button type="button" className="link" onClick={() => window.print()}>Print</button>}</td>
                   </tr>
                 ))}
               </tbody>

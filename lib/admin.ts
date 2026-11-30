@@ -193,3 +193,13 @@ export const actionNames: Record<string, string> = {
   "ticket.delete": "Deleted a support ticket",
 };
 
+
+/* Bank transfers students say they sent (server/pay.ts), for /admin/payments. */
+export type Transfer = {
+  id: string; user_id: string; plan: "season" | "monthly"; amount: number; via: string; reference: string;
+  status: "pending" | "approved" | "rejected"; note: string; created_at: number; decided_at: number | null;
+  name: string | null; email: string | null; phone: string | null; user_plan: string; plan_expires_at: number | null;
+};
+export const getTransfers = (status: string) => api<{ transfers: Transfer[]; counts: Record<string, number> }>(`/api/admin/transfers?status=${status}`);
+export const getTransferProof = (id: string) => api<{ proof: string }>(`/api/admin/transfers/proof?id=${encodeURIComponent(id)}`).then((r) => r.proof);
+export const decideTransfer = (id: string, approve: boolean, note: string) => api<{ ok: true }>("/api/admin/transfers/decide", { body: { id, approve, note } });
