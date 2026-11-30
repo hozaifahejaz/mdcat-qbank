@@ -206,7 +206,12 @@ html.x9-locked { overflow: hidden; }
 .x9-list li { font-size: .8125rem; font-weight: 600; padding: 5px 11px; border-radius: 8px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); }
 :root[data-theme="dark"] .x9-lead .x9-cardtop em.open, :root[data-theme="dark"] .x9-big { filter: brightness(1.25); }
 
-@media (max-width: 960px) { .x9-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x9-lead { grid-column: span 2; grid-row: auto; } }
+/* Only two areas on the site: side by side, the same height. */
+.x9-grid.x9-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.x9-pair .x9-lead { grid-row: auto; }
+.x9-pair .x9-card:not(.x9-lead) { padding: 28px; }
+.x9-pair .x9-card:not(.x9-lead) .x9-go { margin-top: auto; }
+@media (max-width: 960px) { .x9-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x9-lead { grid-column: span 2; grid-row: auto; } .x9-pair .x9-card { grid-column: span 2; } }
 @media (max-width: 560px) {
   .x9-sec { padding-block: 56px; }
   .x9-grid { gap: 10px; }

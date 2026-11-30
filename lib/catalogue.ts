@@ -5,6 +5,8 @@
    pattern: the paper as its body last published it (count, time, parts), only where we have read it. Recheck each
    against the official notice before a bank for that exam goes live. */
 
+import { isOnSite } from "./on-site";
+
 export type TrackId = "medical" | "engineering" | "doctors" | "law" | "postgrad" | "jobs" | "cambridge" | "abroad";
 
 export type Pattern = { summary: string; parts: { name: string; n: number }[] };
@@ -12,7 +14,9 @@ export type Exam = { id: string; name: string; body: string; live?: boolean; hre
 export type Sample = { tag: string; stem: string; options: string[]; answer: number; why: string; wrong: Record<number, string> };
 export type Track = { id: TrackId; name: string; who: string; colour: string; exams: Exam[]; sample: Sample };
 
-export const tracks: Track[] = [
+/* Every area, shown on the site or not. The site itself reads `tracks` below, which keeps only the areas lib/on-site.ts
+   switches on. */
+export const everyTrack: Track[] = [
   {
     id: "medical", name: "Pre-medical", who: "FSc pre-medical and MDCAT", colour: "#11804a",
     exams: [
@@ -74,10 +78,9 @@ export const tracks: Track[] = [
     id: "doctors", name: "Doctors", who: "Residency and licensing", colour: "#2f55f0",
     exams: [
       { id: "fcps1", name: "FCPS Part 1", body: "CPSP" },
-      {
-        id: "jcat", name: "JCAT", body: "MS, MD and MDS induction",
-        pattern: { summary: "100 MCQs + 25 clinical slides", parts: [{ name: "Basic sciences", n: 50 }, { name: "Medicine, surgery or dentistry", n: 35 }, { name: "Specialty", n: 15 }] },
-      },
+      // PGET (UHS) replaced JCAT in Punjab from 2026: Paper I basic medical sciences, Paper II the specialty. Pattern
+      // left out until UHS publishes it officially.
+      { id: "pget", name: "PGET", body: "UHS, Punjab" },
       { id: "mdms", name: "MD and MS tests", body: "Medical universities" },
       { id: "nle", name: "NLE", body: "PMDC" },
     ],
@@ -204,6 +207,8 @@ export const tracks: Track[] = [
     },
   },
 ];
+
+export const tracks: Track[] = everyTrack.filter((t) => isOnSite(t.id));
 
 export const allExams = tracks.flatMap((t) => t.exams.map((e) => ({ ...e, track: t })));
 export const examCount = allExams.length;

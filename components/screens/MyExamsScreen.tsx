@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import AppShell, { AccountTabs, PageHead } from "@/components/app/AppShell";
 import { ExamOptions, type Picked, fromSaved, toSave } from "@/components/exams/ExamPicker";
 import { friendlyError } from "@/lib/auth";
-import { type AreaId, LEGACY, areaById, areas, examById, exams as allExams } from "@/lib/exams";
+import { type AreaId, LEGACY, areaById, examById, shownAreas, exams as allExams } from "@/lib/exams";
 import { examYears, examsSaved, getPrefs, saveExams } from "@/lib/prefs";
 import type { AccountUser } from "@/lib/user";
 
@@ -49,7 +49,7 @@ function MyExams({ user }: { user: AccountUser }) {
     setBusy(false);
   }
 
-  const soon = areas.filter((a) => !a.open).map((a) => a.name);
+  const soon = shownAreas.filter((a) => !a.open).map((a) => a.name);
   return (
     <div className="dgrid acct">
       <PageHead title="Account" />

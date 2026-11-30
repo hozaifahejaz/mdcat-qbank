@@ -15,7 +15,8 @@ import type { TrackId } from "@/lib/catalogue";
 export type MenuExam = { id: string; name: string; body: string; live: boolean; href: string; mark?: string };
 export type MenuArea = { id: TrackId; name: string; short: string; who: string; colour: string; href: string; start: string; open: boolean; stat: string; exams: MenuExam[] };
 
-/* The areas named in the bar itself; the rest sit behind "More" (the panel's left side still lists all of them). */
+/* The areas named in the bar itself; the rest sit behind "More" (the panel's left side still lists all of them). With
+   no more areas than that, there is no "More". */
 const IN_BAR = 5;
 const OPEN_DELAY = 70;
 const CLOSE_DELAY = 160;
@@ -84,11 +85,11 @@ export default function MegaNav({ areas }: { areas: MenuArea[] }) {
                 </button>
               </li>
             ))}
-            <li>
+            {more.length > 0 && <li>
               <button type="button" className="x9-trig" aria-expanded={inMore} aria-controls="x9-panel" onPointerEnter={point(more[0].id)} onClick={tap(more[0].id)} style={{ ["--c" as string]: (inMore ? shown! : more[0]).colour }}>
                 More<Chev />
               </button>
-            </li>
+            </li>}
           </ul>
           <div className="x9-end">
             <ThemeToggle />

@@ -1,4 +1,5 @@
 import { type Bank, type BankId, banks } from "./banks";
+import { isOnSite } from "./on-site";
 
 /* Every area the site covers and the exams inside each, in one place. An account remembers its area and the exams
    it is preparing for (users.area and users.exams, migrations/0064); the welcome screen, the My exams page and the
@@ -16,6 +17,10 @@ export const areas: Area[] = [
   { id: "law", name: "Law", blurb: "LAT, LAW-GAT", open: false },
   { id: "jobs", name: "Government jobs", blurb: "CSS MPT, PPSC, FPSC", open: false },
 ];
+
+/* The areas the public site shows (lib/on-site.ts): the welcome screen and My exams list only these. An area left off
+   keeps its exams and banks here, so staff still see them. */
+export const shownAreas = areas.filter((a) => isOnSite(a.id));
 
 /* bank: the bank the app opens on for this exam. banks: everything the exam opens.
    group: exams shown together under one choice (the two FSc parts under "FSc only"). */

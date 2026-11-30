@@ -19,8 +19,8 @@ import "./exp9.css";
    is untouched. */
 export const metadata: Metadata = { title: `Experiment 9 · ${site.name}`, robots: { index: false, follow: false } };
 
-/* The bar names the busiest areas first; the rest go under "More". */
-const ORDER: TrackId[] = ["medical", "engineering", "doctors", "law", "jobs", "postgrad", "cambridge", "abroad"];
+/* The bar names the busiest areas first; the rest go under "More". Only the areas the site shows (lib/on-site.ts). */
+const ORDER = (["medical", "engineering", "doctors", "law", "jobs", "postgrad", "cambridge", "abroad"] as TrackId[]).filter((id) => tracks.some((t) => t.id === id));
 const SHORT: Record<TrackId, string> = {
   medical: "Pre-medical", engineering: "Pre-engineering", doctors: "Doctors", law: "Law", jobs: "Jobs",
   postgrad: "Postgraduate", cambridge: "O and A Levels", abroad: "Study abroad",
@@ -93,7 +93,7 @@ export default function Experiment9() {
           <li><b>{bankSize}</b><span>original MCQs</span></li>
           <li><b>100</b><span>free questions</span></li>
           <li><b>3</b><span>tests open now</span></li>
-          <li><b>8</b><span>exam areas</span></li>
+          <li><b>{areas.length}</b><span>exam areas</span></li>
         </ul>
       </section>
 
@@ -102,9 +102,9 @@ export default function Experiment9() {
           <div className="x3-wrap">
             <div className="x9-head">
               <h2>Choose your exam</h2>
-              <p>Eight areas. Pre-medical is open now; the rest are being written.</p>
+              <p>{rest.length === 1 ? "Pre-medical is open now. Residency exams for doctors are being written." : `${areas.length} areas. Pre-medical is open now; the rest are being written.`}</p>
             </div>
-            <div className="x9-grid">
+            <div className={rest.length === 1 ? "x9-grid x9-pair" : "x9-grid"}>
               <a className="x9-card x9-lead" href={lead.href} style={{ ["--c" as string]: lead.colour }}>
                 <div className="x9-cardtop">
                   <i><TrackMark id={lead.id} size={26} /></i>
@@ -125,7 +125,9 @@ export default function Experiment9() {
                     <em>Coming soon</em>
                   </div>
                   <h3>{a.name}</h3>
-                  <p>{a.exams.slice(0, 3).map((e) => e.name).join(" · ")}{a.exams.length > 3 ? ` · +${a.exams.length - 3}` : ""}</p>
+                  {rest.length === 1
+                    ? <><p>{a.who}</p><ul className="x9-list">{a.exams.map((e) => <li key={e.id}>{e.name}</li>)}</ul></>
+                    : <p>{a.exams.slice(0, 3).map((e) => e.name).join(" · ")}{a.exams.length > 3 ? ` · +${a.exams.length - 3}` : ""}</p>}
                   <span className="x9-go">See exams<Arrow /></span>
                 </a>
               ))}
