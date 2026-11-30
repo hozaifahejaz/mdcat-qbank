@@ -1,14 +1,14 @@
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import { checkedText, faqData, ld, mdcat, subjects } from "@/lib/public";
+import { checkedText, faqData, ld, mdcat, next, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../../landing-new.css";
 import "../../public.css";
 
 export const metadata = pageMeta({
-  title: `MDCAT Syllabus 2026 (PMDC) and Paper Pattern`,
-  description: `The MDCAT syllabus chapter by chapter: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, difficulty split, how the pattern changed since 2022, and practice MCQs for every chapter.`,
+  title: `MDCAT Syllabus ${next.year}: Chapter-wise Topics and Paper Pattern`,
+  description: `The MDCAT syllabus for ${next.year}, chapter by chapter, with the paper pattern: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, passing marks, what changed since 2022, and practice MCQs for every chapter.`,
   path: "/mdcat/syllabus",
 });
 
@@ -21,7 +21,10 @@ const history = [
 ];
 
 const faqs = [
-  { q: "What is the MDCAT syllabus for 2026?", a: `PMDC's MDCAT curriculum has five subjects: ${subjects.map((s) => `${s.name} (${s.chapters.length} chapters)`).join(", ")}. The paper is ${mdcat.mcqs} MCQs: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}.` },
+  { q: `What is the MDCAT syllabus for ${next.year}?`, a: `Until PMDC issues a new one, the ${next.year} syllabus is the current PMDC curriculum, the one the 2025 and 2026 papers followed. ${next.status}` },
+  { q: `Will the MDCAT syllabus change in ${next.year}?`, a: `Not so far. PMDC last revised the syllabus in June 2025 and has announced no change for ${next.year}. ${next.talk} This page will change the day PMDC publishes anything new.` },
+  { q: "What are the MDCAT passing marks?", a: `You need at least ${mdcat.pass.mbbs}% in the MDCAT to be eligible for MBBS and ${mdcat.pass.bds}% for BDS. On a ${mdcat.mcqs}-mark paper that is ${Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} marks for MBBS and ${Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} for BDS. Passing only makes you eligible; admission goes by aggregate.` },
+  { q: "What was the MDCAT syllabus in 2026?", a: `PMDC's MDCAT curriculum has five subjects: ${subjects.map((s) => `${s.name} (${s.chapters.length} chapters)`).join(", ")}. The paper is ${mdcat.mcqs} MCQs: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}.` },
   { q: "Has the MDCAT syllabus changed since 2022 and 2023?", a: "Yes. The 2022 and 2023 papers had 200 MCQs, with Biology 68, Chemistry 54, Physics 54, English 18 and Logical Reasoning 6. The 2025 and 2026 papers had 180 MCQs in 3 hours, with a bigger share for Biology and Logical Reasoning and a smaller one for Physics and English. PMDC issued its current syllabus in June 2025." },
   { q: "Is there negative marking in the MDCAT?", a: "No. There was no negative marking in the 2025 or 2026 MDCAT, so never leave a question blank." },
   { q: "Where can I download the official MDCAT syllabus PDF?", a: "PMDC publishes the official syllabus as a PDF on pmdc.pk, and the admitting university of each province (UHS in Punjab, for example) publishes an information guide before the test. The chapter list on this page follows that syllabus." },
@@ -33,13 +36,19 @@ export default function Syllabus() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT syllabus 2026 and paper pattern</h1>
+        <h1>MDCAT syllabus {next.year} and paper pattern</h1>
         <p className="lede">
           The MDCAT is <b>{mdcat.mcqs} MCQs in {mdcat.hours} hours</b> on paper, in English, with one mark per question and no negative marking.
           It covers five subjects: {subjects.map((s) => `${s.name} (${s.count})`).join(", ")}.
         </p>
-        <p className="asof">As held on {mdcat.held2026}. Checked {checkedText}.</p>
+        <p className="asof">Pattern as held on {mdcat.held2026}. Checked {checkedText}.</p>
       </header>
+
+      <aside className="x3-card pub-box">
+        <h2>MDCAT {next.year}: where things stand</h2>
+        <p>{next.status} Until it does, prepare on this syllabus: it is the one the 2025 and 2026 papers followed. {next.talk}</p>
+        <p>Passing marks: <b>{mdcat.pass.mbbs}% for MBBS</b> ({Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} of {mdcat.mcqs}) and <b>{mdcat.pass.bds}% for BDS</b> ({Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} of {mdcat.mcqs}). <a href="/mdcat/2027">Everything on MDCAT {next.year}</a> · <a href="/mdcat/aggregate-calculator">Aggregate calculator</a></p>
+      </aside>
 
       <div className="pub-cols">
         <div>

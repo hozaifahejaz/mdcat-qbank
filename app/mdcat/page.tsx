@@ -17,7 +17,8 @@ const faqs = [
   { q: "How many MCQs are in the MDCAT?", a: `The MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
   { q: "Which subjects are in the MDCAT?", a: "Biology, Chemistry, Physics, English and Logical Reasoning. Biology is the largest part at 45% of the paper." },
   { q: "Are these MCQs free?", a: "The sample questions on these pages are free to read. A free account opens 100 questions in the app with timed practice and progress tracking, and a paid plan opens the whole bank." },
-  { q: "Is there an online MDCAT mock test?", a: `Yes. Full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, timed and marked like the real paper, and every question is explained after you finish. A free account includes one mini mock.` },
+  { q: "What is MDCAT?", a: `MDCAT is the Medical and Dental College Admission Test, the entry test for MBBS and BDS in Pakistan. It is held once a year under PMDC's rules, and its score makes up ${mdcat.weights.mdcat}% of your admission aggregate.` },
+  { q: "Is there an online MDCAT mock test?", a: `Yes. A free mini mock runs on this site with no sign-up. Full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, timed and marked like the real paper, and every question is explained after you finish. A free account includes one mini mock.` },
   { q: "Which MDCAT MCQs are the most important?", a: "Biology is 45% of the paper, so its chapters matter most. The 2026 paper analysis shows which chapters the questions came from, and the bank lets you practice those chapters first." },
   { q: "Where do the questions come from?", a: "Every question is written for this bank from the PMDC syllabus and the FSc textbooks, then checked against the textbook. None are copied from other books or banks." },
 ];
@@ -59,8 +60,10 @@ export default function Mdcat() {
 
       <h2>More for the MDCAT</h2>
       <div className="pub-grid">
-        <a className="tile" href="/mdcat/syllabus"><b>Syllabus and paper pattern<small>Every chapter PMDC lists, and the marks per subject</small></b></a>
-        <a className="tile" href="/mdcat/past-paper-2026"><b>MDCAT {data.paper.year} paper analysis<small>Which chapters the {data.paper.total} questions came from</small></b></a>
+        <a className="tile" href="/mdcat/syllabus"><b>Syllabus {site.season} and paper pattern<small>Every chapter PMDC lists, the marks per subject and passing marks</small></b></a>
+        <a className="tile" href="/mdcat/past-papers"><b>Past papers with answers<small>The UHS {data.paper.year} paper solved, chapter by chapter</small></b></a>
+        <a className="tile" href="/mdcat/mock-test"><b>Free mock test<small>A timed mini paper, no sign-up</small></b></a>
+        <a className="tile" href="/mdcat/2027"><b>MDCAT {site.season}<small>Date, syllabus and a study plan</small></b></a>
         <a className="tile" href="/mdcat/aggregate-calculator"><b>Aggregate calculator<small>Your merit from MDCAT, FSc and matric marks</small></b></a>
         <a className="tile" href="/nums-mdcat"><b>NUMS MDCAT<small>The separate test for army medical colleges</small></b></a>
         <a className="tile" href="/aku-test"><b>AKU test<small>Aga Khan University&apos;s own admission test</small></b></a>

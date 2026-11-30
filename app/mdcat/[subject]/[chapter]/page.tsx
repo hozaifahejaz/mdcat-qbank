@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import Question from "@/components/public/Question";
-import { data, ld, abs, subjectBySlug, subjects } from "@/lib/public";
+import { data, faqData, ld, abs, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import "../../../landing-new.css";
 import "../../../public.css";
@@ -44,6 +44,14 @@ export default async function Chapter({ params }: { params: Params }) {
   ];
   const at = s.chapters.indexOf(c);
   const topics = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
+  const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
+  const faqs = [
+    { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
+      ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
+      : `None of the UHS MDCAT ${data.paper.year} questions came from this chapter, but it is on the PMDC syllabus and can be tested in any year. The ${s.name} section has ${s.count} MCQs in all.` },
+    { q: `Where can I practice ${c.name} MCQs with answers?`, a: `This page has ${c.samples.length} free MCQs with answers and explanations. The full bank has ${c.total} questions on ${c.name}, and a free account opens 100 questions across the syllabus.` },
+    ...(heavy.length ? [{ q: `Which ${s.name} chapters carry the most marks?`, a: `In the UHS MDCAT ${data.paper.year} paper the most tested ${s.name} chapters were ${heavy.map((h) => `${h.chapter} (${h.n})`).join(", ")}.` }] : []),
+  ];
   return (
     <Shell trail={trail}>
       <header className="pub-head">
@@ -65,12 +73,19 @@ export default async function Chapter({ params }: { params: Params }) {
       </div>
       {topics.length > 0 && <p className="note">Topics in these questions: {topics.join(", ")}.</p>}
 
+      <h2>Common questions</h2>
+      <div className="pub-faq">
+        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+      </div>
+      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, see the <a href="/mdcat/past-papers">past papers with answers</a> or check the <a href="/mdcat/syllabus">MDCAT syllabus</a>.</p>
+
       <h2>More {s.name} chapters</h2>
       <div className="pub-grid">
         {s.chapters.filter((x) => x !== c).map((x) => (
           <a key={x.slug} className="tile" href={`/mdcat/${s.slug}/${x.slug}`}><b>{x.name}</b><em>{x.total} MCQs</em></a>
         ))}
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(quizData(c.name, s.name, `/mdcat/${s.slug}/${c.slug}`, c.samples))} />
     </Shell>
   );

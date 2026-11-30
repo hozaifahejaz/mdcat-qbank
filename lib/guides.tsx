@@ -14,7 +14,7 @@ export const guides: Guide[] = [
     title: `How to prepare for MDCAT ${site.season} at home: the best study plan`,
     description: `The best way to prepare for MDCAT ${site.season}, at home or alongside an academy: what to study first, how many hours and MCQs a day, and when to start full mocks.`,
     answer: `The best way to prepare is to finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
-    updated: "2026-11-29",
+    updated: "2026-11-30",
     body: (
       <>
         <h2>Start from the paper, not the books</h2>
@@ -53,7 +53,13 @@ export const guides: Guide[] = [
         <p>During FSc classes, two to three focused hours a day is enough to cover the syllabus once by the summer. After your FSc exams, six to eight hours a day is realistic, split into blocks of about 90 minutes with a break between them. Hours matter less than what you do in them: an hour of MCQs with explanations beats three hours of rereading.</p>
 
         <h2>If you have three months or less</h2>
-        <p>Skip nothing in Biology, do the high-yield Chemistry and Physics chapters first, and start weekly mocks straight away. The <a href="/mdcat/past-paper-2026">2026 paper analysis</a> shows which chapters carried the most questions.</p>
+        <p>Skip nothing in Biology, do the high-yield Chemistry and Physics chapters first, and start weekly mocks straight away. The <a href="/mdcat/past-papers">past papers with answers</a> show which chapters carried the most questions.</p>
+
+        <h2>If you have one month, or 15 days</h2>
+        <p>Do not start new reading. Spend the time on MCQs from the chapters that carry the most marks, read every explanation, and sit two or three full timed papers, reviewing each one the next day. In the last 15 days, cut to one chapter revision block and one timed set a day so you reach the test rested. A quick way to see where you stand today is the <a href="/mdcat/mock-test">free mini mock</a>.</p>
+
+        <h2>Preparing for MDCAT {site.season}</h2>
+        <p>PMDC has not announced the {site.season} date yet, and there is talk of moving the test closer to the FSc exams. Either way, starting now with Biology and Chemistry leaves room for both. See <a href="/mdcat/2027">MDCAT {site.season}</a> for what is confirmed and a month-by-month plan.</p>
 
         <h2>Common mistakes</h2>
         <ul>
