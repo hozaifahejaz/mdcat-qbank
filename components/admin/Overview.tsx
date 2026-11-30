@@ -117,6 +117,25 @@ export default function Overview({ user }: { user: AccountUser }) {
             </section>
           )}
 
+          {d.funnel && (
+            <section className="dcard panel">
+              <div className="panel-h"><h2>From visit to payment</h2><span className="muted">Last 30 days</span></div>
+              <ol className="funnel">
+                {([["Visitors", d.funnel.visitors], ["Opened sign-up", d.funnel.signupPage], ["Made an account", d.funnel.accounts], ["Started a test", d.funnel.tested], ["Paid", d.funnel.paid]] as [string, number][]).map(([label, n], i, all) => {
+                  const before = i ? all[i - 1]![1] : 0;
+                  return (
+                    <li key={label}>
+                      <span>{label}</span>
+                      <span className="meter"><i style={{ width: `${all[0]![1] ? Math.max(n ? 2 : 0, Math.min(100, (n / all[0]![1]) * 100)) : 0}%` }} /></span>
+                      <b>{n.toLocaleString("en-GB")}</b>
+                      <span className="muted small">{i && before ? `${Math.round((n / before) * 100)}% of the step before` : ""}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          )}
+
           {d.visits && (
             <section className="dcard panel">
               <div className="panel-h"><h2>Visitors</h2><a className="link" href="/admin/visitors">See all</a></div>
