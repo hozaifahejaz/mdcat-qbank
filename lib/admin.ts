@@ -44,6 +44,8 @@ export type Overview = {
   visits: { today: number; week: number; now: number } | null;
   activity: LogEntry[];
   watch: { id: string; name: string; email: string | null; phone: string | null; kind: string; detail: string; at: number }[];
+  /* Thirty days from a visit to a payment (admins only). */
+  funnel?: { visitors: number; signupPage: number; accounts: number; tested: number; paid: number } | null;
   /* The last thirty days, oldest first (admins only). */
   growth?: GrowthDay[] | null;
 };

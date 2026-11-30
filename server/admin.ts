@@ -652,6 +652,7 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare("SELECT count(*) AS n FROM questions WHERE stage = 'blind' AND blind_answer IS NULL AND writer_id != ?").bind(me.id),
       c.db.prepare("SELECT count(DISTINCT question_id) AS n FROM reports WHERE status = 'open'"),
     ]);
+    const since = new Date(now - 30 * DAY + 5 * 3_600_000).toISOString().slice(0, 10); // Pakistan's date thirty days ago
     const extra = !isAdmin ? null : c.db.batch([
       c.db.prepare("SELECT count(*) AS total, sum(created_at > ?) AS week, sum(role != 'student') AS staff FROM users").bind(now - 7 * DAY),
       c.db.prepare("SELECT plan, count(*) AS n FROM users WHERE plan != 'free' AND (plan_expires_at IS NULL OR plan_expires_at > ?) GROUP BY plan").bind(now),
@@ -660,6 +661,12 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare(`SELECT e.user_id AS id, u.name, u.email, u.phone, e.kind, e.detail, max(e.created_at) AS at
         FROM security_events e JOIN users u ON u.id = e.user_id WHERE e.created_at > ? GROUP BY e.user_id, e.kind ORDER BY at DESC LIMIT 20`).bind(now - 7 * DAY),
       c.db.prepare("SELECT count(*) AS n FROM tickets WHERE status = 'open' AND last_from = 'person'"),
+      // The funnel over the last thirty days: visitors, the sign-up page, new accounts, a first test, a payment.
+      c.db.prepare("SELECT coalesce(sum(visitors), 0) AS n FROM visit_days WHERE day >= ?").bind(since),
+      c.db.prepare("SELECT coalesce(sum(visitors), 0) AS n FROM visit_stats WHERE dim = 'page' AND key = '/signup' AND day >= ?").bind(since),
+      c.db.prepare("SELECT count(*) AS n FROM users WHERE role = 'student' AND created_at > ?").bind(now - 30 * DAY),
+      c.db.prepare("SELECT count(DISTINCT a.user_id) AS n FROM attempts a JOIN users u ON u.id = a.user_id WHERE u.role = 'student' AND u.created_at > ?").bind(now - 30 * DAY),
+      c.db.prepare("SELECT count(DISTINCT user_id) AS n FROM payments WHERE status = 'paid' AND created_at > ?").bind(now - 30 * DAY),
     ]);
     const [res, more, visits, growth] = await Promise.all([base, extra, isAdmin ? visitSummary(c.db) : null, isAdmin ? keptActivity(c.db).catch(() => null) : null]);
     const n = (i: number) => (res[i]!.results[0] as { n: number } | undefined)?.n ?? 0;
@@ -672,6 +679,7 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     let activity: unknown[] = [];
     let watch: unknown[] = [];
     let tickets = 0;
+    let funnel: { visitors: number; signupPage: number; accounts: number; tested: number; paid: number } | null = null;
     if (more) {
       const t = more[0]!.results[0] as { total: number; week: number | null; staff: number | null };
       users = {
@@ -682,8 +690,10 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       waitlist = (more[3]!.results[0] as { n: number } | undefined)?.n ?? 0;
       watch = more[4]!.results;
       tickets = (more[5]!.results[0] as { n: number } | undefined)?.n ?? 0;
+      const at = (i: number) => (more[i]!.results[0] as { n: number } | undefined)?.n ?? 0;
+      funnel = { visitors: at(6), signupPage: at(7), accounts: at(8), tested: at(9), paid: at(10) };
     }
-    return json({ byStage, liveBySubject, sentBackToMe: n(2), waitingBlind: n(3), openReports: me.role === "writer" ? 0 : n(4), waitlist, tickets, users, visits, activity, watch, growth: growth?.days ?? null });
+    return json({ byStage, liveBySubject, sentBackToMe: n(2), waitingBlind: n(3), openReports: me.role === "writer" ? 0 : n(4), waitlist, tickets, users, visits, activity, watch, funnel, growth: growth?.days ?? null });
   },
 };
 

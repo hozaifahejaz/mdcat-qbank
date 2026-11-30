@@ -774,3 +774,10 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* The question editor's Save bar is a flat strip along the bottom of the screen, so it never reads as floating over an option. */
 @media (min-width: 761px) { .frame .action-bar { bottom: 0; border-radius: 18px 18px 0 0; } }
+
+/* Admin overview: thirty days from a visit to a payment, one bar per step. */
+.funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.funnel li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 4rem 11rem; align-items: center; gap: 12px; font-size: .9375rem; }
+.funnel li b { text-align: right; font-variant-numeric: tabular-nums; }
+.funnel .meter i { background: var(--blue); }
+@media (max-width: 760px) { .funnel li { grid-template-columns: minmax(0, 1fr) auto; } .funnel .meter, .funnel li .small { grid-column: 1 / -1; } }
