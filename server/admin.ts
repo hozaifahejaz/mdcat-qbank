@@ -2,7 +2,8 @@ import { DUPLICATE_LIMIT, type QuestionFields, type Role, type StageId, checklis
 import { fail, json, body, str } from "./http";
 import { hashPassword } from "./crypto";
 import { requireSession } from "./session";
-import { createUser, userByEmail } from "./users";
+import { createUser, publicUserById, userByEmail } from "./users";
+import { areaById, cleanExams } from "../lib/exams";
 import { visitSummary } from "./visits";
 import { keptActivity } from "./insights";
 
@@ -43,7 +44,7 @@ const log = (db: D1Database, actor: Staff, action: string, target: string, detai
 
 type QRow = {
   id: string; subject: string; chapter: string; topic: string; difficulty: QuestionFields["difficulty"]; source: string;
-  stem: string; options: string; answer: number; why: string; wrong: string; stage: StageId; checks: string;
+  stem: string; figure: string | null; options: string; answer: number; why: string; wrong: string; stage: StageId; checks: string;
   duplicate: number | null; duplicate_of: string | null; blind_by: string | null; blind_answer: number | null;
   reviewed_by: string | null; signed_off_by: string | null; sent_back: string | null; writer_id: string;
   created_at: number; updated_at: number; free: number; paper: number | null; live_copy: string | null; live_stage: StageId | null;
@@ -62,7 +63,7 @@ function present(r: QRow, viewer: Staff) {
   const hidden = r.stage === "blind" && r.blind_answer === null && r.writer_id !== viewer.id;
   return {
     id: r.id, subject: r.subject, chapter: r.chapter, topic: r.topic, difficulty: r.difficulty, source: r.source,
-    stem: r.stem, options: parse<string[]>(r.options, ["", "", "", ""]),
+    stem: r.stem, ...(r.figure ? { figure: r.figure } : {}), options: parse<string[]>(r.options, ["", "", "", ""]),
     answer: hidden ? null : r.answer, why: hidden ? "" : r.why, wrong: hidden ? {} : parse<Record<number, string>>(r.wrong, {}),
     keyHidden: hidden,
     stage: r.stage, checks: parse<boolean[]>(r.checks, []),
@@ -540,6 +541,27 @@ const userRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       log(c.db, me, "user.create", id, role === "student" ? "" : roleNames[role]),
     ]);
     return json({ user: presentUser(await targetUser(c.db, id)) });
+  },
+
+  /* Test as a student: the admin's own account behaves like a student on the chosen plan with the chosen exams
+     (server/users.ts testing) until it is switched off. `exams` empty is a student who has just signed up, who gets
+     the welcome screen. { off: true } ends the test. Answers with the account as the pages now draw it. */
+  "POST /api/admin/test": async (c) => {
+    const me = await admin(c);
+    const b = await body(c.request);
+    let test: string | null = null;
+    if (!b.off) {
+      const area = areaById(typeof b.area === "string" ? b.area : null);
+      const exams = area?.open ? cleanExams(area.id, b.exams) : [];
+      test = JSON.stringify({ plan: b.plan === "free" ? "free" : "paid", area: exams.length ? area!.id : null, exams });
+    }
+    try {
+      await c.db.prepare("UPDATE users SET test = ? WHERE id = ?").bind(test, me.id).run();
+    } catch (e) {
+      if (/no such column/i.test(String((e as Error)?.message ?? e))) throw fail(503, "not_ready", "This isn't ready yet. Please try again in a few minutes.");
+      throw e;
+    }
+    return json({ user: await publicUserById(c.db, me.id) });
   },
 
   "POST /api/admin/users/role": async (c) => {

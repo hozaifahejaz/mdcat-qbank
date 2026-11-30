@@ -5,7 +5,7 @@
    every other bank lists its questions in the bank_questions table with that bank's subject and chapter
    (migrations/0008_banks.sql). So a Biology question can be "Enzymes" in MDCAT and "Chapter 3: Enzymes" in FSc
    Part 1 at the same time. Which questions go in which bank gets filled in as questions are added. */
-export type BankId = "fsc1" | "fsc2" | "mdcat" | "nums" | "aku";
+export type BankId = "fsc1" | "fsc2" | "mdcat" | "nums" | "aku" | "amc" | "eng1" | "eng2" | "ecat" | "net" | "lat";
 
 export type BankSubject = { name: string; chapters: string[] };
 export type Bank = { id: BankId; name: string; short: string; blurb: string; subjects: BankSubject[] };
@@ -126,7 +126,8 @@ const fsc1: BankSubject[] = [
       "Special theory of relativity", "Nuclear and particle physics",
     ],
   },
-  { name: "English", chapters: ["Grammar", "Vocabulary", "Reading comprehension"] },
+  // FSc English uses the MDCAT English set (grammar, vocabulary and reading), filed in the same chapters (migrations/0091).
+  { name: "English", chapters: mdcatSyllabus.English },
 ];
 
 const fsc2: BankSubject[] = [
@@ -157,7 +158,8 @@ const fsc2: BankSubject[] = [
       "Quantum physics", "Nuclear and particle physics", "Medical physics", "Space and environment",
     ],
   },
-  { name: "English", chapters: ["Grammar", "Vocabulary", "Reading comprehension"] },
+  // FSc English uses the MDCAT English set (grammar, vocabulary and reading), filed in the same chapters (migrations/0091).
+  { name: "English", chapters: mdcatSyllabus.English },
 ];
 
 /* NUMS MDCAT 2026 Biology: its own 13 units, in the syllabus order. It has no excretion or homeostasis, chromosomes and
@@ -231,7 +233,7 @@ export const REASONING = "Science reasoning";
 /* AKU Mathematics. AKU publishes no maths syllabus: its MBBS test has a "Science and Mathematics Reasoning" section,
    and its only official maths material is the Mathematics Reasoning practice set on aku.edu. These chapters follow the
    question types in that set (quantity comparisons, data sufficiency, percentages, ratios and rates, data and box plots,
-   probability and counting, sequences, geometry), plus HSSC algebra. Mathematics is only in the AKU bank. */
+   probability and counting, sequences, geometry), plus HSSC algebra. These reasoning chapters are only in the AKU bank (and the basic ones in LAT). */
 export const akuMathematics = [
   "Arithmetic and number",
   "Percentages",
@@ -243,6 +245,103 @@ export const akuMathematics = [
   "Sequences and patterns",
   "Quantitative comparison",
   "Data sufficiency",
+];
+
+/* HEC Law Admission Test (LAT), Part I: 75 MCQs in 100 minutes. English 20, General Knowledge 20, Pakistan Studies
+   10, Islamiat 10, Urdu 10, Mathematics 5 (HEC ETC content weightages). Part II, an essay and a personal statement,
+   is practiced on the writing screen, not in the bank. English and Mathematics are the questions already written
+   (MDCAT English, AKU Mathematics, migrations/0070); the other four subjects are written for LAT and later shared with
+   the government jobs tests. Chapters follow the topics LAT prep guides group the subjects into. */
+export const latSyllabus = {
+  English: mdcatSyllabus.English,
+  "General Knowledge": [
+    "Everyday science",
+    "World geography and countries",
+    "International organisations and treaties",
+    "Law, courts and the Constitution",
+    "Famous people, books and firsts",
+    "Sports, awards and days",
+    "Current affairs",
+  ],
+  "Pakistan Studies": [
+    "Ancient and Muslim rule in South Asia",
+    "After 1857 and the Pakistan Movement",
+    "Pakistan since 1947",
+    "Constitutions of Pakistan",
+    "Geography of Pakistan",
+    "Economy, resources and culture",
+    "Foreign relations",
+  ],
+  Islamiat: [
+    "The Quran",
+    "Hadith and Sunnah",
+    "Life of the Holy Prophet",
+    "Beliefs and worship",
+    "The Rightly Guided Caliphs",
+    "Prophets and companions",
+    "Islamic law and society",
+  ],
+  Urdu: ["Word meanings", "Synonyms and antonyms", "Idioms and proverbs", "Grammar", "Poets and writers"],
+  // LAT's five maths questions are basic: the arithmetic, algebra, geometry and data chapters of AKU Mathematics.
+  Mathematics: [
+    "Arithmetic and number",
+    "Percentages",
+    "Ratio, rates and proportion",
+    "Algebra",
+    "Geometry and measurement",
+    "Data interpretation and statistics",
+  ],
+};
+
+/* FSc Mathematics, the PECTAA Mathematics 11 and 12 textbooks (National Curriculum 2023), units in book order. Written
+   for the engineering banks (migrations/0081 onwards, ids MTH-); not on the MDCAT, NUMS or AKU papers. */
+export const fscMaths11 = [
+  "Complex numbers", "Functions and graphs", "Quadratic functions", "Matrices and determinants", "Partial fractions",
+  "Sequences and series", "Permutations and combinations", "Mathematical induction and binomial theorem",
+  "Division of polynomials", "Trigonometric identities", "Trigonometric functions and their graphs", "Limits and continuity",
+  "Differentiation", "Vectors in space",
+];
+export const fscMaths12 = [
+  "Graphs of functions", "Further differentiation", "Integration", "Differential equations", "Analytical geometry",
+  "Conic sections", "Kinematics", "Numerical methods", "Inverse trigonometric functions", "Trigonometric equations",
+  "Vector-valued functions",
+];
+
+/* Engineering (pre-engineering students). Physics and Chemistry are the same FSc textbook questions as the pre-medical
+   FSc banks, listed again under these banks (migrations/0080_engineering_banks.sql). ECAT and NUST NET both test the
+   full FSc Part 1 and Part 2 syllabus (UET: "full intermediate syllabus"; NUST: "FA / FSc level, Part-1 and Part-II"),
+   and neither publishes a chapter list, so their chapters are the textbook chapters in book order. English is the
+   MDCAT English set; NET's Intelligence part uses the Army intelligence chapters and the logic puzzles. Mathematics is
+   the FSc Maths bank (fscMaths11, fscMaths12). When new FSc Physics or Chemistry questions are added, list them in these
+   banks too. Students see them once the engineering area opens (lib/exams.ts); until then only staff do. */
+const engPhysics = [...fsc1[2]!.chapters, ...fsc2[2]!.chapters.filter((c) => !fsc1[2]!.chapters.includes(c))];
+const engChemistry = [...fsc1[1]!.chapters, ...fsc2[1]!.chapters.filter((c) => !fsc1[1]!.chapters.includes(c))];
+// NUST names an Intelligence part but no topics. It is a verbal and non-verbal IQ test, so NET uses the Army
+// intelligence chapters (the amc bank below) plus the logic puzzles; the argument chapters of Logical Reasoning
+// (critical thinking, course of action, cause and effect) are MDCAT-style and stay out.
+const engMaths: BankSubject = { name: "Mathematics", chapters: [...fscMaths11, ...fscMaths12] };
+const INTELLIGENCE = [
+  "Series", "Analogies", "Odd one out", "Coding and decoding", "Relations and directions", "Ordering and ranking",
+  "Calendars and clocks", "Word skills", "Logical deductions", "Logical problems",
+  "Figure series", "Figure matrices", "Odd figure out", "Mirror images", "Paper folding", "Counting figures", "Cubes and dice",
+];
+const engineering: Bank[] = [
+  { id: "eng1", name: "FSc Pre-Engineering Part 1", short: "Pre-Eng 1", blurb: "First-year textbooks", subjects: [{ name: "Mathematics", chapters: fscMaths11 }, fsc1[2]!, fsc1[1]!] },
+  { id: "eng2", name: "FSc Pre-Engineering Part 2", short: "Pre-Eng 2", blurb: "Second-year textbooks", subjects: [{ name: "Mathematics", chapters: fscMaths12 }, fsc2[2]!, fsc2[1]!] },
+  {
+    id: "ecat", name: "ECAT", short: "ECAT", blurb: "UET entry test",
+    subjects: [engMaths, { name: "Physics", chapters: engPhysics }, { name: "Chemistry", chapters: engChemistry }, mdcatSubject("English")],
+  },
+  {
+    id: "net", name: "NUST NET", short: "NET", blurb: "NUST entry test",
+    subjects: [
+      engMaths,
+      { name: "Physics", chapters: engPhysics },
+      { name: "Chemistry", chapters: engChemistry },
+      mdcatSubject("English"),
+      { name: "Intelligence", chapters: INTELLIGENCE },
+    ],
+  },
 ];
 
 export const banks: Bank[] = [
@@ -282,6 +381,19 @@ export const banks: Bank[] = [
       { name: "Mathematics", chapters: akuMathematics },
     ],
   },
+  ...engineering,
+  {
+    // Army medical cadets sit the NUMS test and then the Army's own intelligence tests (migrations/0067).
+    id: "amc", name: "Army intelligence tests", short: "Army IQ", blurb: "Army Medical College",
+    subjects: [
+      { name: "Verbal intelligence", chapters: ["Analogies", "Odd one out", "Series", "Coding and decoding", "Relations and directions", "Ordering and ranking", "Calendars and clocks", "Word skills"] },
+      { name: "Non-verbal intelligence", chapters: ["Figure series", "Figure matrices", "Odd figure out", "Mirror images", "Paper folding", "Counting figures", "Cubes and dice"] },
+    ],
+  },
+  {
+    id: "lat", name: "LAT", short: "LAT", blurb: "HEC Law Admission Test",
+    subjects: (Object.keys(latSyllabus) as (keyof typeof latSyllabus)[]).map((name) => ({ name, chapters: latSyllabus[name] })),
+  },
 ];
 
 export const bankIds = banks.map((b) => b.id);
@@ -294,6 +406,13 @@ export const subjectTone: Record<string, { tone: string; solid: string }> = {
   Physics: { tone: "var(--peach)", solid: "var(--warn)" },
   English: { tone: "var(--lilac)", solid: "#8a63ff" },
   "Logical Reasoning": { tone: "var(--lemon)", solid: "#c9a400" },
+  "Verbal intelligence": { tone: "var(--lilac)", solid: "#8a63ff" },
+  "Non-verbal intelligence": { tone: "var(--lemon)", solid: "#c9a400" },
   Mathematics: { tone: "var(--sky)", solid: "#0f9fb5" },
+  "General Knowledge": { tone: "var(--mint)", solid: "#1f9d6b" },
+  "Pakistan Studies": { tone: "var(--peach)", solid: "#d9822b" },
+  Islamiat: { tone: "var(--lemon)", solid: "#b08d00" },
+  Urdu: { tone: "var(--lilac)", solid: "#a05acb" },
+  Intelligence: { tone: "var(--lemon)", solid: "#c9a400" },
 };
 export const toneOf = (subject: string) => subjectTone[subject] ?? { tone: "var(--bg)", solid: "var(--muted)" };

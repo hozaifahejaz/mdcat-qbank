@@ -1,5 +1,6 @@
 "use client";
 
+import { Figure } from "@/components/test/Figure";
 import { useEffect, useState } from "react";
 import AppShell from "@/components/app/AppShell";
 import { go } from "@/components/Nav";
@@ -9,9 +10,10 @@ import { ReportDialog } from "@/components/test/TestPlayer";
 import { friendlyError } from "@/lib/auth";
 import { type Question, subjects } from "@/lib/bank";
 import { type Review as Data, type Scored, setBookmark, testHref, watchReview } from "@/lib/study";
-import { band, clock, day, kindNames, letters, pct } from "@/lib/format";
+import { band, clock, day, kindNames, letters, pct, script } from "@/lib/format";
 import { paper } from "@/lib/site";
 import type { AccountUser } from "@/lib/user";
+import { rich } from "@/lib/rich";
 
 type Filter = "all" | "wrong" | "skipped" | "flagged" | "correct";
 
@@ -157,11 +159,12 @@ function ReviewItem({ r, n, open, saved, onSave, onReport }: { r: Scored & { sta
       <details open={open}>
         <summary>
           <span className={`rstat ${r.status}`}>{label}</span>
-          <span className="rq"><b>Q{n}.</b> {r.q.stem}</span>
+          <span className="rq"><b>Q{n}.</b> <span {...script(r.q.stem)}>{rich(r.q.stem)}</span></span>
           {r.flagged && <span className="badge">Flagged</span>}
           <svg className="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
         <div className="rbody">
+          <Figure svg={r.q.figure} />
           <AnsweredOptions q={r.q} chosen={r.chosen} stats={r.stats} />
           <ResultStrip q={r.q} chosen={r.chosen} stats={r.stats} seconds={r.seconds} />
           <Explanation q={r.q} chosen={r.chosen} onReport={onReport} />

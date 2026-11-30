@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
 import Track from "@/components/Track";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-jakarta" });
+const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-urdu", preload: false, display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} · MDCAT, NUMS and AKU Question Bank`,
+  title: `${site.name} · MDCAT MCQs, NUMS and AKU Question Bank`,
   description: "Practice MCQs for PMDC MDCAT, NUMS and the AKU test by chapter, with a full explanation on every question, timed mocks and past papers. Start free.",
   icons: { icon: "/favicon.svg", apple: "/icons/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} · MDCAT, NUMS and AKU Question Bank`,
+    title: `${site.name} · MDCAT MCQs, NUMS and AKU Question Bank`,
     description: "Chapter-wise MDCAT practice, timed 180-question mocks and an explanation on every question.",
     url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: MDCAT, NUMS and AKU question bank` }],
@@ -36,7 +37,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-look="new" className={font.variable} suppressHydrationWarning>
+    <html lang="en" data-look="new" className={`${font.variable} ${urdu.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

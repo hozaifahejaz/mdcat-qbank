@@ -1,6 +1,7 @@
 import Shell from "@/components/public/Shell";
 import Aggregate from "@/components/public/Aggregate";
-import { checkedText, faqData, ld, mdcat } from "@/lib/public";
+import { abs, checkedText, faqData, ld, mdcat } from "@/lib/public";
+import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/public-meta";
 import "../../landing-new.css";
 import "../../public.css";
@@ -8,15 +9,21 @@ import "../../public.css";
 const w = mdcat.weights;
 
 export const metadata = pageMeta({
-  title: "MDCAT Aggregate Calculator for MBBS and BDS Merit",
-  description: `Work out your MBBS or BDS aggregate from your MDCAT, FSc and matric marks with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%.`,
+  title: "MDCAT Aggregate Calculator 2026 (Merit Calculator)",
+  description: `Free MDCAT aggregate and merit calculator. Enter your MDCAT, FSc and matric marks to get your MBBS or BDS aggregate with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%.`,
   path: "/mdcat/aggregate-calculator",
 });
 
+/* What an MDCAT score adds to the aggregate on its own, for the table under the calculator. */
+const scores = [180, 170, 160, 150, 140, 130, 120].filter((n) => n <= mdcat.mcqs);
+const part = (n: number, total: number, weight: number) => ((n / total) * weight).toFixed(2);
+
 const faqs = [
+  { q: "Is the merit calculator the same as the aggregate calculator?", a: "Yes. Medical colleges rank applicants by aggregate, so your aggregate is your merit score. Each college then sets its own closing merit from the applicants it gets." },
   { q: "What is the MDCAT aggregate formula?", a: `Aggregate = (MDCAT marks ÷ MDCAT total × ${w.mdcat}) + (FSc marks ÷ FSc total × ${w.hssc}) + (matric marks ÷ matric total × ${w.ssc}). Under PMDC's admission rules for the 2026-27 session, the MDCAT counts for ${w.mdcat}%, FSc or an equivalent for ${w.hssc}% and matric or an equivalent for ${w.ssc}%.` },
   { q: "Do private medical colleges use the same formula?", a: "Yes. PMDC's rules for 2026-27 apply the same weights to public and private colleges. A university may still publish extra rules, so check its own merit policy." },
   { q: "What if I did A levels or another equivalent?", a: "Use the equivalence marks issued by IBCC as your FSc and matric marks, with the total IBCC gives." },
+  { q: "How much does my FSc result add to the aggregate?", a: `FSc counts for ${w.hssc}%. For example, 1,000 out of 1,200 in FSc adds ${part(1000, 1200, w.hssc)} to your aggregate and 1,100 out of 1,200 adds ${part(1100, 1200, w.hssc)}.` },
   { q: "What aggregate do I need for MBBS?", a: "It changes every year with the paper and the number of applicants, and it differs by province and college. Compare your aggregate with last year's closing merit of the colleges you are aiming for." },
 ];
 
@@ -25,7 +32,7 @@ export default function Calculator() {
   return (
     <Shell trail={trail} plain={false}>
       <header className="pub-head">
-        <h1>MDCAT aggregate calculator</h1>
+        <h1>MDCAT aggregate and merit calculator</h1>
         <p className="lede">
           Your MBBS or BDS aggregate is <b>MDCAT {w.mdcat}%, FSc {w.hssc}% and matric {w.ssc}%</b>.
           Enter your marks and the calculator does the rest. Nothing you type leaves your device.
@@ -41,12 +48,28 @@ export default function Calculator() {
         <p>Because the MDCAT carries half the aggregate, one more correct MCQ adds about {(w.mdcat / mdcat.mcqs).toFixed(2)} to your aggregate. That is why <a href="/mdcat">chapter-wise MCQ practice</a> pays off more than anything else in the last months.</p>
       </div>
 
+      <h2>What your MDCAT score adds</h2>
+      <table className="pub-table">
+        <thead><tr><th>MDCAT marks (out of {mdcat.mcqs})</th><th className="n">Adds to your aggregate</th></tr></thead>
+        <tbody>{scores.map((n) => <tr key={n}><td>{n}</td><td className="n">{part(n, mdcat.mcqs, w.mdcat)}</td></tr>)}</tbody>
+      </table>
+
       <h2>Common questions</h2>
       <div className="pub-faq">
         {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <p className="note">Weights are from PMDC&apos;s admission rules for the 2026-27 session, checked on {checkedText}. Colleges announce their merit criteria each year, so confirm with the college before you rely on a number.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld({
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "MDCAT aggregate calculator",
+        url: abs("/mdcat/aggregate-calculator"),
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+        publisher: { "@type": "Organization", name: site.name, url: site.url },
+      })} />
     </Shell>
   );
 }

@@ -11,10 +11,10 @@ const split = subjects.map((s) => `${s.name} ${s.count}`).join(", ");
 export const guides: Guide[] = [
   {
     slug: "how-to-prepare-for-mdcat",
-    title: `How to prepare for MDCAT ${site.season}: a plan that fits around FSc`,
-    description: `A month-by-month MDCAT ${site.season} study plan: what to cover first, how many MCQs to practice a day, and when to start full mocks.`,
-    answer: `Finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
-    updated: "2026-11-20",
+    title: `How to prepare for MDCAT ${site.season} at home: the best study plan`,
+    description: `The best way to prepare for MDCAT ${site.season}, at home or alongside an academy: what to study first, how many hours and MCQs a day, and when to start full mocks.`,
+    answer: `The best way to prepare is to finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
+    updated: "2026-11-29",
     body: (
       <>
         <h2>Start from the paper, not the books</h2>
@@ -39,6 +39,18 @@ export const guides: Guide[] = [
           <li>There is no negative marking, so never leave a question blank.</li>
           <li>Spend as long reviewing the mock as you spent sitting it.</li>
         </ul>
+
+        <h2>Preparing at home, without an academy</h2>
+        <p>You can prepare for the MDCAT at home. What an academy gives you is structure, a fixed timetable and regular tests, and you can build all three yourself:</p>
+        <ul>
+          <li><b>Books:</b> your FSc textbooks are the syllabus. Read the chapter in the textbook before you answer MCQs on it, because the paper is set from the same content.</li>
+          <li><b>Timetable:</b> fix the same study hours every day and write the chapters for each week on one page. Missing a day is fine, missing a week is not.</li>
+          <li><b>Tests:</b> answer MCQs on every chapter you finish, and sit a timed test at the end of each week on everything covered so far.</li>
+          <li><b>Feedback:</b> track your score by chapter, so you can see which chapters are holding you back instead of guessing.</li>
+        </ul>
+
+        <h2>How many hours a day</h2>
+        <p>During FSc classes, two to three focused hours a day is enough to cover the syllabus once by the summer. After your FSc exams, six to eight hours a day is realistic, split into blocks of about 90 minutes with a break between them. Hours matter less than what you do in them: an hour of MCQs with explanations beats three hours of rereading.</p>
 
         <h2>If you have three months or less</h2>
         <p>Skip nothing in Biology, do the high-yield Chemistry and Physics chapters first, and start weekly mocks straight away. The <a href="/mdcat/past-paper-2026">2026 paper analysis</a> shows which chapters carried the most questions.</p>

@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: `Create your account · ${site.name}`,
   description: "Make a free account and practice 100 MDCAT questions, each with a full explanation. No card needed.",
   alternates: { canonical: "/signup" },
+  /* A form, not a page anyone searches for. Google was listing /signup?exam=… links in results. */
+  robots: { index: false, follow: true },
 };
 
 export default function SignUpPage() {

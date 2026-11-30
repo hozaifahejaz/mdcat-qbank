@@ -1,5 +1,6 @@
 "use client";
 
+import { Figure } from "@/components/test/Figure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { go as leave } from "@/components/Nav";
 import Explanation, { AnsweredOptions, ResultStrip } from "@/components/test/Explanation";
@@ -8,10 +9,11 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
 import { subjects } from "@/lib/bank";
-import { clock, letters } from "@/lib/format";
+import { clock, letters, script } from "@/lib/format";
 import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, setBookmark } from "@/lib/study";
 import type { Question } from "@/lib/bank";
 import type { AccountUser } from "@/lib/user";
+import { rich } from "@/lib/rich";
 
 const SIZE_KEY = "q-text-size";
 const sizeNames = ["Normal", "Large", "Larger"];
@@ -327,7 +329,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                 </button>
               </span>
             </div>
-            <p id="stem" className="stem">{q.stem}</p>
+            <p id="stem" className="stem" {...script(q.stem)}>{rich(q.stem)}</p>
+            <Figure svg={q.figure} />
 
             {reveal ? (
               <AnsweredOptions q={reveal} chosen={chosen} stats={stats[i]} />
@@ -343,7 +346,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                         <span className="omark" />
                         <span className="oradio" aria-hidden="true" />
                         <span className="oletter">{letters[k]}.</span>
-                        <span className="otext">{o}{state === "out" && <span className="sr"> (crossed out)</span>}</span>
+                        <span className="otext" {...script(o)}>{rich(o)}{state === "out" && <span className="sr"> (crossed out)</span>}</span>
                       </button>
                     </li>
                   );
@@ -419,7 +422,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <div className="pfoot dwrap">
           <button type="button" className="pnavb" disabled={i === 0} onClick={() => go(i - 1)}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-            Previous
+            <span className="pnav-t">Previous</span>
           </button>
           <button type="button" className="pnavb pall" onClick={() => setSheet(true)} aria-expanded={sheet}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg>

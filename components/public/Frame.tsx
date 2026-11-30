@@ -3,25 +3,36 @@
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/lib/site";
+import { tracks, type TrackId } from "@/lib/catalogue";
+import { areaHref } from "@/lib/area-slugs";
 
 /* The footer every public page shares: the links here are how search engines and students find the study pages. */
-export function PublicFooter({ home = "/" }: { home?: string }) {
+/* area: on an area page (/pre-medical, /law...) the footer speaks only for that area, so the list of every area goes
+   and the "Prepare" links (all pre-medical) show only on the pre-medical page. */
+export function PublicFooter({ home = "/", area }: { home?: string; area?: TrackId }) {
+  const medical = !area || area === "medical";
   return (
     <footer className="x3-foot">
       <div className="x3-wrap">
-        <div className="x3-footin wide">
+        <div className={area ? (medical ? "x3-footin wide" : "x3-footin") : "x3-footin wider"}>
           <div>
             <Logo href={home} size={22} />
             <p>Start practicing<br />today.</p>
           </div>
-          <ul>
+          {!area && (
+            <ul>
+              <li><b>Exams</b></li>
+              {tracks.map((t) => <li key={t.id}><a href={areaHref(t.id)}>{t.name}</a></li>)}
+            </ul>
+          )}
+          {medical && <ul>
             <li><b>Prepare</b></li>
             <li><a href="/mdcat">MDCAT MCQs</a></li>
             <li><a href="/nums-mdcat">NUMS MDCAT</a></li>
             <li><a href="/aku-test">AKU test</a></li>
             <li><a href="/mdcat/syllabus">Syllabus</a></li>
             <li><a href="/mdcat/past-paper-2026">2026 paper</a></li>
-          </ul>
+          </ul>}
           <ul>
             <li><b>Tools and guides</b></li>
             <li><a href="/mdcat/aggregate-calculator">Aggregate calculator</a></li>
@@ -38,14 +49,14 @@ export function PublicFooter({ home = "/" }: { home?: string }) {
             <li><a href="/refunds">Refunds</a></li>
           </ul>
         </div>
-        <p className="x3-fine">Not affiliated with PMDC, NUMS or any university. © {new Date().getFullYear()} {site.name}</p>
+        <p className="x3-fine">{medical ? "Not affiliated with PMDC, NUMS or any university." : "Not affiliated with any exam body or university."} © {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
   );
 }
 
 /* The bar at the top of every public page. A visitor this browser knows is signed in gets a way back to the app. */
-export function PublicNav({ inside = false }: { inside?: boolean }) {
+export function PublicNav({ inside = false, start = "/signup" }: { inside?: boolean; start?: string }) {
   return (
     <nav className="x3-nav">
       <div className="x3-wrap x3-navin">
@@ -61,7 +72,7 @@ export function PublicNav({ inside = false }: { inside?: boolean }) {
           <ThemeToggle />
           {inside ? <a className="x3-btn x3-dark" href="/dashboard">Dashboard</a> : <>
             <a className="x3-signin" href="/signin">Sign in</a>
-            <a className="x3-btn x3-dark" href="/signup">Start free</a>
+            <a className="x3-btn x3-dark" href={start}>Start free</a>
           </>}
         </div>
       </div>
