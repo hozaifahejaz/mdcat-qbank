@@ -15,7 +15,7 @@ export default function Page() {
       <p>These terms apply when you use {site.name} (the website and, once released, the apps). By creating an account you agree to them. If you are under 18, a parent or guardian should read them with you.</p>
 
       <h2>1. What {site.name} is</h2>
-      <p>{site.name} is the name of the business that runs this service. It is an online question bank and mock-test service for students preparing for Pakistan&apos;s medical college entrance tests: the PMDC MDCAT, the NUMS test and the AKU test. We are an independent service and are not part of, or endorsed by, PMDC or any university or exam board. We can&apos;t promise any particular score or admission result.</p>
+      <p>{site.name} is the name of the business that runs this service. It is an online question bank and mock-test service for students preparing for Pakistan&apos;s medical college entrance tests: the MDCAT, the NUMS test and the AKU test. We are an independent service and are not part of, or endorsed by, PMDC or any university or exam board. We can&apos;t promise any particular score or admission result.</p>
 
       <h2>2. Your account</h2>
       <ul>

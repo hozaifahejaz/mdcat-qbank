@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 });
 
 const faqs = [
-  { q: "How many MCQs are in the MDCAT?", a: `The PMDC MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
+  { q: "How many MCQs are in the MDCAT?", a: `The MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
   { q: "Which subjects are in the MDCAT?", a: "Biology, Chemistry, Physics, English and Logical Reasoning. Biology is the largest part at 45% of the paper." },
   { q: "Are these MCQs free?", a: "The sample questions on these pages are free to read. A free account opens 100 questions in the app with timed practice and progress tracking, and a paid plan opens the whole bank." },
   { q: "Is there an online MDCAT mock test?", a: `Yes. Full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, timed and marked like the real paper, and every question is explained after you finish. A free account includes one mini mock.` },
@@ -30,7 +30,7 @@ export default function Mdcat() {
         <PubMark exam="mdcat" size="lg" />
         <h1>MDCAT MCQs for {site.season}: {bankSize} questions, chapter by chapter</h1>
         <p className="lede">
-          {site.name} is an online question bank for the PMDC MDCAT with <b>{bankSize} original MCQs</b>, each with a full explanation.
+          {site.name} is an online question bank for the MDCAT with <b>{bankSize} original MCQs</b>, each with a full explanation.
           Pick a subject below to read free sample questions for every chapter on the syllabus.
         </p>
         <div className="pub-acts">

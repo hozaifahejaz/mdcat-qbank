@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 import "../landing-new.css";
 import "../public.css";
 
-const line = `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the PMDC MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`;
+const line = `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`;
 
 export const metadata = pageMeta({
   title: "About Markhor Prep and How Questions Are Written and Checked",
@@ -31,7 +31,7 @@ export default function About() {
 
       <div className="pub-stats">
         <div><b>{bankSize}</b><span>original MCQs</span></div>
-        <div><b>3</b><span>tests: PMDC MDCAT, NUMS, AKU</span></div>
+        <div><b>3</b><span>tests: MDCAT, NUMS, AKU</span></div>
         <div><b>{subjects.reduce((n, s) => n + s.chapters.length, 0)}</b><span>MDCAT chapters covered</span></div>
         <div><b>100</b><span>questions free</span></div>
       </div>

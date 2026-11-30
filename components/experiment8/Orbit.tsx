@@ -12,7 +12,7 @@ import TrackMark from "@/components/experiment4/TrackMark";
 type Sat = { name: string; id?: string };
 const tools: Sat[] = [{ name: "Timed mocks" }, { name: "My mistakes" }];
 const medicalOuter: Sat[] = [
-  { name: "PMDC MDCAT", id: "mdcat" }, { name: "NUMS", id: "nums" }, { name: "AKU", id: "aku" }, { name: "Past papers" },
+  { name: "MDCAT", id: "mdcat" }, { name: "NUMS", id: "nums" }, { name: "AKU", id: "aku" }, { name: "Past papers" },
   { name: "FSc Part 1", id: "fsc1" }, { name: "FSc Part 2", id: "fsc2" }, ...tools,
 ];
 const markName = (s: string) => (s === "Maths" ? "Mathematics" : s);

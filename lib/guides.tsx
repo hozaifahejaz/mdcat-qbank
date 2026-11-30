@@ -99,14 +99,14 @@ export const guides: Guide[] = [
   {
     slug: "mdcat-vs-nums-vs-aku",
     title: "MDCAT vs NUMS vs AKU test: what is different and how to prepare for all three",
-    description: `The PMDC MDCAT, NUMS MDCAT and AKU test compared: number of MCQs, time, subjects and negative marking, and how to prepare for more than one.`,
-    answer: `The PMDC MDCAT is ${mdcat.mcqs} MCQs in ${mdcat.hours} hours with five subjects. The NUMS MDCAT is ${nums.mcqs} subject MCQs in ${nums.time} plus a psychological test. The AKU test is 100 MCQs in 2 hours with a reasoning section and some negative marking.`,
+    description: `The MDCAT, NUMS MDCAT and AKU test compared: number of MCQs, time, subjects and negative marking, and how to prepare for more than one.`,
+    answer: `The MDCAT is ${mdcat.mcqs} MCQs in ${mdcat.hours} hours with five subjects. The NUMS MDCAT is ${nums.mcqs} subject MCQs in ${nums.time} plus a psychological test. The AKU test is 100 MCQs in 2 hours with a reasoning section and some negative marking.`,
     updated: "2026-11-20",
     body: (
       <>
         <h2>Side by side</h2>
         <div className="pub-scroll"><table className="pub-table">
-          <thead><tr><th></th><th>PMDC MDCAT</th><th>NUMS MDCAT</th><th>AKU test</th></tr></thead>
+          <thead><tr><th></th><th>MDCAT</th><th>NUMS MDCAT</th><th>AKU test</th></tr></thead>
           <tbody>
             <tr><td>For</td><td>Public and private medical and dental colleges</td><td>Army medical colleges and NUMS affiliates</td><td>Aga Khan University</td></tr>
             <tr><td>MCQs</td><td>{mdcat.mcqs}</td><td>{nums.mcqs}, plus a 50-item psychological test</td><td>100</td></tr>
@@ -129,7 +129,7 @@ export const guides: Guide[] = [
 
         <h2>Preparing for more than one</h2>
         <ol>
-          <li>Build your plan around the <a href="/mdcat">PMDC MDCAT</a>, since it has the widest syllabus and decides most seats.</li>
+          <li>Build your plan around the <a href="/mdcat">MDCAT</a>, since it has the widest syllabus and decides most seats.</li>
           <li>Add the NUMS-only chapters in the month before the NUMS test.</li>
           <li>Give AKU reasoning two or three short sessions a week from the start. It improves slowly and steadily.</li>
         </ol>

@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 });
 
 const faqs = [
-  { q: "Is the NUMS MDCAT different from the PMDC MDCAT?", a: `Yes. NUMS holds its own test for the army medical colleges and its affiliated colleges. Its subject paper has ${nums.mcqs} MCQs against ${mdcat.mcqs} in the PMDC MDCAT, it has no Logical Reasoning section, and it adds a short psychological test.` },
+  { q: "Is the NUMS MDCAT different from the MDCAT?", a: `Yes. NUMS holds its own test for the army medical colleges and its affiliated colleges. Its subject paper has ${nums.mcqs} MCQs against ${mdcat.mcqs} in the MDCAT, it has no Logical Reasoning section, and it adds a short psychological test.` },
   { q: "How many MCQs are in the NUMS MDCAT?", a: `The subject paper has ${nums.mcqs} MCQs in ${nums.time}: ${nums.split.map(([s, n]) => `${s} ${n}`).join(", ")}. A separate psychological test of 50 items follows it. There is no negative marking.` },
   { q: "Can I prepare for both tests together?", a: "Yes. Most of the Biology, Chemistry and Physics content overlaps. Practice the shared chapters once, then cover the chapters that only the NUMS syllabus lists." },
 ];
@@ -46,9 +46,9 @@ export default function Nums() {
           </table>
         </div>
         <div>
-          <h2>NUMS and PMDC side by side</h2>
+          <h2>NUMS and MDCAT side by side</h2>
           <table className="pub-table">
-            <thead><tr><th></th><th>NUMS MDCAT</th><th>PMDC MDCAT</th></tr></thead>
+            <thead><tr><th></th><th>NUMS MDCAT</th><th>MDCAT</th></tr></thead>
             <tbody>
               <tr><td>Subject MCQs</td><td>{nums.mcqs}</td><td>{mdcat.mcqs}</td></tr>
               <tr><td>Time</td><td>{nums.time}</td><td>{mdcat.hours} hours</td></tr>

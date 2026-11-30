@@ -23,9 +23,9 @@ export const trackPages: Record<TrackId, TrackPage> = {
     subjects: [{ name: "Biology", n: 27, c: G }, { name: "Chemistry", n: 15, c: B }, { name: "Physics", n: 12, c: A }, { name: "English", n: 3, c: V }, { name: "Logical Reasoning", n: 3, c: Y }],
     mock: { line: "180 MCQs in 3 hours, like the real paper.", secs: 3 * 3600 },
     price: { month: 799, three: 1999 },
-    perks: ["PMDC MDCAT, NUMS and AKU banks", "FSc Part 1 and Part 2 chapters", "Full-length timed mocks", "Past papers", "My mistakes and bookmarks"],
+    perks: ["MDCAT, NUMS and AKU banks", "FSc Part 1 and Part 2 chapters", "Full-length timed mocks", "Past papers", "My mistakes and bookmarks"],
     faqs: [
-      { q: "Does it follow the current syllabus?", a: "Yes. Questions are filed under the chapters of the PMDC MDCAT syllabus, with separate chapter lists for NUMS and AKU." },
+      { q: "Does it follow the current syllabus?", a: "Yes. Questions are filed under the chapters of the MDCAT syllabus, with separate chapter lists for NUMS and AKU." },
     ],
   },
   engineering: {
