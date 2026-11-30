@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/components/admin/Ask";
 import { useCallback, useEffect, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
@@ -120,8 +121,8 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
   }, (e) => setErr(friendlyError(e))), [id]);
   useEffect(() => { load(); }, [load]);
 
-  const act = async (fn: () => Promise<unknown>, message: string, ask?: string) => {
-    if (ask && !confirm(ask)) return;
+  const act = async (fn: () => Promise<unknown>, message: string, sure?: string) => {
+    if (sure && !(await ask(sure))) return;
     setBusy(true); setErr("");
     try { await fn(); await load(); onChanged(message); } catch (e) { setErr(friendlyError(e)); } finally { setBusy(false); }
   };
@@ -237,7 +238,7 @@ function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (role === "admin" && !confirm(`Make ${name || "this account"} an admin? Admins can change plans, roles and every question.`)) return;
+    if (role === "admin" && !(await ask(`Make ${name || "this account"} an admin? Admins can change plans, roles and every question.`, "Make admin"))) return;
     setBusy(true); setErr("");
     try { onCreated((await createAccount({ name, email, password, role })).user); } catch (x) { setErr(friendlyError(x)); setBusy(false); }
   };

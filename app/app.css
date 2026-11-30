@@ -771,3 +771,6 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Asking before a device is removed: the warning and the two answers sit where the button was. */
 .ask-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; text-align: right; }
 .ask-row > .muted { flex: 1 1 180px; }
+
+/* The question editor's Save bar is a flat strip along the bottom of the screen, so it never reads as floating over an option. */
+@media (min-width: 761px) { .frame .action-bar { bottom: 0; border-radius: 18px 18px 0 0; } }
