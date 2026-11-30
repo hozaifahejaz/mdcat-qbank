@@ -5,7 +5,7 @@
    pattern: the paper as its body last published it (count, time, parts), only where we have read it. Recheck each
    against the official notice before a bank for that exam goes live. */
 
-import { isOnSite } from "./on-site";
+import { hiddenExams, isOnSite } from "./on-site";
 
 export type TrackId = "medical" | "engineering" | "doctors" | "law" | "postgrad" | "jobs" | "cambridge" | "abroad";
 
@@ -208,7 +208,7 @@ export const everyTrack: Track[] = [
   },
 ];
 
-export const tracks: Track[] = everyTrack.filter((t) => isOnSite(t.id));
+export const tracks: Track[] = everyTrack.filter((t) => isOnSite(t.id)).map((t) => ({ ...t, exams: t.exams.filter((e) => !hiddenExams.has(e.id)) }));
 
 export const allExams = tracks.flatMap((t) => t.exams.map((e) => ({ ...e, track: t })));
 export const examCount = allExams.length;

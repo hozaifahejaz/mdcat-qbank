@@ -5,6 +5,8 @@
    every other bank lists its questions in the bank_questions table with that bank's subject and chapter
    (migrations/0008_banks.sql). So a Biology question can be "Enzymes" in MDCAT and "Chapter 3: Enzymes" in FSc
    Part 1 at the same time. Which questions go in which bank gets filled in as questions are added. */
+import { banksOnSite } from "./on-site";
+
 export type BankId = "fsc1" | "fsc2" | "mdcat" | "nums" | "aku" | "amc" | "eng1" | "eng2" | "ecat" | "net" | "lat";
 
 export type BankSubject = { name: string; chapters: string[] };
@@ -344,7 +346,8 @@ const engineering: Bank[] = [
   },
 ];
 
-export const banks: Bank[] = [
+/* Every bank ever written. The site uses `banks` below: only those lib/on-site.ts lists. */
+export const everyBank: Bank[] = [
   { id: "fsc1", name: "FSc Part 1", short: "FSc 1", blurb: "First-year textbooks", subjects: fsc1 },
   { id: "fsc2", name: "FSc Part 2", short: "FSc 2", blurb: "Second-year textbooks", subjects: fsc2 },
   {
@@ -395,6 +398,8 @@ export const banks: Bank[] = [
     subjects: (Object.keys(latSyllabus) as (keyof typeof latSyllabus)[]).map((name) => ({ name, chapters: latSyllabus[name] })),
   },
 ];
+
+export const banks: Bank[] = everyBank.filter((b) => banksOnSite.has(b.id));
 
 export const bankIds = banks.map((b) => b.id);
 export const bankById = (id: string | null | undefined) => banks.find((b) => b.id === id);
