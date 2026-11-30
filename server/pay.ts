@@ -106,7 +106,19 @@ async function settle(env: Env, db: D1Database, paymentId: string, forUser?: str
     db.prepare("UPDATE payments SET granted_at = ? WHERE id = ? AND granted_at IS NULL").bind(now, p.id),
   ]);
   forgetReusedSessions();
-  return (marked?.meta.changes ?? 0) > 0;
+  const opened = (marked?.meta.changes ?? 0) > 0;
+  // A receipt by email, once, when the payment opens the plan. A failed email never undoes the payment.
+  if (opened && mailConfigured(env)) {
+    try {
+      const u = await db.prepare("SELECT email, plan_expires_at FROM users WHERE id = ?").bind(userId).first<{ email: string | null; plan_expires_at: number | null }>();
+      if (u?.email) {
+        const until = u.plan_expires_at ? ` It runs until ${new Date(u.plan_expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" })} and does not renew by itself.` : "";
+        const m = messageEmail("Your plan is open", `We received your card payment of Rs. ${Math.round(amount).toLocaleString("en-GB")} for the ${plans[planId].name} plan.${until}\n\nYour receipts are under Plan and billing in your account.`, "Start practicing", `${site.url}/dashboard`, site.name);
+        await sendMail(env, u.email, `Your ${site.name} receipt`, m.text, m.html, { replyTo: env.SUPPORT_EMAIL ?? site.supportEmail });
+      }
+    } catch (e) { console.error("receipt email failed", e); }
+  }
+  return opened;
 }
 
 /* Standard Webhooks signature (webhook-id, webhook-timestamp, webhook-signature: "v1,<base64>"). Whop's secret is used
