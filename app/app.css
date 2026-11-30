@@ -766,4 +766,8 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .xfer-proof img { max-width: min(100%, 420px); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
 .xfer-no { display: grid; gap: 8px; }
 .xfer-no textarea { min-height: 72px; }
-.dpill.danger { background: var(--bad); color: #fff; }
+.dpill.danger:not(.light), .dash .dpill.danger:not(.light) { background: var(--bad); color: #fff; }
+
+/* Asking before a device is removed: the warning and the two answers sit where the button was. */
+.ask-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; text-align: right; }
+.ask-row > .muted { flex: 1 1 180px; }

@@ -43,14 +43,15 @@ export const hasQuestions = (d: Data) => d.subjects.some((s) => s.chapters.some(
 export default function Dashboard() {
   const [user, setUser] = useState<AccountUser | null>(null);
   const [data, setData] = useState<Data | null>(null);
-  const [coach, setCoach] = useState(true);
+  // The suggestions panel stays closed until the student opens it, so the dashboard is one column of their own numbers.
+  const [coach, setCoach] = useState(false);
   // Whose subjects and chapters to show: the student's own choice until they pick another tab.
   const [bank, setBank] = useState<string | null>(null);
   // Phones get their own home: the bank buttons and one progress card (MobileHome). Laptops get the full dashboard.
   const narrow = useNarrow();
 
   useEffect(() => {
-    try { setCoach(localStorage.getItem(COACH_KEY) !== "1"); } catch {}
+    try { setCoach(localStorage.getItem(COACH_KEY) === "0"); } catch {}
     let live = true;
     // Last time's numbers show at once; the account and the fresh numbers load side by side behind them.
     const known = lastUser();
@@ -164,7 +165,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
         <div className="kpi">
           <h2><span className="kpi-ic" style={{ color: "var(--good)" }}><Icon name="check" /></span>Accuracy</h2>
           <strong>{month.answered ? `${pct(month.correct, month.answered)}%` : "–"}</strong>
-          <p className="muted">Right in the <b>last 30 days</b>{totals.answered > 0 && <span className="overall"> · {pct(totals.correct, totals.answered)}% overall</span>}</p>
+          <p className="muted">Right in the <b>last 30 days</b>{totals.answered > month.answered && <span className="overall"> · {pct(totals.correct, totals.answered)}% overall</span>}</p>
         </div>
         {showMock ? (
         <div className="kpi">

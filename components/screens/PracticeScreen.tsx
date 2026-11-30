@@ -7,7 +7,7 @@ import Icon from "@/components/app/Icon";
 import { type Bank, toneOf } from "@/lib/banks";
 import { myBank, myBanks, myFirstBank, useMyBanks } from "@/lib/my-banks";
 import { ExamMark, SubjectMark } from "@/components/Marks";
-import { band, pct } from "@/lib/format";
+import { band, judged, pct } from "@/lib/format";
 import { type Catalog, type ChapterPool, type Filter, type Pool, doneCount, filters, getPool, openCount, poolMatch, sumPools, testHref, totalCount, warmCatalog, warmPools, watchCatalog, watchPools } from "@/lib/study";
 
 const counts = [10, 25, 50, 100];
@@ -292,11 +292,11 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
 
       <div className="setup-go">
         <span className="setup-go-txt">
-          <b>{!catalog ? "…" : match ? `${nf(match)} questions` : pool ? "No questions match" : locked ? "With a paid plan" : "Coming soon"}</b>
+          <b>{!catalog ? "…" : match ? (start < match ? `${start} of ${nf(match)} questions` : `${nf(match)} questions`) : pool ? "No questions match" : locked ? "With a paid plan" : "Coming soon"}</b>
           <span className="muted">{summary}</span>
         </span>
         {!catalog ? <button type="button" className="dpill dark" disabled>Loading…</button>
-          : match ? <a className="dpill dark" href={href}>Start {start} questions</a>
+          : match ? <a className="dpill dark" href={href}><span className="hide-m">Start {start} questions</span><span className="show-m">Start</span></a>
           : pool ? <button type="button" className="dpill dark" onClick={() => setPicked([])}>Use all questions</button>
           : locked ? <a className="dpill dark" href="/pricing">Upgrade</a>
           : <button type="button" className="dpill dark" disabled>Coming soon</button>}
@@ -321,5 +321,6 @@ function Score({ ready, n, total, answered, correct }: { ready: boolean; n: numb
   if (!n) return <span className="acc none">{total ? "With a paid plan" : "Coming soon"}</span>;
   if (!answered) return <span className="acc none">Not started</span>;
   const p = pct(correct, answered);
+  if (!judged(answered)) return <span className="acc none" title={`${answered} answered so far`}>{p}%</span>;
   return <span className={`acc ${band(p).cls}`} title={`${band(p).word} · ${answered} answered`}>{p}%</span>;
 }

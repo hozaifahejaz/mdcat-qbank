@@ -4,7 +4,7 @@ import NextCard from "@/components/dashboard/NextCard";
 import ExamLabel from "@/components/exams/ExamLabel";
 import { BankButtons } from "@/components/screens/PracticeScreen";
 import type { Dashboard } from "@/lib/dashboard-data";
-import { band, pct } from "@/lib/format";
+import { band, judged, pct } from "@/lib/format";
 
 const weekday = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "narrow" });
 
@@ -40,7 +40,7 @@ function WeekCard({ data }: { data: Dashboard }) {
           <strong>{answered.toLocaleString("en-GB")}<small> answered</small></strong>
         </span>
         <span className="week-acc">
-          <b className={answered ? band(pct(correct, answered)).cls : undefined}>{answered ? `${pct(correct, answered)}%` : "–"}</b>
+          <b className={judged(answered) ? band(pct(correct, answered)).cls : undefined}>{answered ? `${pct(correct, answered)}%` : "–"}</b>
           <span className="muted">right</span>
         </span>
       </span>

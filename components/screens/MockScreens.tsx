@@ -39,6 +39,11 @@ function Split({ format = mockFormats.mdcat }: { format?: Format }) {
   );
 }
 
+/* The mini mock is 30 questions in the paper's proportions (the same numbers as server/study.ts), so its bar shows
+   those 30, not the full paper. */
+const MINI_SPLIT = [13, 8, 6, 2, 1];
+const miniFormat = (format: Format) => ({ ...format, split: format.split.map((p, k) => ({ ...p, count: MINI_SPLIT[k] ?? 0 })) }) as unknown as Format;
+
 function SplitLegend({ format = mockFormats.mdcat }: { format?: Format }) {
   return (
     <ul className="split-legend">
@@ -124,7 +129,16 @@ function Mocks({ user }: { user: AccountUser }) {
           <Empty title="Mocks open soon" text="Full-length mocks open once the question bank has enough questions in every subject. Your scores and reviews will show here." />
         </section>
       )}
-      {ready && <section className="mock-grid" aria-label="Mocks">
+      {ready && !paid && taken.length === 0 && (
+        <section className="dcard panel">
+          <div className="panel-h">
+            <h2>{mocks} full mocks</h2>
+            <a className="dpill dark small" href="/pricing">See plans</a>
+          </div>
+          <p className="muted">{facts} each, timed and marked like the real paper. They open with a paid plan.</p>
+        </section>
+      )}
+      {ready && (paid || taken.length > 0) && <section className="mock-grid" aria-label="Mocks">
         {Array.from({ length: mocks }, (_, k) => {
           const title = `${format.name} ${k + 1}`;
           const t = byTitle.get(title);
@@ -189,8 +203,8 @@ function MockIntro() {
           <div><b>{mini ? "30 min" : format.minutes % 60 ? `${format.minutes} min` : `${format.minutes / 60} h`}</b><span className="muted">time limit</span></div>
           <div><b>{!mini && format.negFirst ? NEG_MARK : 0}</b><span className="muted">{!mini && format.negFirst ? `off per wrong answer, Q1 to ${format.negFirst}` : "negative marks"}</span></div>
         </div>
-        <Split format={format} />
-        <SplitLegend format={format} />
+        <Split format={mini ? miniFormat(format) : format} />
+        <SplitLegend format={mini ? miniFormat(format) : format} />
         </div>
         <div className="intro-col">
         <h2 className="panel-title">Before you start</h2>
