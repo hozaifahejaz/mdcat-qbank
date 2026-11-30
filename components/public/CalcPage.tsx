@@ -1,0 +1,71 @@
+import { Fragment } from "react";
+import Aggregate from "@/components/public/Aggregate";
+import { ToolHead, ToolHero } from "@/components/public/Drawn";
+import { abs, checkedText, faqData, ld, mdcat, universities } from "@/lib/public";
+import { site } from "@/lib/site";
+
+const w = mdcat.weights;
+type Uni = (typeof universities)[number];
+
+/* The body of every aggregate calculator page: the general one (uni undefined) and one per university. A row of tabs
+   switches between them, then the calculator, then the sum worked through as three parts, then a few questions. */
+export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; a: string }[] }) {
+  const test = uni?.test ?? "MDCAT";
+  const total = uni?.total ?? mdcat.mcqs;
+  const eg = total === 180 ? 162 : 120;
+  const parts = [
+    { label: test, got: `${eg} / ${total}`, weight: w.mdcat, v: (eg / total) * w.mdcat },
+    { label: "FSc", got: "1,080 / 1,200", weight: w.hssc, v: (1080 / 1200) * w.hssc },
+    { label: "Matric", got: "1,100 / 1,200", weight: w.ssc, v: (1100 / 1200) * w.ssc },
+  ];
+  const sum = parts.reduce((n, p) => n + p.v, 0);
+  const path = uni ? `/mdcat/aggregate-calculator/${uni.slug}` : "/mdcat/aggregate-calculator";
+  return (
+    <div className="tl">
+      <ToolHero kicker={uni ? `${uni.region} · MBBS and BDS` : "MBBS and BDS · all provinces"}
+        title={uni ? `${uni.name} aggregate` : "MDCAT aggregate"} accent={`calculator ${site.season}`} left="calculator" right="target"
+        sub={<><b>{test} {w.mdcat}%</b>, FSc {w.hssc}% and matric {w.ssc}%. Enter your marks; nothing leaves your device.</>} />
+
+      <nav className="tl-tabs" aria-label="Calculator for">
+        <a href="/mdcat/aggregate-calculator" aria-current={uni ? undefined : "page"}>All</a>
+        {universities.map((u) => <a key={u.slug} href={`/mdcat/aggregate-calculator/${u.slug}`} aria-current={u.slug === uni?.slug ? "page" : undefined}>{u.name}</a>)}
+      </nav>
+
+      <Aggregate weights={w} mdcatTotal={total} test={test} />
+
+      <section className="tl-sec">
+        <ToolHead title="How it adds up" sub="Each result as a percentage, times its weight, then added." />
+        <div className="tl-sum">
+          {parts.map((p, i) => (
+            <Fragment key={p.label}>
+              {i > 0 && <i>+</i>}
+              <div className="x3-card"><small>{p.label} × {p.weight}%</small><b>{p.v.toFixed(2)}</b><span>{p.got}</span></div>
+            </Fragment>
+          ))}
+          <i>=</i>
+          <div className="x3-card total"><small>Aggregate</small><b>{sum.toFixed(2)}%</b><span>your merit</span></div>
+        </div>
+        <p className="tl-note">One more correct answer in the {test} adds about {(w.mdcat / total).toFixed(2)} to your aggregate. <a href="/mdcat/mock-test">Try the free mock test</a>.</p>
+      </section>
+
+      <section className="tl-sec">
+        <ToolHead title="Questions" />
+        <div className="pub-faq">
+          {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+        <p className="tl-note">Weights from PMDC&apos;s admission rules for 2026-27, checked {checkedText}. {uni ? uni.name : "Each university"} publishes its own policy each year; confirm before you rely on a number.</p>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld({
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: `${uni ? uni.name : "MDCAT"} aggregate calculator`,
+        url: abs(path),
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
+        publisher: { "@type": "Organization", name: site.name, url: site.url },
+      })} />
+    </div>
+  );
+}

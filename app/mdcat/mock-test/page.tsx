@@ -2,9 +2,11 @@ import Shell from "@/components/public/Shell";
 import MiniMock from "@/components/public/MiniMock";
 import { faqData, ld, mdcat, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
-import { site } from "@/lib/site";
+import { paper, site } from "@/lib/site";
+import { ToolHead, ToolHero } from "@/components/public/Drawn";
 import "../../landing-new.css";
 import "../../public.css";
+import "../../tools.css";
 
 /* 30 questions in the MDCAT's own proportions (81/45/36/9/9 of 180), rounded so every subject appears. */
 const shape: Record<string, number> = { Biology: 13, Chemistry: 8, Physics: 6, English: 2, "Logical Reasoning": 1 };
@@ -14,6 +16,7 @@ const minutes = Object.values(shape).reduce((n, x) => n + x, 0);
 const pool = subjects.map((s) => ({
   subject: s.name,
   count: shape[s.name] ?? 0,
+  colour: paper.find((x) => x.subject === s.name)?.solid ?? "var(--x-blue)",
   questions: s.chapters.flatMap((c) => c.samples).map(({ id, stem, figure, options, answer, why }) => ({ id, topic: "", stem, figure, options, answer, why, wrong: {} })),
 })).filter((p) => p.count > 0 && p.questions.length >= p.count);
 
@@ -34,18 +37,20 @@ export default function MockTest() {
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: "Free mock test", href: "/mdcat/mock-test" }];
   return (
     <Shell trail={trail} plain={false}>
-      <header className="pub-head">
-        <h1>Free MDCAT mock test online</h1>
-        <p className="lede">A short timed MDCAT paper you can take right now: <b>{minutes} MCQs in {minutes} minutes</b>, in the same subject mix as the real test. No sign-up, and every answer is explained at the end.</p>
-      </header>
+      <div className="tl">
+        <ToolHero kicker="No sign-up · answers explained" title="Free MDCAT" accent="mock test" left="stopwatch" right="target"
+          sub={<><b>{minutes} MCQs in {minutes} minutes</b>, in the real paper&apos;s subject mix. See your score by subject at the end.</>} />
 
-      <MiniMock pool={pool} minutes={minutes} fullMcqs={mdcat.mcqs} />
+        <MiniMock pool={pool} minutes={minutes} fullMcqs={mdcat.mcqs} />
 
-      <h2>Common questions</h2>
-      <div className="pub-faq">
-        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        <section className="tl-sec">
+          <ToolHead title="Questions" />
+          <div className="pub-faq">
+            {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </div>
+          <p className="tl-note">Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>.</p>
+        </section>
       </div>
-      <p className="note">Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
     </Shell>
   );

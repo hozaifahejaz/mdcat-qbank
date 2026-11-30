@@ -6,7 +6,7 @@ import type { PublicQuestion } from "@/lib/public";
 import { rich } from "@/lib/rich";
 
 const letters = ["A", "B", "C", "D"];
-type Pool = { subject: string; count: number; questions: PublicQuestion[] }[];
+type Pool = { subject: string; count: number; colour: string; questions: PublicQuestion[] }[];
 
 /* Pick n questions from a list at random, without repeats. */
 const pick = <T,>(list: T[], n: number) => {
@@ -17,23 +17,28 @@ const pick = <T,>(list: T[], n: number) => {
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /* The free mini mock on /mdcat/mock-test: a short timed paper drawn from the public sample questions, in the same
-   subject proportions as the MDCAT, marked at the end with every answer explained. Runs entirely in the browser; no
-   account and nothing sent anywhere. */
+   subject proportions as the MDCAT. One question at a time with a numbered palette, then a score ring, a bar per
+   subject and every answer explained. Runs entirely in the browser; no account and nothing sent anywhere. */
 export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minutes: number; fullMcqs: number }) {
   const total = pool.reduce((n, p) => n + p.count, 0);
+  const colour = Object.fromEntries(pool.map((p) => [p.subject, p.colour]));
   const [stage, setStage] = useState<"start" | "test" | "done">("start");
   const [qs, setQs] = useState<(PublicQuestion & { subject: string })[]>([]);
   const [picked, setPicked] = useState<Record<number, number>>({});
+  const [at, setAt] = useState(0);
   const [left, setLeft] = useState(minutes * 60);
 
   const start = () => {
     setQs(pool.flatMap((p) => pick(p.questions, p.count).map((q) => ({ ...q, subject: p.subject }))));
     setPicked({});
+    setAt(0);
     setLeft(minutes * 60);
     setStage("test");
-    window.scrollTo({ top: 0 });
+    toTop();
   };
-  const finish = () => { setStage("done"); window.scrollTo({ top: 0 }); };
+  /* Bring the top of the mock into view when it starts and when it is marked. */
+  const toTop = () => requestAnimationFrame(() => document.querySelector(".tm-run")?.scrollIntoView({ block: "start" }));
+  const finish = () => { setStage("done"); toTop(); };
 
   useEffect(() => {
     if (stage !== "test") return;
@@ -51,38 +56,85 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
 
   if (stage === "start") {
     return (
-      <div className="mock x3-card">
-        <h2>Free MDCAT mini mock: {total} MCQs in {minutes} minutes</h2>
-        <ul>
-          {pool.map((p) => <li key={p.subject}><b>{p.subject}</b> {p.count} {p.count === 1 ? "question" : "questions"}</li>)}
+      <div className="tm-start x3-card">
+        <div className="tm-big"><b>{total}</b><span>MCQs</span><i /><b>{minutes}</b><span>minutes</span></div>
+        <div className="tm-split" aria-hidden="true">
+          {pool.map((p) => <i key={p.subject} style={{ flexGrow: p.count, background: p.colour }} />)}
+        </div>
+        <ul className="tm-keys">
+          {pool.map((p) => <li key={p.subject}><i style={{ background: p.colour }} />{p.subject}<b>{p.count}</b></li>)}
         </ul>
-        <p>One minute per question, the same pace as the real paper. No negative marking, so answer every question. You get your score by subject and every answer explained at the end. No sign-up needed.</p>
+        <p>Same pace and subject mix as the real paper. No negative marking.</p>
         <button type="button" className="x3-btn x3-blue x3-big" onClick={start}>Start the mock</button>
       </div>
     );
   }
 
-  return (
-    <div className="mock-run">
-      {stage === "test" ? (
-        <div className="mock-bar x3-card" role="timer" aria-live="off">
-          <span><b>{clock(Math.max(left, 0))}</b> left</span>
-          <span>{answered} of {qs.length} answered</span>
+  if (stage === "test") {
+    const q = qs[at]!;
+    const mine = picked[at];
+    return (
+      <div className="tm-run">
+        <div className="tm-bar x3-card" role="timer" aria-live="off">
+          <b>{clock(Math.max(left, 0))}</b>
+          <span className="tm-prog" aria-label={`${answered} of ${qs.length} answered`}><i style={{ width: `${(answered / qs.length) * 100}%` }} /></span>
+          <small>{answered}/{qs.length}</small>
           <button type="button" className="x3-btn x3-dark" onClick={finish}>Finish</button>
         </div>
-      ) : (
-        <div className="mock-result x3-card" aria-live="polite">
-          <span>Your score</span>
-          <b className="big">{score} / {qs.length}</b>
-          <p>{Math.round((score / qs.length) * 100)}% correct. At this rate, a full paper of {fullMcqs} MCQs would give about <b>{Math.round((score / qs.length) * fullMcqs)}</b> marks.</p>
-          <dl>
-            {bySubject.filter((s) => s.n > 0).map((s) => <div key={s.subject}><dt>{s.subject}</dt><dd>{s.right} / {s.n}</dd></div>)}
-          </dl>
-          <div className="pub-acts">
-            <button type="button" className="x3-btn x3-line" onClick={start}>Try a new mock</button>
+
+        <article className="pq tm-q x3-card">
+          <div className="tm-qhead"><span style={{ "--c": colour[q.subject] } as React.CSSProperties}>{q.subject}</span><small>Question {at + 1} of {qs.length}</small></div>
+          <h3>{rich(q.stem)}</h3>
+          <Figure svg={q.figure} />
+          <ol className="pick">
+            {q.options.map((o, j) => (
+              <li key={j}>
+                <button type="button" className={j === mine ? "on" : ""} aria-pressed={j === mine}
+                  onClick={() => { setPicked({ ...picked, [at]: j }); }}>
+                  <b>{letters[j]}</b><span>{rich(o)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="tm-nav">
+            <button type="button" className="x3-btn x3-line" disabled={at === 0} onClick={() => setAt(at - 1)}>Back</button>
+            {at < qs.length - 1
+              ? <button type="button" className="x3-btn x3-blue" onClick={() => setAt(at + 1)}>Next</button>
+              : <button type="button" className="x3-btn x3-blue" onClick={finish}>See my score</button>}
           </div>
+        </article>
+
+        <nav className="tm-pal" aria-label="Questions">
+          {qs.map((x, i) => (
+            <button key={x.id} type="button" aria-current={i === at ? "true" : undefined}
+              className={picked[i] !== undefined ? "done" : ""} onClick={() => setAt(i)}>{i + 1}</button>
+          ))}
+        </nav>
+      </div>
+    );
+  }
+
+  const pct = Math.round((score / qs.length) * 100);
+  return (
+    <div className="tm-run">
+      <div className="tm-result x3-card" aria-live="polite">
+        <div className="tm-ring" style={{ "--p": pct } as React.CSSProperties}>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="52" pathLength="100" /></svg>
+          <div><b>{score}<small>/{qs.length}</small></b><span>{pct}%</span></div>
         </div>
-      )}
+        <div className="tm-sum">
+          <p>On a full paper, about <b>{Math.round((score / qs.length) * fullMcqs)} / {fullMcqs}</b></p>
+          <div className="tm-subs">
+            {bySubject.filter((s) => s.n > 0).map((s) => (
+              <div key={s.subject} style={{ "--c": colour[s.subject] } as React.CSSProperties}>
+                <span>{s.subject}</span><em>{s.right}/{s.n}</em>
+                <i><u style={{ width: `${(s.right / s.n) * 100}%` }} /></i>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="x3-btn x3-line" onClick={start}>Try a new mock</button>
+        </div>
+      </div>
 
       <div className="pub-qs">
         {qs.map((q, i) => {
@@ -92,28 +144,22 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
               <h3><span>Q{i + 1}</span><span>{rich(q.stem)}</span></h3>
               <Figure svg={q.figure} />
               <ol className="pick">
-                {q.options.map((o, j) => {
-                  const state = stage === "done" ? (j === q.answer ? "right" : j === mine ? "wrong" : "") : j === mine ? "on" : "";
-                  return (
-                    <li key={j}>
-                      <button type="button" className={state} disabled={stage === "done"} aria-pressed={j === mine} onClick={() => setPicked({ ...picked, [i]: j })}>
-                        <b>{letters[j]}</b><span>{rich(o)}</span>
-                      </button>
-                    </li>
-                  );
-                })}
+                {q.options.map((o, j) => (
+                  <li key={j}>
+                    <button type="button" className={j === q.answer ? "right" : j === mine ? "wrong" : ""} disabled>
+                      <b>{letters[j]}</b><span>{rich(o)}</span>
+                    </button>
+                  </li>
+                ))}
               </ol>
-              {stage === "done" && (
-                <div className="why">
-                  <p className="ans"><b>{mine === undefined ? "Not answered." : mine === q.answer ? "Correct." : "Wrong."} Answer: {letters[q.answer]}.</b> {rich(q.options[q.answer])}</p>
-                  <p>{rich(q.why)}</p>
-                </div>
-              )}
+              <div className="why">
+                <p className="ans"><b>{mine === undefined ? "Not answered." : mine === q.answer ? "Correct." : "Wrong."} Answer: {letters[q.answer]}.</b> {rich(q.options[q.answer])}</p>
+                <p>{rich(q.why)}</p>
+              </div>
             </article>
           );
         })}
       </div>
-      {stage === "test" && <div className="pub-acts"><button type="button" className="x3-btn x3-blue x3-big" onClick={finish}>Finish and see my score</button></div>}
     </div>
   );
 }

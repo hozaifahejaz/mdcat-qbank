@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import Shell from "@/components/public/Shell";
-import Aggregate from "@/components/public/Aggregate";
-import { abs, checkedText, faqData, ld, mdcat, universities, universityBySlug } from "@/lib/public";
+import CalcPage from "@/components/public/CalcPage";
+import { mdcat, universities, universityBySlug } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../../../landing-new.css";
 import "../../../public.css";
+import "../../../tools.css";
 
 /* One page per admitting university, so "UHS aggregate calculator" and the like find a page made for them. The
    formula is PMDC's for every one of them (lib/public.ts universities); what differs is the test and who it admits. */
@@ -33,8 +34,6 @@ export default async function UniCalculator({ params }: { params: Params }) {
     { name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" },
     { name: "Aggregate calculator", href: "/mdcat/aggregate-calculator" }, { name: u.name, href: path },
   ];
-  const eg = u.total === 180 ? 162 : 120;
-  const egSum = (eg / u.total) * w.mdcat + (1080 / 1200) * w.hssc + (1100 / 1200) * w.ssc;
   const faqs = [
     { q: `What is the ${u.name} aggregate formula?`, a: `${u.name} uses PMDC's weights: ${u.test} ${w.mdcat}%, FSc or equivalent ${w.hssc}% and matric or equivalent ${w.ssc}%. Aggregate = (${u.test} marks ÷ total × ${w.mdcat}) + (FSc marks ÷ FSc total × ${w.hssc}) + (matric marks ÷ matric total × ${w.ssc}).` },
     { q: `Who does ${u.name} admit on this aggregate?`, a: u.note },
@@ -43,48 +42,7 @@ export default async function UniCalculator({ params }: { params: Params }) {
   ];
   return (
     <Shell trail={trail} plain={false}>
-      <header className="pub-head">
-        <h1>{u.name} aggregate calculator {site.season}</h1>
-        <p className="lede">
-          {u.full} ranks MBBS and BDS applicants by aggregate: <b>{u.test} {w.mdcat}%, FSc {w.hssc}% and matric {w.ssc}%</b>.
-          Enter your marks below. Nothing you type leaves your device.
-        </p>
-      </header>
-
-      <Aggregate weights={w} mdcatTotal={u.total} test={u.test} />
-
-      <h2>Worked example</h2>
-      <div className="prose">
-        <p>
-          {eg} out of {u.total} in the {u.test}, 1,080 out of 1,200 in FSc and 1,100 out of 1,200 in matric gives
-          ({eg} ÷ {u.total} × {w.mdcat}) + (1,080 ÷ 1,200 × {w.hssc}) + (1,100 ÷ 1,200 × {w.ssc}) = <b>{egSum.toFixed(2)}%</b>.
-        </p>
-        <p>One more correct answer in the {u.test} adds about {(w.mdcat / u.total).toFixed(2)} to your aggregate, more than any other single thing you can still change. <a href={u.slug === "nums" ? "/nums-mdcat" : "/mdcat"}>Practice by chapter</a> or sit the <a href="/mdcat/mock-test">free mini mock</a>.</p>
-      </div>
-
-      <h2>Common questions</h2>
-      <div className="pub-faq">
-        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      </div>
-
-      <h2>Other universities</h2>
-      <div className="pub-grid">
-        {universities.filter((x) => x.slug !== u.slug).map((x) => (
-          <a key={x.slug} className="tile" href={`/mdcat/aggregate-calculator/${x.slug}`}><b>{x.name} aggregate calculator<small>{x.region}</small></b></a>
-        ))}
-      </div>
-      <p className="note">Weights from PMDC&apos;s admission rules for the 2026-27 session, checked on {checkedText}. {u.name} publishes its own admission policy each year; confirm with it before you rely on a number.</p>
-      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={ld({
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        name: `${u.name} aggregate calculator`,
-        url: abs(path),
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "Any",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
-        publisher: { "@type": "Organization", name: site.name, url: site.url },
-      })} />
+      <CalcPage uni={u} faqs={faqs} />
     </Shell>
   );
 }
