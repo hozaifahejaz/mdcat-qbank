@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import AppShell from "@/components/app/AppShell";
 import PayLogo, { type Brand } from "@/components/app/PayLogo";
 import { formatPhone } from "@/lib/auth";
-import { isRenewal, type Method, methodNames, money, paidItems, type PlanId, plans, renewOff, renewPrice } from "@/lib/billing";
+import { cardOpen, isRenewal, startCardPayment, type Method, methodNames, money, paidItems, type PlanId, plans, renewOff, renewPrice } from "@/lib/billing";
 import { site, supportHref } from "@/lib/site";
 import type { AccountUser } from "@/lib/user";
 
@@ -12,7 +12,7 @@ export default function CheckoutScreen() {
   return <AppShell title="Checkout">{(user) => <Checkout user={user} />}</AppShell>;
 }
 
-const methods: { id: Method; hint: string; brands: Brand[]; steps: string[] }[] = [
+const methods: { id: Method; hint: string; brands: Brand[]; steps: string[]; note?: string }[] = [
   {
     id: "jazzcash",
     hint: "Mobile account",
@@ -30,6 +30,7 @@ const methods: { id: Method; hint: string; brands: Brand[]; steps: string[] }[] 
     hint: "Visa, Mastercard or UnionPay",
     brands: ["visa", "mastercard", "unionpay"],
     steps: ["Enter your card on the secure payment page", "Confirm with the code your bank sends", "Your plan opens straight away"],
+    note: "Your card needs online and international payments turned on. Most banking apps have a switch for this.",
   },
   {
     id: "transfer",
@@ -51,17 +52,35 @@ const Icon = ({ d, size = 16 }: { d: keyof typeof icon; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon[d]}</svg>
 );
 
-/* /checkout?plan=season|monthly (3 months or 1 month) — the order and the ways to pay. Payments aren't open until the aggregator is
-   connected, so picking a method only shows how it will work: nothing takes card or wallet details and the pay
-   button stays off. */
+/* /checkout?plan=season|monthly (3 months or 1 month) — the order and the ways to pay. Cards are paid on Whop's payment
+   page once card payments are switched on (server/pay.ts); the other ways only show how they will work until they are
+   connected, and the pay button stays off for them. */
 function Checkout({ user }: { user: AccountUser }) {
   const [planId, setPlanId] = useState<PlanId>("season");
   const [method, setMethod] = useState<Method>("jazzcash");
+  const [card, setCard] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
     if (p === "monthly" || p === "season") setPlanId(p);
+    cardOpen().then((on) => { setCard(on); if (on) setMethod("card"); });
   }, []);
+
+  const open = site.payments || card;
+  // Only cards can be paid here so far.
+  const ready = (m: Method) => m === "card" && card;
+  async function pay() {
+    setBusy(true);
+    setError("");
+    try {
+      window.location.href = await startCardPayment(planId);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "The payment page couldn't be opened. Please try again.");
+      setBusy(false);
+    }
+  }
 
   const plan = plans[planId];
   // Buying while a paid plan is running is a renewal, at the renewal discount.
@@ -76,11 +95,11 @@ function Checkout({ user }: { user: AccountUser }) {
           <h1>Checkout</h1>
         </div>
       </section>
-      {!site.payments && <p className="demo"><i />Payments aren&apos;t open yet. Nothing can be bought or charged.</p>}
+      {!open && <p className="demo"><i />Payments aren&apos;t open yet. Nothing can be bought or charged.</p>}
 
       <div className="cols">
         <section className="dcard panel" aria-labelledby="pay-h">
-          <h2 id="pay-h" className="panel-title">{site.payments ? "How would you like to pay?" : "Ways you will be able to pay"}</h2>
+          <h2 id="pay-h" className="panel-title">{open ? "How would you like to pay?" : "Ways you will be able to pay"}</h2>
           <div className="paylist" role="radiogroup" aria-labelledby="pay-h">
             {methods.map((m) => {
               const on = method === m.id;
@@ -90,23 +109,26 @@ function Checkout({ user }: { user: AccountUser }) {
                     <span className="dot" aria-hidden="true" />
                     <span className="payopt-t">
                       <b>{methodNames[m.id]}</b>
-                      <span className="muted">{m.hint}</span>
+                      <span className="muted">{open && !ready(m.id) ? "Opens soon" : m.hint}</span>
                     </span>
                     <span className="payopt-logos">{m.brands.map((b) => <PayLogo key={b} brand={b} />)}</span>
                   </button>
-                  {on && site.payments && (
-                    <ol className="paysteps">
-                      {m.steps.map((s) => <li key={s}>{s}</li>)}
-                    </ol>
+                  {on && open && ready(m.id) && (
+                    <>
+                      <ol className="paysteps">
+                        {m.steps.map((s) => <li key={s}>{s}</li>)}
+                      </ol>
+                      {m.note && <p className="muted small">{m.note}</p>}
+                    </>
                   )}
                 </div>
               );
             })}
           </div>
-          {site.payments && <ul className="trust">
-            <li><Icon d="lock" />Paid through a licensed gateway. We never see your card or MPIN.</li>
+          {open && <ul className="trust">
+            <li><Icon d="lock" />Paid on a secure payment page. We never see your card details.</li>
             <li><Icon d="bolt" />Access opens the moment payment clears.</li>
-            <li><Icon d="receipt" />Receipt by email.</li>
+            <li><Icon d="receipt" />Receipt in Plan and billing.</li>
           </ul>}
         </section>
 
@@ -129,7 +151,10 @@ function Checkout({ user }: { user: AccountUser }) {
             {renewing && <div className="up"><dt>Renewal, {renewOff}% off</dt><dd>− {money(plan.price - total)}</dd></div>}
             <div className="total"><dt>Total</dt><dd>{money(total)}</dd></div>
           </dl>
-          <button type="button" className="dpill dark block" disabled>{site.payments ? `Pay ${money(total)}` : "Payments open soon"}</button>
+          <button type="button" className="dpill dark block" disabled={!ready(method) || busy} onClick={pay}>
+            {!open ? "Payments open soon" : !ready(method) ? `${methodNames[method]} opens soon` : busy ? "Opening payment page…" : `Pay ${money(total)}`}
+          </button>
+          {error && <p className="small" role="alert">{error}</p>}
           <p className="muted small">
             {plan.blurb}. Signed in as {user.phone ? formatPhone(user.phone) : user.email}.
           </p>

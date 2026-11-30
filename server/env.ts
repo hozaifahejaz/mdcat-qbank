@@ -40,6 +40,11 @@ export interface Env {
   PLAY_INTEGRITY_SA_EMAIL?: string;
   PLAY_INTEGRITY_SA_KEY?: string; // the service account's private key (PEM)
 
+  /* Card payments through Whop (server/pay.ts). The API key turns them on; the webhook secret lets Whop's
+     payment notices in. */
+  WHOP_API_KEY?: string;
+  WHOP_WEBHOOK_SECRET?: string;
+
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
 }

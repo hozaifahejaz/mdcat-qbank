@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import AppShell, { AccountTabs, PageHead } from "@/components/app/AppShell";
-import { getReceipts, isRenewal, methodNames, money, plans, type Receipt, renewOff, renewPrice } from "@/lib/billing";
+import { cardOpen, confirmPayment, getReceipts, isRenewal, methodNames, money, plans, type Receipt, renewOff, renewPrice } from "@/lib/billing";
 import { day, fullDay, planNames } from "@/lib/format";
 import { site, supportHref } from "@/lib/site";
-import type { AccountUser } from "@/lib/user";
+import { type AccountUser, forgetUser } from "@/lib/user";
 
 export default function BillingScreen() {
   return <AppShell active="/account/billing">{(user) => <Billing user={user} />}</AppShell>;
@@ -17,16 +17,45 @@ const statusNames: Record<Receipt["status"], { word: string; cls: string }> = {
   refunded: { word: "Refunded", cls: "" },
 };
 
+/* After paying, Whop sends the student back here with ?payment=pay_...&status=... */
+type Back = "checking" | "paid" | "waiting" | "failed";
+const backWords: Record<Back, string> = {
+  checking: "Checking your payment…",
+  paid: "Payment received. Your plan is open.",
+  waiting: "Your payment is still going through. Your plan opens as soon as it does, usually within a few minutes.",
+  failed: "The payment didn't go through, so nothing was charged. You can try again from checkout.",
+};
+
 /* /account/billing — the plan and every payment. */
 function Billing({ user }: { user: AccountUser }) {
   const [receipts, setReceipts] = useState<Receipt[] | null>(null);
+  const [card, setCard] = useState(false);
+  const [back, setBack] = useState<Back | null>(null);
   useEffect(() => { getReceipts(user).then(setReceipts); }, [user]);
+  useEffect(() => { cardOpen().then(setCard); }, []);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const payment = q.get("payment");
+    if (!payment) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    if (q.get("status") === "failed" || q.get("status") === "canceled") { setBack("failed"); return; }
+    setBack("checking");
+    confirmPayment(payment).then(({ paid }) => {
+      if (!paid) { setBack("waiting"); return; }
+      // The plan changed: draw the page again with the account as it is now.
+      forgetUser();
+      window.location.reload();
+    }, () => setBack("waiting"));
+  }, []);
+  const open = site.payments || card;
 
   const paid = user.plan !== "free";
   return (
     <div className="dgrid">
       <PageHead title="Plan and billing" />
       <AccountTabs active="/account/billing" />
+      {back && <p className={`demo${back === "failed" ? "" : " good"}`} role="status"><i />{backWords[back]}</p>}
 
       <div className="cols even">
         <section className={`dcard panel plan${paid ? "" : " free"}`} aria-labelledby="plan-h">
@@ -48,14 +77,14 @@ function Billing({ user }: { user: AccountUser }) {
           </div>
         </section>
 
-        {site.payments && <section className="dcard panel" aria-labelledby="help-h">
+        {open && <section className="dcard panel" aria-labelledby="help-h">
           <h2 id="help-h" className="panel-title">Paid but not showing?</h2>
-          <p className="muted">Wallet and card payments switch your plan on straight away. Bank transfers are checked by hand first.</p>
+          <p className="muted">Card payments switch your plan on straight away. If yours hasn&apos;t opened after a few minutes, send us the payment&apos;s receipt number.</p>
           <a className="link" href={site.whatsapp ? supportHref : "/contact?topic=payment"}>Message support</a>
         </section>}
       </div>
 
-      {site.payments && <section className="dcard panel" aria-labelledby="rc-h">
+      {(open || !!receipts?.length) && <section className="dcard panel" aria-labelledby="rc-h">
         <div className="panel-h"><h2 id="rc-h">Receipts</h2></div>
         {receipts && !receipts.length ? (
           <p className="muted">No payments yet.</p>

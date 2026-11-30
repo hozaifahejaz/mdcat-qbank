@@ -13,6 +13,7 @@ import { prefRoutes } from "./prefs";
 import { insightRoutes } from "./insights";
 import { appRoutes } from "./app";
 import { supportRoutes } from "./support";
+import { payRoutes, whopWebhook } from "./pay";
 import { offlineRoutes, revokeDevicePacks, revokeUserPacks } from "./offline";
 import { checkCode, sendCode, smsConfigured } from "./sms";
 import { checkCaptcha } from "./turnstile";
@@ -449,13 +450,15 @@ async function answer(request: Request, env: Env, db: D1Database): Promise<Respo
       if (step === "start" && request.method !== "GET") throw fail(405, "method", "Method not allowed.");
       return await oauth(c, o[1] as Provider, step);
     }
+    // Whop's webhook comes from Whop, not from our pages, so it is answered before the same-origin check.
+    if (url.pathname === "/api/pay/whop") return await whopWebhook(env, request, db);
     // An app too old to be safe is asked to update before anything else; the config call says which version is needed.
     const min = Number(env.APP_MIN_VERSION) || 0;
     if (isApp(request) && url.pathname !== "/api/app/config" && (appVersion(request) ?? 0) < min) {
       throw fail(426, "update_required", "Please update Markhor Prep to keep going.");
     }
     const key = `${request.method} ${url.pathname}`;
-    const route = routes[key] ?? adminRoutes[key] ?? visitRoutes[key] ?? studyRoutes[key] ?? prefRoutes[key] ?? insightRoutes[key] ?? appRoutes[key] ?? offlineRoutes[key] ?? supportRoutes[key];
+    const route = routes[key] ?? adminRoutes[key] ?? visitRoutes[key] ?? studyRoutes[key] ?? prefRoutes[key] ?? insightRoutes[key] ?? appRoutes[key] ?? offlineRoutes[key] ?? supportRoutes[key] ?? payRoutes[key];
     if (!route) throw fail(404, "not_found", "Not found.");
     // Cookies are sent by the browser on their own, so a cookie request must come from our own pages. The app sends no
     // cookies, and marks its requests with headers (X-Client, Authorization) that another site's page can't add without
