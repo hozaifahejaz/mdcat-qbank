@@ -21,7 +21,7 @@ export default function SignIn() {
           <form key="email" onSubmit={(e) => { e.preventDefault(); if (ok) setStep("password"); }}>
             <h1>Welcome</h1>
             <p className="si10-sub">Sign in or make a free account.</p>
-            <a className="b10 b10-line si10-g" href={`${B}/start`}><Google />Continue with Google</a>
+            <a className="b10 b10-line si10-g" href="/signin"><Google />Continue with Google</a>
             <div className="si10-or"><span>or</span></div>
             <label className="f10">
               <span>Email</span>
@@ -30,7 +30,7 @@ export default function SignIn() {
             <button className="b10 b10-blue si10-go" type="submit" disabled={!ok}>Continue</button>
           </form>
         ) : (
-          <form key="password" onSubmit={(e) => { e.preventDefault(); location.href = fresh ? `${B}/start` : `${B}/home`; }}>
+          <form key="password" onSubmit={(e) => { e.preventDefault(); location.href = fresh ? "/welcome" : "/dashboard"; }}>
             <button type="button" className="si10-back" onClick={() => setStep("email")}><I n="back" size={16} />{email}</button>
             <h1>{fresh ? "Make your account" : "Welcome back"}</h1>
             <p className="si10-sub">{fresh ? "Choose a password to finish." : "Enter your password."}</p>

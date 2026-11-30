@@ -1,70 +1,46 @@
-/* Experiment 10 (app/experiments/10): the example student and numbers the screens show. Nothing here is read from an
-   account; the question text comes from the real bank samples (lib/public-data.json). */
+/* Experiment 10 (app/experiments/10): shared facts for the public pages. */
 import { paper, prices } from "@/lib/site";
-import { data, subjects, type PublicQuestion } from "@/lib/public";
+import { data, nums, subjects } from "@/lib/public";
 
 export const B = "/experiments/10";
-
-export const student = { name: "Ayesha Khan", first: "Ayesha", exam: "PMDC MDCAT", year: 2027, daysLeft: 264, streak: 6 };
-
-/* The subjects in paper order with the colours the app already uses for them. */
-export const SHORT: Record<string, string> = { "Logical Reasoning": "Reasoning" };
-export const subjectList = paper.map((p) => ({
-  name: p.subject,
-  short: SHORT[p.subject] ?? p.subject,
-  onPaper: p.count,
-  tone: p.tone,
-  solid: p.solid,
-  total: data.totals[p.subject] ?? 0,
-}));
-
-/* How the example student is doing, by subject: share of the bank seen and share right. */
-export const mine: Record<string, { seen: number; right: number }> = {
-  Biology: { seen: 0.42, right: 0.78 },
-  Chemistry: { seen: 0.31, right: 0.71 },
-  Physics: { seen: 0.24, right: 0.62 },
-  English: { seen: 0.36, right: 0.84 },
-  "Logical Reasoning": { seen: 0.2, right: 0.69 },
-};
-
-export const week = [
-  { d: "Mon", n: 32 }, { d: "Tue", n: 45 }, { d: "Wed", n: 18 }, { d: "Thu", n: 50 },
-  { d: "Fri", n: 26 }, { d: "Sat", n: 40 }, { d: "Sun", n: 12 },
-];
-export const goal = 40;
-
-export const weakest = [
-  { subject: "Physics", chapter: "Waves", right: 0.48 },
-  { subject: "Chemistry", chapter: "Chemical equilibrium", right: 0.53 },
-  { subject: "Biology", chapter: "Inheritance", right: 0.57 },
-];
-
-export const mocks = [
-  { name: "Mock 1", score: 118 }, { name: "Mock 2", score: 127 }, { name: "Mock 3", score: 131 },
-  { name: "Past paper 2025", score: 139 }, { name: "Mock 4", score: 146 },
-];
-
-export const recent = [
-  { what: "Chemistry · Chemical equilibrium", kind: "Practice", when: "Today", got: 14, of: 20 },
-  { what: "Full mock 4", kind: "Mock", when: "Sat", got: 146, of: 180 },
-  { what: "Physics · Waves", kind: "Practice", when: "Fri", got: 6, of: 12 },
-  { what: "PMDC MDCAT 2025", kind: "Past paper", when: "Wed", got: 139, of: 180 },
-];
-
 export const price = { monthly: prices.monthly, three: prices.three };
 
-/* A mixed set of ten real questions, two from each subject, for the practice screen. */
-export function sessionSet(): (PublicQuestion & { subject: string; chapter: string })[] {
-  const out: (PublicQuestion & { subject: string; chapter: string })[] = [];
-  for (const s of subjects) {
-    const chapters = s.chapters.filter((c) => c.samples.some((q) => !q.figure));
-    for (const c of chapters.slice(1, 3)) {
-      const q = c.samples.find((x) => !x.figure);
-      if (q) out.push({ ...q, subject: s.name, chapter: c.name });
-    }
-  }
-  return out.slice(0, 10);
-}
+/* Each subject in paper order with its colours, how many questions the bank has and its chapters. */
+export const SHORT: Record<string, string> = { "Logical Reasoning": "Reasoning" };
+export const subjectList = paper.map((p) => {
+  const s = subjects.find((x) => x.name === p.subject);
+  return {
+    name: p.subject, short: SHORT[p.subject] ?? p.subject, onPaper: p.count, tone: p.tone, solid: p.solid,
+    total: data.totals[p.subject] ?? 0, chapters: s?.chapters.map((c) => c.name) ?? [],
+  };
+});
 
-/* The chapters of every subject for the set builder. */
-export const chapterList = subjects.map((s) => ({ name: s.name, chapters: s.chapters.map((c) => ({ name: c.name, total: c.total })) }));
+const tone = (name: string) => paper.find((p) => p.subject === name)!;
+export type ExamInfo = {
+  id: "mdcat" | "nums" | "aku"; name: string; body: string; short: string; lead: string; bank: number;
+  pattern?: { summary: string; parts: { name: string; n: number; solid: string; tone: string }[] };
+  sitting: string; also: ("mdcat" | "nums" | "aku")[];
+};
+
+export const exams: Record<ExamInfo["id"], ExamInfo> = {
+  mdcat: {
+    id: "mdcat", name: "PMDC MDCAT", short: "MDCAT", body: "Pakistan Medical and Dental Council",
+    lead: "Every chapter of the PMDC syllabus, full timed mocks and the 2026 paper in our own words.",
+    bank: data.banks.mdcat ?? 0, sitting: "Held every year, usually in August or September.",
+    pattern: { summary: "180 MCQs · 3 hours · no negative marking", parts: paper.map((p) => ({ name: SHORT[p.subject] ?? p.subject, n: p.count, solid: p.solid, tone: p.tone })) },
+    also: ["nums", "aku"],
+  },
+  nums: {
+    id: "nums", name: "NUMS MDCAT", short: "NUMS", body: "National University of Medical Sciences",
+    lead: "Practice on the NUMS chapter list, with mocks of the 150-question subject paper.",
+    bank: data.banks.nums ?? 0, sitting: `Held in 2026 on ${nums.held2026}.`,
+    pattern: { summary: `${nums.mcqs} MCQs · ${nums.time}`, parts: nums.split.map(([n, c]) => ({ name: n, n: c, solid: tone(n).solid, tone: tone(n).tone })) },
+    also: ["mdcat", "aku"],
+  },
+  aku: {
+    id: "aku", name: "AKU test", short: "AKU", body: "Aga Khan University",
+    lead: "Science, English and reasoning practice for the Aga Khan University admission test.",
+    bank: data.banks.aku ?? 0, sitting: "Held once a year for the MBBS intake.",
+    also: ["mdcat", "nums"],
+  },
+};
