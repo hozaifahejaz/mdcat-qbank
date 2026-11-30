@@ -3,6 +3,7 @@
    writing template in docs/plan.md (stem, four options, key, syllabus tag, difficulty, source chapter, and an
    explanation saying why the key is right and why each other option is wrong). */
 import { akuMathematics, fscMaths11, fscMaths12, latSyllabus, mdcatSyllabus } from "@/lib/banks";
+import { isOnSite } from "@/lib/on-site";
 import type { Subject } from "@/lib/dashboard-data";
 
 export type Difficulty = "easy" | "moderate" | "hard";
@@ -28,10 +29,12 @@ export type Question = {
    A question's own chapter comes from here; every bank's chapters are in lib/banks.ts. */
 const { "General Knowledge": gk, "Pakistan Studies": pst, Islamiat: isl, Urdu: urd } = latSyllabus;
 export const syllabus: Record<Subject, string[]> = {
-  ...mdcatSyllabus, Mathematics: [...akuMathematics, ...fscMaths11, ...fscMaths12], "General Knowledge": gk, "Pakistan Studies": pst, Islamiat: isl, Urdu: urd,
+  ...mdcatSyllabus, Mathematics: isOnSite("engineering") ? [...akuMathematics, ...fscMaths11, ...fscMaths12] : [...akuMathematics], "General Knowledge": gk, "Pakistan Studies": pst, Islamiat: isl, Urdu: urd,
 };
 
-export const subjects = Object.keys(syllabus) as Subject[];
+/* The subjects staff can file a question under: only those of the areas on the site (lib/on-site.ts). */
+const lawOnly = ["General Knowledge", "Pakistan Studies", "Islamiat", "Urdu"];
+export const subjects = (Object.keys(syllabus) as Subject[]).filter((s) => isOnSite("law") || !lawOnly.includes(s));
 
 /* A question while it's being answered: no key, no explanations. Those come from the API once the answer is out. */
 export type Asked = Pick<Question, "id" | "subject" | "chapter" | "topic" | "stem" | "figure" | "options">;

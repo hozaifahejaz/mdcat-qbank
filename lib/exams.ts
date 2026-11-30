@@ -1,5 +1,5 @@
 import { type Bank, type BankId, banks } from "./banks";
-import { isOnSite } from "./on-site";
+import { hiddenExams, isOnSite } from "./on-site";
 
 /* Every area the site covers and the exams inside each, in one place. An account remembers its area and the exams
    it is preparing for (users.area and users.exams, migrations/0064); the welcome screen, the My exams page and the
@@ -26,7 +26,7 @@ export const shownAreas = areas.filter((a) => isOnSite(a.id));
    group: exams shown together under one choice (the two FSc parts under "FSc only"). */
 export type Exam = { id: string; area: AreaId; name: string; short: string; blurb: string; bank: BankId; banks: BankId[]; group?: string };
 
-export const exams: Exam[] = [
+const everyExam: Exam[] = [
   { id: "mdcat", area: "medical", name: "MDCAT", short: "MDCAT", blurb: "Medical and dental colleges", bank: "mdcat", banks: ["mdcat", "fsc1", "fsc2"] },
   { id: "nums", area: "medical", name: "NUMS", short: "NUMS", blurb: "Army medical colleges", bank: "nums", banks: ["nums", "fsc1", "fsc2"] },
   { id: "amc", area: "medical", name: "Army Medical College", short: "AMC", blurb: "NUMS test and Army intelligence tests", bank: "nums", banks: ["nums", "amc", "fsc1", "fsc2"] },
@@ -44,6 +44,9 @@ export const exams: Exam[] = [
   // Law opens to students when the area does (areas above); until then only staff see the LAT bank.
   { id: "lat", area: "law", name: "LAT", short: "LAT", blurb: "HEC Law Admission Test, for LLB", bank: "lat", banks: ["lat"] },
 ];
+
+/* The exams the site offers: areas switched on in lib/on-site.ts, minus the exams it leaves off. */
+export const exams: Exam[] = everyExam.filter((e) => isOnSite(e.area) && !hiddenExams.has(e.id));
 
 /* What a student who isn't sure yet starts with: the test most students in the area sit. */
 export const startingExam: Record<AreaId, string | undefined> = { medical: "mdcat", engineering: "ecat", doctors: undefined, law: "lat", jobs: undefined };
