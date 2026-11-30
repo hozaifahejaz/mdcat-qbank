@@ -48,7 +48,7 @@ export default function Page() {
       </ul>
 
       <h2>Children</h2>
-      <p>{site.name} is for students preparing for university entrance exams. If you are under 18, please use it with a parent&apos;s or guardian&apos;s knowledge.</p>
+      <p>{site.name} is for students preparing for medical college entrance tests. If you are under 18, please use it with a parent&apos;s or guardian&apos;s knowledge.</p>
 
       <h2>Changes</h2>
       <p>If we change how we use your information in a way that matters, we&apos;ll tell you before it happens.</p>
