@@ -31,7 +31,9 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
             <li><a href="/nums-mdcat">NUMS MDCAT</a></li>
             <li><a href="/aku-test">AKU test</a></li>
             <li><a href="/mdcat/syllabus">Syllabus</a></li>
-            <li><a href="/mdcat/past-paper-2026">2026 paper</a></li>
+            <li><a href="/mdcat/past-papers">Past papers</a></li>
+            <li><a href="/mdcat/mock-test">Free mock test</a></li>
+            <li><a href="/mdcat/2027">MDCAT 2027</a></li>
           </ul>}
           <ul>
             <li><b>Tools and guides</b></li>

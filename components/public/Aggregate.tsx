@@ -6,9 +6,9 @@ type Row = { key: string; label: string; weight: number; got: string; of: string
 
 /* The aggregate calculator: three marks, each as obtained out of total, weighted and added. The weights start at
    the PMDC formula and can be changed, since a university may publish its own. */
-export default function Aggregate({ weights, mdcatTotal }: { weights: { mdcat: number; hssc: number; ssc: number }; mdcatTotal: number }) {
+export default function Aggregate({ weights, mdcatTotal, test = "MDCAT" }: { weights: { mdcat: number; hssc: number; ssc: number }; mdcatTotal: number; test?: string }) {
   const [rows, setRows] = useState<Row[]>([
-    { key: "mdcat", label: "MDCAT", weight: weights.mdcat, got: "", of: String(mdcatTotal), eg: "e.g. 165" },
+    { key: "mdcat", label: test, weight: weights.mdcat, got: "", of: String(mdcatTotal), eg: "e.g. 165" },
     { key: "hssc", label: "FSc or HSSC", weight: weights.hssc, got: "", of: "1200", eg: "e.g. 1080" },
     { key: "ssc", label: "Matric or SSC", weight: weights.ssc, got: "", of: "1200", eg: "e.g. 1100" },
   ]);

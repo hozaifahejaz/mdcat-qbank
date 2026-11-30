@@ -15,8 +15,8 @@ type Data = {
 export const data = raw as unknown as Data;
 
 /* When the facts on these pages were last checked against the official notices. Shown on the pages and in the sitemap. */
-export const checked = "2026-11-20";
-export const checkedText = "20 November 2026";
+export const checked = "2026-11-30";
+export const checkedText = "30 November 2026";
 
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -41,7 +41,34 @@ export const mdcat = {
   held2026: "20 September 2026",
   difficulty: [["Easy", 15], ["Moderate", 70], ["Hard", 15]] as const,
   weights: { mdcat: 50, hssc: 40, ssc: 10 },
+  /* The least MDCAT score PMDC accepts: 55% for MBBS and 50% for BDS. PMDC's notice of April 2026 allowed a one-time cut
+     of up to 3% (to 52% and 47%) only to fill vacant 2025-26 seats; it ended with that session (Dawn, 8 April 2026). */
+  pass: { mbbs: 55, bds: 50 },
 };
+
+/* What is known about MDCAT 2027 as of `checked`. PMDC has announced no date, registration or new syllabus yet. The
+   federal health minister has said the test should move closer to the FSc exams from 2027; PMDC has not confirmed it.
+   Change these lines the day PMDC issues a notice. */
+export const next = {
+  year: 2027,
+  announced: false,
+  status: "PMDC has not announced the MDCAT 2027 date, registration or syllabus yet.",
+  talk: "The federal health minister has said MDCAT should be held closer to the FSc exams from 2027. PMDC has not confirmed this in a notice.",
+};
+
+/* Admitting universities by province. All follow PMDC's admission rules for 2026-27: MDCAT 50%, FSc 40%, matric 10%
+   (KMU states the same weights). NUMS uses the same weights with its own test; its result card gives the total. */
+export const universities = [
+  { slug: "uhs", name: "UHS", full: "University of Health Sciences, Lahore", region: "Punjab", test: "MDCAT", total: 180,
+    note: "UHS runs the MDCAT in Punjab and admits to Punjab's public medical and dental colleges on this aggregate." },
+  { slug: "kmu", name: "KMU", full: "Khyber Medical University", region: "Khyber Pakhtunkhwa", test: "MDCAT", total: 180,
+    note: "KMU admits to Khyber Pakhtunkhwa's medical and dental colleges. Its eligibility page gives SSC 10%, HSSC 40% and MDCAT 50%." },
+  { slug: "sindh", name: "Sindh", full: "Sindh's public medical universities (DUHS and others)", region: "Sindh", test: "MDCAT", total: 180,
+    note: "Sindh's medical universities admit on the MDCAT held in Sindh, with the same PMDC weights." },
+  { slug: "nums", name: "NUMS", full: "National University of Medical Sciences, Rawalpindi", region: "Army and NUMS colleges", test: "NUMS MDCAT", total: 150,
+    note: "NUMS admits to Army Medical College, the CMH colleges and its other affiliated colleges on its own test. Enter your NUMS score and the total printed on your result card." },
+] as const;
+export const universityBySlug = (s: string) => universities.find((u) => u.slug === s);
 
 /* NUMS MDCAT as announced for 2026: a 150-MCQ subject paper and a separate 50-item psychological test. */
 export const nums = {

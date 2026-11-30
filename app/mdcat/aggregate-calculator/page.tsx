@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import Aggregate from "@/components/public/Aggregate";
-import { abs, checkedText, faqData, ld, mdcat } from "@/lib/public";
+import { abs, checkedText, faqData, ld, mdcat, universities } from "@/lib/public";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/public-meta";
 import "../../landing-new.css";
@@ -9,8 +9,8 @@ import "../../public.css";
 const w = mdcat.weights;
 
 export const metadata = pageMeta({
-  title: "MDCAT Aggregate Calculator 2026 (Merit Calculator)",
-  description: `Free MDCAT aggregate and merit calculator. Enter your MDCAT, FSc and matric marks to get your MBBS or BDS aggregate with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%.`,
+  title: `MDCAT Aggregate Calculator ${site.season} (Merit Calculator for UHS, NUMS, KMU)`,
+  description: `Free MDCAT aggregate and merit calculator for ${site.season}. Enter your MDCAT, FSc and matric marks to get your MBBS or BDS aggregate with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%. Works for UHS, NUMS, KMU and Sindh.`,
   path: "/mdcat/aggregate-calculator",
 });
 
@@ -24,6 +24,8 @@ const faqs = [
   { q: "Do private medical colleges use the same formula?", a: "Yes. PMDC's rules for 2026-27 apply the same weights to public and private colleges. A university may still publish extra rules, so check its own merit policy." },
   { q: "What if I did A levels or another equivalent?", a: "Use the equivalence marks issued by IBCC as your FSc and matric marks, with the total IBCC gives." },
   { q: "How much does my FSc result add to the aggregate?", a: `FSc counts for ${w.hssc}%. For example, 1,000 out of 1,200 in FSc adds ${part(1000, 1200, w.hssc)} to your aggregate and 1,100 out of 1,200 adds ${part(1100, 1200, w.hssc)}.` },
+  { q: "How do I calculate my aggregate for MDCAT?", a: `Divide each result by its total, multiply by its weight and add the three: MDCAT ÷ ${mdcat.mcqs} × ${w.mdcat}, plus FSc ÷ 1,200 × ${w.hssc}, plus matric ÷ 1,200 × ${w.ssc}. The worked example on this page shows each step.` },
+  { q: "What are the MDCAT passing marks?", a: `At least ${mdcat.pass.mbbs}% for MBBS and ${mdcat.pass.bds}% for BDS, which is ${Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} and ${Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} out of ${mdcat.mcqs}. Passing makes you eligible; seats go by aggregate.` },
   { q: "What aggregate do I need for MBBS?", a: "It changes every year with the paper and the number of applicants, and it differs by province and college. Compare your aggregate with last year's closing merit of the colleges you are aiming for." },
 ];
 
@@ -41,7 +43,14 @@ export default function Calculator() {
 
       <Aggregate weights={w} mdcatTotal={mdcat.mcqs} />
 
-      <h2>How the aggregate is worked out</h2>
+      <h2>Calculator by university</h2>
+      <div className="pub-grid">
+        {universities.map((u) => (
+          <a key={u.slug} className="tile" href={`/mdcat/aggregate-calculator/${u.slug}`}><b>{u.name} aggregate calculator<small>{u.region} · {u.test} out of {u.total}</small></b></a>
+        ))}
+      </div>
+
+      <h2>How to calculate your MDCAT aggregate</h2>
       <div className="prose">
         <p>Each of the three results is turned into a percentage and multiplied by its weight, then the three are added.</p>
         <p>For example, 162 out of {mdcat.mcqs} in the MDCAT, 1,080 out of 1,200 in FSc and 1,100 out of 1,200 in matric gives (162 ÷ {mdcat.mcqs} × {w.mdcat}) + (1,080 ÷ 1,200 × {w.hssc}) + (1,100 ÷ 1,200 × {w.ssc}) = 45.00 + 36.00 + 9.17 = <b>90.17%</b>.</p>

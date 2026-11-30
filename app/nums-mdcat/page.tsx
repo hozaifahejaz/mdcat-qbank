@@ -11,14 +11,17 @@ const bank = bankById("nums")!;
 const size = round(data.banks.nums ?? 0);
 
 export const metadata = pageMeta({
-  title: "NUMS MDCAT MCQs: Practice by NUMS Syllabus Chapter",
-  description: `Practice for the NUMS MDCAT with ${size} MCQs sorted by the NUMS syllabus, each with a full explanation. Paper pattern: ${nums.mcqs} MCQs in ${nums.time}.`,
+  title: "NUMS MDCAT 2027: Syllabus, Paper Pattern and MCQs by Chapter",
+  description: `NUMS MDCAT syllabus unit by unit, paper pattern (${nums.mcqs} MCQs in ${nums.time}), aggregate calculator and ${size} practice MCQs sorted by the NUMS syllabus, each with a full explanation.`,
   path: "/nums-mdcat",
 });
 
 const faqs = [
   { q: "Is the NUMS MDCAT different from the MDCAT?", a: `Yes. NUMS holds its own test for the army medical colleges and its affiliated colleges. Its subject paper has ${nums.mcqs} MCQs against ${mdcat.mcqs} in the MDCAT, it has no Logical Reasoning section, and it adds a short psychological test.` },
   { q: "How many MCQs are in the NUMS MDCAT?", a: `The subject paper has ${nums.mcqs} MCQs in ${nums.time}: ${nums.split.map(([s, n]) => `${s} ${n}`).join(", ")}. A separate psychological test of 50 items follows it. There is no negative marking.` },
+  { q: "What is the NUMS syllabus?", a: `The NUMS syllabus covers Biology, Chemistry, Physics and English at FSc level, listed unit by unit on this page. NUMS publishes it with each year's admission notice; the 2027 notice is not out yet.` },
+  { q: "How is the NUMS aggregate worked out?", a: `NUMS uses the same weights as PMDC: NUMS MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}% and matric ${mdcat.weights.ssc}%. The NUMS aggregate calculator does the sum for you.` },
+  { q: "Are NUMS past papers available?", a: "NUMS does not publish its papers. The best practice is MCQs on each unit of its syllabus, then full timed NUMS-pattern mocks." },
   { q: "Can I prepare for both tests together?", a: "Yes. Most of the Biology, Chemistry and Physics content overlaps. Practice the shared chapters once, then cover the chapters that only the NUMS syllabus lists." },
 ];
 
@@ -28,12 +31,12 @@ export default function Nums() {
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark exam="nums" size="lg" />
-        <h1>NUMS MDCAT MCQs, sorted by the NUMS syllabus</h1>
+        <h1>NUMS MDCAT syllabus, pattern and MCQs</h1>
         <p className="lede">
           The NUMS MDCAT is the entry test of the National University of Medical Sciences. Its subject paper has <b>{nums.mcqs} MCQs in {nums.time}</b> with no negative marking.
           The NUMS bank here holds {size} MCQs arranged under NUMS&apos;s own chapter list.
         </p>
-        <div className="pub-acts"><a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "nums" })}>Start free</a></div>
+        <div className="pub-acts"><a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "nums" })}>Start free</a><a className="x3-btn x3-line" href="/mdcat/aggregate-calculator/nums">NUMS aggregate calculator</a></div>
       </header>
 
       <div className="pub-cols">
@@ -62,7 +65,7 @@ export default function Nums() {
 
       {bank.subjects.map((s) => (
         <section key={s.name}>
-          <h2 className="with-mark"><PubMark subject={s.name} size="sm" />NUMS {s.name}: {s.chapters.length} {s.chapters.length === 1 ? "unit" : "units"}</h2>
+          <h2 className="with-mark"><PubMark subject={s.name} size="sm" />NUMS {s.name} syllabus: {s.chapters.length} {s.chapters.length === 1 ? "unit" : "units"}</h2>
           <ol className="pub-grid">{s.chapters.map((c, i) => <li key={c} className="tile plain"><b><span className="num">{i + 1}.</span>{c}</b></li>)}</ol>
         </section>
       ))}
