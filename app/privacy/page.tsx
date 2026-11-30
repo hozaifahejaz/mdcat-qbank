@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { plainMeta } from "@/lib/public-meta";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/site";
 import "@/app/auth.css";
@@ -7,7 +8,7 @@ import "@/app/app.css";
 import "@/app/landing-new.css";
 import "@/app/public.css";
 
-export const metadata: Metadata = { title: `Privacy · ${site.name}`, description: "What Markhor Prep collects, why, how long it is kept and how to have your data deleted.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = plainMeta("Privacy", "What Markhor Prep collects, why, how long it is kept and how to have your data deleted.", "/privacy");
 
 export default function Page() {
   return (

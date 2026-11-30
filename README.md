@@ -1,12 +1,12 @@
-# MDCAT Question Bank
+# Markhor Prep
 
-A paid, practice-first question bank for Pakistani medical college entrance exams, starting with PMDC MDCAT and expanding to NUMS, AKU and private university tests.
+The question bank at https://markhorprep.com for Pakistan's medical college entrance tests: MDCAT, the NUMS test and the AKU test.
 
-Students buy a 1-month or 3-month plan and get chapter-wise practice, timed tests, full-length mocks that match the real paper, past papers, and analytics that show which chapters to fix next.
+Students start free with 100 questions. A 1-month or 3-month plan opens chapter-wise practice, timed tests, full-length mocks that match the real paper, past papers, and progress by subject and chapter.
 
 ## Status
 
-Planning, with the landing page built. See [docs/plan.md](docs/plan.md) for the full business and build plan.
+Live. See [docs/plan.md](docs/plan.md) for the business and build plan.
 
 ## Running locally
 
@@ -20,7 +20,7 @@ npm run typecheck
 ```
 
 - `app/page.tsx` and `app/landing-new.css`: the landing page.
-- `lib/site.ts`: the brand name (a working name for now), prices and the paper's subject split.
+- `lib/site.ts`: the brand name, prices and the paper's subject split.
 - `app/signin`, `app/signup`, `app/account` and `components/auth/`: the sign-in pages, with the two-device rule. The API behind them is `functions/` and `server/` (Cloudflare Pages Functions), and the D1 database schema is in `migrations/`. Setup steps for SMS, email, Google and Apple are in [docs/auth-setup.md](docs/auth-setup.md).
 - `app/admin` and `components/admin/`: the admin panel at `/admin`, for staff only. Questions go through the quality check (auto checks, a blind solve by someone other than the writer, the textbook checklist, an admin's sign-off, beta, live); admins also manage accounts, roles and plans. The API is `server/admin.ts`, the shared rules are in `lib/qc.ts`, and roles live in the `users.role` column (`migrations/0002_admin.sql`). Admins give other people roles from `/admin/users`.
 

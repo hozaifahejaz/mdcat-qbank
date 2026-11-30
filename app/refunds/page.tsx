@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { plainMeta } from "@/lib/public-meta";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/lib/site";
 import "@/app/auth.css";
@@ -7,7 +8,7 @@ import "@/app/app.css";
 import "@/app/landing-new.css";
 import "@/app/public.css";
 
-export const metadata: Metadata = { title: `Refunds · ${site.name}`, description: "When and how Markhor Prep refunds a paid plan.", alternates: { canonical: "/refunds" } };
+export const metadata: Metadata = plainMeta("Refunds", "When and how Markhor Prep refunds a paid plan.", "/refunds");
 
 export default function Page() {
   return (

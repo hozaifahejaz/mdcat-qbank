@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { plainMeta } from "@/lib/public-meta";
 import PricingScreen from "@/components/screens/PricingScreen";
 import { plans } from "@/lib/billing";
 import { abs, ld } from "@/lib/public";
@@ -9,11 +10,7 @@ import "@/app/app.css";
 import "@/app/landing-new.css";
 import "@/app/public.css";
 
-export const metadata: Metadata = {
-  title: `Pricing · ${site.name}`,
-  description: "Start free with 100 questions. A 1-month or 3-month plan opens the full MDCAT, NUMS and AKU question bank, timed mocks and past papers, as one payment with no automatic charges.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata: Metadata = plainMeta("Pricing", "Start free with 100 questions. A 1-month or 3-month plan opens the full MDCAT, NUMS and AKU question bank, mocks and past papers. One payment.", "/pricing");
 
 /* The plans in the form search engines read, so the price can show beside the result. */
 const offers = {

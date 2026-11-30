@@ -2,15 +2,37 @@ import type { Metadata } from "next";
 import { checked } from "@/lib/public";
 import { site } from "@/lib/site";
 
+/* Search results cut a title near 60 characters and a description near 155. A long title drops the site's name (the
+   address already shows it) and a long description stops at its last whole sentence that fits. */
+const fitTitle = (title: string) => (`${title} | ${site.name}`.length <= 60 ? `${title} | ${site.name}` : title);
+export function fitDescription(d: string, max = 155) {
+  if (d.length <= max) return d;
+  const cut = d.slice(0, max + 1);
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "));
+  if (stop >= 70) return cut.slice(0, stop + 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ", max - 1)).replace(/[,;:]$/, "")}…`;
+}
+
 /* The search details of a public page: its own title and description, its address, how it looks when shared, and
    the date its facts were last checked (scripts/build-seo.mjs reads that for the sitemap). */
 export function pageMeta({ title, description, path, updated = checked }: { title: string; description: string; path: string; updated?: string }): Metadata {
-  const full = `${title} | ${site.name}`;
+  const full = fitTitle(title);
   return {
     title: full,
-    description,
+    description: fitDescription(description),
     alternates: { canonical: path },
     openGraph: { type: "article", siteName: site.name, title: full, description, url: path, images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
     other: { "last-modified": updated },
+  };
+}
+
+/* The same for the plain pages (pricing, terms, privacy, refunds), which share the site's own picture and are not articles. */
+export function plainMeta(title: string, description: string, path: string): Metadata {
+  const full = `${title} · ${site.name}`;
+  return {
+    title: full,
+    description: fitDescription(description),
+    alternates: { canonical: path },
+    openGraph: { type: "website", siteName: site.name, title: full, description, url: path, images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
   };
 }
