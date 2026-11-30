@@ -38,13 +38,11 @@ describe("the list of areas and exams", () => {
     expect(bankAmong(banksFor(["fsc2"]), "mdcat")?.id).toBe("fsc2");
   });
 
-  it("carries the pick through sign-up inside next", () => {
+  it("carries only where to go after sign-up inside next", () => {
     expect(signupHref()).toBe("/signup");
-    const href = signupHref({ area: "medical", exam: "nums", then: "/checkout?plan=season" });
-    const next = new URL(href, "https://x").searchParams.get("next")!;
-    expect(next.startsWith("/welcome?")).toBe(true);
-    const q = new URL(next, "https://x").searchParams;
-    expect([q.get("area"), q.get("exam"), q.get("next")]).toEqual(["medical", "nums", "/checkout?plan=season"]);
+    expect(signupHref({ area: "medical", exam: "nums" })).toBe("/signup");
+    expect(signupHref({ area: "medical", exam: "nums", then: "/checkout?plan=season" })).toBe("/signup?next=%2Fcheckout%3Fplan%3Dseason");
+    expect(startHref("medical")).toBe("/signup");
     expect(startHref("law")).toBe("/signup");
     expect(startHref("law", "/checkout?plan=season")).toBe("/signup?next=%2Fcheckout%3Fplan%3Dseason");
   });
@@ -53,9 +51,9 @@ describe("the list of areas and exams", () => {
 describe("what an account is served", () => {
   it("reads an account's choice", () => {
     expect(chosen({ area: "medical", exams: "nums,aku" })).toEqual({ area: "medical", exams: ["nums", "aku"] });
-    // Not chosen yet.
-    expect(chosen({ area: null, exams: null })).toEqual({ area: null, exams: [] });
-    expect(chosen({ area: "medical", exams: "" })).toEqual({ area: null, exams: [] });
+    // Not chosen: all of pre-medical.
+    expect(chosen({ area: null, exams: null })).toEqual({ area: LEGACY.area, exams: LEGACY.exams });
+    expect(chosen({ area: "medical", exams: "" })).toEqual({ area: LEGACY.area, exams: LEGACY.exams });
     // Columns that couldn't be read: as every account was before.
     expect(chosen({})).toEqual({ area: LEGACY.area, exams: LEGACY.exams });
   });
@@ -85,9 +83,9 @@ describe("what an account is served", () => {
     expect(effectivePlan(t)).toBe("free");
     expect(ids(allowedBanks(t))).toEqual(["fsc1", "fsc2", "nums"]);
     expect(chosen(t)).toEqual({ area: "medical", exams: ["nums"] });
-    // A new sign-up: nothing chosen yet.
+    // A new sign-up: nothing chosen, so all of pre-medical.
     const fresh = { ...base, test: JSON.stringify({ plan: "paid", area: null, exams: [] }) };
-    expect(chosen(fresh)).toEqual({ area: null, exams: [] });
+    expect(chosen(fresh)).toEqual({ area: LEGACY.area, exams: LEGACY.exams });
     expect(effectivePlan(fresh)).toBe("bundle");
     // Not testing: an admin has everything.
     expect(actsAsStaff(base)).toBe(true);

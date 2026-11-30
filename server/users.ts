@@ -39,7 +39,7 @@ export const userByPhone = (db: D1Database, phone: string) => userBy(db, "phone"
 
 /* Testing as a student (the admin panel's "Test as a student", server/admin.ts): while an admin's account has a test
    set, the site treats it as a student on that plan with those exams, so every student screen can be checked without
-   making a new account each time. `exams` empty is a student who has just signed up and not chosen yet. Only an
+   making a new account each time. `exams` empty is a student who has just signed up and not changed anything yet. Only an
    admin's account can be in a test, and only what students see changes: the admin panel and device rules do not. */
 export type Test = { plan: "free" | "paid"; area: string | null; exams: string[] };
 type Tested = { role: string; test?: string | null };
@@ -56,14 +56,15 @@ export function testing(u: Tested): Test | null {
 /* Staff see every bank and skip the limits students have, except while testing as a student. */
 export const actsAsStaff = (u: Tested) => u.role !== "student" && !testing(u);
 
-/* An account's area and exams as a list. An account read without the columns keeps what every account had before
-   (all of pre-medical); one that has not chosen yet has no area and no exams. */
+/* An account's area and exams as a list. An account that has not chosen (a new sign-up, or one read without the
+   columns) is on all of pre-medical; the student can narrow it under Account, My exams. */
 export function chosen(u: { area?: string | null; exams?: string | null; role?: string; test?: string | null }): { area: string | null; exams: string[] } {
   const t = u.role ? testing({ role: u.role, test: u.test }) : null;
-  if (t) return { area: t.area, exams: t.exams };
-  if (u.area === undefined) return { area: LEGACY.area, exams: [...LEGACY.exams] };
+  const legacy = { area: LEGACY.area as string, exams: [...LEGACY.exams] };
+  if (t) return t.exams.length ? { area: t.area, exams: t.exams } : legacy;
+  if (u.area === undefined) return legacy;
   const exams = cleanExams(u.area, u.exams);
-  return exams.length ? { area: u.area, exams } : { area: null, exams: [] };
+  return exams.length ? { area: u.area, exams } : legacy;
 }
 
 export async function createUser(db: D1Database, fields: { name?: string; email?: string | null; emailVerified?: boolean; phone?: string | null; passwordHash?: string | null }): Promise<string> {
