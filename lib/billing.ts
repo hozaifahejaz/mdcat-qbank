@@ -1,6 +1,7 @@
 /* Plans, prices and payments as the pricing, checkout and billing screens see them. Prices come from lib/site.ts.
-   Payments aren't open yet: there is no charge call and no receipts until the aggregator (Safepay, PayFast or
-   Simpaisa) is connected. */
+   Cards are paid through Whop (server/pay.ts) once its key is set; JazzCash, Easypaisa and bank transfer are not
+   connected yet. */
+import { api } from "@/lib/api";
 import { prices } from "@/lib/site";
 import type { StudentUser } from "@/lib/user";
 
@@ -36,5 +37,19 @@ export const methodNames: Record<Method, string> = {
 export type Receipt = { id: string; date: string; item: string; method: Method; amount: number; status: "paid" | "pending" | "refunded" };
 
 export async function getReceipts(_user: StudentUser): Promise<Receipt[]> {
-  return [];
+  try {
+    return (await api<{ receipts: Receipt[] }>("/api/pay/receipts")).receipts;
+  } catch {
+    return [];
+  }
 }
+
+/* Whether card payments are switched on in the live site. */
+let cardPromise: Promise<boolean> | null = null;
+export const cardOpen = () => (cardPromise ??= api<{ card: boolean }>("/api/pay/config").then((c) => c.card, () => false));
+
+/* The payment page for a plan. The browser goes there and Whop sends it back to /account/billing. */
+export const startCardPayment = (plan: PlanId) => api<{ url: string }>("/api/pay/start", { body: { plan } }).then((r) => r.url);
+
+/* Back from the payment page: opens the plan straight away if the payment went through. */
+export const confirmPayment = (payment: string) => api<{ paid: boolean }>("/api/pay/confirm", { body: { payment } });

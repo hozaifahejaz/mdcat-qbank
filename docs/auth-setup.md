@@ -110,3 +110,15 @@ npm run preview                  # builds, sets up a local D1 database, serves h
 ```
 
 `npm run dev` still works for page design, but it doesn't run the API, so the sign-in pages show "Accounts open soon" there.
+
+## Card payments (Whop)
+
+Cards are paid on Whop's payment page (server/pay.ts). The business and its product are set in that file. To switch
+card payments on, add two secrets to the Pages project and redeploy:
+
+- `WHOP_API_KEY`: a Whop API key for the Markhor Prep business (Developer, API keys).
+- `WHOP_WEBHOOK_SECRET`: the secret of a Whop webhook pointing at `https://markhorprep.com/api/pay/whop` with the
+  payment events switched on (Developer, Webhooks).
+
+Migration 0094 adds the payments table. A payment opens the plan once, whether the student's return or the webhook
+reports it first.
