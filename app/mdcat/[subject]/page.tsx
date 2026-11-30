@@ -32,7 +32,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         <PubMark subject={s.name} size="lg" />
         <h1>MDCAT {s.name} MCQs by chapter</h1>
         <p className="lede">
-          {s.name} is <b>{s.count} of the {mdcat.mcqs} questions</b> in the PMDC MDCAT, which is {Math.round((s.count / mdcat.mcqs) * 100)}% of the paper.
+          {s.name} is <b>{s.count} of the {mdcat.mcqs} questions</b> in the MDCAT, which is {Math.round((s.count / mdcat.mcqs) * 100)}% of the paper.
           The syllabus has {s.chapters.length} {s.name} chapters, and the bank holds {s.total.toLocaleString("en-GB")} practice MCQs across them.
         </p>
       </header>

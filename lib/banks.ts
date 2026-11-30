@@ -10,7 +10,7 @@ export type BankId = "fsc1" | "fsc2" | "mdcat" | "nums" | "aku" | "amc" | "eng1"
 export type BankSubject = { name: string; chapters: string[] };
 export type Bank = { id: BankId; name: string; short: string; blurb: string; subjects: BankSubject[] };
 
-/* The PMDC MDCAT syllabus, chapters per subject in syllabus order (lib/bank.ts re-exports it as syllabus). */
+/* The MDCAT syllabus, chapters per subject in syllabus order (lib/bank.ts re-exports it as syllabus). */
 export const mdcatSyllabus = {
   Biology: [
     "Cell structure and function",
@@ -65,7 +65,7 @@ export const mdcatSyllabus = {
     "Electronics",
     "Modern and nuclear physics",
   ],
-  // One chapter per topic of the PMDC MDCAT 2025 English curriculum (reading, formal and lexical aspects, writing).
+  // One chapter per topic of the MDCAT 2025 English curriculum (reading, formal and lexical aspects, writing).
   English: [
     "Vocabulary in context",
     "Synonyms and antonyms",
@@ -363,8 +363,8 @@ export const banks: Bank[] = [
   {
     id: "aku", name: "AKU Admission Test", short: "AKU", blurb: "Aga Khan University",
     subjects: [
-      // AKU tests the HSSC curriculum, which also has ecosystems (not on the PMDC MDCAT syllabus).
-      // It also has physical optics (light), which is not on the PMDC MDCAT syllabus either.
+      // AKU tests the HSSC curriculum, which also has ecosystems (not on the MDCAT syllabus).
+      // It also has physical optics (light), which is not on the MDCAT syllabus either.
       // Its first-year Biology also covers classification, bacteria and plant physiology (Biology 11 chapters 1, 2 and 8).
       {
         name: "Biology",
@@ -375,7 +375,7 @@ export const banks: Bank[] = [
         name: "Chemistry",
         chapters: [...mdcatSyllabus.Chemistry, "Spectroscopy", "Environmental chemistry", "Experimental techniques and lab safety", REASONING],
       },
-      // AKU's Physics syllabus also has measurements and physics of solids (not on the PMDC MDCAT syllabus).
+      // AKU's Physics syllabus also has measurements and physics of solids (not on the MDCAT syllabus).
       { name: "Physics", chapters: ["Measurements", ...mdcatSyllabus.Physics, "Physics of solids", "Physical optics", REASONING] },
       // No English: the AKU MBBS test (2026-27) has only Science Achievement and Science & Mathematics Reasoning.
       { name: "Mathematics", chapters: akuMathematics },

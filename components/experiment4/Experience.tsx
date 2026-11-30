@@ -39,7 +39,7 @@ export default function Experience({ soon = false }: { soon?: boolean }) {
     <header className="x4-hero" style={{ ["--x4-c" as string]: shown.colour }}>
       <Contours />
       <div className="x3-wrap">
-        <p className="x4-kicker">Question banks for Pakistan&apos;s exams</p>
+        <p className="x4-kicker">{single ? "Question bank for MDCAT, NUMS and AKU" : "Question banks for Pakistan's exams"}</p>
         <h1>
           I&apos;m preparing for
           {single ? (

@@ -10,7 +10,7 @@ const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "700"], v
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} · MDCAT MCQs, NUMS and AKU Question Bank`,
-  description: "Practice MCQs for PMDC MDCAT, NUMS and the AKU test by chapter, with a full explanation on every question, timed mocks and past papers. Start free.",
+  description: "Practice MCQs for MDCAT, NUMS and the AKU test by chapter, with a full explanation on every question, timed mocks and past papers. Start free.",
   icons: { icon: "/favicon.svg", apple: "/icons/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
   openGraph: {

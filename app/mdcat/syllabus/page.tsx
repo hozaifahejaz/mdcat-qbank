@@ -8,7 +8,7 @@ import "../../public.css";
 
 export const metadata = pageMeta({
   title: `MDCAT Syllabus 2026 (PMDC) and Paper Pattern`,
-  description: `The PMDC MDCAT syllabus chapter by chapter: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, difficulty split, how the pattern changed since 2022, and practice MCQs for every chapter.`,
+  description: `The MDCAT syllabus chapter by chapter: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, difficulty split, how the pattern changed since 2022, and practice MCQs for every chapter.`,
   path: "/mdcat/syllabus",
 });
 
@@ -35,7 +35,7 @@ export default function Syllabus() {
       <header className="pub-head">
         <h1>MDCAT syllabus 2026 and paper pattern</h1>
         <p className="lede">
-          The PMDC MDCAT is <b>{mdcat.mcqs} MCQs in {mdcat.hours} hours</b> on paper, in English, with one mark per question and no negative marking.
+          The MDCAT is <b>{mdcat.mcqs} MCQs in {mdcat.hours} hours</b> on paper, in English, with one mark per question and no negative marking.
           It covers five subjects: {subjects.map((s) => `${s.name} (${s.count})`).join(", ")}.
         </p>
         <p className="asof">As held on {mdcat.held2026}. Checked {checkedText}.</p>
@@ -90,7 +90,7 @@ export default function Syllabus() {
       ))}
 
       <p className="note">
-        Chapter names follow the PMDC MDCAT curriculum. PMDC publishes the official syllabus on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> and can revise it for {site.season}.
+        Chapter names follow the MDCAT curriculum. PMDC publishes the official syllabus on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> and can revise it for {site.season}.
         Always check the latest official document before you plan your revision.
       </p>
 

@@ -30,7 +30,7 @@ const who = {
   "@graph": [
     {
       "@type": "EducationalOrganization", "@id": `${site.url}/#org`, name: site.name, url: site.url, logo: abs("/icons/icon-512.png"), email: site.supportEmail, areaServed: "PK",
-      description: `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the PMDC MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`,
+      description: `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`,
     },
     { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, url: site.url, inLanguage: "en", publisher: { "@id": `${site.url}/#org` } },
   ],

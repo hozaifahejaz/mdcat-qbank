@@ -21,7 +21,7 @@ export const everyTrack: Track[] = [
     id: "medical", name: "Pre-medical", who: "FSc pre-medical and MDCAT", colour: "#11804a",
     exams: [
       {
-        id: "mdcat", name: "PMDC MDCAT", body: "PMDC", live: true, href: "/mdcat",
+        id: "mdcat", name: "MDCAT", body: "PMDC", live: true, href: "/mdcat",
         pattern: { summary: "180 MCQs · 3 hours", parts: [{ name: "Biology", n: 81 }, { name: "Chemistry", n: 45 }, { name: "Physics", n: 36 }, { name: "English", n: 9 }, { name: "Reasoning", n: 9 }] },
       },
       { id: "nums", name: "NUMS MDCAT", body: "NUMS", live: true, href: "/nums-mdcat" },

@@ -19,17 +19,17 @@ const pay = () => (site.payments
 export const medicalFaqs = () => [
   { q: "Is this a coaching course?", a: "No. It's a practice tool: MCQs, explanations, timed mocks and past papers, for a fraction of a course." },
   { q: "Is it free?", a: "100 questions are free with a full explanation on each, plus one mini mock. No card is needed. A paid plan opens the whole bank." },
-  { q: "How many questions are there?", a: `${bankSize} original MCQs across Biology, Chemistry, Physics, English, Logical Reasoning and Mathematics, sorted by chapter for the PMDC MDCAT, NUMS and AKU syllabi.` },
+  { q: "How many questions are there?", a: `${bankSize} original MCQs across Biology, Chemistry, Physics, English, Logical Reasoning and Mathematics, sorted by chapter for the MDCAT, NUMS and AKU syllabi.` },
   { q: "Where do the questions come from?", a: "Every question is written for this bank from the syllabus and its textbooks, then checked against the textbook." },
-  { q: "Which tests do you cover?", a: "PMDC MDCAT, NUMS and the AKU test, plus FSc chapter practice." },
-  { q: "Does it follow the current syllabus?", a: "Yes. Questions are filed under the chapters of the PMDC MDCAT syllabus, with separate chapter lists for NUMS and AKU." },
+  { q: "Which tests do you cover?", a: "MDCAT, NUMS and the AKU test, plus FSc chapter practice." },
+  { q: "Does it follow the current syllabus?", a: "Yes. Questions are filed under the chapters of the MDCAT syllabus, with separate chapter lists for NUMS and AKU." },
   { q: "How do I pay?", a: pay() },
   { q: "Does it work on a phone?", a: "Yes. The site is built for phones first and works in any browser. iOS and Android apps are coming soon." },
 ];
 
 /* An area that isn't open yet: when it opens, what it covers, its own question, how paying works, phones. */
 export function areaFaqs(t: Track) {
-  if (t.id === "medical") return medicalFaqs().map((f) => (f.q === "Which tests do you cover?" ? { ...f, a: "PMDC MDCAT, NUMS and the AKU test, plus FSc Part 1 and Part 2 chapter practice." } : f));
+  if (t.id === "medical") return medicalFaqs().map((f) => (f.q === "Which tests do you cover?" ? { ...f, a: "MDCAT, NUMS and the AKU test, plus FSc Part 1 and Part 2 chapter practice." } : f));
   const names = t.exams.map((e) => e.name);
   return [
     { q: `When does ${t.name} open?`, a: `Soon. Its question banks are being written and checked now. Make a free account and you can start the day it opens.` },

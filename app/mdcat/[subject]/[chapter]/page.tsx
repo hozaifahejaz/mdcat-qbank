@@ -50,7 +50,7 @@ export default async function Chapter({ params }: { params: Params }) {
         <PubMark subject={s.name} size="lg" />
         <h1>{c.name} MCQs for MDCAT</h1>
         <p className="lede">
-          {c.name} is chapter {at + 1} of {s.chapters.length} in the PMDC MDCAT {s.name} syllabus.
+          {c.name} is chapter {at + 1} of {s.chapters.length} in the MDCAT {s.name} syllabus.
           Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>. The full bank has {c.total} questions on this chapter.
         </p>
         {inPaper > 0 && <p className="lede">{paperLine(inPaper, s.name).replace(/\.$/, "")}: see the <a href="/mdcat/past-paper-2026">full {data.paper.year} paper analysis</a>.</p>}

@@ -34,7 +34,7 @@ export const subjects = (Object.keys(mdcatSyllabus) as (keyof typeof mdcatSyllab
 }));
 export const subjectBySlug = (s: string) => subjects.find((x) => x.slug === s);
 
-/* The PMDC MDCAT as held in 2026: 180 MCQs in three hours with no negative marking (PMDC notice of June 2026). */
+/* The MDCAT as held in 2026: 180 MCQs in three hours with no negative marking (PMDC notice of June 2026). */
 export const mdcat = {
   mcqs: paper.reduce((n, p) => n + p.count, 0),
   hours: 3,

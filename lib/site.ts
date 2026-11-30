@@ -31,7 +31,7 @@ export const prices = {
   renewOff: 25,
 };
 
-/* The PMDC MDCAT paper: 180 MCQs in 3 hours. "tone" is the pastel chip, "solid" the bar colour in the paper split. */
+/* The MDCAT paper: 180 MCQs in 3 hours. "tone" is the pastel chip, "solid" the bar colour in the paper split. */
 export const paper = [
   { subject: "Biology", count: 81, tone: "var(--mint)", solid: "var(--good)" },
   { subject: "Chemistry", count: 45, tone: "var(--sky)", solid: "var(--blue)" },

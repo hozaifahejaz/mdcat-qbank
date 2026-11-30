@@ -5,6 +5,10 @@ import type { TrackId } from "@/lib/catalogue";
 import { trackPages } from "@/lib/track-pages";
 import { useArea } from "@/components/experiment4/ExamState";
 import { startHref } from "@/lib/exams";
+import { tracks } from "@/lib/catalogue";
+
+/* With only one area on the site (lib/on-site.ts) there is no other area to price apart from it. */
+const single = tracks.length < 2;
 import { prices } from "@/lib/site";
 
 /* Pricing for landing experiment 8, taken from experiment 7: the three plans (Free, 3 months in the middle, 1 month),
@@ -75,7 +79,7 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
             </div>
           </div>
         )}
-        {!later && <p className="x3-note">{payments ? "" : "Payments open soon. The free questions are open now. "}Each area is priced on its own, so you never pay for exams you won&apos;t sit.</p>}
+        {!later && (!payments || !single) && <p className="x3-note">{payments ? "" : "Payments open soon. The free questions are open now."}{single ? "" : `${payments ? "" : " "}Each area is priced on its own, so you never pay for exams you won't sit.`}</p>}
       </div>
     </section>
   );
