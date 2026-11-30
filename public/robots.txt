@@ -12,5 +12,6 @@ Disallow: /review
 Disallow: /test
 Disallow: /account
 Disallow: /checkout
+Disallow: /experiments
 
 Sitemap: https://markhorprep.com/sitemap.xml
