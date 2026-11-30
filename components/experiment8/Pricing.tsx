@@ -11,7 +11,7 @@ import { tracks } from "@/lib/catalogue";
 const single = tracks.length < 2;
 import { prices } from "@/lib/site";
 
-/* Pricing for landing experiment 8, taken from experiment 7: the three plans (Free, 3 months in the middle, 1 month),
+/* Pricing for landing experiment 8, taken from experiment 7: the three plans (Free, 1 month, then 3 months as the one to pick),
    priced for the one area picked in the hero. No area chips here (Huzaifa 2026-11-21): to see another area's prices,
    pick it in the hero. */
 
@@ -54,6 +54,17 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
                 <li><Check />Every answer explained</li>
               </ul>
             </div>
+            <div className="x3-card plan">
+              <h3>1 month</h3>
+              <p>A last push before the paper.</p>
+              <div className="price"><small>Rs. </small>{rs(month)}</div>
+              <a className="x3-btn x3-blue" href={startHref(id, "/checkout?plan=monthly")}>Get 1 month</a>
+              <ul>
+                <li><Check />Every bank and mock</li>
+                <li><Check />30 days of full access</li>
+                <li><Check />Renew for {prices.renewOff}% less when it ends</li>
+              </ul>
+            </div>
             <div className="x3-card plan best">
               <span className="bolt" aria-hidden="true"><Markhor height={22} /></span>
               <h3>3 months</h3>
@@ -63,17 +74,6 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
               <a className="x3-btn x3-white" href={startHref(id, "/checkout?plan=season")}>Get 3 months</a>
               <ul>
                 {page.perks.map((p) => <li key={p}><Check />{p}</li>)}
-                <li><Check />Renew for {prices.renewOff}% less when it ends</li>
-              </ul>
-            </div>
-            <div className="x3-card plan">
-              <h3>1 month</h3>
-              <p>A last push before the paper.</p>
-              <div className="price"><small>Rs. </small>{rs(month)}</div>
-              <a className="x3-btn x3-blue" href={startHref(id, "/checkout?plan=monthly")}>Get 1 month</a>
-              <ul>
-                <li><Check />Everything in 3 months</li>
-                <li><Check />30 days of full access</li>
                 <li><Check />Renew for {prices.renewOff}% less when it ends</li>
               </ul>
             </div>
