@@ -17,8 +17,8 @@ import { areaHref } from "@/lib/area-slugs";
 /* With only one area on the site (lib/on-site.ts) there is nothing to pick: the phrase stands on its own. */
 const single = tracks.length < 2;
 
-/* preview: the live landing passes a picture of the app, shown under the call to action in place of the test tickets. */
-export default function Experience({ soon = false, preview }: { soon?: boolean; preview?: React.ReactNode }) {
+/* cards: the live landing passes its own exam cards, shown in place of the ticket fan. */
+export default function Experience({ soon = false, cards }: { soon?: boolean; cards?: React.ReactNode }) {
   const { shown, touched, open, setOpen, choose, fixed } = useArea();
 
   /* An area page is about its one area, so there is nothing to choose: no picker, just the area's own headline. */
@@ -56,9 +56,8 @@ export default function Experience({ soon = false, preview }: { soon?: boolean; 
           </span>}
         </h1>
         {!touched && !single && <p className="x4-hint">Tap to choose yours</p>}
-        <AreaCard key={shown.id} area={shown} soon={soon} tickets={!preview} />
+        <AreaCard key={shown.id} area={shown} soon={soon} cards={cards} />
       </div>
-      {preview}
     </header>
   );
 }
@@ -136,12 +135,12 @@ const facts = (e: AnyExam): [string, string][] => {
   return time ? [["Paper", paper], ["Time", time]] : [["Paper", paper]];
 };
 
-function AreaCard({ area, soon, pinned = false, tickets = true }: { area: Area; soon: boolean; pinned?: boolean; tickets?: boolean }) {
+function AreaCard({ area, soon, pinned = false, cards }: { area: Area; soon: boolean; pinned?: boolean; cards?: React.ReactNode }) {
   const n = area.exams.length;
   const start = Math.max(0, palette.indexOf(area.colour));
   return (
-    <div className={tickets ? "x4-under" : "x4-under x4-bare"}>
-      {tickets && <ul className="x4-fan" aria-label={`Tests in ${area.name}`}>
+    <div className="x4-under">
+      {cards ?? <ul className="x4-fan" aria-label={`Tests in ${area.name}`}>
         {area.exams.map((e, i) => {
           const c = palette[(start + i) % palette.length];
           const later = soon && !e.live;
