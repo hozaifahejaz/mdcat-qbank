@@ -86,7 +86,7 @@ export default function Home() {
       <header className="hm-hero">
         <div className="hm-dots" aria-hidden="true" />
         <div className="x3-wrap hm-herowrap">
-          <h1>Every MCQ.<br /><span>Every reason.</span></h1>
+          <h1>Practice smart.<br /><span>Walk in ready.</span></h1>
           <p className="hm-lede">{bankSize} original questions for medical college entry tests, each showing why the answer is right and why the rest aren&apos;t.</p>
           <div className="hm-ctas">
             <a className="x3-btn x3-blue x3-big" href={startHref("medical")}>Start free</a>
@@ -218,7 +218,6 @@ export default function Home() {
                 </ul>
               </div>
               <div className="hm-plan best">
-                <span className="hm-tag">Best value</span>
                 <h3>3 months</h3>
                 <div className="hm-price"><small>Rs.</small>{rs(page.price.three)}</div>
                 <p>Rs. {rs(Math.round(page.price.three / 3))} a month{save > 0 ? `, ${save}% less` : ""}.</p>

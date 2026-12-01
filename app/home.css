@@ -169,7 +169,6 @@
 .hm-plan.best li svg { color: #fff; }
 .hm-plan.best .x3-blue { background: #fff; color: #1d3fd8; box-shadow: none; }
 .hm-plan.best + .hm-plan, .hm-plan:has(+ .best) { border-right: 0; }
-.hm-tag { position: absolute; top: 18px; right: 18px; height: 24px; display: inline-flex; align-items: center; padding-inline: 10px; border-radius: 99px; background: rgba(255,255,255,.16); font-size: .75rem; font-weight: 700; }
 .hm .hm-pay { margin-top: 48px; text-align: center; font-size: .875rem; color: var(--x-mute); }
 @media (max-width: 860px) {
   .hm-plans { grid-template-columns: 1fr 1fr; max-width: 480px; margin-top: 32px; }

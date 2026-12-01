@@ -30,8 +30,8 @@
 .tl-fact small { color: var(--x-mute); font-size: .8125rem; }
 .tl-fact b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
 .tl-fact span { color: var(--x-mute); font-size: .875rem; line-height: 1.45; }
-.tl-pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding-inline: 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; background: var(--x-peach); color: #a24a12; }
-.tl-pill.ok { background: var(--g-soft); color: var(--g); }
+.tl-pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: #a24a12; }
+.tl-pill.ok { color: var(--g); }
 .tl-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 :root[data-theme="dark"] .tl-pill { color: #ffb98a; }
 @media (max-width: 900px) { .tl-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
