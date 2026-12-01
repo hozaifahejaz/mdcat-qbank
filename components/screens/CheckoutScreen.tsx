@@ -14,8 +14,8 @@ export default function CheckoutScreen() {
 }
 
 const methods: { id: Method; hint: string; brands: Brand[] }[] = [
-  { id: "transfer", hint: "Send from any bank app or wallet, then upload the screenshot", brands: ["raast", "jazzcash", "easypaisa"] },
   { id: "card", hint: "Visa or Mastercard, opens straight away", brands: ["visa", "mastercard"] },
+  { id: "transfer", hint: "Send from any bank app or wallet, then upload the screenshot", brands: ["raast", "jazzcash", "easypaisa"] },
 ];
 
 const included = paidItems.slice(0, 4);
@@ -52,7 +52,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 function Checkout({ user }: { user: AccountUser }) {
   const [planId, setPlanId] = useState<PlanId>("season");
   const [ways, setWays] = useState<{ card: boolean; transfer: boolean } | null>(null);
-  const [method, setMethod] = useState<Method>("transfer");
+  const [method, setMethod] = useState<Method>("card");
   const [info, setInfo] = useState<TransferInfo | null>(null);
   const [via, setVia] = useState<Via>("bank");
   const [reference, setReference] = useState("");
@@ -66,7 +66,7 @@ function Checkout({ user }: { user: AccountUser }) {
     if (p === "monthly" || p === "season") setPlanId(p);
     payConfig().then((c) => {
       setWays(c);
-      if (!c.transfer && c.card) setMethod("card");
+      if (!c.card && c.transfer) setMethod("transfer");
       if (c.transfer) getTransferInfo().then(setInfo, (e) => setError(friendlyError(e)));
     });
   }, []);
@@ -158,8 +158,6 @@ function Checkout({ user }: { user: AccountUser }) {
                   {on && m.id === "card" && (
                     <div className="paybody">
                       <p className="note-warn">Turn on <b>online payments</b> and <b>international payments</b> for your card in your bank app first. Most Pakistani debit cards are blocked from both until you do.</p>
-                      <button type="button" className="dpill dark block" disabled={busy} onClick={payCard}>{busy ? "Opening payment page…" : `Pay ${money(total)} by card`}</button>
-                      <p className="muted small">You pay on a secure payment page. We never see your card details. Your plan opens the moment the payment clears.</p>
                     </div>
                   )}
 
@@ -203,15 +201,12 @@ function Checkout({ user }: { user: AccountUser }) {
                           </label>
                         </li>
                       </ol>
-                      <button type="button" className="dpill dark block" disabled={busy || !info} onClick={send}>{busy ? "Sending…" : `I've sent ${money(info?.amounts[planId] ?? total)}`}</button>
-                      <p className="muted small">We check every payment by hand. Your plan opens as soon as yours is approved, usually within a few hours.</p>
                     </div>
                   )}
                 </div>
               );
             })}
           </div>
-          {error && <p className="note-bad" role="alert">{error}</p>}
         </section>
 
         <aside className="dcard panel summary" aria-labelledby="sum-h">
@@ -221,7 +216,7 @@ function Checkout({ user }: { user: AccountUser }) {
               <button key={id} type="button" role="radio" aria-checked={planId === id} onClick={() => setPlanId(id)}>
                 <span className="seg-row">
                   <b>{plans[id].name}</b>
-                  {id === "season" && <span className="badge good">Best value</span>}
+                  {id === "season" && <span className="tag-plain">Best value</span>}
                 </span>
                 <span>{money(renewing ? renewPrice(plans[id].price) : plans[id].price)} {plans[id].per}</span>
               </button>
@@ -233,6 +228,19 @@ function Checkout({ user }: { user: AccountUser }) {
             {renewing && <div className="up"><dt>Renewal, {renewOff}% off</dt><dd>− {money(plan.price - total)}</dd></div>}
             <div className="total"><dt>Total</dt><dd>{money(total)}</dd></div>
           </dl>
+          {open && method === "card" && ways?.card && (
+            <div className="sum-pay">
+              <button type="button" className="dpill dark block" disabled={busy} onClick={payCard}>{busy ? "Opening payment page…" : `Pay ${money(total)} by card`}</button>
+              <p className="muted small">You pay on a secure payment page. We never see your card details. Your plan opens the moment the payment clears.</p>
+            </div>
+          )}
+          {open && method === "transfer" && ways?.transfer && (
+            <div className="sum-pay">
+              <button type="button" className="dpill dark block" disabled={busy || !info} onClick={send}>{busy ? "Sending…" : `I've sent ${money(info?.amounts[planId] ?? total)}`}</button>
+              <p className="muted small">We check every payment by hand. Your plan opens as soon as yours is approved, usually within a few hours.</p>
+            </div>
+          )}
+          {error && <p className="note-bad" role="alert">{error}</p>}
           <p className="muted small">
             {plan.blurb}. Signed in as {user.phone ? formatPhone(user.phone) : user.email}.
           </p>

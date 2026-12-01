@@ -61,7 +61,7 @@ export default function PricingScreen() {
               <article key={c.id} className={`dcard price${c.id === "season" ? " best" : ""}`} style={{ background: c.tone }}>
                 <div className="panel-h">
                   <h2>{c.name}</h2>
-                  {c.id === "season" && <span className="badge good">Best value</span>}
+                  {c.id === "season" && <span className="tag-plain">Best value</span>}
                 </div>
                 <p className="price-n">
                   <b>{c.price ? money(c.price) : "Rs. 0"}</b>
