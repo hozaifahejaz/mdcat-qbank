@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Shell from "@/components/public/Shell";
-import CalcPage from "@/components/public/CalcPage";
+import CalcPage, { CalcHero } from "@/components/public/CalcPage";
 import { mdcat, universities, universityBySlug } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
@@ -42,6 +42,7 @@ export default async function UniCalculator({ params }: { params: Params }) {
   ];
   return (
     <Shell trail={trail} plain={false}>
+      <CalcHero uni={u} />
       <CalcPage uni={u} faqs={faqs} />
     </Shell>
   );

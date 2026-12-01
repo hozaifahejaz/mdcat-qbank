@@ -1,5 +1,5 @@
 import Shell from "@/components/public/Shell";
-import Question from "@/components/public/Question";
+import QuizDeck from "@/components/public/QuizDeck";
 import { data, mdcat, slug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import "../../landing-new.css";
@@ -20,17 +20,23 @@ export default function Paper() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>UHS MDCAT {p.year} question paper with answers</h1>
+        <h1>UHS MDCAT {p.year} question paper<br /><span>with answers, sorted by chapter</span></h1>
         <p className="lede">
           We sorted all <b>{p.total} questions of the UHS MDCAT {p.year} paper</b>, the one sat in Punjab, by syllabus chapter.
-          The paper followed the PMDC pattern: {mdcat.mcqs} MCQs in {mdcat.hours} hours ({subjects.map((s) => `${s.name} ${s.count}`).join(", ")}), with no negative marking.
-          The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
         </p>
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Start free</a>
           <a className="x3-btn x3-line" href="/pricing">Sit the whole paper, timed</a>
         </div>
       </header>
+
+      <aside className="pub-box">
+        <h2>The paper at a glance</h2>
+        <p>
+          The paper followed the PMDC pattern: {mdcat.mcqs} MCQs in {mdcat.hours} hours ({subjects.map((s) => `${s.name} ${s.count}`).join(", ")}), with no negative marking.
+          The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
+        </p>
+      </aside>
 
       <h2>Questions per chapter</h2>
       <div className="pub-cols">
@@ -48,9 +54,7 @@ export default function Paper() {
       </div>
 
       <h2>{p.samples.length} solved questions from the paper</h2>
-      <div className="pub-qs">
-        {p.samples.map((q, i) => <Question key={q.id} q={q} n={i + 1} />)}
-      </div>
+      <QuizDeck questions={p.samples} title={`UHS MDCAT ${p.year}`} more={{ label: "Sit the whole paper, timed", href: "/pricing" }} />
 
       <p className="note">
         Each province sets its own MDCAT paper on the same PMDC syllabus, and this is the paper UHS published. The questions are rewritten in our own words, and the answers and explanations are our own working, since UHS published no answer key.

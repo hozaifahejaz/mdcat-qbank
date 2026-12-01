@@ -9,6 +9,19 @@ type Uni = (typeof universities)[number];
 
 /* The body of every aggregate calculator page: the general one (uni undefined) and one per university. A row of tabs
    switches between them, then the calculator, then the sum worked through as three parts, then a few questions. */
+/* The head of a calculator page, kept apart so the page frame can place it in its top band. */
+export function CalcHero({ uni }: { uni?: Uni }) {
+  const test = uni?.test ?? "MDCAT";
+  return (
+    <div className="tl">
+      <ToolHero kicker={uni ? `${uni.region} · MBBS and BDS` : "MBBS and BDS · all provinces"}
+        title={uni ? `${uni.name} aggregate` : "MDCAT aggregate"} accent={`calculator ${site.season}`} left="calculator" right="target"
+        sub={<><b>{test} {w.mdcat}%</b>, FSc {w.hssc}% and matric {w.ssc}%. Enter your marks; nothing leaves your device.</>} />
+    </div>
+  );
+}
+CalcHero.pageHead = true;
+
 export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; a: string }[] }) {
   const test = uni?.test ?? "MDCAT";
   const total = uni?.total ?? mdcat.mcqs;
@@ -22,10 +35,6 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
   const path = uni ? `/mdcat/aggregate-calculator/${uni.slug}` : "/mdcat/aggregate-calculator";
   return (
     <div className="tl">
-      <ToolHero kicker={uni ? `${uni.region} · MBBS and BDS` : "MBBS and BDS · all provinces"}
-        title={uni ? `${uni.name} aggregate` : "MDCAT aggregate"} accent={`calculator ${site.season}`} left="calculator" right="target"
-        sub={<><b>{test} {w.mdcat}%</b>, FSc {w.hssc}% and matric {w.ssc}%. Enter your marks; nothing leaves your device.</>} />
-
       <nav className="tl-tabs" aria-label="Calculator for">
         <a href="/mdcat/aggregate-calculator" aria-current={uni ? undefined : "page"}>All</a>
         {universities.map((u) => <a key={u.slug} href={`/mdcat/aggregate-calculator/${u.slug}`} aria-current={u.slug === uni?.slug ? "page" : undefined}>{u.name}</a>)}

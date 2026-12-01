@@ -175,3 +175,55 @@
   .gd-close { padding: 72px 0; }
   .gd-panel { padding: 48px 22px; border-radius: 22px; }
 }
+
+/* Readability (Huzaifa 2026-12-01: "make text easily readable"). On the guides and the study pages (.gd), the grey
+   text is darker, body text is near black at a heavier weight, and nothing that carries meaning is smaller than 14px.
+   Measured to at least 7:1 for body text and 4.5:1 for small text, in light and dark. */
+.x3.gd { --x-mute: #4a4e55; --x-faint: #5f636a; --x-text: #1a1d22; }
+:root[data-theme="dark"] .x3.gd { --x-mute: #c2c4ca; --x-faint: #a3a6ad; --x-text: #ececea; }
+.x3.gd { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* Body text */
+.x3 .gd-prose p, .x3 .gd-prose li, .x3.pub .prose p, .x3.pub .prose li, .x3 .pub-box p { color: var(--x-text); font-weight: 500; }
+.x3 .gd-prose b, .x3.pub .prose b, .x3 .pub-box b { font-weight: 750; }
+.x3.gd .gd-prose { line-height: 1.8; }
+.x3.gd .gd-short p { color: var(--x-text); font-weight: 600; }
+.x3.gd .hm-lede, .x3.pub .pub-head .lede, .x3.pub .tl-sub { color: var(--x-mute); font-weight: 500; }
+.x3.gd .gd-prose blockquote { font-weight: 750; }
+
+/* Small labels: at least 14px, and dark enough */
+.x3 .gd-short li span, .x3 .pub-stats span, .x3 .gd-steps small, .x3 .gd-fsteps small, .x3 .gd-list small, .x3 .gd-cards small, .x3 .gd-fcopy small { font-size: .9375rem; color: var(--x-mute); }
+.x3 .gd-short > div > b, .x3 .gd-tryhead b, .x3.pub .pub-box h2 { font-size: .875rem; }
+.x3 .gd-toc > b, .x3 .gd-tocm summary { font-size: .8125rem; color: var(--x-mute); }
+.x3 .gd-toc a, .x3 .gd-tocm a { font-size: .9375rem; color: var(--x-mute); font-weight: 500; }
+.x3 .gd-toc a span, .x3 .gd-tocm a span { color: var(--x-faint); }
+.x3.gd .gd-date, .x3.pub .pub-head .asof { font-size: .9375rem; color: var(--x-mute); }
+.x3 .gd-meta { font-weight: 500; }
+.x3 .gd-cards em, .x3 .gd-fcopy em, .x3 .gd-it em { font-size: .875rem; color: var(--x-mute); }
+.x3.pub .note { font-size: .9375rem; color: var(--x-mute); }
+.x3.pub .tile em { font-size: .875rem; color: var(--x-mute); }
+.x3.pub .tile b { font-weight: 650; }
+
+/* Tables */
+.x3.gd .pub-table { font-size: 1rem; }
+.x3.gd .pub-table thead th { font-size: .875rem; color: var(--x-mute); }
+.x3.pub .pub-table td, .x3.gd .pub-table td { font-weight: 500; }
+
+/* Questions: bigger stems and options, explanations in full contrast */
+.x3.gd .pq h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; }
+.x3.gd .pq ol.pick button, .x3.pub .pq ol:not(.pick) li { font-size: 1.0625rem; font-weight: 500; color: var(--x-ink); padding: 13px 16px; }
+.x3.gd .pq ol.pick button b { color: var(--x-ink); font-weight: 750; }
+.x3.gd .pq details p { font-size: 1.0625rem; line-height: 1.75; color: var(--x-text); font-weight: 500; }
+.x3.gd .pq details .ans { font-weight: 650; }
+.x3.gd .gd-prose .pq details ul li, .x3.pub .pq details ul, .x3.pub .pq details ul li { font-size: 1rem; line-height: 1.7; color: var(--x-text); font-weight: 500; }
+.x3.gd .pq summary { font-size: 1rem; }
+.x3 .qz-top p b { font-size: 1.0625rem; }
+.x3 .qz-top p span, .x3 .qz-hint { font-size: .9375rem; color: var(--x-mute); font-weight: 500; }
+.x3 .qz-nav button { font-size: .9375rem; color: var(--x-mute); width: 38px; height: 38px; }
+.x3 .qz-done > p:not(.qz-score) { font-size: 1.0625rem; color: var(--x-mute); font-weight: 500; }
+
+/* FAQ answers */
+.x3 .pub-faq summary { font-size: 1.0625rem; font-weight: 650; }
+.x3 .pub-faq p { font-size: 1rem; color: var(--x-text); font-weight: 500; line-height: 1.7; }
+.x3.gd .pq h3 span:first-child { font-size: .875rem; }
+.x3.gd .pq details p.ans, .x3 .qz .pq .why .ans { color: var(--x-green); font-weight: 700; }

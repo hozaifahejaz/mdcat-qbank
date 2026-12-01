@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import Question from "@/components/public/Question";
+import QuizDeck from "@/components/public/QuizDeck";
+import { signupHref } from "@/lib/exams";
 import { mdcat, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
@@ -30,12 +31,17 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>MDCAT {s.name} MCQs by chapter</h1>
+        <h1>MDCAT {s.name} MCQs<br /><span>by chapter</span></h1>
         <p className="lede">
           {s.name} is <b>{s.count} of the {mdcat.mcqs} questions</b> in the MDCAT, which is {Math.round((s.count / mdcat.mcqs) * 100)}% of the paper.
-          The syllabus has {s.chapters.length} {s.name} chapters, and the bank holds {s.total.toLocaleString("en-GB")} practice MCQs across them.
         </p>
       </header>
+
+      <div className="pub-stats three">
+        <div><b>{s.count} of {mdcat.mcqs}</b><span>questions in the paper</span></div>
+        <div><b>{s.chapters.length}</b><span>chapters in the syllabus</span></div>
+        <div><b>{s.total.toLocaleString("en-GB")}</b><span>practice MCQs in the bank</span></div>
+      </div>
 
       <h2>{s.name} chapters</h2>
       <div className="pub-grid">
@@ -50,9 +56,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
       {first && (
         <>
           <h2>Try one: {first.name}</h2>
-          <div className="pub-qs">
-            {first.samples.slice(0, 2).map((q, i) => <Question key={q.id} q={q} n={i + 1} />)}
-          </div>
+          <QuizDeck questions={first.samples.slice(0, 2)} title={`${first.name} · ${s.name}`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
         </>
       )}
 

@@ -72,20 +72,27 @@ export function titleParts(title: string): [string, string?] {
   return [title.slice(0, i), rest.charAt(0).toUpperCase() + rest.slice(1)];
 }
 
+/* The blue panel that closes a public page, above the footer. */
+export function ClosePanel({ href = "/signup" }: { href?: string }) {
+  return (
+    <section className="gd-close">
+      <div className="x3-wrap">
+        <div className="gd-panel">
+          <h2>Practice the rest<br />in the app.</h2>
+          <p>100 questions free, each with a full explanation. No card needed.</p>
+          <a className="x3-btn x3-white x3-big" href={href}>Start free</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function GuideFrame({ trail, children }: { trail: Crumb[]; children: ReactNode }) {
   return (
     <div className="x3 hm gd" id="top" data-plain="1">
       <PublicNav />
       <main>{children}</main>
-      <section className="gd-close">
-        <div className="x3-wrap">
-          <div className="gd-panel">
-            <h2>Practice the rest<br />in the app.</h2>
-            <p>100 questions free, each with a full explanation. No card needed.</p>
-            <a className="x3-btn x3-white x3-big" href="/signup">Start free</a>
-          </div>
-        </div>
-      </section>
+      <ClosePanel />
       <PublicFooter />
       <Ahead />
       <AheadReading />
