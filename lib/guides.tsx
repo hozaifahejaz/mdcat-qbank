@@ -4,7 +4,14 @@ import type { ReactNode } from "react";
 import { mdcat, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 
-export type Guide = { slug: string; title: string; description: string; answer: string; updated: string; body: ReactNode };
+/* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
+   from 1) that explains it. question: one question from the free set (lib/public-data.json) to try halfway through. */
+export type Guide = {
+  slug: string; title: string; description: string; answer: string; updated: string; body: ReactNode;
+  facts: { b: string; s: string }[];
+  steps?: { t: string; s: string; to: number }[];
+  question?: string;
+};
 
 const split = subjects.map((s) => `${s.name} ${s.count}`).join(", ");
 
@@ -15,6 +22,18 @@ export const guides: Guide[] = [
     description: `The best way to prepare for MDCAT ${site.season}, at home or alongside an academy: what to study first, how many hours and MCQs a day, and when to start full mocks.`,
     answer: `The best way to prepare is to finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
     updated: "2026-11-30",
+    facts: [
+      { b: String(mdcat.mcqs), s: "MCQs in the paper" },
+      { b: `${mdcat.hours} hours`, s: "one minute a question" },
+      { b: "70%", s: "Biology and Chemistry" },
+      { b: "6 weeks", s: "of full mocks at the end" },
+    ],
+    steps: [
+      { t: "Cover every chapter", s: "Read it, then MCQs the same day", to: 2 },
+      { t: "Fix weak chapters", s: "Most marks per hour", to: 3 },
+      { t: "Sit full mocks", s: "One a week, last six weeks", to: 4 },
+    ],
+    question: "BIO-0999",
     body: (
       <>
         <h2>Start from the paper, not the books</h2>
@@ -50,7 +69,8 @@ export const guides: Guide[] = [
         </ul>
 
         <h2>How many hours a day</h2>
-        <p>During FSc classes, two to three focused hours a day is enough to cover the syllabus once by the summer. After your FSc exams, six to eight hours a day is realistic, split into blocks of about 90 minutes with a break between them. Hours matter less than what you do in them: an hour of MCQs with explanations beats three hours of rereading.</p>
+        <p>During FSc classes, two to three focused hours a day is enough to cover the syllabus once by the summer. After your FSc exams, six to eight hours a day is realistic, split into blocks of about 90 minutes with a break between them. Hours matter less than what you do in them.</p>
+        <blockquote>An hour of MCQs with explanations beats three hours of rereading.</blockquote>
 
         <h2>If you have three months or less</h2>
         <p>Skip nothing in Biology, do the high-yield Chemistry and Physics chapters first, and start weekly mocks straight away. The <a href="/mdcat/past-papers">past papers with answers</a> show which chapters carried the most questions.</p>
@@ -77,6 +97,19 @@ export const guides: Guide[] = [
     description: "A method for MCQ practice: untimed first, then timed, review every wrong answer, and redo mistakes after a few days.",
     answer: "Practice a chapter untimed until you understand it, then timed at one minute a question, and review every wrong or guessed answer the same day. Redo those questions a few days later.",
     updated: "2026-11-20",
+    facts: [
+      { b: "70%", s: "on a chapter before timing" },
+      { b: "1 minute", s: "a question, timed" },
+      { b: "20 to 30", s: "questions a timed set" },
+      { b: "3 to 4 days", s: "before you redo mistakes" },
+    ],
+    steps: [
+      { t: "Untimed", s: "Understand why", to: 1 },
+      { t: "Timed", s: "One minute each", to: 1 },
+      { t: "Review", s: "Every wrong and guessed answer", to: 2 },
+      { t: "Redo", s: "Mistakes, days later", to: 3 },
+    ],
+    question: "BIO-6013",
     body: (
       <>
         <h2>Untimed first, timed second</h2>
@@ -89,7 +122,8 @@ export const guides: Guide[] = [
           <li><b>You knew it but misread the question.</b> Underline words like not, except, always and most in the stem.</li>
           <li><b>You were between two options.</b> Read why the other option is wrong. This is where a good explanation matters most.</li>
         </ul>
-        <p>Review guessed answers too, even the ones you got right. A lucky guess is a wrong answer waiting for the real paper.</p>
+        <p>Review guessed answers too, even the ones you got right.</p>
+        <blockquote>A lucky guess is a wrong answer waiting for the real paper.</blockquote>
 
         <h2>Redo your mistakes</h2>
         <p>Answer your wrong questions again after three or four days, without looking at the answer first. If you get one wrong twice, the gap is in the concept and not the question, so reread that part of the chapter.</p>
@@ -108,6 +142,13 @@ export const guides: Guide[] = [
     description: `The MDCAT, NUMS MDCAT and AKU test compared: number of MCQs, time, subjects and negative marking, and how to prepare for more than one.`,
     answer: `The MDCAT is ${mdcat.mcqs} MCQs in ${mdcat.hours} hours with five subjects. The NUMS MDCAT is ${nums.mcqs} subject MCQs in ${nums.time} plus a psychological test. The AKU test is 100 MCQs in 2 hours with a reasoning section and some negative marking.`,
     updated: "2026-11-20",
+    facts: [
+      { b: String(mdcat.mcqs), s: "MDCAT MCQs" },
+      { b: String(nums.mcqs), s: "NUMS MCQs" },
+      { b: "100", s: "AKU MCQs" },
+      { b: "Only AKU", s: "has negative marking" },
+    ],
+    question: "LR-0057",
     body: (
       <>
         <h2>Side by side</h2>
@@ -124,6 +165,7 @@ export const guides: Guide[] = [
         <p>Figures are from each body&apos;s 2026 notices and can change. Check the official notice for your year before the test.</p>
 
         <h2>What overlaps</h2>
+        <blockquote>Prepare the MDCAT syllabus well and you have covered most of the other two.</blockquote>
         <p>Biology, Chemistry and Physics at FSc level are the core of all three. If you prepare the PMDC syllabus well, you have covered most of the NUMS science content and the science achievement part of the AKU test.</p>
 
         <h2>What is different</h2>

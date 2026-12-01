@@ -1,7 +1,7 @@
-import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Children, cloneElement, createElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import Ahead, { AheadReading } from "@/components/Ahead";
 import { PublicFooter, PublicNav } from "@/components/public/Frame";
-import { type Crumb, crumbData, ld } from "@/lib/public";
+import { type Crumb, crumbData, data, ld, slug as pslug } from "@/lib/public";
 
 /* The frame of the guides (/guides and /guides/<slug>), redone 2026-12-01 in the home page's style: a centred head
    with the waves along its foot, then the page, a blue closing panel and the shared footer. No trail on screen (it
@@ -32,18 +32,36 @@ export const readMinutes = (body: ReactNode) => Math.max(1, Math.ceil(textOf(bod
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/ /g, "-");
 
-/* Gives each section heading of a guide an id, so the list of sections can link to it. */
-export function withSections(body: ReactNode): { body: ReactNode; sections: { id: string; name: string }[] } {
+/* Gives each section heading of a guide an id, so the list of sections can link to it, and puts `insert` just before
+   section number `before` (counted from 1), or at the end when the guide is shorter. */
+export function withSections(body: ReactNode, insert?: ReactNode, before = 3): { body: ReactNode; sections: { id: string; name: string }[] } {
   const sections: { id: string; name: string }[] = [];
   const top = isValidElement(body) && body.type === Fragment ? (body.props as { children?: ReactNode }).children : body;
-  const out = Children.map(top, (child) => {
-    if (!isValidElement(child) || child.type !== "h2") return child;
-    const name = textOf(child).replace(/\s+/g, " ").trim();
-    const id = slug(name);
-    sections.push({ id, name });
-    return cloneElement(child as ReactElement<{ id?: string }>, { id });
+  let placed = !insert;
+  const out: ReactNode[] = [];
+  Children.forEach(top, (child) => {
+    if (isValidElement(child) && child.type === "h2") {
+      const name = textOf(child).replace(/\s+/g, " ").trim();
+      const id = slug(name);
+      sections.push({ id, name });
+      if (!placed && sections.length === before) { out.push(insert); placed = true; }
+      out.push(cloneElement(child as ReactElement<{ id?: string }>, { id }));
+    } else out.push(child);
   });
-  return { body: out, sections };
+  if (!placed) out.push(insert);
+  return { body: createElement(Fragment, null, ...out), sections };
+}
+
+/* One question from the free set by its id, with the chapter it comes from. */
+export function freeQuestion(id?: string) {
+  if (!id) return undefined;
+  for (const [subject, chapters] of Object.entries(data.chapters)) {
+    for (const [chapter, c] of Object.entries(chapters)) {
+      const q = c.samples.find((x) => x.id === id);
+      if (q) return { q, subject, chapter, href: `/mdcat/${pslug(subject)}/${pslug(chapter)}` };
+    }
+  }
+  return undefined;
 }
 
 /* A title with a colon reads as two lines: the subject large, what the guide gives under it in green. */

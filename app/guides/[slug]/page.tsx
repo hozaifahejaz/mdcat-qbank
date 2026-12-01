@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import GuideFrame, { Arrow, readMinutes, titleParts, Waves, withSections } from "@/components/guide/GuideFrame";
+import Question from "@/components/public/Question";
+import GuideFrame, { Arrow, freeQuestion, readMinutes, titleParts, Waves, withSections } from "@/components/guide/GuideFrame";
 import { guideBySlug, guides } from "@/lib/guides";
 import { abs, ld } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -17,9 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const two = (n: number) => String(n).padStart(2, "0");
 
-/* One guide: a centred head (title, date and reading time) with the short answer under it, then the sections listed
-   beside the text on a wide screen (folded above it on a phone), the text in one readable column and the other guides. */
+/* One guide: a centred head (title, reading time, date), the short answer with four numbers under it, the method at a
+   glance when the guide has one, then the sections listed beside the text on a wide screen (folded above it on a
+   phone), one question from the bank to try halfway through, the other guides and the closing panel. */
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const g = guideBySlug((await params).slug);
   if (!g) notFound();
@@ -36,11 +39,21 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: abs("/icons/icon-512.png") } },
   };
   const [big, small] = titleParts(g.title);
-  const { body, sections } = withSections(g.body);
+  const tryOne = freeQuestion(g.question);
+  const quiz = tryOne && (
+    <aside className="gd-try" aria-label="Try a question">
+      <div className="gd-tryhead">
+        <b>Try one from the bank</b>
+        <a href={tryOne.href}>{tryOne.subject} · {tryOne.chapter}<Arrow /></a>
+      </div>
+      <Question q={tryOne.q} n={1} />
+    </aside>
+  );
+  const { body, sections } = withSections(g.body, quiz);
   const others = guides.filter((x) => x !== g);
   const list = (
     <ol>
-      {sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`}><span>{String(i + 1).padStart(2, "0")}</span>{s.name}</a></li>)}
+      {sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`}><span>{two(i + 1)}</span>{s.name}</a></li>)}
     </ol>
   );
 
@@ -57,10 +70,29 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </header>
 
         <div className="x3-wrap">
-          <aside className="gd-short">
-            <b>The short answer</b>
-            <p>{g.answer}</p>
-          </aside>
+          <section className="gd-short" aria-label="The short answer">
+            <div>
+              <b>The short answer</b>
+              <p>{g.answer}</p>
+            </div>
+            <ul>
+              {g.facts.map((f) => <li key={f.s}><b>{f.b}</b><span>{f.s}</span></li>)}
+            </ul>
+          </section>
+
+          {g.steps && (
+            <ol className="gd-steps" style={{ ["--n" as string]: g.steps.length }}>
+              {g.steps.map((s, i) => (
+                <li key={s.t}>
+                  <a href={`#${sections[s.to - 1]?.id ?? ""}`}>
+                    <span>{i + 1}</span>
+                    <b>{s.t}</b>
+                    <small>{s.s}</small>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
 
           <div className="gd-body">
             <nav className="gd-toc" aria-label="In this guide">
@@ -79,12 +111,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <section className="gd-more">
         <div className="x3-wrap">
           <h2>Keep reading</h2>
-          <ul className="gd-list">
+          <ul className="gd-cards">
             {others.map((x) => (
               <li key={x.slug}>
                 <a href={`/guides/${x.slug}`}>
-                  <span><b>{x.title}</b><small>{readMinutes(x.body)} min read</small></span>
-                  <Arrow />
+                  <span className="gd-n">{two(guides.indexOf(x) + 1)}</span>
+                  <b>{x.title}</b>
+                  <small>{x.description}</small>
+                  <em>{readMinutes(x.body)} min read<Arrow /></em>
                 </a>
               </li>
             ))}
