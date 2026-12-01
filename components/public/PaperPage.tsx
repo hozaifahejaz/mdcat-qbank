@@ -5,14 +5,15 @@ import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 
 /* A whole past paper, free to solve: the pattern, where its questions came from chapter by chapter, then one player
-   per subject with every question and its full explanation. `note` says where the paper and its answers come from. */
+   per subject with every question and its full explanation. `note` says where the paper and its answers come from;
+   `pattern` replaces the opening words of the glance box when a year's pattern differed from today's. */
 export const paperMeta = (p: PaperData) => pageMeta({
   title: `UHS MDCAT ${p.year} Past Paper Solved: All ${p.total} MCQs with Answers`,
   description: `The UHS (Punjab) MDCAT ${p.year} paper: pattern, which chapters its questions came from, and all ${p.samples.length} questions to solve free with answers and full explanations.`,
   path: paperPath(p.year),
 });
 
-export default function PaperPage({ p, note }: { p: PaperData; note: string }) {
+export default function PaperPage({ p, note, pattern }: { p: PaperData; note: string; pattern?: string }) {
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: `${p.year} paper`, href: paperPath(p.year) }];
   const sets = subjects.map((s) => ({ s, qs: p.samples.filter((q) => (q as { subject?: string }).subject === s.name) })).filter((x) => x.qs.length);
   const top = sets.map((x) => ({ s: x.s, first: p.chapters[x.s.name]?.[0] })).filter((x) => x.first);
@@ -34,7 +35,7 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string }) {
       <aside className="pub-box">
         <h2>The paper at a glance</h2>
         <p>
-          The paper had {p.total} MCQs in {mdcat.hours} hours ({sets.map((x) => `${x.s.name} ${x.qs.length}`).join(", ")}), with no negative marking.
+          {pattern ?? `The paper had ${p.total} MCQs in ${mdcat.hours} hours`} ({sets.map((x) => `${x.s.name} ${x.qs.length}`).join(", ")}), with no negative marking.
           The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
         </p>
       </aside>

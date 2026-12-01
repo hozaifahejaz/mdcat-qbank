@@ -60,7 +60,7 @@ function paperOf(year) {
 }
 // `paper` is the latest paper, which the chapter and subject pages count from; `older` holds the papers before it.
 const paper = paperOf(2026);
-const older = [paperOf(2025)];
+const older = [paperOf(2025), paperOf(2024)];
 
 const aku = {};
 for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {

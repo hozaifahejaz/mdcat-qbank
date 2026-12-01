@@ -9,14 +9,16 @@ import "../../tools.css";
 
 const p = data.paper;
 
+const years = papers.map((x) => x.year).reverse().join(", ").replace(/, (\d+)$/, " and $1");
+
 export const metadata = pageMeta({
   title: "MDCAT Past Papers with Answers (Solved, Chapter-wise)",
-  description: `Solved MDCAT past papers with answers and explanations, sorted chapter by chapter. The UHS MDCAT ${papers.map((x) => x.year).reverse().join(" and ")} papers in full, free to solve, and how to use past papers in your preparation.`,
+  description: `Solved MDCAT past papers with answers and explanations, sorted chapter by chapter. The UHS MDCAT ${years} papers in full, free to solve, and how to use past papers in your preparation.`,
   path: "/mdcat/past-papers",
 });
 
 const faqs = [
-  { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${papers.map((x) => x.year).reverse().join(" and ")} papers are here with answers and explanations for every question. UHS publishes its papers after the test; PMDC and the other provinces have not published theirs.` },
+  { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers are here with answers and explanations for every question. UHS publishes its papers after the test; PMDC and the other provinces have not published theirs.` },
   { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and full explanations. Every question of each paper is free to solve." },
   { q: "Do MDCAT questions repeat?", a: "Exact questions rarely repeat, but the same topics come up year after year. The chart above shows where the marks in the last paper came from." },
   { q: "Are NUMS and other provinces' past papers here?", a: "Not yet. NUMS and the other provinces have not published their papers. The NUMS bank follows the NUMS syllabus chapter by chapter instead." },
@@ -41,7 +43,7 @@ export default function PastPapers() {
               <h3>UHS MDCAT {x.year} paper</h3>
               <dl>
                 <div><dt>Questions</dt><dd>{x.total}</dd></div>
-                <div><dt>Time</dt><dd>{mdcat.hours} hours</dd></div>
+                <div><dt>Time</dt><dd>{x.year === 2024 ? 3.5 : mdcat.hours} hours</dd></div>
                 <div><dt>Solved free</dt><dd>{x.samples.length}</dd></div>
               </dl>
               <div className="tl-acts"><a className="x3-btn x3-blue" href={paperPath(x.year)}>Open the paper</a></div>
