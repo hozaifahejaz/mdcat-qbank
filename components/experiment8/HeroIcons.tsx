@@ -91,7 +91,7 @@ const pairs: Record<TrackId, [string, string]> = {
   abroad: ["plane", "globe"],
 };
 
-export function Obj({ name, side }: { name: string; side: "left" | "right" }) {
+function Obj({ name, side }: { name: string; side: "left" | "right" }) {
   const o = objects[name];
   const sp = { fill: "none", stroke: "currentColor", strokeWidth: 6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
   return (

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Ahead, { AheadReading } from "@/components/Ahead";
 import { PublicFooter } from "@/components/public/Frame";
-import { Obj } from "@/components/experiment8/HeroIcons";
 import { ExamMark } from "@/components/Marks";
 import PayLogo from "@/components/app/PayLogo";
 import { startHref } from "@/lib/exams";
@@ -69,12 +68,6 @@ export default function Home() {
       <PublicNav home="#top" />
 
       <header className="hm-hero">
-        <div className="hm-icons" aria-hidden="true">
-          <Obj name="stethoscope" side="left" />
-          <Obj name="flask" side="right" />
-          <span className="hm-small hm-s1"><Obj name="microscope" side="left" /></span>
-          <span className="hm-small hm-s2"><Obj name="heart" side="right" /></span>
-        </div>
         <div className="x3-wrap hm-herowrap">
           <p className="hm-kicker">Question bank for MDCAT, NUMS and AKU</p>
           <h1>I&apos;m preparing for<br /><span>medical college</span></h1>

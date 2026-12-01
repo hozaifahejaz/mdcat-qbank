@@ -80,8 +80,7 @@
 .hm-app small { font-size: .875rem; color: var(--x-mute); }
 @media (max-width: 600px) { .hm-apps { grid-template-columns: 1fr 1fr; gap: 12px; } .hm-app { flex-direction: column; text-align: center; gap: 12px; padding: 20px 12px; } .hm-app b { font-size: 1rem; } }
 
-/* Hero: centred headline, a line under it, two buttons, a ruled row of four numbers, drawn objects either side and
-   soft waves along its foot (below the buttons, never through them). */
+/* Hero: centred headline, a line under it, two buttons, a ruled row of four numbers and soft waves along its foot (below the buttons, never through them). */
 .hm-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: 96px 0 150px; }
 .hm-hero::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 36%; width: min(1000px, 130vw); height: 460px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--x-green) 9%, transparent), transparent); pointer-events: none; }
 .hm-herowrap { position: relative; z-index: 1; display: grid; justify-items: center; }
@@ -100,16 +99,6 @@
 .hm-waves path { fill: none; stroke: color-mix(in srgb, var(--x-green) 22%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .hm-waves path:nth-child(2) { stroke: color-mix(in srgb, var(--x-green) 15%, transparent); }
 .hm-waves path:nth-child(3) { stroke: color-mix(in srgb, var(--x-green) 9%, transparent); }
-/* The drawn objects: two large ones level with the headline, two small ones lower down, all in the pre-medical green. */
-.hm-icons { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #11804a; }
-:root[data-theme="dark"] .hm-icons { color: #48d08a; }
-.hm-icons .x8-obj { top: 110px; width: clamp(130px, 11vw, 168px); }
-.hm-icons .x8-obj.x8-left { left: max(24px, calc(50% - 600px)); }
-.hm-icons .x8-obj.x8-right { right: max(24px, calc(50% - 600px)); top: 140px; }
-.hm-small .x8-obj { width: 92px !important; }
-.hm-s1 .x8-obj.x8-left { top: 360px; left: max(80px, calc(50% - 470px)); rotate: 6deg; }
-.hm-s2 .x8-obj.x8-right { top: 380px; right: max(80px, calc(50% - 470px)); rotate: -8deg; }
-@media (max-width: 1180px) { .hm-icons { display: none; } }
 @media (max-width: 600px) {
   .hm-hero { padding: 56px 0 104px; }
   .hm-ctas { width: 100%; }
