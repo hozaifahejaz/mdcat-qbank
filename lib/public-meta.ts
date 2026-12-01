@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { checked } from "@/lib/public";
+import { shareImage } from "@/lib/share-image";
 import { site } from "@/lib/site";
 
 /* Search results cut a title near 60 characters and a description near 155. A long title drops the site's name (the
@@ -17,11 +18,13 @@ export function fitDescription(d: string, max = 155) {
    the date its facts were last checked (scripts/build-seo.mjs reads that for the sitemap). */
 export function pageMeta({ title, description, path, updated = checked }: { title: string; description: string; path: string; updated?: string }): Metadata {
   const full = fitTitle(title);
+  const { images, twitter } = shareImage(path, full);
   return {
     title: full,
     description: fitDescription(description),
     alternates: { canonical: path },
-    openGraph: { type: "article", siteName: site.name, title: full, description, url: path, images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
+    openGraph: { type: "article", siteName: site.name, title: full, description, url: path, images },
+    twitter,
     other: { "last-modified": updated },
   };
 }
@@ -29,10 +32,12 @@ export function pageMeta({ title, description, path, updated = checked }: { titl
 /* The same for the plain pages (pricing, terms, privacy, refunds), which share the site's own picture and are not articles. */
 export function plainMeta(title: string, description: string, path: string): Metadata {
   const full = `${title} · ${site.name}`;
+  const { images, twitter } = shareImage(path, full);
   return {
     title: full,
     description: fitDescription(description),
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: site.name, title: full, description, url: path, images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }] },
+    openGraph: { type: "website", siteName: site.name, title: full, description, url: path, images },
+    twitter,
   };
 }

@@ -19,7 +19,7 @@ const offers = {
   name: `${site.name} question bank`,
   description: "Full access to the MDCAT, NUMS and AKU question banks, timed mocks and past papers for 1 month or 3 months, as one payment with no automatic charges.",
   brand: { "@type": "Brand", name: site.name },
-  image: abs("/og.png"),
+  image: abs("/og/home.jpg"),
   offers: [plans.season, plans.monthly].map((p) => ({
     "@type": "Offer", name: p.name, price: String(p.price), priceCurrency: "PKR", url: abs("/pricing"),
     availability: site.payments ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
