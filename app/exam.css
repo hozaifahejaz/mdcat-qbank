@@ -86,3 +86,7 @@
 .xe .xe-note { margin-top: 28px; font-size: .8125rem; line-height: 1.6; color: var(--x-faint); text-align: center; }
 .xe-note a { text-decoration: underline; }
 .xe .hm-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .9375rem; color: var(--x-blue); }
+
+/* Headline in two parts: the test's bank name large, what it holds under it in green at a smaller size. */
+.xe .hm-hero h1 { font-size: clamp(2.6rem, 1rem + 5.6vw, 5.25rem); }
+.xe .hm-hero h1 span { display: inline-block; margin-top: 10px; font-size: clamp(1.25rem, .9rem + 1.6vw, 2.125rem); letter-spacing: -0.03em; line-height: 1.2; }

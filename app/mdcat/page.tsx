@@ -31,7 +31,7 @@ export default function Mdcat() {
       path: "/mdcat",
       name: "MDCAT",
       kicker: "Set by PMDC, held once a year",
-      h1: ["MDCAT MCQs,", "chapter by chapter"],
+      h1: ["MDCAT QBank", "Chapter-wise MCQs and Full Mock Tests"],
       lede: `${bankSize} original MCQs on PMDC's syllabus, each with a full explanation, and mocks timed like the ${mdcat.mcqs}-question paper.`,
       second: { label: "See the syllabus", href: "/mdcat/syllabus" },
       stats: [

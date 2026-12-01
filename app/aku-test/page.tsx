@@ -35,7 +35,7 @@ export default function Aku() {
       path: "/aku-test",
       name: "AKU test",
       kicker: "Aga Khan University's own MBBS admission test",
-      h1: ["The AKU test,", "reasoning and all"],
+      h1: ["AKU Test QBank", "Science and Reasoning MCQs with Full Mocks"],
       lede: `${size} MCQs for both sections, Science Achievement and Science and Mathematics Reasoning, each with a full explanation.`,
       second: { label: "See the chapters", href: "#chapters" },
       stats: [
