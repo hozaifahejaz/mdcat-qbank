@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Aggregate from "@/components/public/Aggregate";
 import { ToolHead, ToolHero } from "@/components/public/Drawn";
-import { abs, checkedText, faqData, ld, mdcat, merit, universities } from "@/lib/public";
+import { abs, checkedText, faqData, ld, mdcat, merit, meritKmu, universities } from "@/lib/public";
 import { site } from "@/lib/site";
 
 const w = mdcat.weights;
@@ -72,6 +72,22 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
           </div>
           <p className="tl-note">{merit.seats.toLocaleString("en-GB")} open merit seats in {merit.colleges.length} public colleges in Punjab. The 2025 column is the first list of {merit.listed.before}. Later lists close a little lower. <a href="/guides/medical-colleges-in-pakistan">All medical colleges</a>.</p>
         </section>
+      )}
+
+      {uni?.slug === "kmu" && (
+        <section className="tl-sec" id="closing-merit">
+          <ToolHead title="Closing merit" sub={`The aggregate of the last student admitted to MBBS on open merit, KMU final round, ${meritKmu.session}.`} />
+          <table className="pub-table tl-merit">
+            <thead><tr><th>College</th><th className="n">{meritKmu.session}</th></tr></thead>
+            <tbody>
+              {meritKmu.colleges.map(([name, city, m]) => <tr key={name}><td>{name}<small>{city}</small></td><td className="n">{m.toFixed(2)}%</td></tr>)}
+            </tbody>
+          </table>
+          <p className="tl-note">Public colleges in Khyber Pakhtunkhwa. Confirm against KMU&apos;s own merit list for your year. <a href="/medical-colleges/peshawar">Medical colleges in Peshawar</a>.</p>
+        </section>
+      )}
+      {uni?.slug === "sindh" && (
+        <p className="tl-note">Sindh&apos;s universities publish merit lists by candidate, not a closing merit for each college, so there is no table here. <a href="/medical-colleges/karachi">Medical colleges in Karachi</a>.</p>
       )}
 
       <section className="tl-sec">

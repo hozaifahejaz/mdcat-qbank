@@ -12,12 +12,12 @@ import "../../tools.css";
 const shape: Record<string, number> = { Biology: 13, Chemistry: 8, Physics: 6, English: 2, "Logical Reasoning": 1 };
 const minutes = Object.values(shape).reduce((n, x) => n + x, 0);
 
-/* Every free sample question, by subject, with only what the mock needs. */
+/* The first three sample questions of every chapter, by subject, with only what the mock needs (the page carries them all). */
 const pool = subjects.map((s) => ({
   subject: s.name,
   count: shape[s.name] ?? 0,
   colour: paper.find((x) => x.subject === s.name)?.solid ?? "var(--x-blue)",
-  questions: s.chapters.flatMap((c) => c.samples).map(({ id, stem, figure, options, answer, why }) => ({ id, topic: "", stem, figure, options, answer, why, wrong: {} })),
+  questions: s.chapters.flatMap((c) => c.samples.slice(0, 3)).map(({ id, stem, figure, options, answer, why }) => ({ id, topic: "", stem, figure, options, answer, why, wrong: {} })),
 })).filter((p) => p.count > 0 && p.questions.length >= p.count);
 
 export const metadata = pageMeta({

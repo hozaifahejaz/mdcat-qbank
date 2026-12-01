@@ -1,8 +1,8 @@
 /* The guides at /guides. Each is plain writing with a short answer first, since that is what a student wants and
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
-import { privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
-import { entry, mdcat, merit, nums, subjects } from "@/lib/public";
+import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
+import { data, entry, mdcat, merit, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 
 /* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
@@ -13,6 +13,10 @@ export type Guide = {
   steps?: { t: string; s: string; to: number }[];
   question?: string;
 };
+
+/* The chapters the last UHS paper drew most from, for the plans that have to choose what to do first. */
+const heavy = (subject: string, n = 4) => (data.paper.chapters[subject] ?? []).slice(0, n).map((c) => `${c.chapter} (${c.n})`).join(", ");
+const passMarks = Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100);
 
 const split = subjects.map((s) => `${s.name} ${s.count}`).join(", ");
 
@@ -221,6 +225,7 @@ export const guides: Guide[] = [
           </div>
         ))}
         <p>Punjab&apos;s 2026 merit list also carries two newer colleges, in Mianwali and Mandi Bahauddin.</p>
+        <p>By city: {places.map((p, i) => <span key={p.slug}>{i > 0 && ", "}<a href={`/medical-colleges/${p.slug}`}>{p.name}</a></span>)}.</p>
 
         <h2>Private medical colleges by city</h2>
         <p>With MBBS seats a year, as PMDC lists them.</p>
@@ -297,6 +302,297 @@ export const guides: Guide[] = [
           <li>Ask each college about merit scholarships and fee instalments before the first payment.</li>
         </ol>
         <p>Figures are from PMDC&apos;s notifications as reported by Dawn, Geo and The Express Tribune between April 2025 and August 2026. Confirm the fee with the college and on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> for your session.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-preparation-in-one-month",
+    title: "How to prepare for MDCAT in one month: a 30 day plan",
+    description: "A day by day plan to prepare for the MDCAT in one month: which chapters first, how many MCQs a day, when to sit mocks and what to leave.",
+    answer: `In one month, spend three weeks on MCQs from the heaviest Biology and Chemistry chapters, one subject block a day, and the last week on full timed mocks. Passing needs ${passMarks} of ${mdcat.mcqs}; a good seat needs far more.`,
+    updated: "2026-12-01",
+    facts: [
+      { b: "30 days", s: "three weeks of chapters, one of mocks" },
+      { b: "150+", s: "MCQs a day" },
+      { b: "4", s: "full mocks in the last week" },
+      { b: String(passMarks), s: `marks to pass for MBBS` },
+    ],
+    steps: [
+      { t: "Days 1 to 12", s: "Biology, heavy chapters first", to: 2 },
+      { t: "Days 13 to 21", s: "Chemistry, then Physics", to: 3 },
+      { t: "Days 22 to 30", s: "Full mocks and weak chapters", to: 4 },
+    ],
+    body: (
+      <>
+        <h2>Be honest about one month</h2>
+        <p>One month is enough to pass and to lift a score that already has a base from FSc. It is not enough to learn every chapter from nothing. So the plan is about order: the chapters that carry the most questions come first.</p>
+        <p>Start with the <a href="/mdcat/mock-test">free mock test</a> today. Your score by subject tells you where the month should go.</p>
+
+        <h2>Days 1 to 12: Biology</h2>
+        <p>Biology is {subjects[0]!.count} of {mdcat.mcqs} MCQs. In the {data.paper.year} paper the most tested chapters were {heavy("Biology", 5)}.</p>
+        <ul>
+          <li>One or two chapters a day, in that order. Read the chapter fast, then do 100 MCQs on it the same day.</li>
+          <li>Read the explanation of every wrong answer and every guess.</li>
+          <li>Write the facts you miss on one sheet. Read it every night.</li>
+        </ul>
+
+        <h2>Days 13 to 21: Chemistry and Physics</h2>
+        <ul>
+          <li><b>Chemistry, five days.</b> Most tested in {data.paper.year}: {heavy("Chemistry")}.</li>
+          <li><b>Physics, four days.</b> Most tested in {data.paper.year}: {heavy("Physics")}. Learn the formulas, then do numericals against the clock.</li>
+          <li>Keep 30 Biology MCQs a day so the first twelve days do not fade.</li>
+          <li>English and Logical Reasoning: 15 MCQs a day from now to the test.</li>
+        </ul>
+
+        <h2>Days 22 to 30: full mocks</h2>
+        <ol>
+          <li>Sit a full mock of {mdcat.mcqs} MCQs in {mdcat.hours} hours every second day, at the hour of the real test.</li>
+          <li>On the days between, review the mock and redo the chapters you lost most marks in.</li>
+          <li>There is no negative marking. Answer every question.</li>
+          <li>Stop new chapters two days before the test. Read your sheet and sleep.</li>
+        </ol>
+        <blockquote>A chapter you practiced beats two chapters you only read.</blockquote>
+        <p>See every chapter and its weight in the <a href="/mdcat/syllabus">syllabus</a> and the <a href="/mdcat/most-repeated-mcqs">most tested chapters</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-preparation-in-15-days",
+    title: "How to prepare for MDCAT in 15 days: what to do and what to skip",
+    description: "A 15 day MDCAT plan for the last two weeks: the chapters worth your time, a mock every third day and what to leave alone.",
+    answer: "With 15 days, stop reading whole books. Do MCQs from the most tested chapters for ten days, sit a full timed mock every third day, and use the last two days only for review.",
+    updated: "2026-12-01",
+    facts: [
+      { b: "15 days", s: "ten of chapters, five of mocks" },
+      { b: "5", s: "full mocks" },
+      { b: "200", s: "MCQs a day" },
+      { b: "0", s: "new chapters in the last two days" },
+    ],
+    body: (
+      <>
+        <h2>What 15 days can do</h2>
+        <p>Two weeks will not build a subject, but it can add many marks to one you have already studied. The marks come from practice on the chapters the paper uses most and from getting used to {mdcat.mcqs} MCQs in {mdcat.hours} hours.</p>
+
+        <h2>Days 1 to 10: the chapters that pay</h2>
+        <ul>
+          <li><b>Biology, five days:</b> {heavy("Biology", 5)}.</li>
+          <li><b>Chemistry, three days:</b> {heavy("Chemistry")}.</li>
+          <li><b>Physics, two days:</b> {heavy("Physics")}.</li>
+        </ul>
+        <p>The numbers are questions in the {data.paper.year} paper. For each chapter, do MCQs first and open the book only for what you get wrong.</p>
+
+        <h2>A mock every third day</h2>
+        <ol>
+          <li>Days 3, 6, 9, 12 and 14: a full mock, timed, in one sitting.</li>
+          <li>Mark the questions you guessed. Review those and the wrong ones the same evening.</li>
+          <li>Note which subject runs you out of time, and start with it or leave it to the end next time.</li>
+        </ol>
+
+        <h2>What to skip</h2>
+        <ul>
+          <li>New books, new notes and long video lectures.</li>
+          <li>Chapters you have never opened, unless they are on the list above.</li>
+          <li>Late nights in the last three days.</li>
+        </ul>
+        <p>Have more time? Use the <a href="/guides/mdcat-preparation-in-one-month">one month plan</a> or the <a href="/guides/how-to-prepare-for-mdcat">full study plan</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-preparation-for-repeaters",
+    title: "MDCAT preparation for repeaters: how to improve your score",
+    description: "A plan for MDCAT repeaters: find where last year's marks were lost, fix the weakest chapters first and use the extra months well.",
+    answer: `A repeater improves by fixing what cost marks last time, not by starting the books again. Find your weakest chapters with a mock, practice them first, and sit full mocks from early in the year. An MDCAT result stays valid for ${entry.validYears} years.`,
+    updated: "2026-12-01",
+    facts: [
+      { b: `${entry.validYears} years`, s: "an MDCAT result stays valid" },
+      { b: (mdcat.weights.mdcat / mdcat.mcqs).toFixed(2), s: "added to aggregate per mark" },
+      { b: "Weakest first", s: "the order of chapters" },
+      { b: "1 a week", s: "full mocks in the last months" },
+    ],
+    body: (
+      <>
+        <h2>Start from last year&apos;s result</h2>
+        <p>Your FSc and matric marks are fixed, so the MDCAT is the only part of your aggregate you can still raise. One more correct answer adds about {(mdcat.weights.mdcat / mdcat.mcqs).toFixed(2)}. Put your marks in the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and see how many more you need for the colleges you want.</p>
+
+        <h2>Find where the marks went</h2>
+        <ol>
+          <li>Sit a full timed mock before you open a book.</li>
+          <li>Sort the result by chapter. Mark every chapter under 60%.</li>
+          <li>Ask of each wrong answer: did I not know it, misread it or run out of time? The fix is different for each.</li>
+        </ol>
+
+        <h2>Fix weak chapters first</h2>
+        <p>A chapter at 50% gives more marks per hour than a chapter at 85%. Take the weak chapters in order of their weight in the paper: for Biology that is {heavy("Biology")}. Practice until each is above 75% on questions you have not seen.</p>
+
+        <h2>Use the extra months</h2>
+        <ul>
+          <li>Keep fixed hours every day, as you would in a college.</li>
+          <li>Sit a full mock every two weeks from the start, and every week in the last two months.</li>
+          <li>Change your sources of MCQs. Questions you remember from last year tell you nothing.</li>
+          <li>Watch for a new PMDC syllabus or pattern and adjust the day it is announced. See <a href="/mdcat/2027">MDCAT 2027</a>.</li>
+        </ul>
+        <blockquote>The second attempt is won on the chapters you avoided in the first.</blockquote>
+      </>
+    ),
+  },
+  {
+    slug: "best-books-for-mdcat-preparation",
+    title: "Best books for MDCAT preparation: what you really need",
+    description: "Which books to use for MDCAT preparation: the FSc textbooks first, what a practice book adds, and how many sources are too many.",
+    answer: "The best books for the MDCAT are your FSc textbooks for Biology, Chemistry and Physics, because the paper is set from the syllabus they cover. Add one good source of chapter-wise MCQs with explanations and stop there.",
+    updated: "2026-12-01",
+    facts: [
+      { b: "3", s: "textbooks: Biology, Chemistry, Physics" },
+      { b: "1", s: "source of MCQs with explanations" },
+      { b: `${subjects[0]!.count + subjects[1]!.count}`, s: "MCQs from Biology and Chemistry" },
+      { b: "2 times", s: "read each textbook chapter" },
+    ],
+    body: (
+      <>
+        <h2>The textbooks come first</h2>
+        <p>The MDCAT follows PMDC&apos;s syllabus, and that syllabus is built on FSc Biology, Chemistry and Physics. Many questions turn on one line of the textbook. Read every chapter on the <a href="/mdcat/syllabus">syllabus</a> from your board&apos;s textbook, including the diagrams, tables and boxes.</p>
+
+        <h2>What a practice source adds</h2>
+        <ul>
+          <li><b>Questions by chapter,</b> so you can practice a chapter the day you read it.</li>
+          <li><b>An explanation on every question,</b> so a wrong answer teaches you something.</li>
+          <li><b>Timed full papers,</b> so the real test is not your first sitting of {mdcat.mcqs} MCQs.</li>
+        </ul>
+        <p>Whatever you choose, check that it follows the current syllabus and the current split of {subjects.map((s) => `${s.name} ${s.count}`).join(", ")}.</p>
+
+        <h2>English and Logical Reasoning</h2>
+        <p>These are {subjects[3]!.count + subjects[4]!.count} MCQs together. No big book is needed. Practice a few questions of each type every day: see the <a href="/mdcat/english">English</a> and <a href="/mdcat/logical-reasoning">Logical Reasoning</a> chapters.</p>
+
+        <h2>How many books is too many</h2>
+        <p>More than one practice source per subject usually means none is finished. Finish one, review your mistakes, and only then add another.</p>
+        <blockquote>One source finished and reviewed beats four sources started.</blockquote>
+
+        <h2>Past papers</h2>
+        <p>Past papers show how the syllabus is tested. Read the <a href="/mdcat/past-papers">solved past papers</a> after you have covered a subject, not before.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-preparation-during-fsc",
+    title: "MDCAT preparation during FSc: how to start in 1st year",
+    description: "How to start MDCAT preparation during FSc: what to do in 1st year and 2nd year so the board exams and the MDCAT help each other.",
+    answer: `Start in 1st year by doing MCQs on each FSc chapter the week your college finishes it. Your FSc result is ${mdcat.weights.hssc}% of your aggregate and the MDCAT is ${mdcat.weights.mdcat}%, so the same study serves both.`,
+    updated: "2026-12-01",
+    facts: [
+      { b: `${mdcat.weights.hssc}%`, s: "of aggregate from FSc" },
+      { b: `${mdcat.weights.mdcat}%`, s: "of aggregate from MDCAT" },
+      { b: `${entry.hssc}%`, s: "least FSc marks for MBBS" },
+      { b: "20", s: "MCQs a day is enough to start" },
+    ],
+    body: (
+      <>
+        <h2>Why start during FSc</h2>
+        <p>The MDCAT is set from FSc Biology, Chemistry and Physics. A student who has practiced MCQs on every chapter for two years has little left to do after the board exams. A student who starts after them has a few weeks for the whole syllabus.</p>
+
+        <h2>In 1st year</h2>
+        <ul>
+          <li>After each chapter in college, do 20 to 30 MCQs on it that week.</li>
+          <li>Read the explanation of each wrong answer and mark the line in your textbook.</li>
+          <li>Do not join a full MDCAT session yet. The board exam matters more this year.</li>
+        </ul>
+
+        <h2>In 2nd year</h2>
+        <ul>
+          <li>Keep the same habit for 2nd year chapters.</li>
+          <li>Once a week, do a mixed set from 1st year chapters so they stay fresh.</li>
+          <li>Stop MCQ practice three weeks before the board exams and write long answers instead.</li>
+        </ul>
+
+        <h2>After the board exams</h2>
+        <ol>
+          <li>Sit one full mock to see where you stand.</li>
+          <li>Fix the weakest chapters first.</li>
+          <li>Sit a full timed mock every week until the test.</li>
+        </ol>
+        <p>Read more about <a href="/fsc-pre-medical">FSc pre-medical</a>, its subjects and marks, and the <a href="/guides/how-to-prepare-for-mdcat">full MDCAT study plan</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-ki-tayari-kaise-karein",
+    title: "MDCAT ki tayari kaise karein: ghar par preparation ka tareeqa",
+    description: "MDCAT ki tayari ka asaan tareeqa Roman Urdu mein: kahan se shuru karein, rozana kitne MCQs, kaun se chapters pehle aur mock test kab.",
+    answer: `MDCAT ki tayari ka sab se acha tareeqa yeh hai ke har chapter parh kar usi din us ke MCQs karein, zyada waqt Biology aur Chemistry ko dein, aur aakhri chhe hafton mein har hafte poora timed mock dein. Paper mein ${mdcat.mcqs} MCQs hain aur negative marking nahin hai.`,
+    updated: "2026-12-01",
+    facts: [
+      { b: String(mdcat.mcqs), s: "MCQs, 3 ghante" },
+      { b: String(subjects[0]!.count), s: "Biology ke MCQs" },
+      { b: `${mdcat.pass.mbbs}%`, s: "MBBS ke liye pass marks" },
+      { b: "Nahin", s: "negative marking" },
+    ],
+    body: (
+      <>
+        <h2>Pehle paper ko samjhein</h2>
+        <p>MDCAT mein {mdcat.mcqs} MCQs hote hain aur waqt {mdcat.hours} ghante: {split}. Biology aur Chemistry mil kar 70% paper hain, is liye aap ka 70% waqt bhi inhi ka haq hai.</p>
+        <p>Poora <a href="/mdcat/syllabus">syllabus</a> dekh lein aur chapters ki list bana kar tick karte jayein.</p>
+
+        <h2>Rozana ka tareeqa</h2>
+        <ul>
+          <li>Aik chapter textbook se parhein, phir usi din us chapter ke MCQs karein.</li>
+          <li>College ke dinon mein 40 se 60 MCQs, chutti ke din 100 ya zyada.</li>
+          <li>Har ghalat jawab aur har tukke ki explanation zaroor parhein.</li>
+          <li>Jo baatein baar baar bhoolti hain unhein aik page par likhein aur har hafte dohrayein.</li>
+        </ul>
+
+        <h2>Kaun se chapters pehle</h2>
+        <p>{data.paper.year} ke paper mein sab se zyada sawal in chapters se aaye. Biology: {heavy("Biology")}. Chemistry: {heavy("Chemistry")}. Physics: {heavy("Physics")}.</p>
+        <p>Syllabus ka har chapter aa sakta hai, is liye sab cover karein, lekin in par zyada practice karein.</p>
+
+        <h2>Kamzor chapters theek karein</h2>
+        <p>Jab saare chapters aik baar ho jayein to apna result chapter ke hisaab se dekhein. Jis chapter mein 55% hai wahan mehnat ka faida 85% wale chapter se zyada hai.</p>
+
+        <h2>Aakhri chhe hafte: mock tests</h2>
+        <ol>
+          <li>Har hafte {mdcat.mcqs} MCQs ka poora mock {mdcat.hours} ghante mein dein.</li>
+          <li>Aik sawal par aik minute. Mushkil sawal chhor kar aage barhein aur baad mein wapas aayein.</li>
+          <li>Negative marking nahin hai, koi sawal khali na chhorein.</li>
+          <li>Mock ke baad utna hi waqt us ki ghaltiyon par lagayein.</li>
+        </ol>
+        <p>Abhi <a href="/mdcat/mock-test">free mock test</a> dein, ya apna merit <a href="/mdcat/aggregate-calculator">aggregate calculator</a> se nikalein.</p>
+      </>
+    ),
+  },
+  {
+    slug: "fsc-pre-medical-ke-baad-kya-karein",
+    title: "FSc pre medical ke baad kya karein: fields aur degrees",
+    description: "FSc pre medical ke baad kaun si fields hain: MBBS aur BDS ke liye MDCAT, aur MDCAT ke baghair Pharm-D, DPT, DVM, nursing aur BS degrees.",
+    answer: `FSc pre medical ke baad MBBS aur BDS ke liye MDCAT zaroori hai aur FSc mein kam az kam ${entry.hssc}% marks chahiye. MDCAT ke baghair Pharm-D, DPT, DVM, nursing, allied health sciences aur BS degrees mein dakhla mil sakta hai.`,
+    updated: "2026-12-01",
+    facts: [
+      { b: "2", s: "degrees ke liye MDCAT: MBBS, BDS" },
+      { b: `${entry.hssc}%`, s: "FSc mein kam az kam" },
+      { b: `${mdcat.weights.hssc}%`, s: "aggregate mein FSc ka hissa" },
+      { b: "8+", s: "fields MDCAT ke baghair" },
+    ],
+    body: (
+      <>
+        <h2>MDCAT ke saath: MBBS aur BDS</h2>
+        <p>Doctor ya dentist banne ke liye MDCAT dena hota hai. MBBS paanch saal ka hai aur BDS chaar saal ka. Dakhla aggregate par hota hai: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% aur matric {mdcat.weights.ssc}%.</p>
+        <p>MDCAT mein MBBS ke liye {mdcat.pass.mbbs}% aur BDS ke liye {mdcat.pass.bds}% pass marks hain. <a href="/mdcat">MDCAT ke baare mein sab kuch</a>.</p>
+
+        <h2>MDCAT ke baghair fields</h2>
+        <ul>
+          <li><b>Pharm-D:</b> paanch saal, pharmacist.</li>
+          <li><b>DPT:</b> Doctor of Physical Therapy, paanch saal.</li>
+          <li><b>DVM:</b> janwaron ke doctor, paanch saal.</li>
+          <li><b>BS Nursing</b> aur <b>allied health sciences</b> (lab technology, radiology, operation theatre).</li>
+          <li><b>BS degrees:</b> biotechnology, microbiology, biochemistry, nutrition, psychology, zoology, botany.</li>
+        </ul>
+        <p>In sab mein har university apna merit ya test rakhti hai, is liye us ka admission notice zaroor dekhein.</p>
+
+        <h2>Faisla kaise karein</h2>
+        <ol>
+          <li>Apna aggregate <a href="/mdcat/aggregate-calculator">calculator</a> se nikalein aur pichle saal ke closing merit se milayein.</li>
+          <li>Government aur private college ki fees ka farq dekhein: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</li>
+          <li>Agar merit thora kam hai to MDCAT dobara dena bhi aik raasta hai. Result {entry.validYears} saal tak valid rehta hai.</li>
+        </ol>
+        <p>Mazeed: <a href="/fsc-pre-medical">FSc pre-medical ke subjects aur marks</a> aur <a href="/guides/medical-colleges-in-pakistan">medical colleges ki list</a>.</p>
       </>
     ),
   },

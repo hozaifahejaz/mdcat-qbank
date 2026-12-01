@@ -77,7 +77,7 @@ export default function FscPreMedical() {
         <tbody>{marks.map(([s, a, b]) => <tr key={s}><td>{s}</td><td className="n">{a}</td><td className="n">{b}</td></tr>)}</tbody>
         <tfoot><tr><td>Total</td><td className="n">550</td><td className="n">550</td></tr></tfoot>
       </table>
-      <p className="note">Science subjects include practicals. Punjab&apos;s boards also list Translation of the Holy Quran, 50 marks in each year. Use the total on your own result card in the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+      <p className="note">Science subjects include practicals. Punjab&apos;s boards also list Translation of the Holy Quran, 50 marks in each year. Use the total on your own result card in the <a href="/fsc-percentage-calculator">FSc percentage calculator</a> and the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
 
       <h2>After FSc pre-medical</h2>
       <div className="pub-cols">

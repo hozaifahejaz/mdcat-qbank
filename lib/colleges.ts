@@ -87,10 +87,36 @@ export const privateColleges: { city: string; list: [string, number][] }[] = [
     ["Abbottabad International Medical College", 100], ["Frontier Medical College, Abbottabad", 100], ["Women Medical College, Abbottabad", 100], ["Swat Medical College", 100],
   ] },
   { city: "Quetta and Mirpur", list: [
-    ["Quetta Institute of Medical Sciences", 150], ["Mohiuddin Islamic Medical College, Mirpur", 100],
+    ["Quetta Institute of Medical Sciences, Quetta", 150], ["Mohiuddin Islamic Medical College, Mirpur", 100],
   ] },
 ];
 
 export const publicCount = publicColleges.reduce((n, r) => n + r.list.length, 0);
 export const privateCount = privateColleges.reduce((n, c) => n + c.list.length, 0);
 export const privateSeats = privateColleges.reduce((n, c) => n + c.list.reduce((m, x) => m + x[1], 0), 0);
+
+/* One page per city or region (/medical-colleges/lahore ...), drawn from the two lists above. `cities` are matched
+   against a public college's city and a private group's name or a private college's own city after its comma. */
+export const places: { slug: string; name: string; cities: string[]; region?: string }[] = [
+  { slug: "lahore", name: "Lahore", cities: ["Lahore"] },
+  { slug: "karachi", name: "Karachi", cities: ["Karachi"] },
+  { slug: "islamabad", name: "Islamabad and Rawalpindi", cities: ["Islamabad", "Rawalpindi", "Wah Cantt", "Taxila"] },
+  { slug: "faisalabad", name: "Faisalabad", cities: ["Faisalabad"] },
+  { slug: "multan", name: "Multan", cities: ["Multan"] },
+  { slug: "peshawar", name: "Peshawar", cities: ["Peshawar"] },
+  { slug: "balochistan", name: "Balochistan", cities: ["Quetta"], region: "Balochistan" },
+  { slug: "azad-kashmir", name: "Azad Kashmir", cities: ["Mirpur"], region: "Azad Jammu and Kashmir" },
+];
+
+export function collegesIn(place: (typeof places)[number]) {
+  const government = publicColleges.flatMap((r) => r.list.filter(([, city]) => place.region ? r.region === place.region : place.cities.includes(city)));
+  const privates = privateColleges.flatMap((g) => g.list
+    .map(([name, seats]) => {
+      const own = name.includes(", ") ? name.slice(name.lastIndexOf(", ") + 2) : "";
+      const cut = own ? name.slice(0, name.lastIndexOf(", ")) : name;
+      const city = own || g.city;
+      return { name: cut, city, seats, group: g.city };
+    })
+    .filter((c) => place.cities.some((x) => c.city === x || (!c.city.includes(" ") && c.city === x) || (c.group === x))));
+  return { government, privates };
+}

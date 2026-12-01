@@ -1,4 +1,4 @@
-import ExamLanding from "@/components/exam/ExamLanding";
+import ExamLanding, { LinkRows } from "@/components/exam/ExamLanding";
 import { bankById } from "@/lib/banks";
 import { checkedText, data, round } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -36,7 +36,7 @@ export default function Aku() {
       kicker: "Aga Khan University's own MBBS admission test",
       h1: ["AKU Test QBank", "Science and Reasoning MCQs with Full Mocks"],
       lede: "Both sections covered, with every answer explained.",
-      second: { label: "See the chapters", href: "#chapters" },
+      second: { label: "Test pattern", href: "/aku-test/pattern" },
       stats: [
         { b: size, s: "AKU MCQs" },
         { b: String(MOCKS), s: "full mocks" },
@@ -47,6 +47,12 @@ export default function Aku() {
         title: ["Every chapter", "in the AKU bank."],
         list: bank.subjects.map((s) => ({ name: s.name, chapters: s.chapters.map((name) => ({ name })) })),
       },
+      extra: (
+        <LinkRows title={["More for", "the AKU test."]} rows={[
+          { t: "Test pattern", s: "The two sections, negative marking and maths topics", href: "/aku-test/pattern" },
+          { t: "Sample questions", s: "Free maths and science reasoning questions with answers", href: "/aku-test/sample-questions" },
+        ]} />
+      ),
       faqs,
       note: <>Test format from AKU&apos;s MBBS admission information for 2026-27, checked {checkedText}. AKU has said it may change its test for later cycles, so confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>.</>,
     }} />

@@ -69,7 +69,11 @@ export default function Nums() {
                 <tbody>{rows.map(([k, a, b]) => <tr key={k}><th>{k}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
               </table>
             </div>
-            <p className="xe-after"><a className="hm-link" href="/mdcat/aggregate-calculator/nums">Work out your NUMS aggregate<Arrow /></a></p>
+            <p className="xe-after">
+              <a className="hm-link" href="/nums-mdcat/syllabus">NUMS syllabus<Arrow /></a>
+              <a className="hm-link" href="/nums-mdcat/paper-pattern">Paper pattern and passing marks<Arrow /></a>
+              <a className="hm-link" href="/mdcat/aggregate-calculator/nums">NUMS aggregate<Arrow /></a>
+            </p>
           </div>
         </section>
       ),
