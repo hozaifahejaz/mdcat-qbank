@@ -46,7 +46,7 @@
 }
 :root[data-look="new"][data-theme="dark"] {
   --bg: #0c0d0f; --card: #16171a; --ink: #f2f2f0; --muted: #9a9ca3; --line: #26272c;
-  --blue: #5b78ff; --blue-soft: #1a2142; --cta: #4f6ef7; --on-cta: #ffffff;
+  --blue: #5b78ff; --blue-soft: #1a2142; --cta: #4766f2; --on-cta: #ffffff;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -10px rgba(0,0,0,.7);
 }
 
