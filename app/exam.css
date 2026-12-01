@@ -1,7 +1,6 @@
 /* The MDCAT, NUMS and AKU pages (components/exam/ExamLanding.tsx). Builds on the home page's .hm styles (home.css) and
    the .x3 colour tokens (landing-new.css). Nothing fades or slides in. */
 
-.xe-mark { width: 60px; height: 60px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 18px; background: var(--x-card); color: var(--x-ink); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow); }
 .xe-tint { background: color-mix(in srgb, var(--x-ink) 2.5%, var(--x-bg)); border-block: 1px solid var(--x-line); }
 .xe .x3-head { margin-bottom: 44px; }
 

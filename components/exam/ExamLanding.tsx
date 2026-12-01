@@ -1,6 +1,6 @@
 import Ahead, { AheadReading } from "@/components/Ahead";
 import { PublicFooter, PublicNav } from "@/components/public/Frame";
-import { ExamMark, SubjectMark } from "@/components/Marks";
+import { SubjectMark } from "@/components/Marks";
 import Plans from "@/components/landing/Plans";
 import { crumbData, faqData, ld } from "@/lib/public";
 import { signupHref } from "@/lib/exams";
@@ -53,8 +53,6 @@ export default function ExamLanding({ d }: { d: ExamPageData }) {
 
       <header className="hm-hero">
         <div className="x3-wrap hm-herowrap">
-          <span className="xe-mark"><ExamMark id={d.exam} size={30} /></span>
-          <p className="hm-kicker">{d.kicker}</p>
           <h1>{d.h1[0]}<br /><span>{d.h1[1]}</span></h1>
           <p className="hm-lede">{d.lede}</p>
           <div className="hm-ctas">

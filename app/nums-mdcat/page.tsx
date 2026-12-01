@@ -43,8 +43,8 @@ export default function Nums() {
       path: "/nums-mdcat",
       name: "NUMS MDCAT",
       kicker: "Set by NUMS for the army and its affiliated medical colleges",
-      h1: ["NUMS MDCAT QBank", "Unit-wise MCQs and NUMS-Pattern Mocks"],
-      lede: `${size} MCQs filed under NUMS's own units, each with a full explanation, and mocks built like its ${nums.mcqs}-question paper.`,
+      h1: ["NUMS MDCAT QBank", "MCQs by Unit and Full NUMS Mocks"],
+      lede: "Built on NUMS's own units, with every answer explained.",
       second: { label: "NUMS aggregate", href: "/mdcat/aggregate-calculator/nums" },
       stats: [
         { b: size, s: "NUMS MCQs" },
