@@ -85,7 +85,8 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
   const [tutor, setTutor] = useState(true);
   const [timed, setTimed] = useState(false);
   const [count, setCount] = useState(25);
-  const [picked, setPicked] = useState<Filter[]>([]);
+  // Unused is ticked to start with, so a new test serves questions the student has not seen yet.
+  const [picked, setPicked] = useState<Filter[]>(["unused"]);
   const [pools, setPools] = useState<ChapterPool[] | null>(null);
   const [topicPool, setTopicPool] = useState<Pool | null>(null);
   const [topic, setTopic] = useState<string | null>(null);
