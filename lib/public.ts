@@ -6,12 +6,14 @@ import { mdcatSyllabus } from "@/lib/banks";
 import { paper, site } from "@/lib/site";
 
 export type PublicQuestion = { id: string; topic: string; stem: string; figure?: string; options: string[]; answer: number; why: string; wrong: Record<string, string>; subject?: string };
+export type PaperData = { year: number; total: number; chapters: Record<string, { chapter: string; n: number }[]>; samples: PublicQuestion[] };
 type ChapterData = { total: number; samples: PublicQuestion[] };
 type Data = {
   made: string; bank: number; banks: Record<string, number>; totals: Record<string, number>;
   chapters: Record<string, Record<string, ChapterData>>;
   aku?: Record<string, Record<string, ChapterData>>;
-  paper: { year: number; total: number; chapters: Record<string, { chapter: string; n: number }[]>; samples: PublicQuestion[] };
+  paper: PaperData;
+  older: PaperData[];
 };
 export const data = raw as unknown as Data;
 
@@ -177,3 +179,7 @@ export const faqData = (faqs: { q: string; a: string }[]) => ({
 });
 /* JSON for a script tag: "<" is escaped so no text in it can close the tag. */
 export const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, "\\u003c") });
+
+/* Every past paper on the site, newest first. Each is free to solve in full on its own page. */
+export const papers: PaperData[] = [data.paper, ...data.older];
+export const paperPath = (year: number) => `/mdcat/past-paper-${year}`;

@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import { Drawn, ToolHead, ToolHero } from "@/components/public/Drawn";
-import { data, faqData, ld, mdcat, slug, subjects } from "@/lib/public";
+import { data, faqData, ld, mdcat, paperPath, papers, slug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { paper as split } from "@/lib/site";
 import "../../landing-new.css";
@@ -9,15 +9,17 @@ import "../../tools.css";
 
 const p = data.paper;
 
+const years = papers.map((x) => x.year).reverse().join(", ").replace(/, (\d+)$/, " and $1");
+
 export const metadata = pageMeta({
   title: "MDCAT Past Papers with Answers (Solved, Chapter-wise)",
-  description: `Solved MDCAT past papers with answers and explanations, sorted chapter by chapter. The UHS MDCAT ${p.year} paper in full, with free solved questions, and how to use past papers in your preparation.`,
+  description: `Solved MDCAT past papers with answers and explanations, sorted chapter by chapter. The UHS MDCAT ${years} papers in full, free to solve, and how to use past papers in your preparation.`,
   path: "/mdcat/past-papers",
 });
 
 const faqs = [
-  { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${p.year} paper is here with answers and explanations for every question. UHS publishes its papers after the test; PMDC and the other provinces have not published theirs.` },
-  { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and explanations, since UHS published no answer key." },
+  { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers are here with answers and explanations for every question. UHS publishes its papers after the test; PMDC and the other provinces have not published theirs.` },
+  { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and full explanations. Every question of each paper is free to solve." },
   { q: "Do MDCAT questions repeat?", a: "Exact questions rarely repeat, but the same topics come up year after year. The chart above shows where the marks in the last paper came from." },
   { q: "Are NUMS and other provinces' past papers here?", a: "Not yet. NUMS and the other provinces have not published their papers. The NUMS bank follows the NUMS syllabus chapter by chapter instead." },
 ];
@@ -33,19 +35,21 @@ export default function PastPapers() {
         <ToolHero kicker="Solved, chapter by chapter" title="MDCAT past papers" accent="with answers" left="papers" right="pencil"
           sub={<>Every question answered and explained, so you see <b>where the marks come from</b>.</>} />
 
-        <article className="tl-paper x3-card">
-          <div className="stub"><Drawn name="papers" /></div>
-          <div className="body">
-            <small>Punjab · {p.year}</small>
-            <h3>UHS MDCAT {p.year} paper</h3>
-            <dl>
-              <div><dt>Questions</dt><dd>{p.total}</dd></div>
-              <div><dt>Time</dt><dd>{mdcat.hours} hours</dd></div>
-              <div><dt>Solved free</dt><dd>{p.samples.length}</dd></div>
-            </dl>
-            <div className="tl-acts"><a className="x3-btn x3-blue" href="/mdcat/past-paper-2026">Open the paper</a></div>
-          </div>
-        </article>
+        {papers.map((x) => (
+          <article key={x.year} className="tl-paper x3-card">
+            <div className="stub"><Drawn name="papers" /></div>
+            <div className="body">
+              <small>Punjab · {x.year}</small>
+              <h3>UHS MDCAT {x.year} paper</h3>
+              <dl>
+                <div><dt>Questions</dt><dd>{x.total}</dd></div>
+                <div><dt>Time</dt><dd>{x.year === 2024 ? 3.5 : x.year === 2019 || x.year === 2018 ? 2.5 : mdcat.hours} hours</dd></div>
+                <div><dt>Solved free</dt><dd>{x.samples.length}</dd></div>
+              </dl>
+              <div className="tl-acts"><a className="x3-btn x3-blue" href={paperPath(x.year)}>Open the paper</a></div>
+            </div>
+          </article>
+        ))}
 
         <section className="tl-sec">
           <ToolHead title="Most tested chapters" sub={`Questions per chapter in the ${p.year} paper.`} />

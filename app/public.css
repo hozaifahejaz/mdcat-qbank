@@ -212,6 +212,13 @@
 .qz-nav button.wrong { color: #fff; background: #d23c3c; box-shadow: none; }
 .qz-nav button[aria-current].right, .qz-nav button[aria-current].wrong { box-shadow: 0 0 0 2px var(--x-card), 0 0 0 4px var(--x-ink); }
 .qz-nav button:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
+.qz.js.qz-long .qz-nav { position: relative; flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; }
+.qz.js.qz-long .qz-nav li { flex: none; }
+.pp-anchor { scroll-margin-top: 96px; }
+.pub .pp-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 0 auto 24px; font-weight: 600; }
+.pp-jump a { color: var(--x-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--x-line); }
+.pp-jump a span { margin-left: 6px; color: var(--x-mute); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pp-set + .pp-set { margin-top: 28px; }
 .qz-cards { display: grid; gap: 16px; padding: 8px; }
 .pub .qz .pq { box-shadow: none; border-radius: 18px; padding: 18px 18px 8px; }
 .qz-foot, .qz-done { display: none; }
