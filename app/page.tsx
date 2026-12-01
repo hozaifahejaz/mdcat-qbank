@@ -86,7 +86,6 @@ export default function Home() {
       <header className="hm-hero">
         <div className="hm-dots" aria-hidden="true" />
         <div className="x3-wrap hm-herowrap">
-          <p className="hm-pill"><i aria-hidden="true" />MDCAT · NUMS · AKU · FSc</p>
           <h1>Every MCQ.<br /><span>Every reason.</span></h1>
           <p className="hm-lede">{bankSize} original questions for medical college entry tests, each showing why the answer is right and why the rest aren&apos;t.</p>
           <div className="hm-ctas">
