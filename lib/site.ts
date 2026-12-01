@@ -71,6 +71,8 @@ export const mockFormats = {
 export type MockFormatId = keyof typeof mockFormats;
 export const mockFormat = (id: unknown) => mockFormats[id === "nums" || id === "aku" ? id : "mdcat"];
 export const NEG_MARK = 0.25;
+/* Full mocks each test (MDCAT, NUMS, AKU) has, numbered 1 to MOCKS (server/study.ts). The home page shows the total. */
+export const MOCKS = 12;
 export const hoursText = (minutes: number) => minutes % 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes / 60} hours`;
 
 /* Where Help links go: WhatsApp when there's a number, otherwise the contact form (each message becomes a support ticket). */

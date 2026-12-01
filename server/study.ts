@@ -1,6 +1,6 @@
 import { normalisePhone } from "../lib/phone";
 import { type Bank, REASONING, bankById } from "../lib/banks";
-import { mockFormat, mockFormats, NEG_MARK, paper } from "../lib/site";
+import { MOCKS, mockFormat, mockFormats, NEG_MARK, paper } from "../lib/site";
 import { REPORT_HIDE, bankCounts, chaptersOf, subjectTotals } from "./counts";
 import { uuid } from "./crypto";
 import { requireActiveSession } from "./devices";
@@ -23,7 +23,6 @@ const HOUR = 60 * 60 * 1000;
 const PKT = 5 * HOUR;
 /* Answers sent a little after the clock runs out still count: the request was on its way. */
 const GRACE = 30 * 1000;
-export const MOCKS = 12;
 /* New questions an account can be given in 24 hours: a full mock and a long day's practice, with room to spare. */
 export const DAILY_QUESTIONS = 500;
 const STARTS_PER_HOUR = 15;
