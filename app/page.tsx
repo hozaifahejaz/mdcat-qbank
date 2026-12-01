@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Ahead, { AheadReading } from "@/components/Ahead";
 import { PublicFooter } from "@/components/public/Frame";
-import Experience from "@/components/experiment4/Experience";
-import { ExamProvider } from "@/components/experiment4/ExamState";
-import HeroIcons from "@/components/experiment8/HeroIcons";
+import { Obj } from "@/components/experiment8/HeroIcons";
 import { ExamMark } from "@/components/Marks";
 import PayLogo from "@/components/app/PayLogo";
 import { startHref } from "@/lib/exams";
@@ -14,7 +12,6 @@ import { hoursText, mockFormats, prices, site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
 import "./landing-new.css";
 import "./landing-hero.css";
-import "./landing-story.css";
 import "./landing-areas.css";
 import "./home.css";
 
@@ -69,13 +66,37 @@ const who = {
 export default function Home() {
   return (
     <div className="x3 x4 x8 hm" id="top">
-      <ExamProvider>
       <PublicNav home="#top" />
 
-      <div className="x8-herowrap">
-        <HeroIcons />
-        <Experience soon cards={false} />
-      </div>
+      <header className="hm-hero">
+        <div className="hm-icons" aria-hidden="true">
+          <Obj name="stethoscope" side="left" />
+          <Obj name="flask" side="right" />
+          <span className="hm-small hm-s1"><Obj name="microscope" side="left" /></span>
+          <span className="hm-small hm-s2"><Obj name="heart" side="right" /></span>
+        </div>
+        <div className="x3-wrap hm-herowrap">
+          <p className="hm-kicker">Question bank for MDCAT, NUMS and AKU</p>
+          <h1>I&apos;m preparing for<br /><span>medical college</span></h1>
+          <p className="hm-lede">Original MCQs with a full explanation on every one, and timed mocks built like the real paper.</p>
+          <div className="hm-ctas">
+            <a className="x3-btn x3-blue x3-big" href={startHref("medical")}>Start free</a>
+            <a className="x3-btn hm-ghost x3-big" href="#exams">See the tests</a>
+          </div>
+          <small className="hm-proof">100 questions free. No card needed.</small>
+          <ul className="hm-stats">
+            <li><b>{bankSize}</b><span>MCQs</span></li>
+            <li><b>5</b><span>subjects</span></li>
+            <li><b>{mcqs("mdcat")}</b><span>MCQ mocks</span></li>
+            <li><b>2026</b><span>UHS paper</span></li>
+          </ul>
+        </div>
+        <svg className="hm-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 120 C 200 80 340 40 520 60 S 820 150 1000 110 S 1280 30 1440 60" />
+          <path d="M0 150 C 220 120 360 90 540 105 S 840 180 1020 145 S 1290 80 1440 105" />
+          <path d="M0 185 C 240 165 380 140 560 150 S 860 200 1040 180 S 1300 130 1440 150" />
+        </svg>
+      </header>
 
       <main>
         <section id="exams" className="x3-sec">
@@ -176,7 +197,6 @@ export default function Home() {
         </section>
       </main>
 
-      </ExamProvider>
       <PublicFooter home="#top" />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(who)} />
