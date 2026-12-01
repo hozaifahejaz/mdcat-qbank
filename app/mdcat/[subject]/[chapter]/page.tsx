@@ -56,16 +56,23 @@ export default async function Chapter({ params }: { params: Params }) {
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>{c.name} MCQs for MDCAT</h1>
+        <h1>{c.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
         <p className="lede">
           {c.name} is chapter {at + 1} of {s.chapters.length} in the MDCAT {s.name} syllabus.
-          Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>. The full bank has {c.total} questions on this chapter.
+          Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>.
         </p>
-        {inPaper > 0 && <p className="lede">{paperLine(inPaper, s.name).replace(/\.$/, "")}: see the <a href="/mdcat/past-paper-2026">full {data.paper.year} paper analysis</a>.</p>}
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
         </div>
       </header>
+
+      <div className="pub-stats three">
+        <div><b>{c.total}</b><span>MCQs on this chapter in the bank</span></div>
+        {inPaper > 0
+          ? <a href="/mdcat/past-paper-2026"><b>{inPaper}</b><span>in the {data.paper.year} paper, see the analysis</span></a>
+          : <div><b>0</b><span>in the {data.paper.year} paper</span></div>}
+        <div><b>{s.count}</b><span>{s.name} MCQs in the paper</span></div>
+      </div>
 
       <h2>Sample questions</h2>
       <div className="pub-qs">

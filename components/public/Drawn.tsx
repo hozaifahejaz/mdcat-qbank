@@ -58,14 +58,13 @@ export function Drawn({ name, className }: { name: DrawnName; className?: string
 }
 
 /* The top of a tool page, in the home page's manner: centred, a short line above, a two-part headline with the second
-   part in the pre-medical green, one sentence under it, the actions, and a drawing on each side. */
-export function ToolHero({ kicker, title, accent, sub, children, left, right }: {
+   part in the pre-medical green, one sentence under it and the actions. The drawings at its sides were taken off on
+   2026-12-01, as on the home page; left and right are kept so the pages need no change. */
+export function ToolHero({ kicker, title, accent, sub, children }: {
   kicker: string; title: string; accent: string; sub: React.ReactNode; children?: React.ReactNode; left: DrawnName; right: DrawnName;
 }) {
   return (
     <header className="tl-hero">
-      <Drawn name={left} className="tl-obj tl-left" />
-      <Drawn name={right} className="tl-obj tl-right" />
       <p className="tl-kicker">{kicker}</p>
       <h1>{title}<span>{accent}</span></h1>
       <p className="tl-sub">{sub}</p>

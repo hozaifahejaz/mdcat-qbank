@@ -1,5 +1,5 @@
 import Shell from "@/components/public/Shell";
-import CalcPage from "@/components/public/CalcPage";
+import CalcPage, { CalcHero } from "@/components/public/CalcPage";
 import { mdcat } from "@/lib/public";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/public-meta";
@@ -32,6 +32,7 @@ export default function Calculator() {
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: "Aggregate calculator", href: "/mdcat/aggregate-calculator" }];
   return (
     <Shell trail={trail} plain={false}>
+      <CalcHero />
       <CalcPage faqs={faqs} />
     </Shell>
   );

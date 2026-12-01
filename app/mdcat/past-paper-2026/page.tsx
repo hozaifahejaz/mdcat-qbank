@@ -20,17 +20,23 @@ export default function Paper() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>UHS MDCAT {p.year} question paper with answers</h1>
+        <h1>UHS MDCAT {p.year} question paper<br /><span>with answers, sorted by chapter</span></h1>
         <p className="lede">
           We sorted all <b>{p.total} questions of the UHS MDCAT {p.year} paper</b>, the one sat in Punjab, by syllabus chapter.
-          The paper followed the PMDC pattern: {mdcat.mcqs} MCQs in {mdcat.hours} hours ({subjects.map((s) => `${s.name} ${s.count}`).join(", ")}), with no negative marking.
-          The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
         </p>
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Start free</a>
           <a className="x3-btn x3-line" href="/pricing">Sit the whole paper, timed</a>
         </div>
       </header>
+
+      <aside className="pub-box">
+        <h2>The paper at a glance</h2>
+        <p>
+          The paper followed the PMDC pattern: {mdcat.mcqs} MCQs in {mdcat.hours} hours ({subjects.map((s) => `${s.name} ${s.count}`).join(", ")}), with no negative marking.
+          The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
+        </p>
+      </aside>
 
       <h2>Questions per chapter</h2>
       <div className="pub-cols">
