@@ -7,7 +7,7 @@ import { startHref } from "@/lib/exams";
 import { trackPages } from "@/lib/track-pages";
 import { PublicNav } from "@/components/public/Frame";
 import { abs, bankSize, data, faqData, ld, round } from "@/lib/public";
-import { hoursText, mockFormats, prices, site } from "@/lib/site";
+import { hoursText, mockFormats, MOCKS, prices, site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
 import "./landing-new.css";
 import "./landing-hero.css";
@@ -80,7 +80,7 @@ export default function Home() {
           <ul className="hm-stats">
             <li><b>{bankSize}</b><span>MCQs</span></li>
             <li><b>5</b><span>subjects</span></li>
-            <li><b>{mcqs("mdcat")}</b><span>MCQ mocks</span></li>
+            <li><b>{MOCKS * 3}</b><span>full mocks</span></li>
             <li><b>Past papers</b><span>included</span></li>
           </ul>
         </div>
