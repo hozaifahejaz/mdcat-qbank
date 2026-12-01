@@ -43,17 +43,24 @@ for (const c of all(`SELECT s.subject, s.chapter, count(*) AS total FROM served 
   (chapters[c.subject] ??= {})[c.chapter] = { total: c.total, samples: [...free, ...more].map(shape) };
 }
 
-const paper = { year: 2026, total: 0, chapters: {}, samples: [] };
-for (const c of all("SELECT s.subject, s.chapter, count(*) AS n FROM served s WHERE s.paper = 2026 GROUP BY 1, 2 ORDER BY 1, n DESC, 2")) {
-  (paper.chapters[c.subject] ??= []).push({ chapter: c.chapter, n: c.n });
-  paper.total += c.n;
-}
-// The whole paper is public and free to solve, in the order of the paper: subject by subject, then by question id.
-for (const subject of ["Biology", "Chemistry", "Physics", "English", "Logical Reasoning"]) {
-  for (const r of all(`SELECT ${cols}, s.figure FROM served s WHERE s.paper = 2026 AND s.subject = ? ORDER BY s.id`, subject)) {
-    paper.samples.push({ subject, ...shape(r), ...(r.figure ? { figure: r.figure } : {}) });
+/* One past paper: how many questions each chapter gave, and every question (the whole paper is public and free to
+   solve), in the order of the paper: subject by subject, then by question id. */
+function paperOf(year) {
+  const p = { year, total: 0, chapters: {}, samples: [] };
+  for (const c of all("SELECT s.subject, s.chapter, count(*) AS n FROM served s WHERE s.paper = ? GROUP BY 1, 2 ORDER BY 1, n DESC, 2", year)) {
+    (p.chapters[c.subject] ??= []).push({ chapter: c.chapter, n: c.n });
+    p.total += c.n;
   }
+  for (const subject of ["Biology", "Chemistry", "Physics", "English", "Logical Reasoning"]) {
+    for (const r of all(`SELECT ${cols}, s.figure FROM served s WHERE s.paper = ? AND s.subject = ? ORDER BY s.id`, year, subject)) {
+      p.samples.push({ subject, ...shape(r), ...(r.figure ? { figure: r.figure } : {}) });
+    }
+  }
+  return p;
 }
+// `paper` is the latest paper, which the chapter and subject pages count from; `older` holds the papers before it.
+const paper = paperOf(2026);
+const older = [paperOf(2025)];
 
 const aku = {};
 for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {
@@ -64,7 +71,7 @@ for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served
 const totals = Object.fromEntries(all(`SELECT s.subject, count(*) AS n FROM served s WHERE ${inMdcat} GROUP BY 1`).map((r) => [r.subject, r.n]));
 const bank = all("SELECT count(*) AS n FROM served")[0].n;
 const banks = Object.fromEntries(all("SELECT bank, count(*) AS n FROM bank_served GROUP BY 1").map((r) => [r.bank, r.n]));
-const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper };
+const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper, older };
 writeFileSync(join("lib", "public-data.json"), JSON.stringify(data, null, 1) + "\n");
 const shown = Object.values(chapters).flatMap((s) => Object.values(s)).reduce((n, c) => n + c.samples.length, 0);
-console.log(`public-data.json: ${shown} chapter questions and ${paper.samples.length} paper questions out of ${bank}`);
+console.log(`public-data.json: ${shown} chapter questions and ${paper.samples.length + older.reduce((n, p) => n + p.samples.length, 0)} paper questions out of ${bank}`);

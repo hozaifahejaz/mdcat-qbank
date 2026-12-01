@@ -68,6 +68,7 @@
 
 /* Past papers: the paper as a card, and where its marks came from as bars */
 .tl-paper { max-width: 640px; margin-inline: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); overflow: hidden; }
+.tl-paper + .tl-paper { margin-top: 18px; }
 .tl-paper .stub { display: grid; place-items: center; padding: 24px; background: var(--g-soft); color: var(--g); border-right: 2px dashed color-mix(in srgb, var(--g) 35%, transparent); }
 .tl-paper .stub svg { width: 72px; height: 72px; }
 .tl-paper .body { padding: 24px; display: grid; gap: 14px; }
