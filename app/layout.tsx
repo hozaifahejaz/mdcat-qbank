@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
 import Track from "@/components/Track";
+import { shareImage } from "@/lib/share-image";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-jakarta" });
 const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-urdu", preload: false, display: "swap" });
+
+const share = shareImage("/", `${site.name}: MDCAT, NUMS and AKU question bank`);
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,9 +22,9 @@ export const metadata: Metadata = {
     title: `${site.name} · MDCAT MCQs, NUMS and AKU Question Bank`,
     description: "Chapter-wise MDCAT practice, timed 180-question mocks and an explanation on every question.",
     url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: MDCAT, NUMS and AKU question bank` }],
+    images: share.images,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: share.twitter,
 };
 
 export const viewport: Viewport = {
