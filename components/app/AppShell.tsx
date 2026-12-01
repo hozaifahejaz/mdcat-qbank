@@ -13,7 +13,7 @@ import { planNames } from "@/lib/format";
 import { examById } from "@/lib/exams";
 import { isStaff, roleNames } from "@/lib/qc";
 import { site, supportHref } from "@/lib/site";
-import { type AccountUser, getCurrentUser, lastUser, needsExam } from "@/lib/user";
+import { type AccountUser, getCurrentUser, lastUser } from "@/lib/user";
 
 /* The sidebar, grouped like the study loop: practice, then review what went wrong. */
 /* short is the label under a phone tab, when the full one is too long. */
@@ -233,20 +233,11 @@ function SharedFrame({ children }: { children: React.ReactNode }) {
   useEffect(() => { getCurrentUser().then((u) => { if (u) setUser(u); }); }, [path]);
   const set = useCallback((m: Meta) => setMeta((o) => (o.active === m.active && o.title === m.title && o.bare === m.bare && o.aside === m.aside ? o : m)), []);
   const ctx = useMemo(() => ({ user, set, slot }), [user, set, slot]);
-  // A student who has not chosen an exam yet sees the welcome screen first, whichever page they opened, so nobody
-  // lands in another exam's questions. Where they were going is kept, so a checkout link still ends at the checkout.
-  // The account as last remembered is asked too: it is the first to know the choice was just made.
-  const gated = !!user && needsExam(lastUser() ?? user) && path !== "/welcome";
-  useEffect(() => {
-    if (!gated) return;
-    const from = window.location.pathname + window.location.search;
-    go(from === "/dashboard" ? "/welcome" : `/welcome?next=${encodeURIComponent(from)}`, true);
-  }, [gated]);
   return (
     <FrameContext value={ctx}>
       {user?.testing && <TestBar user={user} />}
-      <AppFrame active={meta.active} title={meta.title} user={user} bare={meta.bare || gated} hasAside={meta.aside} asideSlot={setSlot}>
-        {gated ? <div className="sk" style={{ height: "100dvh", borderRadius: 0 }} /> : <Fragment key={turn}>{children}</Fragment>}
+      <AppFrame active={meta.active} title={meta.title} user={user} bare={meta.bare} hasAside={meta.aside} asideSlot={setSlot}>
+        <Fragment key={turn}>{children}</Fragment>
       </AppFrame>
     </FrameContext>
   );

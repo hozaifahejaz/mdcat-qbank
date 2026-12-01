@@ -9,7 +9,7 @@ import { examYears, examsSaved, getPrefs, saveExams } from "@/lib/prefs";
 import type { AccountUser } from "@/lib/user";
 
 /* /account/exams — what the account is preparing for, changed any time: the exams inside its area, which one the app
-   opens on, and the year. Saved the same way as the welcome screen (server/prefs.ts). */
+   opens on, and the year (server/prefs.ts). A new account starts on all of pre-medical. */
 export default function MyExamsScreen() {
   return <AppShell active="/account/exams">{(user) => <MyExams user={user} />}</AppShell>;
 }

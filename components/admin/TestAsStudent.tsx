@@ -11,7 +11,7 @@ import type { AccountUser } from "@/lib/user";
 
 /* /admin/test — try the site as a student without making a new account each time. The admin's own account behaves
    like a student on the chosen plan with the chosen exams (server/users.ts testing) until the test is stopped:
-   a new sign-up gets the welcome screen, a free student gets the free set and the upgrade prompts, and so on.
+   a new sign-up starts on all of pre-medical, a free student gets the free set and the upgrade prompts, and so on.
    Only what students see changes; the admin panel stays open throughout. */
 const area: AreaId = areas.find((a) => a.open)!.id;
 type Who = "new" | "chosen";
@@ -54,7 +54,7 @@ export default function TestAsStudent({ user }: { user: AccountUser }) {
         <h2 className="panel-title" id="tst-who">Which student?</h2>
         <div className="wel-opts two" role="radiogroup" aria-labelledby="tst-who">
           <button type="button" role="radio" aria-checked={who === "new"} className="wel-opt" onClick={() => setWho("new")}>
-            <b>Just signed up</b><span>Opens the welcome screen, as a new student sees it</span>
+            <b>Just signed up</b><span>Opens the dashboard on all of pre-medical, as a new student sees it</span>
           </button>
           <button type="button" role="radio" aria-checked={who === "chosen"} className="wel-opt" onClick={() => setWho("chosen")}>
             <b>Already chose exams</b><span>Opens the dashboard for the exams you tick</span>

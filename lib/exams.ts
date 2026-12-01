@@ -2,7 +2,7 @@ import { type Bank, type BankId, banks } from "./banks";
 import { hiddenExams, isOnSite } from "./on-site";
 
 /* Every area the site covers and the exams inside each, in one place. An account remembers its area and the exams
-   it is preparing for (users.area and users.exams, migrations/0064); the welcome screen, the My exams page and the
+   it is preparing for (users.area and users.exams, migrations/0064); the My exams page and the
    server all read this list.
 
    An exam opens its own bank and the textbook banks under it, so picking MDCAT gives the MDCAT bank and both FSc
@@ -18,7 +18,7 @@ export const areas: Area[] = [
   { id: "jobs", name: "Government jobs", blurb: "CSS MPT, PPSC, FPSC", open: false },
 ];
 
-/* The areas the public site shows (lib/on-site.ts): the welcome screen and My exams list only these. An area left off
+/* The areas the public site shows (lib/on-site.ts): My exams lists only these. An area left off
    keeps its exams and banks here, so staff still see them. */
 export const shownAreas = areas.filter((a) => isOnSite(a.id));
 
@@ -84,18 +84,12 @@ const firstExamBank = (allowed: Bank[]) => allowed.find((b) => exams.some((e) =>
 /* The exams among a student's that the dashboard label can show, each with the bank it opens on. */
 export const myExams = (examIds: string[]) => examIds.map(examById).filter((e): e is Exam => !!e);
 
-/* The address a "Start free" link uses so the area (and exam) a visitor was looking at arrives at the welcome screen
-   after sign-up. It rides in `next`, which already survives email confirmation and Google sign-in. `then` is where
-   to go after the welcome screen (e.g. the checkout). */
+/* The address a "Start free" link uses. A new account starts on all of pre-medical, so the area and exam a visitor
+   was looking at are not needed; only `then`, where to go after sign-up (e.g. the checkout), rides in `next`, which
+   survives email confirmation and Google sign-in. */
 export function signupHref(pick: { area?: string; exam?: string; then?: string } = {}): string {
-  const q = new URLSearchParams();
-  if (pick.area) q.set("area", pick.area);
-  if (pick.exam) q.set("exam", pick.exam);
-  if (pick.then) q.set("next", pick.then);
-  const s = q.toString();
-  return s ? `/signup?next=${encodeURIComponent(`/welcome?${s}`)}` : "/signup";
+  return pick.then ? `/signup?next=${encodeURIComponent(pick.then)}` : "/signup";
 }
 
-/* The same for a landing section that follows the area picked in the hero: an area that isn't open yet carries
-   nothing, so its visitor chooses on the welcome screen. */
-export const startHref = (area: string, then?: string) => (areaById(area)?.open ? signupHref({ area, then }) : then ? `/signup?next=${encodeURIComponent(then)}` : "/signup");
+/* The same for a landing section that follows the area picked in the hero. */
+export const startHref = (_area: string, then?: string) => signupHref({ then });

@@ -544,8 +544,8 @@ const userRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
   },
 
   /* Test as a student: the admin's own account behaves like a student on the chosen plan with the chosen exams
-     (server/users.ts testing) until it is switched off. `exams` empty is a student who has just signed up, who gets
-     the welcome screen. { off: true } ends the test. Answers with the account as the pages now draw it. */
+     (server/users.ts testing) until it is switched off. `exams` empty is a student who has just signed up, who starts
+     on all of pre-medical. { off: true } ends the test. Answers with the account as the pages now draw it. */
   "POST /api/admin/test": async (c) => {
     const me = await admin(c);
     const b = await body(c.request);

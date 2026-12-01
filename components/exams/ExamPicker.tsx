@@ -2,7 +2,7 @@
 
 import Icon from "@/components/app/Icon";
 import { ExamMark } from "@/components/Marks";
-import { type AreaId, examById, shownAreas, examsIn, startingExam } from "@/lib/exams";
+import { type AreaId, examById, examsIn, startingExam } from "@/lib/exams";
 
 /* What a student has ticked: some exams, or "not sure yet". `main` is the exam the app opens on. */
 export type Picked = { exams: string[]; unsure: boolean; main: string | null };
@@ -17,21 +17,6 @@ export function toSave(area: AreaId, p: Picked): { exams: string[]; main: string
 
 /* A saved list back as ticks (My exams). */
 export const fromSaved = (exams: string[], main?: string | null): Picked => ({ exams, unsure: false, main: main && exams.includes(main) ? main : exams[0] ?? null });
-
-/* The areas the site shows, as cards. Ones that aren't open yet are shown, so a visitor sees what is coming, but can't
-   be picked. */
-export function AreaOptions({ value, onChange, labelledBy }: { value: AreaId | null; onChange: (a: AreaId) => void; labelledBy: string }) {
-  return (
-    <div className="wel-opts" role="radiogroup" aria-labelledby={labelledBy}>
-      {shownAreas.map((a) => (
-        <button key={a.id} type="button" role="radio" aria-checked={value === a.id} disabled={!a.open} className="wel-opt" onClick={() => onChange(a.id)}>
-          <b>{a.name}</b><span>{a.blurb}</span>
-          {!a.open && <em className="wel-soon">Coming soon</em>}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /* The exams of one area as tick boxes. Entrance tests can be ticked together; the textbooks on their own and
    "not sure yet" each stand alone, so ticking one clears the others. */
