@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
 import Ahead, { AheadReading } from "@/components/Ahead";
-import { PublicFooter, PublicNav } from "@/components/public/Frame";
-import { Markhor } from "@/components/Logo";
-import { ExamMark, SubjectMark } from "@/components/Marks";
-import { abs, bankSize, data, faqData, ld, round, subjects as subjectPages } from "@/lib/public";
-import { hoursText, mockFormats, prices, site } from "@/lib/site";
-import { trackPages } from "@/lib/track-pages";
+import { PublicFooter } from "@/components/public/Frame";
+import Experience from "@/components/experiment4/Experience";
+import { ExamProvider } from "@/components/experiment4/ExamState";
+import HeroIcons from "@/components/experiment8/HeroIcons";
+import { ExamMark } from "@/components/Marks";
+import PayLogo from "@/components/app/PayLogo";
 import { startHref } from "@/lib/exams";
+import { trackPages } from "@/lib/track-pages";
+import { PublicNav } from "@/components/public/Frame";
+import { abs, bankSize, data, faqData, ld, round } from "@/lib/public";
+import { hoursText, mockFormats, prices, site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
 import "./landing-new.css";
+import "./landing-hero.css";
+import "./landing-story.css";
+import "./landing-areas.css";
 import "./home.css";
 
-/* The home page, rethought from scratch (2026-11-30): one centred hero, a grid of four things the bank does, the
-   tests as a plain list, pricing in one joined block, the FAQ and a closing call. Same palette as before (.x3 tokens
-   in landing-new.css); everything new is scoped under .hm in home.css. No fades: nothing animates in. */
+/* The landing page: experiment 8's "I'm preparing for ___" hero (no cards under it), then the tests as one list, pricing
+   in one joined block with the ways to pay under it, one section for the coming apps, and the FAQ. Styles for the
+   list, pricing and apps are in home.css under .hm (2026-12-01). */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const faqs = medicalFaqs();
+
 const page = trackPages.medical;
 const rs = (n: number) => n.toLocaleString("en-GB");
 const save = Math.round((1 - page.price.three / (page.price.month * 3)) * 100);
-
 const mcqs = (id: keyof typeof mockFormats) => mockFormats[id].split.reduce((n, s) => n + s.count, 0);
 
 /* The tests, one row each: who sets it, the paper, and how many questions its bank holds. */
@@ -31,19 +38,8 @@ const exams = [
   { id: "fsc1", name: "FSc Pre-Medical", by: "Part 1 and Part 2", paper: "Chapter by chapter", count: round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0)), href: "/mdcat/syllabus" },
 ];
 
-/* Subject bars: each bar's length follows its share of the biggest subject. */
-const colours: Record<string, string> = { Biology: "#11804a", Chemistry: "#2f55f0", Physics: "#b06a00", English: "#8a63ff", "Logical Reasoning": "#c9a400" };
-const most = Math.max(...subjectPages.map((s) => s.total));
-const bars = subjectPages.map((s) => ({ name: s.name, href: `/mdcat/${s.slug}`, count: round(s.total), w: Math.max(14, Math.round((s.total / most) * 100)), c: colours[s.name] ?? "var(--x-ink)" }));
-
-/* One real question from the bank (lib/public-data.json, Biology), shown as it appears in practice. */
-const sample = {
-  stem: "Which of these is a globular protein?",
-  options: ["Keratin", "Collagen", "Fibrin", "Haemoglobin"],
-  answer: 3,
-  why: "Haemoglobin is compact and soluble, and carries oxygen.",
-  not: "Keratin is a fibrous protein of hair and nails.",
-};
+/* Every way to pay, in the order checkout offers them. */
+const ways = ["visa", "mastercard", "unionpay", "raast", "jazzcash", "easypaisa"] as const;
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -51,20 +47,12 @@ const Arrow = () => (
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
-
-/* The ridge behind the hero and the closing panel: three thin lines of hills, the markhor on the top one. */
-function Ridge({ goat = true }: { goat?: boolean }) {
-  return (
-    <div className="hm-ridge" aria-hidden="true">
-      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
-        <path d="M0 210 L180 150 L300 185 L470 95 L590 150 L720 60 L850 140 L980 105 L1120 170 L1260 120 L1440 180" />
-        <path d="M0 235 L150 195 L320 220 L520 160 L700 205 L880 170 L1060 215 L1240 175 L1440 215" />
-        <path d="M0 258 L240 238 L480 250 L760 232 L1040 250 L1300 236 L1440 246" />
-      </svg>
-      {goat && <span className="hm-goat"><Markhor height={30} /></span>}
-    </div>
-  );
-}
+const Android = () => (
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.23A11.4 11.4 0 0 0 12 8.2c-1.77 0-3.43.38-4.92 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 7 12.75a1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg>
+);
+const Apple = () => (
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65ZM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28Z" /></svg>
+);
 
 /* Who the site is, in the form search engines read: the organisation and the website. */
 const who = {
@@ -80,100 +68,20 @@ const who = {
 
 export default function Home() {
   return (
-    <div className="x3 hm" id="top">
+    <div className="x3 x4 x8 hm" id="top">
+      <ExamProvider>
       <PublicNav home="#top" />
 
-      <header className="hm-hero">
-        <div className="hm-dots" aria-hidden="true" />
-        <div className="x3-wrap hm-herowrap">
-          <h1>Practice smart.<br /><span>Walk in ready.</span></h1>
-          <p className="hm-lede">{bankSize} original questions for medical college entry tests, each showing why the answer is right and why the rest aren&apos;t.</p>
-          <div className="hm-ctas">
-            <a className="x3-btn x3-blue x3-big" href={startHref("medical")}>Start free</a>
-            <a className="x3-btn hm-ghost x3-big" href="#exams">See the tests</a>
-          </div>
-          <small className="hm-proof">100 questions free. No card needed.</small>
-        </div>
-        <Ridge />
-      </header>
-
-      <section className="hm-facts" aria-label="At a glance">
-        <ul className="x3-wrap">
-          <li><b>{bankSize}</b><span>original MCQs</span></li>
-          <li><b>5</b><span>subjects</span></li>
-          <li><b>{mcqs("mdcat")}</b><span>MCQ timed mocks</span></li>
-          <li><b>2026</b><span>UHS past paper</span></li>
-        </ul>
-      </section>
+      <div className="x8-herowrap">
+        <HeroIcons />
+        <Experience soon cards={false} />
+      </div>
 
       <main>
-        <section id="how" className="hm-sec">
+        <section id="exams" className="x3-sec">
           <div className="x3-wrap">
-            <h2 className="hm-h2">Built for the way<br /><span>the paper is marked.</span></h2>
-            <div className="hm-bento">
-              <article className="hm-tile hm-t-why">
-                <div className="hm-tt"><h3>Every option, explained.</h3><p>Not just the answer. Why each wrong one is wrong.</p></div>
-                <div className="hm-q" aria-hidden="true">
-                  <span className="hm-qtag"><SubjectMark subject="Biology" size={14} />Biology · Biomolecules</span>
-                  <p className="hm-qstem">{sample.stem}</p>
-                  <ol>
-                    {sample.options.map((o, i) => (
-                      <li key={o} className={i === sample.answer ? "ok" : i === 0 ? "no" : ""}><em>{"ABCD"[i]}</em>{o}</li>
-                    ))}
-                  </ol>
-                  <div className="hm-qwhy">
-                    <p><b className="ok">D is right.</b> {sample.why}</p>
-                    <p><b className="no">Not A.</b> {sample.not}</p>
-                  </div>
-                </div>
-              </article>
-
-              <article className="hm-tile hm-t-mock">
-                <div className="hm-tt"><h3>The real paper, timed.</h3><p>Same count, same clock as the day.</p></div>
-                <div className="hm-clock" aria-hidden="true">
-                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" /><circle className="arc" cx="60" cy="60" r="52" pathLength={100} /></svg>
-                  <span><b>{mcqs("mdcat")}</b><small>MCQs</small></span>
-                </div>
-                <ul className="hm-formats">
-                  {(["mdcat", "nums", "aku"] as const).map((id) => (
-                    <li key={id}><span>{mockFormats[id].label}</span><span>{mcqs(id)} MCQs</span><span>{hoursText(mockFormats[id].minutes)}</span></li>
-                  ))}
-                </ul>
-              </article>
-
-              <article className="hm-tile hm-t-miss">
-                <div className="hm-tt"><h3>Mistakes come back.</h3><p>Every wrong answer waits until you get it right.</p></div>
-                <div className="hm-stack" aria-hidden="true">
-                  <span><i />Krebs cycle enzymes<em>Retry</em></span>
-                  <span><i />Secondary alcohols<em>Retry</em></span>
-                  <span className="done"><i />Heat of vaporisation<em>Cleared</em></span>
-                </div>
-              </article>
-
-              <article className="hm-tile hm-t-syl">
-                <div className="hm-tt"><h3>Filed by syllabus chapter.</h3><p>Questions mapped to the MDCAT, NUMS and AKU syllabi.</p></div>
-                <ul className="hm-bars">
-                  {bars.map((b) => (
-                    <li key={b.name} style={{ ["--c" as string]: b.c, ["--w" as string]: `${b.w}%` }}>
-                      <a href={b.href}>
-                        <span className="hm-bname"><span className="hm-bmark"><SubjectMark subject={b.name} size={14} /></span>{b.name}</span>
-                        <span className="hm-btrack"><i /></span>
-                        <span className="hm-bcount">{b.count}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <a className="hm-link" href="/mdcat/syllabus">See the full syllabus<Arrow /></a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="exams" className="hm-sec hm-sec-tint">
-          <div className="x3-wrap hm-split">
-            <div className="hm-side">
-              <h2 className="hm-h2">One bank.<br /><span>Four tests.</span></h2>
-              <p>Pick the test you&apos;re sitting. Its chapters, mocks and past papers follow.</p>
+            <div className="x3-head">
+              <h2>One bank.<br /><span className="mute">Four tests.</span></h2>
             </div>
             <ul className="hm-exams">
               {exams.map((e) => (
@@ -191,9 +99,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="pricing" className="hm-sec">
+        <section id="pricing" className="x3-sec">
           <div className="x3-wrap">
-            <h2 className="hm-h2 hm-center">Simple pricing.<br /><span>Start free.</span></h2>
+            <div className="x3-head">
+              <h2>Pricing</h2>
+            </div>
             <div className="hm-plans">
               <div className="hm-plan">
                 <h3>Free</h3>
@@ -227,19 +137,36 @@ export default function Home() {
                 </ul>
               </div>
             </div>
-            <p className="hm-pay">{site.payments ? "Pay by card, bank transfer, Raast, JazzCash or Easypaisa. Nothing renews by itself." : "Payments open soon. The free questions are open now."}</p>
+            {site.payments ? (
+              <div className="hm-ways">
+                <p>Pay by card, bank transfer, Raast, JazzCash or Easypaisa</p>
+                <div>{ways.map((b) => <PayLogo key={b} brand={b} />)}</div>
+              </div>
+            ) : <p className="hm-pay">Payments open soon. The free questions are open now.</p>}
           </div>
         </section>
 
-        <section id="faq" className="hm-sec hm-sec-tint">
-          <div className="x3-wrap hm-split">
-            <div className="hm-side">
-              <h2 className="hm-h2">Questions,<br /><span>answered.</span></h2>
-              <p>Something else? <a className="hm-inline" href="/contact">Write to us</a>.</p>
+        <section id="apps" className="x3-sec">
+          <div className="x3-wrap">
+            <div className="x3-head">
+              <h2>Practice anywhere.<br /><span className="mute">Apps on the way.</span></h2>
             </div>
-            <div className="hm-faq">
-              {faqs.map((f) => (
-                <details key={f.q}>
+            <div className="hm-apps">
+              <div className="hm-app"><span className="hm-appmark"><Android /></span><span><b>Android</b><small>Coming soon</small></span></div>
+              <div className="hm-app"><span className="hm-appmark"><Apple /></span><span><b>iPhone and iPad</b><small>Coming soon</small></span></div>
+            </div>
+            <p className="hm-pay">Until then, the site works in any phone browser.</p>
+          </div>
+        </section>
+
+        <section id="faq" className="x3-sec">
+          <div className="x3-wrap x3-faqwrap">
+            <div className="x3-head">
+              <h2>Questions,<br /><span className="mute">answered.</span></h2>
+            </div>
+            <div className="x3-faq">
+              {faqs.map((f, i) => (
+                <details key={f.q} className="x3-card" open={i === 0}>
                   <summary>{f.q}<i aria-hidden="true" /></summary>
                   <p>{f.a}</p>
                 </details>
@@ -247,19 +174,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <section className="hm-sec hm-end">
-          <div className="x3-wrap">
-            <div className="hm-panel">
-              <Ridge goat={false} />
-              <h2>Start with 100<br />free questions.</h2>
-              <p>Every one explained. No card needed.</p>
-              <a className="x3-btn x3-white x3-big" href={startHref("medical")}>Start free</a>
-            </div>
-          </div>
-        </section>
       </main>
 
+      </ExamProvider>
       <PublicFooter home="#top" />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(who)} />
