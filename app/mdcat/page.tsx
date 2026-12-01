@@ -1,5 +1,5 @@
 import ExamLanding, { LinkRows } from "@/components/exam/ExamLanding";
-import { mdcatSize as bankSize, checkedText, data, mdcat, subjects } from "@/lib/public";
+import { mdcatSize as bankSize, checkedText, data, entry, mdcat, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { MOCKS, site } from "@/lib/site";
 import "../landing-new.css";
@@ -18,7 +18,13 @@ const faqs = [
   { q: "How many MCQs are in the MDCAT?", a: `The MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
   { q: "Which subjects are in the MDCAT?", a: "Biology, Chemistry, Physics, English and Logical Reasoning. Biology is the largest part at 45% of the paper." },
   { q: "Are these MCQs free?", a: "The sample questions on the chapter pages are free to read. A free account opens 100 questions in the app with timed practice and progress tracking, and a paid plan opens the whole bank." },
-  { q: "What is MDCAT?", a: `MDCAT is the Medical and Dental College Admission Test, the entry test for MBBS and BDS in Pakistan. It is held once a year under PMDC's rules, and its score makes up ${mdcat.weights.mdcat}% of your admission aggregate.` },
+  { q: "What is MDCAT and what does MDCAT stand for?", a: `MDCAT stands for Medical and Dental College Admission Test. It is the entry test for MBBS and BDS in Pakistan, held once a year under PMDC's rules, and its score makes up ${mdcat.weights.mdcat}% of your admission aggregate.` },
+  { q: "Is there negative marking in the MDCAT?", a: "No. Each correct answer gives one mark and a wrong answer costs nothing, so answer every question." },
+  { q: "What are the MDCAT passing marks?", a: `${mdcat.pass.mbbs}% for MBBS and ${mdcat.pass.bds}% for BDS, which is ${Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} and ${Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} marks out of ${mdcat.mcqs}. Passing makes you eligible; seats go by aggregate.` },
+  { q: "Who is eligible for the MDCAT?", a: `You need FSc pre-medical or an equivalent qualification with at least ${entry.hssc}% marks. PMDC raised this from 60% in June 2025. You sit the test in the province of your domicile.` },
+  { q: "For how many years is an MDCAT result valid?", a: `${entry.validYears === 3 ? "Three" : entry.validYears} years. PMDC has confirmed that a result can be used for admission for ${entry.validYears} years, so you can apply again on the same score or sit the test again to improve it.` },
+  { q: "What is the difference between MCAT and MDCAT?", a: "MDCAT is Pakistan's admission test for MBBS and BDS. MCAT is the Medical College Admission Test used by medical schools in the United States and Canada. Punjab's own entry test was also called MCAT before it became the MDCAT." },
+  { q: "Is MDCAT required for Pharm-D, DPT or nursing?", a: "PMDC requires the MDCAT for MBBS and BDS only. Other degrees are admitted by each university on its own rules, so check the university's admission notice." },
   { q: "Is there an online MDCAT mock test?", a: `Yes. A free mini mock runs on this site with no sign-up. The ${MOCKS} full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, timed and marked like the real paper, and every question is explained after you finish.` },
   { q: "Which MDCAT MCQs are the most important?", a: "Biology is 45% of the paper, so its chapters matter most. The 2026 paper analysis shows which chapters the questions came from, and the bank lets you practice those chapters first." },
   { q: "Where do the questions come from?", a: "Every question is written for this bank from the PMDC syllabus and the FSc textbooks, then checked against the textbook. None are copied from other books or banks." },
@@ -54,6 +60,8 @@ export default function Mdcat() {
           { t: `Syllabus and paper pattern`, s: "Every chapter PMDC lists and the marks per subject", href: "/mdcat/syllabus" },
           { t: `MDCAT ${site.season}`, s: "What is known so far, and a study plan", href: "/mdcat/2027" },
           { t: "Aggregate calculator", s: "Your merit from MDCAT, FSc and matric marks", href: "/mdcat/aggregate-calculator" },
+          { t: "FSc pre-medical", s: "Subjects, marks and what comes after", href: "/fsc-pre-medical" },
+          { t: "Medical colleges", s: "Public and private colleges, merit and fees", href: "/guides/medical-colleges-in-pakistan" },
           { t: "Guides", s: "Study plans and how to practice well", href: "/guides" },
         ]} />
       ),

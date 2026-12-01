@@ -3,7 +3,7 @@ import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
 import { signupHref } from "@/lib/exams";
-import { mdcat, subjectBySlug, subjects } from "@/lib/public";
+import { data, faqData, ld, mdcat, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../../landing-new.css";
@@ -27,6 +27,13 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
   if (!s) notFound();
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: s.name, href: `/mdcat/${s.slug}` }];
   const first = s.chapters.find((c) => c.samples.length);
+  const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 4);
+  const inPaper = (name: string) => data.paper.chapters[s.name]?.find((x) => x.chapter === name)?.n ?? 0;
+  const faqs = [
+    { q: `How many ${s.name} MCQs are in the MDCAT?`, a: `${s.name} has ${s.count} of the ${mdcat.mcqs} MCQs, which is ${Math.round((s.count / mdcat.mcqs) * 100)}% of the paper. Each carries one mark and there is no negative marking.` },
+    ...(heavy.length ? [{ q: `Which ${s.name} chapters are most important for MDCAT?`, a: `In the UHS MDCAT ${data.paper.year} paper the most tested ${s.name} chapters were ${heavy.map((h) => `${h.chapter} (${h.n})`).join(", ")}. Every chapter on the syllabus can be tested, so cover all ${s.chapters.length}.` }] : []),
+    { q: `Where can I practice MDCAT ${s.name} MCQs chapter wise?`, a: `Each of the ${s.chapters.length} chapters on this page opens free sample MCQs with answers and explanations. The full bank has ${s.total.toLocaleString("en-GB")} ${s.name} MCQs sorted by chapter, and a free account opens 100 questions.` },
+  ];
   return (
     <Shell trail={trail}>
       <header className="pub-head">
@@ -48,7 +55,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         {s.chapters.map((c) => (
           <a key={c.slug} className="tile" href={`/mdcat/${s.slug}/${c.slug}`}>
             <b>{c.name}</b>
-            <em>{c.total} MCQs</em>
+            <em>{c.total} MCQs{inPaper(c.name) > 0 ? ` · ${inPaper(c.name)} in the ${data.paper.year} paper` : ""}</em>
           </a>
         ))}
       </div>
@@ -60,12 +67,19 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         </>
       )}
 
+      <h2>Common questions</h2>
+      <div className="pub-faq">
+        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+      </div>
+      <p className="note">Next: see the <a href="/mdcat/syllabus">full MDCAT syllabus</a>, the <a href="/mdcat/past-papers">past papers with answers</a> or sit the <a href="/mdcat/mock-test">free mock test</a>.</p>
+
       <h2>Other subjects</h2>
       <div className="pub-grid">
         {subjects.filter((x) => x.slug !== s.slug).map((x) => (
           <a key={x.slug} className="tile" href={`/mdcat/${x.slug}`}><span className="tl"><PubMark subject={x.name} size="sm" /><b>{x.name}</b></span><em>{x.count} in the paper</em></a>
         ))}
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
     </Shell>
   );
 }

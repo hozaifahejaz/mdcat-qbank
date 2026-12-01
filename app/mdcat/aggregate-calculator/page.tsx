@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import CalcPage, { CalcHero } from "@/components/public/CalcPage";
-import { mdcat } from "@/lib/public";
+import { mdcat, merit } from "@/lib/public";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/public-meta";
 import "../../landing-new.css";
@@ -11,7 +11,7 @@ const w = mdcat.weights;
 
 export const metadata = pageMeta({
   title: `MDCAT Aggregate Calculator ${site.season} (Merit Calculator for UHS, NUMS, KMU)`,
-  description: `Free MDCAT aggregate and merit calculator for ${site.season}. Enter your MDCAT, FSc and matric marks to get your MBBS or BDS aggregate with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%. Works for UHS, NUMS, KMU and Sindh.`,
+  description: `Free MDCAT aggregate and merit calculator for ${site.season}. Enter your MDCAT, FSc and matric marks to get your MBBS or BDS aggregate with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%. With the 2026 closing merit of every public college in Punjab.`,
   path: "/mdcat/aggregate-calculator",
 });
 
@@ -25,7 +25,8 @@ const faqs = [
   { q: "How much does my FSc result add to the aggregate?", a: `FSc counts for ${w.hssc}%. For example, 1,000 out of 1,200 in FSc adds ${part(1000, 1200, w.hssc)} to your aggregate and 1,100 out of 1,200 adds ${part(1100, 1200, w.hssc)}.` },
   { q: "How do I calculate my aggregate for MDCAT?", a: `Divide each result by its total, multiply by its weight and add the three: MDCAT ÷ ${mdcat.mcqs} × ${w.mdcat}, plus FSc ÷ 1,200 × ${w.hssc}, plus matric ÷ 1,200 × ${w.ssc}. The worked example on this page shows each step.` },
   { q: "What are the MDCAT passing marks?", a: `At least ${mdcat.pass.mbbs}% for MBBS and ${mdcat.pass.bds}% for BDS, which is ${Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} and ${Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} out of ${mdcat.mcqs}. Passing makes you eligible; seats go by aggregate.` },
-  { q: "What aggregate do I need for MBBS?", a: "It changes every year with the paper and the number of applicants, and it differs by province and college. Compare your aggregate with last year's closing merit of the colleges you are aiming for." },
+  { q: "What aggregate do I need for MBBS?", a: `It changes every year and differs by province and college. In Punjab's public colleges the 2026 first list closed between ${merit.colleges.at(-1)![2].toFixed(2)}% and ${merit.colleges[0]![2].toFixed(2)}% on open merit. Private colleges close lower. Compare your aggregate with the closing merit table on this page.` },
+  { q: "What was the MDCAT closing merit in 2026?", a: `In the UHS first selection list of ${merit.listed.now}, MBBS on open merit closed at ${merit.colleges.at(-1)![2].toFixed(2)}% across ${merit.colleges.length} public colleges in Punjab. ${merit.colleges[0]![0]} was highest at ${merit.colleges[0]![2].toFixed(2)}%.` },
 ];
 
 export default function Calculator() {

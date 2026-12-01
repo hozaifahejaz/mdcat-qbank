@@ -20,6 +20,32 @@ export const checkedText = "30 November 2026";
 
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/* Other names students search a chapter by: the titles the older FSc books and academy notes use for the same
+   content. Each one is a part of the chapter as the bank files it (see the topics of its questions), so the chapter
+   pages can name it in their title and text without promising anything the page does not hold. */
+const aka: Record<string, string[]> = {
+  "Biology/Cell structure and function": ["cell biology", "prokaryotes"],
+  "Biology/Acellular life": ["viruses"],
+  "Biology/Human physiology": ["digestion", "gaseous exchange", "transport", "support and movement"],
+  "Biology/Homeostasis": ["excretion", "kidney", "thermoregulation"],
+  "Biology/Coordination and control": ["nervous coordination", "chemical coordination"],
+  "Biology/Inheritance": ["genetics"],
+  "Chemistry/Fundamental concepts": ["stoichiometry", "mole concept"],
+  "Chemistry/States of matter": ["gases, liquids and solids"],
+  "Chemistry/Reaction kinetics": ["chemical kinetics"],
+  "Chemistry/Thermochemistry": ["chemical energetics"],
+  "Chemistry/Periodic table and periodicity": ["periodicity"],
+  "Chemistry/Organic chemistry": ["hydrocarbons"],
+  "Chemistry/Aldehydes, ketones and carboxylic acids": ["carbonyl compounds"],
+  "Chemistry/Macromolecules": ["polymers"],
+  "Physics/Force and motion": ["kinematics", "Newton's laws"],
+  "Physics/Work and energy": ["work, energy and power"],
+  "Physics/Circular motion": ["rotational motion"],
+  "Physics/Waves": ["oscillations", "simple harmonic motion"],
+  "Physics/Thermodynamics": ["heat and thermodynamics", "kinetic theory of gases"],
+  "Physics/Modern and nuclear physics": ["nuclear physics", "modern physics"],
+};
+
 export const subjects = (Object.keys(mdcatSyllabus) as (keyof typeof mdcatSyllabus)[]).map((name) => ({
   name: name as string,
   slug: slug(name),
@@ -27,6 +53,7 @@ export const subjects = (Object.keys(mdcatSyllabus) as (keyof typeof mdcatSyllab
   total: data.totals[name] ?? 0,
   chapters: mdcatSyllabus[name].map((chapter) => ({
     name: chapter,
+    aka: aka[`${name}/${chapter}`] ?? [],
     slug: slug(chapter),
     total: data.chapters[name]?.[chapter]?.total ?? 0,
     samples: data.chapters[name]?.[chapter]?.samples ?? [],
@@ -44,6 +71,40 @@ export const mdcat = {
   /* The least MDCAT score PMDC accepts: 55% for MBBS and 50% for BDS. PMDC's notice of April 2026 allowed a one-time cut
      of up to 3% (to 52% and 47%) only to fill vacant 2025-26 seats; it ended with that session (Dawn, 8 April 2026). */
   pass: { mbbs: 55, bds: 50 },
+};
+
+/* Who may sit the test and how long a result lasts. PMDC raised the least FSc (pre-medical) or equivalent marks from
+   60% to 65% by its notification of June 2025. A result stays valid for three years (PMDC statement, The News,
+   20 November 2025). PMDC requires the test for MBBS and BDS only. */
+export const entry = { hssc: 65, validYears: 3 };
+
+/* UHS closing merit for MBBS on open merit in Punjab's public colleges, first selection list of each year, as UHS
+   announced it: 2026 list of 18 November 2026 (Pakistan Observer), 2025 list of 9 December 2025 (Dawn, 10 December
+   2025). Later lists close slightly lower as seats move. null: the college was not on that list. */
+export const merit = {
+  listed: { now: "18 November 2026", before: "9 December 2025" },
+  seats: 3796,
+  colleges: [
+    ["King Edward Medical University", "Lahore", 95.3697, 94.9167],
+    ["Allama Iqbal Medical College", "Lahore", 94.875, 94.4955],
+    ["Services Institute of Medical Sciences", "Lahore", 94.3917, 94.2727],
+    ["Nishtar Medical College", "Multan", 94.1889, 94.1955],
+    ["Rawalpindi Medical College", "Rawalpindi", 94.0131, 93.997],
+    ["Ameer-ud-Din Medical College", "Lahore", 93.8972, 94.0788],
+    ["Punjab Medical College", "Faisalabad", 93.7121, 93.8652],
+    ["Fatima Jinnah Medical College", "Lahore", 93.7106, 93.8697],
+    ["Quaid-e-Azam Medical College", "Bahawalpur", 93.5636, 93.8111],
+    ["Gujranwala Medical College", "Gujranwala", 93.5045, 93.7879],
+    ["Sahiwal Medical College", "Sahiwal", 93.4773, 93.7636],
+    ["Khawaja Muhammad Safdar Medical College", "Sialkot", 93.4717, 93.7364],
+    ["Nawaz Sharif Medical College", "Gujrat", 93.4394, 93.7091],
+    ["Sargodha Medical College", "Sargodha", 93.4227, 93.6899],
+    ["D.G. Khan Medical College", "Dera Ghazi Khan", 93.3694, 93.6596],
+    ["Sheikh Zayed Medical College", "Rahim Yar Khan", 93.3583, 93.6394],
+    ["Narowal Medical College", "Narowal", 93.3561, 93.6273],
+    ["Maryam Nawaz Sharif Medical College", "Mianwali", 93.3121, null],
+    ["Rasul University medical college", "Mandi Bahauddin", 93.297, null],
+  ] as [string, string, number, number | null][],
 };
 
 /* What is known about MDCAT 2027 as of `checked`. PMDC has announced no date, registration or new syllabus yet. The

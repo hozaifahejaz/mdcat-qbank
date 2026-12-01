@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Aggregate from "@/components/public/Aggregate";
 import { ToolHead, ToolHero } from "@/components/public/Drawn";
-import { abs, checkedText, faqData, ld, mdcat, universities } from "@/lib/public";
+import { abs, checkedText, faqData, ld, mdcat, merit, universities } from "@/lib/public";
 import { site } from "@/lib/site";
 
 const w = mdcat.weights;
@@ -56,6 +56,23 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
         </div>
         <p className="tl-note">One more correct answer in the {test} adds about {(w.mdcat / total).toFixed(2)} to your aggregate. <a href="/mdcat/mock-test">Try the free mock test</a>.</p>
       </section>
+
+      {(!uni || uni.slug === "uhs") && (
+        <section className="tl-sec" id="closing-merit">
+          <ToolHead title="Closing merit" sub={`The aggregate of the last student admitted to MBBS on open merit, UHS first list, ${merit.listed.now}.`} />
+          <div>
+            <table className="pub-table tl-merit">
+              <thead><tr><th>College</th><th className="n">2026</th><th className="n">2025</th></tr></thead>
+              <tbody>
+                {merit.colleges.map(([name, city, now, before]) => (
+                  <tr key={name}><td>{name}<small>{city}</small></td><td className="n">{now.toFixed(2)}%</td><td className="n">{before === null ? "" : `${before.toFixed(2)}%`}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="tl-note">{merit.seats.toLocaleString("en-GB")} open merit seats in {merit.colleges.length} public colleges in Punjab. The 2025 column is the first list of {merit.listed.before}. Later lists close a little lower. <a href="/guides/medical-colleges-in-pakistan">All medical colleges</a>.</p>
+        </section>
+      )}
 
       <section className="tl-sec">
         <ToolHead title="Questions" />

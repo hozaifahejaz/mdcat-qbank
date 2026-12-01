@@ -246,3 +246,7 @@
   .qz-hint { display: none; }
   .qz-foot .x3-btn { flex: 1 1 0; }
 }
+
+/* FSc pre-medical: a subject's chapters under a small centred heading */
+.pub .fsc-sub + .fsc-sub { margin-top: 28px; }
+.pub h3.with-mark { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; }

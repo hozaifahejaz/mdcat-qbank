@@ -1,6 +1,6 @@
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import { checkedText, faqData, ld, mdcat, next, subjects } from "@/lib/public";
+import { checkedText, data, faqData, ld, mdcat, next, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../../landing-new.css";
@@ -20,6 +20,12 @@ const history = [
   { year: "2025", total: 180, time: "3 hours", split: [81, 45, 36, 9, 9] },
 ];
 
+/* How many questions of the UHS paper came from a chapter: the weightage students ask for. */
+const weight = (subject: string, chapter: string) => {
+  const n = data.paper.chapters[subject]?.find((x) => x.chapter === chapter)?.n ?? 0;
+  return n > 0 ? `${n} in the ${data.paper.year} paper · ` : "";
+};
+
 const faqs = [
   { q: `What is the MDCAT syllabus for ${next.year}?`, a: `Until PMDC issues a new one, the ${next.year} syllabus is the current PMDC curriculum, the one the 2025 and 2026 papers followed. ${next.status}` },
   { q: `Will the MDCAT syllabus change in ${next.year}?`, a: `Not so far. PMDC last revised the syllabus in June 2025 and has announced no change for ${next.year}. ${next.talk} This page will change the day PMDC publishes anything new.` },
@@ -28,7 +34,9 @@ const faqs = [
   { q: "Has the MDCAT syllabus changed since 2022 and 2023?", a: "Yes. The 2022 and 2023 papers had 200 MCQs, with Biology 68, Chemistry 54, Physics 54, English 18 and Logical Reasoning 6. The 2025 and 2026 papers had 180 MCQs in 3 hours, with a bigger share for Biology and Logical Reasoning and a smaller one for Physics and English. PMDC issued its current syllabus in June 2025." },
   { q: "Is there negative marking in the MDCAT?", a: "No. There was no negative marking in the 2025 or 2026 MDCAT, so never leave a question blank." },
   { q: "Where can I download the official MDCAT syllabus PDF?", a: "PMDC publishes the official syllabus as a PDF on pmdc.pk, and the admitting university of each province (UHS in Punjab, for example) publishes an information guide before the test. The chapter list on this page follows that syllabus." },
-  { q: "Is the syllabus the same in every province?", a: "Yes. Every province sets its own paper, but all of them follow the same PMDC syllabus and the same marks per subject." },
+  { q: "Is the syllabus the same in Punjab (UHS), KPK (KMU), Sindh and Balochistan?", a: "Yes. Each province holds its own paper through its admitting university, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, but all of them follow the same PMDC syllabus and the same marks per subject." },
+  { q: "Which chapters carry the most weightage in the MDCAT?", a: `PMDC fixes the marks per subject, not per chapter. In the UHS MDCAT ${data.paper.year} paper the most tested chapters were ${(["Biology", "Chemistry", "Physics"] as const).map((sub) => [sub, data.paper.chapters[sub] ?? []] as const).map(([sub, list]) => `${sub}: ${list.slice(0, 3).map((x) => `${x.chapter} (${x.n})`).join(", ")}`).join("; ")}. The count beside each chapter on this page shows the rest.` },
+  { q: "Is the NUMS syllabus the same as the MDCAT syllabus?", a: "No. NUMS publishes its own syllabus for its own test. Most Biology, Chemistry and Physics content overlaps, but NUMS has no Logical Reasoning and lists some units PMDC does not." },
 ];
 
 export default function Syllabus() {
@@ -92,7 +100,7 @@ export default function Syllabus() {
           <h2 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}: {s.chapters.length} chapters</h2>
           <div className="pub-grid">
             {s.chapters.map((c, i) => (
-              <a key={c.slug} className="tile" href={`/mdcat/${s.slug}/${c.slug}`}><b>{i + 1}. {c.name}</b><em>{c.total} MCQs</em></a>
+              <a key={c.slug} className="tile" href={`/mdcat/${s.slug}/${c.slug}`}><b>{i + 1}. {c.name}</b><em>{weight(s.name, c.name)}{c.total} MCQs to practice</em></a>
             ))}
           </div>
         </section>

@@ -34,10 +34,13 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
             <li><a href="/mdcat/past-papers">Past papers</a></li>
             <li><a href="/mdcat/mock-test">Free mock test</a></li>
             <li><a href="/mdcat/2027">MDCAT 2027</a></li>
+            <li><a href="/fsc-pre-medical">FSc pre-medical</a></li>
           </ul>}
           <ul>
             <li><b>Tools and guides</b></li>
             <li><a href="/mdcat/aggregate-calculator">Aggregate calculator</a></li>
+            <li><a href="/guides/medical-colleges-in-pakistan">Medical colleges</a></li>
+            <li><a href="/guides/mbbs-fee-in-pakistan">MBBS fee</a></li>
             <li><a href="/guides">Guides</a></li>
             <li><a href="/pricing">Pricing</a></li>
             <li><a href="/about">About</a></li>
