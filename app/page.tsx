@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Ahead, { AheadReading } from "@/components/Ahead";
 import { PublicFooter } from "@/components/public/Frame";
 import { ExamMark } from "@/components/Marks";
-import PayLogo from "@/components/app/PayLogo";
+import Plans from "@/components/landing/Plans";
 import { startHref } from "@/lib/exams";
-import { trackPages } from "@/lib/track-pages";
 import { PublicNav } from "@/components/public/Frame";
 import { abs, bankSize, data, faqData, ld, round } from "@/lib/public";
-import { hoursText, mockFormats, MOCKS, prices, site } from "@/lib/site";
+import { hoursText, mockFormats, MOCKS, site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
 import "./landing-new.css";
 import "./landing-hero.css";
@@ -21,9 +20,6 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const faqs = medicalFaqs();
 
-const page = trackPages.medical;
-const rs = (n: number) => n.toLocaleString("en-GB");
-const save = Math.round((1 - page.price.three / (page.price.month * 3)) * 100);
 const mcqs = (id: keyof typeof mockFormats) => mockFormats[id].split.reduce((n, s) => n + s.count, 0);
 
 /* The tests, one row each: who sets it, the paper, and how many questions its bank holds. */
@@ -34,14 +30,8 @@ const exams = [
   { id: "fsc1", name: "FSc Pre-Medical", by: "Part 1 and Part 2", paper: "Chapter by chapter", count: round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0)), href: "/mdcat/syllabus" },
 ];
 
-/* Every way to pay, in the order checkout offers them. */
-const ways = ["visa", "mastercard", "unionpay", "raast", "jazzcash", "easypaisa"] as const;
-
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-);
-const Check = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 const Android = () => (
   <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.23A11.4 11.4 0 0 0 12 8.2c-1.77 0-3.43.38-4.92 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 7 12.75a1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" /></svg>
@@ -118,45 +108,7 @@ export default function Home() {
             <div className="x3-head">
               <h2>Pricing</h2>
             </div>
-            <div className="hm-plans">
-              <div className="hm-plan">
-                <h3>Free</h3>
-                <div className="hm-price"><small>Rs.</small>0</div>
-                <p>Try it first.</p>
-                <a className="x3-btn hm-ghost" href={startHref("medical")}>Start free</a>
-                <ul>
-                  <li><Check />100 free questions</li>
-                  <li><Check />One mini mock</li>
-                  <li><Check />Every answer explained</li>
-                </ul>
-              </div>
-              <div className="hm-plan">
-                <h3>1 month</h3>
-                <div className="hm-price"><small>Rs.</small>{rs(page.price.month)}</div>
-                <p>A last push before the paper.</p>
-                <a className="x3-btn x3-dark" href={startHref("medical", "/checkout?plan=monthly")}>Get 1 month</a>
-                <ul>
-                  <li><Check />Every bank and mock</li>
-                  <li><Check />30 days of full access</li>
-                  <li><Check />Renew for {prices.renewOff}% less</li>
-                </ul>
-              </div>
-              <div className="hm-plan best">
-                <h3>3 months</h3>
-                <div className="hm-price"><small>Rs.</small>{rs(page.price.three)}</div>
-                <p>Rs. {rs(Math.round(page.price.three / 3))} a month{save > 0 ? `, ${save}% less` : ""}.</p>
-                <a className="x3-btn x3-blue" href={startHref("medical", "/checkout?plan=season")}>Get 3 months</a>
-                <ul>
-                  {page.perks.map((p) => <li key={p}><Check />{p}</li>)}
-                </ul>
-              </div>
-            </div>
-            {site.payments ? (
-              <div className="hm-ways">
-                <p>Pay by card, bank transfer, Raast, JazzCash or Easypaisa</p>
-                <div>{ways.map((b) => <PayLogo key={b} brand={b} />)}</div>
-              </div>
-            ) : <p className="hm-pay">Payments open soon. The free questions are open now.</p>}
+            <Plans href={{ free: startHref("medical"), month: startHref("medical", "/checkout?plan=monthly"), three: startHref("medical", "/checkout?plan=season") }} />
           </div>
         </section>
 

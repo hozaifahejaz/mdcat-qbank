@@ -5,9 +5,10 @@ import { signupHref } from "@/lib/exams";
 
 export { PublicFooter, PublicNav };
 
-/* The frame of a public study page: the landing page's bar, a trail of links, the page, a closing invitation and
+/* The frame of a public study page: the landing page's bar, the page, a closing invitation and
    the shared footer. Plain HTML with no script of its own, so it reads the same to a person and a crawler; the build
-   then ships it without the framework's script (scripts/build-light.mjs). A page with a live part passes plain={false}. */
+   then ships it without the framework's script (scripts/build-light.mjs). The trail is not shown (Huzaifa 2026-12-01)
+   but stays in the page data for search engines. A page with a live part passes plain={false}. */
 export default function Shell({ trail, children, cta = true, article = false, plain = true }: { trail: Crumb[]; children: React.ReactNode; cta?: boolean; article?: boolean; plain?: boolean }) {
   // A page about one test sends its visitor into sign-up with that test already picked (lib/exams.ts).
   const here = trail.at(-1)?.href ?? "";
@@ -17,11 +18,6 @@ export default function Shell({ trail, children, cta = true, article = false, pl
     <div className={`x3 pub${article ? " pub-article" : ""}`} id="top" data-plain={plain ? "1" : undefined}>
       <PublicNav start={start} />
       <main className="x3-wrap pub-main">
-        {trail.length > 1 && (
-          <nav className="crumbs" aria-label="You are here">
-            {trail.map((c, i) => (i < trail.length - 1 ? <span key={c.href}><a href={c.href}>{c.name}</a><i aria-hidden="true">/</i></span> : <span key={c.href} aria-current="page">{c.name}</span>))}
-          </nav>
-        )}
         {children}
         {cta && (
           <aside className="pub-cta x3-card">
