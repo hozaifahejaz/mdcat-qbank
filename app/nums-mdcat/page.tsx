@@ -7,7 +7,7 @@ import "../landing-new.css";
 import "../home.css";
 import "../exam.css";
 
-/* The NUMS MDCAT page: its 150-question paper, its own unit list, NUMS beside the MDCAT, pricing and the FAQ
+/* The NUMS MDCAT page: its own unit list, NUMS beside the MDCAT, pricing and the FAQ
    (components/exam/ExamLanding.tsx). */
 const bank = bankById("nums")!;
 const size = round(data.banks.nums ?? 0);
@@ -52,15 +52,6 @@ export default function Nums() {
         { b: String(nums.mcqs), s: "MCQs in the paper" },
         { b: nums.time.replace(" hours", " h").replace(" minutes", " min"), s: "to finish it" },
       ],
-      paper: {
-        title: ["The paper,", "question by question."],
-        groups: [{ parts: nums.split.map(([subject, count]) => ({ subject, count })) }],
-        facts: [
-          { b: "No negative marking", s: "A wrong answer costs nothing." },
-          { b: "No Logical Reasoning", s: "English is the fourth subject instead." },
-          { b: "Psychological test", s: "50 items, taken after the subject paper." },
-        ],
-      },
       subjects: {
         title: ["Every unit", "NUMS lists."],
         unit: ["unit", "units"],

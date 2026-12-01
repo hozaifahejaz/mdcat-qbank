@@ -6,11 +6,10 @@ import { crumbData, faqData, ld } from "@/lib/public";
 import { signupHref } from "@/lib/exams";
 
 /* One page per test (/mdcat, /nums-mdcat, /aku-test), built 2026-12-01 in the home page's style: a centred hero for
-   that test, its paper drawn one square per question, its subjects and chapters, anything only that test needs, the
+   that test, its subjects and chapters, anything only that test needs, the
    plans and its FAQ. No trail of links on screen (the trail stays in the page data for search engines). Styles are
    in app/exam.css (xe-*) on top of the home page's home.css (hm-*). The page has no script of its own (data-plain). */
 
-export type Part = { subject: string; count: number };
 export type ExamPageData = {
   exam: "mdcat" | "nums" | "aku";
   path: string;
@@ -20,7 +19,6 @@ export type ExamPageData = {
   lede: string;
   second: { label: string; href: string };
   stats: { b: string; s: string }[];
-  paper: { title: [string, string]; groups: { label?: string; note?: string; parts: Part[] }[]; facts: { b: string; s: string }[] };
   subjects: { title: [string, string]; list: { name: string; inPaper?: number; href?: string; total?: string; chapters: { name: string; href?: string }[] }[]; unit?: [string, string] };
   extra?: React.ReactNode;
   faqs: { q: string; a: string }[];
@@ -38,12 +36,6 @@ export const Arrow = () => (
 
 export default function ExamLanding({ d }: { d: ExamPageData }) {
   const start = (then?: string) => signupHref({ area: "medical", exam: d.exam, then });
-  const total = d.paper.groups.reduce((n, g) => n + g.parts.reduce((m, p) => m + p.count, 0), 0);
-  const legend = d.paper.groups.flatMap((g) => g.parts).reduce<Part[]>((acc, p) => {
-    const had = acc.find((x) => x.subject === p.subject);
-    if (had) had.count += p.count; else acc.push({ ...p });
-    return acc;
-  }, []);
   const [one, many] = d.subjects.unit ?? ["chapter", "chapters"];
   const trail = [{ name: "Home", href: "/" }, { name: d.name, href: d.path }];
 
@@ -72,39 +64,6 @@ export default function ExamLanding({ d }: { d: ExamPageData }) {
       </header>
 
       <main>
-        <section id="paper" className="x3-sec">
-          <div className="x3-wrap">
-            <div className="x3-head">
-              <h2>{d.paper.title[0]}<br /><span className="mute">{d.paper.title[1]}</span></h2>
-            </div>
-            <div className="xe-paper">
-              <div className="xe-sheet">
-                {d.paper.groups.map((g, k) => (
-                  <div key={k} className="xe-group">
-                    {g.label && <p className="xe-glabel"><b>{g.label}</b>{g.note && <span>{g.note}</span>}</p>}
-                    <div className="xe-squares" aria-hidden="true">
-                      {g.parts.flatMap((p) => Array.from({ length: p.count }, (_, i) => <i key={`${p.subject}${i}`} style={{ background: c(p.subject) }} />))}
-                    </div>
-                  </div>
-                ))}
-                <p className="xe-sheetnote">One square for each of the {total} questions.</p>
-              </div>
-              <div className="xe-side">
-                <ul className="xe-legend">
-                  {legend.map((p) => (
-                    <li key={p.subject} style={{ ["--c" as string]: c(p.subject) }}>
-                      <i aria-hidden="true" /><span>{p.subject}</span><b>{p.count}</b>
-                    </li>
-                  ))}
-                </ul>
-                <dl className="xe-facts">
-                  {d.paper.facts.map((f) => <div key={f.s}><dt>{f.b}</dt><dd>{f.s}</dd></div>)}
-                </dl>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="chapters" className="x3-sec xe-tint">
           <div className="x3-wrap">
             <div className="x3-head">

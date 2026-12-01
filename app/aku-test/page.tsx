@@ -7,12 +7,11 @@ import "../landing-new.css";
 import "../home.css";
 import "../exam.css";
 
-/* The AKU test page: its two sections drawn square by square (the first one deducts for wrong answers), the AKU
+/* The AKU test page: the AKU
    chapter list, pricing and the FAQ (components/exam/ExamLanding.tsx). */
 const bank = bankById("aku")!;
 const size = round(data.banks.aku ?? 0);
 const aku = mockFormats.aku;
-const first = aku.split.reduce((n, p) => n + p.first, 0);
 const all = aku.split.reduce((n, p) => n + p.count, 0);
 
 export const metadata = pageMeta({
@@ -44,18 +43,6 @@ export default function Aku() {
         { b: String(all), s: "MCQs in the paper" },
         { b: hoursText(aku.minutes), s: "to finish it" },
       ],
-      paper: {
-        title: ["Two sections,", "question by question."],
-        groups: [
-          { label: "Science Achievement", note: `${first} MCQs · a wrong answer costs 0.25`, parts: aku.split.filter((p) => p.first > 0).map((p) => ({ subject: p.subject, count: p.first })) },
-          { label: "Science and Mathematics Reasoning", note: `${all - first} MCQs · no negative marking`, parts: aku.split.map((p) => ({ subject: p.subject, count: p.count - p.first })).filter((p) => p.count > 0) },
-        ],
-        facts: [
-          { b: "Answer in any order", s: "Both sections sit in one paper." },
-          { b: "Mathematics counts", s: "Half the reasoning section is mathematics." },
-          { b: "FSc and A level standard", s: "Science at the level of both systems." },
-        ],
-      },
       subjects: {
         title: ["Every chapter", "in the AKU bank."],
         list: bank.subjects.map((s) => ({ name: s.name, chapters: s.chapters.map((name) => ({ name })) })),

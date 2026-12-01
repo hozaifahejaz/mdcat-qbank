@@ -40,15 +40,6 @@ export default function Mdcat() {
         { b: String(mdcat.mcqs), s: "MCQs in the paper" },
         { b: `${mdcat.hours} hours`, s: "to finish it" },
       ],
-      paper: {
-        title: ["The paper,", "question by question."],
-        groups: [{ parts: subjects.map((s) => ({ subject: s.name, count: s.count })) }],
-        facts: [
-          { b: "No negative marking", s: "A wrong answer costs nothing, so answer every question." },
-          { b: `${mdcat.weights.mdcat}% of your aggregate`, s: `FSc counts ${mdcat.weights.hssc}% and matric ${mdcat.weights.ssc}%.` },
-          { b: `${mdcat.pass.mbbs}% to pass for MBBS`, s: `${mdcat.pass.bds}% for BDS.` },
-        ],
-      },
       subjects: {
         title: ["Every chapter", "on the syllabus."],
         list: subjects.map((s) => ({
