@@ -88,7 +88,7 @@ export default function Home() {
             <li><b>{bankSize}</b><span>MCQs</span></li>
             <li><b>5</b><span>subjects</span></li>
             <li><b>{mcqs("mdcat")}</b><span>MCQ mocks</span></li>
-            <li><b>2026</b><span>UHS paper</span></li>
+            <li><b>Past papers</b><span>included</span></li>
           </ul>
         </div>
         <svg className="hm-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
