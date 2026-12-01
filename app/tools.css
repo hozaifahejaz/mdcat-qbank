@@ -181,3 +181,7 @@
   .tm-result { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 22px; }
   .tm-sum { justify-items: stretch; }
 }
+
+/* Closing merit: the college with its city under it, then the two years; fits a phone without scrolling sideways */
+.tl-merit td small { display: block; font-size: .8125rem; font-weight: 400; color: var(--x-mute); }
+@media (max-width: 480px) { .pub .tl-merit th, .pub .tl-merit td { padding: 12px 14px; } }

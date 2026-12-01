@@ -1,7 +1,8 @@
 /* The guides at /guides. Each is plain writing with a short answer first, since that is what a student wants and
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
-import { mdcat, nums, subjects } from "@/lib/public";
+import { privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
+import { entry, mdcat, merit, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 
 /* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
@@ -181,6 +182,121 @@ export const guides: Guide[] = [
           <li>Add the NUMS-only chapters in the month before the NUMS test.</li>
           <li>Give AKU reasoning two or three short sessions a week from the start. It improves slowly and steadily.</li>
         </ol>
+      </>
+    ),
+  },
+  {
+    slug: "medical-colleges-in-pakistan",
+    title: "Medical colleges in Pakistan: government and private list with merit",
+    description: `Every government and private medical college in Pakistan on PMDC's lists, by province and city, with MBBS seats, the closing merit of Punjab's public colleges and how to choose.`,
+    answer: `PMDC's lists carry ${publicCount} government and ${privateCount} private medical colleges. Government colleges cost far less and fill first, so their merit is highest: the last open merit seat in Punjab closed at ${merit.colleges.at(-1)![2].toFixed(2)}% in 2026.`,
+    updated: "2026-12-01",
+    facts: [
+      { b: String(publicCount), s: "government colleges" },
+      { b: String(privateCount), s: "private colleges" },
+      { b: `${merit.colleges[0]![2].toFixed(2)}%`, s: "highest closing merit, 2026" },
+      { b: privateSeats.toLocaleString("en-GB"), s: "private MBBS seats a year" },
+    ],
+    body: (
+      <>
+        <h2>How admission works</h2>
+        <p>Every medical and dental college in Pakistan admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. You need at least {entry.hssc}% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS) to be eligible at all. Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+        <p>Government colleges are filled by the admitting university of each province, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, in order of aggregate. Private colleges use the same aggregate and are filled after them.</p>
+
+        <h2>Top government medical colleges in Punjab by merit</h2>
+        <p>Students rank colleges by the merit they close at. This is the aggregate of the last student admitted to MBBS on open merit in the UHS first list of {merit.listed.now}.</p>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
+          <tbody>
+            {merit.colleges.slice(0, 10).map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/aggregate-calculator#closing-merit">closing merit table</a>.</p>
+
+        <h2>Government medical colleges by province</h2>
+        {publicColleges.map((r) => (
+          <div key={r.region} className="gd-group">
+            <h3>{r.region}<span>{r.list.length}</span></h3>
+            <ul className="gd-names">{r.list.map(([name, city]) => <li key={name}><b>{name}</b><small>{city}</small></li>)}</ul>
+          </div>
+        ))}
+        <p>Punjab&apos;s 2026 merit list also carries two newer colleges, in Mianwali and Mandi Bahauddin.</p>
+
+        <h2>Private medical colleges by city</h2>
+        <p>With MBBS seats a year, as PMDC lists them.</p>
+        {privateColleges.map((c) => (
+          <div key={c.city} className="gd-group">
+            <h3>{c.city}<span>{c.list.length}</span></h3>
+            <ul className="gd-names">{c.list.map(([name, seats]) => <li key={name}><b>{name}</b><small>{seats} seats</small></li>)}</ul>
+          </div>
+        ))}
+
+        <h2>Government or private</h2>
+        <ul>
+          <li><b>Fee.</b> A government college in Punjab costs about Rs 18,000 a year. A private college may charge up to PMDC&apos;s cap, about Rs 1.9 million a year. See the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</li>
+          <li><b>Merit.</b> Government seats close above 93% in Punjab. Private colleges close lower, and each publishes its own list.</li>
+          <li><b>Hospital.</b> Older government colleges are attached to the largest teaching hospitals. For a private college, look at its own teaching hospital before you pay.</li>
+        </ul>
+        <blockquote>One more correct answer in the MDCAT adds about {(mdcat.weights.mdcat / mdcat.mcqs).toFixed(2)} to your aggregate. Colleges in Punjab are separated by less than that.</blockquote>
+
+        <h2>Before you choose</h2>
+        <ol>
+          <li>Confirm the college is recognised on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> on the day you apply. Recognition and seats can change.</li>
+          <li>Compare your aggregate with last year&apos;s closing merit of each college, then list every college you would accept in order.</li>
+          <li>Ask a private college for its full yearly fee in writing, with hostel and transport.</li>
+        </ol>
+        <p>Lists are from PMDC and merit from UHS, read on 1 December 2026.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mbbs-fee-in-pakistan",
+    title: "MBBS fee in Pakistan 2026: government and private medical colleges",
+    description: "What MBBS and BDS cost in Pakistan: government college fee, PMDC's fee cap for private medical colleges, what the cap leaves out and the cost of all five years.",
+    answer: "A government medical college in Punjab charges about Rs 18,000 a year. Private colleges are capped by PMDC at Rs 1.8 million a year in tuition, Rs 1.89 million for 2025-26 after the allowed 5% rise, and some may charge more with PMDC's approval.",
+    updated: "2026-12-01",
+    facts: [
+      { b: "Rs 18,000", s: "a year, government (Punjab)" },
+      { b: "Rs 1.89m", s: "private cap a year, 2025-26" },
+      { b: "Rs 2.5m", s: "most PMDC can approve" },
+      { b: "5 years", s: "MBBS, 4 for BDS" },
+    ],
+    body: (
+      <>
+        <h2>Government medical colleges</h2>
+        <p>The yearly fee of a public medical college in Punjab is about Rs 18,000, the figure reported with the UHS merit list of December 2025. Hostel and mess are charged separately. Other provinces set their own fees.</p>
+        <p>That is why government seats fill first and their merit is highest. See the <a href="/guides/medical-colleges-in-pakistan">list of medical colleges with closing merit</a>.</p>
+
+        <h2>Private medical colleges: the PMDC cap</h2>
+        <ul>
+          <li><b>Rs 1.8 million a year</b> is the base cap on tuition for MBBS and BDS that PMDC set in 2025.</li>
+          <li><b>Rs 1.89 million</b> is the cap for the 2025-26 session, after the 5% rise PMDC allowed.</li>
+          <li><b>From 2026-27</b> a rise is tied to inflation (the Consumer Price Index), as notified by PMDC.</li>
+          <li><b>Up to Rs 2.5 million</b> can be approved by PMDC for a college that proves its costs with audited accounts. In August 2026 the health minister said 35 colleges had been allowed Rs 2.1 million.</li>
+        </ul>
+        <blockquote>A college may not charge above the cap unless PMDC has approved it for that college.</blockquote>
+
+        <h2>What the cap leaves out</h2>
+        <p>Under PMDC&apos;s agreement with the private colleges, reported in February 2026, the cap is on tuition. Examination fee, university and PMDC registration fee, hostel and transport are charged on top. Ask for these in writing before you pay.</p>
+
+        <h2>The cost of the whole degree</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th></th><th>Government (Punjab)</th><th>Private, at the 2025-26 cap</th></tr></thead>
+          <tbody>
+            <tr><td>Tuition a year</td><td>About Rs 18,000</td><td>Rs 1.89 million</td></tr>
+            <tr><td>MBBS, 5 years</td><td>About Rs 90,000</td><td>About Rs 9.45 million</td></tr>
+            <tr><td>BDS, 4 years</td><td>About Rs 72,000</td><td>About Rs 7.56 million</td></tr>
+          </tbody>
+        </table></div>
+        <p>The totals are the yearly figure times the years, before any yearly rise and without hostel, transport or examination fees.</p>
+
+        <h2>How to pay less</h2>
+        <ol>
+          <li>Raise your aggregate. The gap between a government and a private seat is a few marks in the MDCAT. Check yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</li>
+          <li>Practice by chapter and sit timed mocks. Start with the <a href="/mdcat/mock-test">free mock test</a>.</li>
+          <li>Ask each college about merit scholarships and fee instalments before the first payment.</li>
+        </ol>
+        <p>Figures are from PMDC&apos;s notifications as reported by Dawn, Geo and The Express Tribune between April 2025 and August 2026. Confirm the fee with the college and on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> for your session.</p>
       </>
     ),
   },

@@ -24,12 +24,15 @@ const find = async (params: Params) => {
 const paperLine = (n: number, subject: string) =>
   n > 0 ? `${n} ${n === 1 ? "question" : "questions"} in the ${subject} section of the UHS MDCAT ${data.paper.year} paper came from this chapter.` : "";
 
+const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a.at(-1)}` : a[0] ?? "");
+
 export async function generateMetadata({ params }: { params: Params }) {
   const f = await find(params);
   if (!f) return {};
+  const aka = f.c.aka;
   return pageMeta({
-    title: `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`,
-    description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
+    title: aka.length ? `${f.c.name} MCQs: ${aka.slice(0, 2).join(", ")} | MDCAT ${f.s.name}` : `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`,
+    description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations${aka.length ? `, covering ${list(aka)}` : ""}. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
     path: `/mdcat/${f.s.slug}/${f.c.slug}`,
   });
 }
@@ -50,6 +53,7 @@ export default async function Chapter({ params }: { params: Params }) {
       ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
       : `None of the UHS MDCAT ${data.paper.year} questions came from this chapter, but it is on the PMDC syllabus and can be tested in any year. The ${s.name} section has ${s.count} MCQs in all.` },
     { q: `Where can I practice ${c.name} MCQs with answers?`, a: `This page has ${c.samples.length} free MCQs with answers and explanations. The full bank has ${c.total} questions on ${c.name}, and a free account opens 100 questions across the syllabus.` },
+    ...(c.aka.length ? [{ q: `Are ${list(c.aka)} MCQs part of ${c.name}?`, a: `Yes. The MDCAT syllabus files ${list(c.aka)} under ${c.name}, so MCQs on ${c.aka.length > 1 ? "these topics" : "this topic"} are in this chapter of the bank. Older FSc books and academy notes list ${c.aka.length > 1 ? "them" : "it"} under ${c.aka.length > 1 ? "their" : "its"} own name.` }] : []),
     ...(heavy.length ? [{ q: `Which ${s.name} chapters carry the most marks?`, a: `In the UHS MDCAT ${data.paper.year} paper the most tested ${s.name} chapters were ${heavy.map((h) => `${h.chapter} (${h.n})`).join(", ")}.` }] : []),
   ];
   return (
@@ -60,6 +64,7 @@ export default async function Chapter({ params }: { params: Params }) {
         <p className="lede">
           {c.name} is chapter {at + 1} of {s.chapters.length} in the MDCAT {s.name} syllabus.
           Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>.
+          {c.aka.length > 0 && <> It covers {list(c.aka)}.</>}
         </p>
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
@@ -82,7 +87,7 @@ export default async function Chapter({ params }: { params: Params }) {
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, see the <a href="/mdcat/past-papers">past papers with answers</a> or check the <a href="/mdcat/syllabus">MDCAT syllabus</a>.</p>
+      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, see the <a href="/mdcat/past-papers">past papers with answers</a> check the <a href="/mdcat/syllabus">MDCAT syllabus</a> or work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
 
       <h2>More {s.name} chapters</h2>
       <div className="pub-grid">
