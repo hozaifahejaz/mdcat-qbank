@@ -79,7 +79,7 @@ export default function AkuPattern() {
           </section>
         );
       })}
-      <p className="note">AKU publishes no chapter list. These are the chapters of our AKU bank, {size} MCQs built on the FSc syllabus and AKU&apos;s own practice material. Confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>. See also <a href="/guides/mdcat-vs-nums-vs-aku">MDCAT vs NUMS vs AKU</a>.</p>
+      <p className="note">AKU publishes no chapter list. These are the chapters of our AKU bank, {size} MCQs built on the FSc syllabus and AKU&apos;s own practice material. Confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>. Try the <a href="/aku-test/sample-questions">free AKU sample questions</a>. See also <a href="/guides/mdcat-vs-nums-vs-aku">MDCAT vs NUMS vs AKU</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">

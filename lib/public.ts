@@ -10,6 +10,7 @@ type ChapterData = { total: number; samples: PublicQuestion[] };
 type Data = {
   made: string; bank: number; banks: Record<string, number>; totals: Record<string, number>;
   chapters: Record<string, Record<string, ChapterData>>;
+  aku?: Record<string, Record<string, ChapterData>>;
   paper: { year: number; total: number; chapters: Record<string, { chapter: string; n: number }[]>; samples: PublicQuestion[] };
 };
 export const data = raw as unknown as Data;

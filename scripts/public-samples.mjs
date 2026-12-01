@@ -4,8 +4,9 @@
    It reads the local copy of the database that wrangler keeps, so what it writes is what the migrations hold. The
    file is committed, which keeps the site build free of any database.
 
-   What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to three with the
-   chapter's first easy or moderate questions. For the 2026 paper, ten questions spread across the subjects and
+   What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to eight with easy or
+   moderate questions that need no figure, one per topic first. For the AKU test, three questions from each
+   Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, ten questions spread across the subjects and
    the count of questions per chapter. Everything else stays behind sign-in. */
 import { DatabaseSync } from "node:sqlite";
 import { readdirSync, statSync, writeFileSync } from "node:fs";
@@ -22,12 +23,23 @@ const shape = (r) => ({ id: r.id, topic: r.topic, stem: r.stem, options: JSON.pa
 const cols = "s.id, s.topic, s.stem, s.options, s.answer, s.why, s.wrong";
 const inMdcat = "s.paper IS NULL AND s.open_reports < 3 AND s.id NOT IN (SELECT id FROM questions WHERE mdcat = 0)";
 
+const PER = 8;
+const plain = "(s.figure IS NULL OR s.figure = '') AND s.difficulty IN ('easy', 'moderate') AND length(s.why) > 150";
+/* Up to n rows, one per topic not yet shown first, then in id order. */
+function spread(rows, n, shown = []) {
+  const topics = new Set(shown), pick = [];
+  for (const r of rows) { if (pick.length >= n) break; if (!topics.has(r.topic)) { topics.add(r.topic); pick.push(r); } }
+  for (const r of rows) { if (pick.length >= n) break; if (!pick.includes(r)) pick.push(r); }
+  return pick;
+}
+
 const chapters = {};
 for (const c of all(`SELECT s.subject, s.chapter, count(*) AS total FROM served s WHERE ${inMdcat} GROUP BY 1, 2 ORDER BY 1, 2`)) {
   const free = all(`SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 1 ORDER BY s.id LIMIT 5`, c.subject, c.chapter);
-  const more = free.length >= 3 ? [] : all(
-    `SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 0 AND s.difficulty IN ('easy', 'moderate') AND length(s.why) > 150 ORDER BY s.id LIMIT ?`,
-    c.subject, c.chapter, 3 - free.length);
+  const rest = all(
+    `SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 0 AND ${plain} ORDER BY s.id`,
+    c.subject, c.chapter);
+  const more = spread(rest, PER - free.length, free.map((q) => q.topic));
   (chapters[c.subject] ??= {})[c.chapter] = { total: c.total, samples: [...free, ...more].map(shape) };
 }
 
@@ -44,10 +56,16 @@ for (const [subject, n] of Object.entries(split)) {
   for (let i = 0; i < n && i * step < rows.length; i++) paper.samples.push({ subject, ...shape(rows[i * step]) });
 }
 
+const aku = {};
+for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {
+  const rows = all(`SELECT ${cols} FROM bank_questions b JOIN served s ON s.id = b.question_id WHERE b.bank = 'aku' AND b.subject = ? AND b.chapter = ? AND s.open_reports < 3 AND ${plain} ORDER BY s.id`, g.subject, g.chapter);
+  (aku[g.subject] ??= {})[g.chapter] = { total: g.n, samples: spread(rows, 3).map(shape) };
+}
+
 const totals = Object.fromEntries(all(`SELECT s.subject, count(*) AS n FROM served s WHERE ${inMdcat} GROUP BY 1`).map((r) => [r.subject, r.n]));
 const bank = all("SELECT count(*) AS n FROM served")[0].n;
 const banks = Object.fromEntries(all("SELECT bank, count(*) AS n FROM bank_served GROUP BY 1").map((r) => [r.bank, r.n]));
-const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, paper };
+const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper };
 writeFileSync(join("lib", "public-data.json"), JSON.stringify(data, null, 1) + "\n");
 const shown = Object.values(chapters).flatMap((s) => Object.values(s)).reduce((n, c) => n + c.samples.length, 0);
 console.log(`public-data.json: ${shown} chapter questions and ${paper.samples.length} paper questions out of ${bank}`);
