@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
+import Notes from "@/components/public/Notes";
 import { data, faqData, ld, abs, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
+import { noteFor } from "@/lib/notes";
 import "../../../landing-new.css";
 import "../../../public.css";
 import { signupHref } from "@/lib/exams";
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const aka = f.c.aka;
   return pageMeta({
     title: aka.length ? `${f.c.name} MCQs: ${aka.slice(0, 2).join(", ")} | MDCAT ${f.s.name}` : `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`,
-    description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations${aka.length ? `, covering ${list(aka)}` : ""}. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
+    description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations${noteFor(f.s.name, f.c.slug) ? ", plus short notes" : ""}${aka.length ? `, covering ${list(aka)}` : ""}. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
     path: `/mdcat/${f.s.slug}/${f.c.slug}`,
   });
 }
@@ -48,6 +50,7 @@ export default async function Chapter({ params }: { params: Params }) {
   const at = s.chapters.indexOf(c);
   const topics = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
+  const note = noteFor(s.name, c.slug);
   const faqs = [
     { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
       ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
@@ -63,7 +66,7 @@ export default async function Chapter({ params }: { params: Params }) {
         <h1>{c.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
         <p className="lede">
           {c.name} is chapter {at + 1} of {s.chapters.length} in the MDCAT {s.name} syllabus.
-          Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>.
+          Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>{note ? " and short notes for revision" : ""}.
           {c.aka.length > 0 && <> It covers {list(c.aka)}.</>}
         </p>
         <div className="pub-acts">
@@ -82,6 +85,8 @@ export default async function Chapter({ params }: { params: Params }) {
       <h2>Try {c.samples.length} questions</h2>
       <QuizDeck questions={c.samples} title={`${c.name} · ${s.name}`} more={{ label: `Practice all ${c.total} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
       {topics.length > 0 && <p className="note">Topics in these questions: {topics.join(", ")}.</p>}
+
+      {note && <Notes note={note} chapter={c.name} />}
 
       <h2>Common questions</h2>
       <div className="pub-faq">
