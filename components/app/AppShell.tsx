@@ -143,8 +143,6 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
         {!bare && <header className="topbar">
           <button type="button" className="icon-btn menu-btn" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}><Icon name="menu" /></button>
           <p className="crumbs">
-            <span className="muted">{admin ? `${site.name} admin` : site.name}</span>
-            <span className="dot" aria-hidden="true">·</span>
             <b>{title ?? here?.label ?? "Study"}</b>
           </p>
           <a className="m-brand" href={nav.home} aria-label={`${site.name} home`}>

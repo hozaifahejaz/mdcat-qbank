@@ -126,8 +126,10 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
             ? <p className="muted"><b>{daysUntil(examDate)} days</b> to MDCAT {examDate.slice(0, 4)}, expected {fullDay(examDate)}</p>
             : <p className="muted">Preparing for <b>{exam.name}</b>{data.examYear && !exam.group ? ` ${data.examYear}` : ""}</p>}
         </div>
-        <ExamLabel bank={data.bank} onBank={onBank} />
-        {coachHidden && <div className="hello-ctas"><button type="button" className="dpill light small hide-m" onClick={onShowCoach}><Icon name="spark" size={16} />Suggestions</button></div>}
+        <div className="home-tools">
+          <ExamLabel bank={data.bank} onBank={onBank} />
+          {coachHidden && <div className="hello-ctas"><button type="button" className="dpill light small hide-m" onClick={onShowCoach}><Icon name="spark" size={16} />Suggestions</button></div>}
+        </div>
       </section>
       )}
 
@@ -160,19 +162,19 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
         <div className="kpi">
           <h2><span className="kpi-ic" style={{ color: "var(--blue)" }}><Icon name="practice" /></span>Answered</h2>
           <strong>{month.answered.toLocaleString("en-GB")}</strong>
-          <p className="muted">Questions in the <b>last 30 days</b></p>
+          <p className="muted"><span className="kpi-long">Questions in the </span><b>last 30 days</b></p>
         </div>
         <div className="kpi">
           <h2><span className="kpi-ic" style={{ color: "var(--good)" }}><Icon name="check" /></span>Accuracy</h2>
           <strong>{month.answered ? `${pct(month.correct, month.answered)}%` : "–"}</strong>
-          <p className="muted">Right in the <b>last 30 days</b>{totals.answered > month.answered && <span className="overall"> · {pct(totals.correct, totals.answered)}% overall</span>}</p>
+          <p className="muted"><span className="kpi-long">Right in the </span><b>last 30 days</b>{totals.answered > month.answered && <span className="overall"> · {pct(totals.correct, totals.answered)}% overall</span>}</p>
         </div>
         {showMock ? (
         <div className="kpi">
           <h2><span className="kpi-ic" style={{ color: "var(--warn)" }}><Icon name="mock" /></span>Latest mock</h2>
           <strong>{lastMock ? <>{lastMock.score}<small>/{lastMock.total}</small></> : "–"}</strong>
           <p className="muted">
-            {change !== null ? <><b className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : ""}{change}</b> on the mock before</> : "Sit one to see your score"}
+            {change !== null ? <><b className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : ""}{change}</b><span className="kpi-long"> on the mock before</span><span className="kpi-short"> vs last</span></> : "Sit one to see your score"}
           </p>
         </div>
         ) : (

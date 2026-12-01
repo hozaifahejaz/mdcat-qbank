@@ -121,7 +121,7 @@ function Checkout({ user }: { user: AccountUser }) {
         <section className="hello page-head"><div><h1>Checkout</h1></div></section>
         <section className="dcard panel">
           <p>Your account already has full access, so there is nothing to buy.</p>
-          <a className="dpill dark" href="/practice">Create a test</a>
+          <div><a className="dpill dark" href="/practice">Create a test</a></div>
         </section>
       </div>
     );

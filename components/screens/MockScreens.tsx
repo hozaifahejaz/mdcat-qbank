@@ -76,6 +76,7 @@ function Mocks({ user }: { user: AccountUser }) {
   const ready = !!catalog?.mockReady;
   const mocks = catalog?.mocks ?? 12;
   const link = bank === "mdcat" ? "" : `&bank=${bank}`;
+  const takenHere = Array.from({ length: mocks }, (_, k) => byTitle.has(`${format.name} ${k + 1}`)).filter(Boolean).length;
   const nextMock = Array.from({ length: mocks }, (_, k) => k + 1).find((k) => !byTitle.has(`${format.name} ${k}`)) ?? 1;
   if (!formats.length) {
     return (
@@ -129,7 +130,7 @@ function Mocks({ user }: { user: AccountUser }) {
           <Empty title="Mocks open soon" text="Full-length mocks open once the question bank has enough questions in every subject. Your scores and reviews will show here." />
         </section>
       )}
-      {ready && !paid && taken.length === 0 && (
+      {ready && !paid && takenHere === 0 && (
         <section className="dcard panel">
           <div className="panel-h">
             <h2>{mocks} full mocks</h2>
@@ -138,10 +139,12 @@ function Mocks({ user }: { user: AccountUser }) {
           <p className="muted">{facts} each, timed and marked like the real paper. They open with a paid plan.</p>
         </section>
       )}
-      {ready && (paid || taken.length > 0) && <section className="mock-grid" aria-label="Mocks">
+      {ready && (paid || takenHere > 0) && <section className="mock-grid" aria-label="Mocks">
         {Array.from({ length: mocks }, (_, k) => {
           const title = `${format.name} ${k + 1}`;
           const t = byTitle.get(title);
+          // A free student sees the mocks they have taken; the locked ones are one line below, not a wall of buttons.
+          if (!paid && !t) return null;
           const next = paid && k + 1 === nextMock;
           const p = t ? pct(t.score, t.total) : 0;
           return (
@@ -168,6 +171,15 @@ function Mocks({ user }: { user: AccountUser }) {
           );
         })}
       </section>}
+      {ready && !paid && takenHere > 0 && takenHere < mocks && (
+        <section className="dcard panel">
+          <div className="panel-h">
+            <h2>{mocks - takenHere} more full mocks</h2>
+            <a className="dpill dark small" href="/pricing">See plans</a>
+          </div>
+          <p className="muted">{facts} each, timed and marked like the real paper. They open with a paid plan.</p>
+        </section>
+      )}
     </div>
   );
 }
