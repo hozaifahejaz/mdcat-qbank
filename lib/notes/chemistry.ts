@@ -194,7 +194,8 @@ export const chemistry: Record<string, Note> = {
     ],
     facts: [
       ["Absolute zero", "−273.15 °C"],
-      ["R", "8.314 J K⁻¹ mol⁻¹ or 0.0821 dm³ atm K⁻¹ mol⁻¹"],
+      ["R in SI units", "8.314 J K⁻¹ mol⁻¹"],
+      ["R with atm and dm³", "0.0821 dm³ atm K⁻¹ mol⁻¹"],
       ["R with pressure in torr", "62.4 dm³ torr K⁻¹ mol⁻¹"],
       ["1 atm", "760 torr"],
       ["Water is densest at", "About 4 °C"],
