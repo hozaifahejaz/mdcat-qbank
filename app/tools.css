@@ -109,7 +109,7 @@
 .tl-sum span { color: var(--x-mute); font-size: .8125rem; }
 .tl-sum > i { font-style: normal; font-size: 1.5rem; color: var(--x-faint); font-weight: 300; }
 .tl-sum .total { background: var(--g); color: var(--x-on-green, #fff); }
-.tl-sum .total small, .tl-sum .total span { color: rgba(255,255,255,.8); }
+.tl-sum .total small, .tl-sum .total span { color: var(--x-on-green, #fff); opacity: .82; }
 .tl .tl-note { text-align: center; color: var(--x-mute); font-size: .875rem; max-width: 60ch; margin: 18px auto 0; }
 @media (max-width: 560px) {
   .tl-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }

@@ -190,7 +190,7 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
       <nav className="ptabs" aria-label="Question bank">
         {banks.map((b) => (
           <a key={b.id} className="tab" href={`/practice?bank=${b.id}`} aria-current={b.id === bank.id ? "page" : undefined}
-            onClick={(e) => tab(e, b)} onPointerEnter={() => b.id !== bank.id && warmBank(b.id)} onTouchStart={() => b.id !== bank.id && warmBank(b.id)}><ExamMark id={b.id} size={16} />{b.name}</a>
+            onClick={(e) => tab(e, b)} onPointerEnter={() => b.id !== bank.id && warmBank(b.id)} onTouchStart={() => b.id !== bank.id && warmBank(b.id)}><ExamMark id={b.id} size={16} /><span className="tab-full">{b.name}</span><span className="tab-short" aria-hidden="true">{b.short}</span></a>
         ))}
       </nav>
 
