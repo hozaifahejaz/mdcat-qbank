@@ -1,6 +1,6 @@
 /* The public study pages (/mdcat, /nums-mdcat, /aku-test, /guides, /about). They sit in the landing page's frame
    (.x3, app/landing-new.css) and use the full width on a wide screen: text on the left, lists and cards in a grid. */
-.pub-main { padding-block: 28px 72px; }
+.pub-main { padding-block: 56px 72px; }
 .pub .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .8125rem; color: var(--x-mute); margin-bottom: 22px; }
 @media (hover: hover) { .pub .crumbs a:hover { color: var(--x-ink); } }
 .pub .crumbs i { font-style: normal; margin-left: 8px; color: var(--x-mute); }
