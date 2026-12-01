@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import Question from "@/components/public/Question";
+import QuizDeck from "@/components/public/QuizDeck";
+import { signupHref } from "@/lib/exams";
 import { mdcat, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
@@ -55,9 +56,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
       {first && (
         <>
           <h2>Try one: {first.name}</h2>
-          <div className="pub-qs">
-            {first.samples.slice(0, 2).map((q, i) => <Question key={q.id} q={q} n={i + 1} />)}
-          </div>
+          <QuizDeck questions={first.samples.slice(0, 2)} title={`${first.name} · ${s.name}`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
         </>
       )}
 

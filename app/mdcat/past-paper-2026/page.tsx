@@ -1,5 +1,5 @@
 import Shell from "@/components/public/Shell";
-import Question from "@/components/public/Question";
+import QuizDeck from "@/components/public/QuizDeck";
 import { data, mdcat, slug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import "../../landing-new.css";
@@ -54,9 +54,7 @@ export default function Paper() {
       </div>
 
       <h2>{p.samples.length} solved questions from the paper</h2>
-      <div className="pub-qs">
-        {p.samples.map((q, i) => <Question key={q.id} q={q} n={i + 1} />)}
-      </div>
+      <QuizDeck questions={p.samples} title={`UHS MDCAT ${p.year}`} more={{ label: "Sit the whole paper, timed", href: "/pricing" }} />
 
       <p className="note">
         Each province sets its own MDCAT paper on the same PMDC syllabus, and this is the paper UHS published. The questions are rewritten in our own words, and the answers and explanations are our own working, since UHS published no answer key.

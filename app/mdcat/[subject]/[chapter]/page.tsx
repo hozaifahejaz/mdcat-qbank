@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import Question from "@/components/public/Question";
+import QuizDeck from "@/components/public/QuizDeck";
 import { data, faqData, ld, abs, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import "../../../landing-new.css";
@@ -74,10 +74,8 @@ export default async function Chapter({ params }: { params: Params }) {
         <div><b>{s.count}</b><span>{s.name} MCQs in the paper</span></div>
       </div>
 
-      <h2>Sample questions</h2>
-      <div className="pub-qs">
-        {c.samples.map((q, i) => <Question key={q.id} q={q} n={i + 1} />)}
-      </div>
+      <h2>Try {c.samples.length} questions</h2>
+      <QuizDeck questions={c.samples} title={`${c.name} · ${s.name}`} more={{ label: `Practice all ${c.total} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
       {topics.length > 0 && <p className="note">Topics in these questions: {topics.join(", ")}.</p>}
 
       <h2>Common questions</h2>
