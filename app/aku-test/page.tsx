@@ -36,7 +36,7 @@ export default function Aku() {
       kicker: "Aga Khan University's own MBBS admission test",
       h1: ["AKU Test QBank", "Science and Reasoning MCQs with Full Mocks"],
       lede: "Both sections covered, with every answer explained.",
-      second: { label: "See the chapters", href: "#chapters" },
+      second: { label: "Test pattern", href: "/aku-test/pattern" },
       stats: [
         { b: size, s: "AKU MCQs" },
         { b: String(MOCKS), s: "full mocks" },

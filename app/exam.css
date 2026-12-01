@@ -66,3 +66,4 @@
 /* Headline in two parts: the test's bank name large, what it holds under it in green at a smaller size. */
 .xe .hm-hero h1 { font-size: clamp(2.6rem, 1rem + 5.6vw, 5.25rem); }
 .xe .hm-hero h1 span { display: inline-block; margin-top: 10px; font-size: clamp(1.25rem, .9rem + 1.6vw, 2.125rem); letter-spacing: -0.03em; line-height: 1.2; }
+.xe .xe-after { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }

@@ -107,6 +107,23 @@ export const merit = {
   ] as [string, string, number, number | null][],
 };
 
+/* KMU closing merit for MBBS on open merit in Khyber Pakhtunkhwa's public colleges, final round of the 2025-26
+   session (KMU central admission system). Only colleges whose figure two independent listings agree on are kept;
+   Saidu Medical College and KMU-IMS Kohat are left out until checked against KMU's own list. */
+export const meritKmu = {
+  session: "2025-26",
+  colleges: [
+    ["Khyber Medical College", "Peshawar", 94.77],
+    ["Ayub Medical College", "Abbottabad", 94.19],
+    ["Khyber Girls Medical College", "Peshawar", 93.89],
+    ["Bacha Khan Medical College", "Mardan", 93.81],
+    ["Nowshera Medical College", "Nowshera", 93.62],
+    ["Gajju Khan Medical College", "Swabi", 93.56],
+    ["Gomal Medical College", "Dera Ismail Khan", 93.42],
+    ["Bannu Medical College", "Bannu", 93.4],
+  ] as [string, string, number][],
+};
+
 /* What is known about MDCAT 2027 as of `checked`. PMDC has announced no date, registration or new syllabus yet. The
    federal health minister has said the test should move closer to the FSc exams from 2027; PMDC has not confirmed it.
    Change these lines the day PMDC issues a notice. */

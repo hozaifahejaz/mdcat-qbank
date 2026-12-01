@@ -60,6 +60,8 @@ export default function Mdcat() {
           { t: `Syllabus and paper pattern`, s: "Every chapter PMDC lists and the marks per subject", href: "/mdcat/syllabus" },
           { t: `MDCAT ${site.season}`, s: "What is known so far, and a study plan", href: "/mdcat/2027" },
           { t: "Aggregate calculator", s: "Your merit from MDCAT, FSc and matric marks", href: "/mdcat/aggregate-calculator" },
+          { t: "Most repeated MCQs", s: "The chapters tested most, with free questions", href: "/mdcat/most-repeated-mcqs" },
+          { t: "Percentage calculator", s: "Marks to percentage and pass marks", href: "/mdcat/percentage-calculator" },
           { t: "FSc pre-medical", s: "Subjects, marks and what comes after", href: "/fsc-pre-medical" },
           { t: "Medical colleges", s: "Public and private colleges, merit and fees", href: "/guides/medical-colleges-in-pakistan" },
           { t: "Guides", s: "Study plans and how to practice well", href: "/guides" },
