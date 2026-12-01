@@ -6,7 +6,7 @@
 
    What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to eight with easy or
    moderate questions that need no figure, one per topic first. For the AKU test, three questions from each
-   Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, ten questions spread across the subjects and
+   Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, every question (the whole paper is free to solve on its page) and
    the count of questions per chapter. Everything else stays behind sign-in. */
 import { DatabaseSync } from "node:sqlite";
 import { readdirSync, statSync, writeFileSync } from "node:fs";
@@ -43,17 +43,16 @@ for (const c of all(`SELECT s.subject, s.chapter, count(*) AS total FROM served 
   (chapters[c.subject] ??= {})[c.chapter] = { total: c.total, samples: [...free, ...more].map(shape) };
 }
 
-const split = { Biology: 4, Chemistry: 2, Physics: 2, English: 1, "Logical Reasoning": 1 };
 const paper = { year: 2026, total: 0, chapters: {}, samples: [] };
 for (const c of all("SELECT s.subject, s.chapter, count(*) AS n FROM served s WHERE s.paper = 2026 GROUP BY 1, 2 ORDER BY 1, n DESC, 2")) {
   (paper.chapters[c.subject] ??= []).push({ chapter: c.chapter, n: c.n });
   paper.total += c.n;
 }
-for (const [subject, n] of Object.entries(split)) {
-  // Spread through the paper, not the first few: every k-th question of the subject.
-  const rows = all(`SELECT ${cols} FROM served s WHERE s.paper = 2026 AND s.subject = ? AND length(s.why) > 150 ORDER BY s.id`, subject);
-  const step = Math.max(1, Math.floor(rows.length / n));
-  for (let i = 0; i < n && i * step < rows.length; i++) paper.samples.push({ subject, ...shape(rows[i * step]) });
+// The whole paper is public and free to solve, in the order of the paper: subject by subject, then by question id.
+for (const subject of ["Biology", "Chemistry", "Physics", "English", "Logical Reasoning"]) {
+  for (const r of all(`SELECT ${cols}, s.figure FROM served s WHERE s.paper = 2026 AND s.subject = ? ORDER BY s.id`, subject)) {
+    paper.samples.push({ subject, ...shape(r), ...(r.figure ? { figure: r.figure } : {}) });
+  }
 }
 
 const aku = {};

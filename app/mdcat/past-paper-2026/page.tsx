@@ -7,10 +7,11 @@ import "../../public.css";
 import { signupHref } from "@/lib/exams";
 
 const p = data.paper;
+const sets = subjects.map((s) => ({ s, qs: p.samples.filter((q) => (q as { subject?: string }).subject === s.name) })).filter((x) => x.qs.length);
 
 export const metadata = pageMeta({
-  title: `UHS MDCAT ${p.year} Question Paper with Answers (Chapter-wise)`,
-  description: `The UHS (Punjab) MDCAT ${p.year} paper: pattern, which chapters its ${p.total} questions came from, and ${p.samples.length} solved questions with answers and explanations.`,
+  title: `UHS MDCAT ${p.year} Past Paper Solved: All ${p.total} MCQs with Answers`,
+  description: `The UHS (Punjab) MDCAT ${p.year} paper: pattern, which chapters its questions came from, and all ${p.samples.length} questions to solve free with answers and full explanations.`,
   path: "/mdcat/past-paper-2026",
 });
 
@@ -20,13 +21,13 @@ export default function Paper() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>UHS MDCAT {p.year} question paper<br /><span>with answers, sorted by chapter</span></h1>
+        <h1>UHS MDCAT {p.year} past paper<br /><span>solved, with full explanations</span></h1>
         <p className="lede">
-          We sorted all <b>{p.total} questions of the UHS MDCAT {p.year} paper</b>, the one sat in Punjab, by syllabus chapter.
+          Solve <b>all {p.total} questions of the UHS MDCAT {p.year} paper</b>, the one sat in Punjab, free on this page. Every answer is explained in full.
         </p>
         <div className="pub-acts">
-          <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Start free</a>
-          <a className="x3-btn x3-line" href="/pricing">Sit the whole paper, timed</a>
+          <a className="x3-btn x3-blue" href="#solve">Solve the paper</a>
+          <a className="x3-btn x3-line" href={signupHref({ area: "medical", exam: "mdcat" })}>Start free</a>
         </div>
       </header>
 
@@ -53,12 +54,18 @@ export default function Paper() {
         ))}
       </div>
 
-      <h2>{p.samples.length} solved questions from the paper</h2>
-      <QuizDeck questions={p.samples} title={`UHS MDCAT ${p.year}`} more={{ label: "Sit the whole paper, timed", href: "/pricing" }} />
+      <h2 id="solve" className="pp-anchor">Solve the paper</h2>
+      <p className="pp-jump">
+        {sets.map((x) => <a key={x.s.slug} href={`#${x.s.slug}`}>{x.s.name}<span>{x.qs.length}</span></a>)}
+      </p>
+      {sets.map((x) => (
+        <section key={x.s.slug} id={x.s.slug} className="pp-set pp-anchor">
+          <QuizDeck questions={x.qs} title={`${x.s.name} · UHS MDCAT ${p.year}`} more={{ label: "Practice more, free", href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+        </section>
+      ))}
 
       <p className="note">
         Each province sets its own MDCAT paper on the same PMDC syllabus, and this is the paper UHS published. The questions are rewritten in our own words, and the answers and explanations are our own working, since UHS published no answer key.
-        The full paper of {mdcat.mcqs} questions can be sat under the clock with a paid plan.
       </p>
     </Shell>
   );

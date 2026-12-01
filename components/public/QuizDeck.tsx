@@ -8,7 +8,7 @@ import type { PublicQuestion } from "@/lib/public";
 export default function QuizDeck({ questions, title, more }: { questions: PublicQuestion[]; title: string; more: { label: string; href: string } }) {
   const n = questions.length;
   return (
-    <section className="qz" data-qz aria-label={title}>
+    <section className={n > 20 ? "qz qz-long" : "qz"} data-qz aria-label={title}>
       <div className="qz-top">
         <p><b>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
         <ol className="qz-nav" aria-label="Questions">
@@ -38,10 +38,10 @@ export default function QuizDeck({ questions, title, more }: { questions: Public
 
 const DECK = `(function(){var s=document.currentScript,r=s&&s.closest("[data-qz]");if(!r||r.dataset.on)return;r.dataset.on=1;r.classList.add("js");
 var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),go=[].slice.call(r.querySelectorAll("[data-qz-go]")),N=cards.length,cur=0,sel=[],ok=[],done=[];
-var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done");
+var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),nav=r.querySelector(".qz-nav");
 function btns(i){return [].slice.call(cards[i].querySelectorAll("ol.pick button"))}
 function show(i){cur=i;cards.forEach(function(c,k){c.classList.toggle("on",k===i)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
-count.textContent="Question "+(i+1)+" of "+N;prev.disabled=i===0;
+count.textContent="Question "+(i+1)+" of "+N;prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
 if(done[i]){main.disabled=false;main.textContent=i<N-1?"Next question":"See your score";hint.textContent=ok[i]?"Right.":"Not quite. Read why below."}
 else{main.textContent="Check answer";main.disabled=sel[i]==null;hint.textContent="Pick an answer, then check it."}}
 function pick(i,k){if(done[i])return;sel[i]=k;btns(i).forEach(function(b,j){b.classList.toggle("on",j===k)});show(i)}
@@ -49,7 +49,7 @@ function check(i){var a=+cards[i].querySelector("ol.pick").dataset.a,bs=btns(i);
 bs.forEach(function(b,j){b.classList.remove("on");if(j===a)b.classList.add("right");else if(j===sel[i])b.classList.add("wrong");b.disabled=true});
 cards[i].classList.add("checked");var d=cards[i].querySelector("details");if(d)d.open=true;go[i].classList.add(ok[i]?"right":"wrong");show(i)}
 function finish(){var n=ok.filter(Boolean).length;count.textContent="Your score";go.forEach(function(g){g.removeAttribute("aria-current")});r.classList.add("over");fin.hidden=false;r.querySelector("[data-qz-score]").textContent=n;
-r.querySelector("[data-qz-line]").textContent=n===N?"Every one right. The full bank has many more like these.":n>=N/2?"A good start. Practice the rest of the chapter to lock it in.":"Read the explanations again, then practice the rest of the chapter."}
+r.querySelector("[data-qz-line]").textContent=n===N?"Every one right. The full bank has many more like these.":n>=N/2?"A good start. Keep practicing to lock it in.":"Read the explanations again, then keep practicing."}
 function top(){if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:"start"})}
 function reset(){sel=[];ok=[];done=[];r.classList.remove("over");fin.hidden=true;cards.forEach(function(c,i){c.classList.remove("checked");var d=c.querySelector("details");if(d)d.open=false;btns(i).forEach(function(b){b.className="";b.disabled=false})});go.forEach(function(g){g.className=""});show(0)}
 r.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!r.contains(t))return;

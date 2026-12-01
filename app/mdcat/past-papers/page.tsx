@@ -11,7 +11,7 @@ const p = data.paper;
 
 export const metadata = pageMeta({
   title: "MDCAT Past Papers with Answers (Solved, Chapter-wise)",
-  description: `Solved MDCAT past papers with answers and explanations, sorted chapter by chapter. The UHS MDCAT ${p.year} paper in full, with free solved questions, and how to use past papers in your preparation.`,
+  description: `Solved MDCAT past papers with answers and explanations, sorted chapter by chapter. The UHS MDCAT ${p.year} paper in full, free to solve, and how to use past papers in your preparation.`,
   path: "/mdcat/past-papers",
 });
 
