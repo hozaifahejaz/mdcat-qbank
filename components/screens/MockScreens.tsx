@@ -263,7 +263,7 @@ function PastPapers({ user }: { user: AccountUser }) {
   }
   return (
     <div className="dgrid">
-      <PageHead title="Past papers" sub="Real MDCAT papers, rebuilt in our own words with a full explanation on every question. No official answer key was published, so the keys here are worked out by us." />
+      <PageHead title="Past papers" sub="Real MDCAT papers, rebuilt in our own words with a full explanation on every question. Every answer is worked out and explained by us." />
       <section className="dcard panel">
         {catalog && !papers.length && <Empty title="Past papers coming soon" text="Real MDCAT papers, each with a full explanation on every question." />}
         {papers.length > 0 && <ul className="pp">
@@ -280,12 +280,14 @@ function PastPapers({ user }: { user: AccountUser }) {
                   {t && <a className="link" href={`/review?id=${t.id}`}>Review</a>}
                   {paid
                     ? <a className="dpill light small" href={testHref({ kind: "past-paper", paper: y })}>{t ? "Retake" : "Start"}</a>
-                    : <a className="dpill light small" href="/pricing">With a paid plan</a>}
+                    : <a className="dpill light small" href={`/mdcat/past-paper-${y}`}>Solve free</a>}
                 </div>
               </li>
             );
           })}
         </ul>}
+        {/* Every paper is free to solve on its public page; a paid plan adds the timed sitting, the score and the review here. */}
+        {papers.length > 0 && !paid && <p className="muted small pp-note">Every paper is free to solve on its own page. <a className="link" href="/pricing">A paid plan</a> lets you sit it timed here, with your score and review saved.</p>}
       </section>
     </div>
   );

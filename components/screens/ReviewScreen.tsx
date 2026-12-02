@@ -11,7 +11,7 @@ import { friendlyError } from "@/lib/auth";
 import { type Question, subjects } from "@/lib/bank";
 import { type Review as Data, type Scored, setBookmark, testHref, watchReview } from "@/lib/study";
 import { band, clock, day, kindNames, letters, pct, script } from "@/lib/format";
-import { paper } from "@/lib/site";
+import { mockFormats, paper } from "@/lib/site";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
 
@@ -86,7 +86,8 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
       <section className="result dcard">
         <div className="result-main">
           <span className="kind">{kindNames[attempt.kind]} · {day(attempt.date)}</span>
-          <h1>{attempt.title}</h1>
+          {/* The dot sticks to the word before it, so a wrapped title never starts a line with "·". */}
+          <h1>{attempt.title.replace(/ · /g, "\u00a0· ")}</h1>
           <div className="big-score">
             <strong>{right}<small>/{rows.length}</small></strong>
             <span className={`acc ${band(p).cls}`}>{p}% · {band(p).word}</span>
@@ -116,8 +117,8 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
         <ul className="bys">
           {bySubject.map((x) => {
             const sp = pct(x.right, x.n);
-            // A subject outside the MDCAT paper (AKU Mathematics) has no paper colour, so it takes the blue.
-            const c = paper.find((pp) => pp.subject === x.s) ?? { solid: "var(--blue)" };
+            // AKU Mathematics is not in the MDCAT paper, so its colour comes from the AKU mock (not Chemistry's blue).
+            const c = [...paper, ...mockFormats.aku.split].find((pp) => pp.subject === x.s) ?? { solid: "var(--blue)" };
             return (
               <li key={x.s} style={{ ["--c" as string]: c.solid }}>
                 <span className="subj-name"><i />{x.s}</span>

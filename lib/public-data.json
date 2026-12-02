@@ -1,19 +1,19 @@
 {
- "made": "2026-12-01",
- "bank": 7226,
+ "made": "2026-12-02",
+ "bank": 10543,
  "banks": {
-  "aku": 5719,
-  "fsc1": 2728,
-  "fsc2": 2421,
-  "mdcat": 5356,
-  "nums": 4145
+  "aku": 5968,
+  "fsc1": 3576,
+  "fsc2": 3305,
+  "mdcat": 8596,
+  "nums": 4287
  },
  "totals": {
-  "Biology": 1555,
-  "Chemistry": 1405,
+  "Biology": 1583,
+  "Chemistry": 1495,
   "English": 761,
-  "Logical Reasoning": 481,
-  "Physics": 974
+  "Logical Reasoning": 563,
+  "Physics": 1028
  },
  "chapters": {
   "Biology": {
@@ -167,7 +167,7 @@
     ]
    },
    "Bioenergetics": {
-    "total": 55,
+    "total": 61,
     "samples": [
      {
       "id": "BIO-1049",
@@ -316,7 +316,7 @@
     ]
    },
    "Biological molecules": {
-    "total": 99,
+    "total": 102,
     "samples": [
      {
       "id": "BIO-0931",
@@ -465,7 +465,7 @@
     ]
    },
    "Biotechnology": {
-    "total": 73,
+    "total": 79,
     "samples": [
      {
       "id": "BIO-0458",
@@ -763,7 +763,7 @@
     ]
    },
    "Chromosomes and DNA": {
-    "total": 141,
+    "total": 142,
     "samples": [
      {
       "id": "BIO-0376",
@@ -912,7 +912,7 @@
     ]
    },
    "Coordination and control": {
-    "total": 247,
+    "total": 251,
     "samples": [
      {
       "id": "BIO-0105",
@@ -1359,7 +1359,7 @@
     ]
    },
    "Homeostasis": {
-    "total": 144,
+    "total": 148,
     "samples": [
      {
       "id": "BIO-0001",
@@ -1508,7 +1508,7 @@
     ]
    },
    "Human physiology": {
-    "total": 227,
+    "total": 231,
     "samples": [
      {
       "id": "BIO-1307",
@@ -2106,7 +2106,7 @@
   },
   "Chemistry": {
    "Alcohols and phenols": {
-    "total": 32,
+    "total": 41,
     "samples": [
      {
       "id": "CHE-0874",
@@ -2255,7 +2255,7 @@
     ]
    },
    "Aldehydes, ketones and carboxylic acids": {
-    "total": 59,
+    "total": 75,
     "samples": [
      {
       "id": "CHE-0922",
@@ -2404,7 +2404,7 @@
     ]
    },
    "Alkyl halides": {
-    "total": 36,
+    "total": 42,
     "samples": [
      {
       "id": "CHE-0870",
@@ -3298,7 +3298,7 @@
     ]
    },
    "Fundamental principles of organic chemistry": {
-    "total": 45,
+    "total": 61,
     "samples": [
      {
       "id": "CHE-0785",
@@ -3447,7 +3447,7 @@
     ]
    },
    "Industrial chemistry": {
-    "total": 82,
+    "total": 86,
     "samples": [
      {
       "id": "CHE-1148",
@@ -3596,7 +3596,7 @@
     ]
    },
    "Macromolecules": {
-    "total": 85,
+    "total": 88,
     "samples": [
      {
       "id": "CHE-1029",
@@ -3745,7 +3745,7 @@
     ]
    },
    "Organic chemistry": {
-    "total": 187,
+    "total": 206,
     "samples": [
      {
       "id": "CHE-0478",
@@ -4192,7 +4192,7 @@
     ]
    },
    "States of matter": {
-    "total": 102,
+    "total": 111,
     "samples": [
      {
       "id": "CHE-0227",
@@ -4639,7 +4639,7 @@
     ]
    },
    "p-block elements": {
-    "total": 100,
+    "total": 108,
     "samples": [
      {
       "id": "CHE-0539",
@@ -7921,7 +7921,7 @@
     ]
    },
    "Patterns and sequences": {
-    "total": 101,
+    "total": 183,
     "samples": [
      {
       "id": "LR-0032",
@@ -8072,7 +8072,7 @@
   },
   "Physics": {
    "Alternating current": {
-    "total": 41,
+    "total": 49,
     "samples": [
      {
       "id": "PHY-0184",
@@ -8221,7 +8221,7 @@
     ]
    },
    "Circular motion": {
-    "total": 68,
+    "total": 69,
     "samples": [
      {
       "id": "PHY-0575",
@@ -8370,7 +8370,7 @@
     ]
    },
    "Current electricity": {
-    "total": 63,
+    "total": 66,
     "samples": [
      {
       "id": "PHY-0945",
@@ -8519,7 +8519,7 @@
     ]
    },
    "Electromagnetic induction": {
-    "total": 46,
+    "total": 48,
     "samples": [
      {
       "id": "PHY-0983",
@@ -8668,7 +8668,7 @@
     ]
    },
    "Electromagnetism": {
-    "total": 38,
+    "total": 39,
     "samples": [
      {
       "id": "PHY-6059",
@@ -8817,7 +8817,7 @@
     ]
    },
    "Electronics": {
-    "total": 17,
+    "total": 30,
     "samples": [
      {
       "id": "PHY-0228",
@@ -8966,7 +8966,7 @@
     ]
    },
    "Electrostatics": {
-    "total": 128,
+    "total": 130,
     "samples": [
      {
       "id": "PHY-0152",
@@ -9115,7 +9115,7 @@
     ]
    },
    "Fluid dynamics": {
-    "total": 38,
+    "total": 43,
     "samples": [
      {
       "id": "PHY-7164",
@@ -9264,7 +9264,7 @@
     ]
    },
    "Force and motion": {
-    "total": 100,
+    "total": 106,
     "samples": [
      {
       "id": "PHY-0564",
@@ -9413,7 +9413,7 @@
     ]
    },
    "Modern and nuclear physics": {
-    "total": 100,
+    "total": 102,
     "samples": [
      {
       "id": "PHY-0333",
@@ -9562,7 +9562,7 @@
     ]
    },
    "Thermodynamics": {
-    "total": 75,
+    "total": 76,
     "samples": [
      {
       "id": "PHY-0757",
@@ -9711,7 +9711,7 @@
     ]
    },
    "Vectors and equilibrium": {
-    "total": 29,
+    "total": 31,
     "samples": [
      {
       "id": "PHY-0510",
@@ -9860,7 +9860,7 @@
     ]
    },
    "Waves": {
-    "total": 167,
+    "total": 172,
     "samples": [
      {
       "id": "PHY-0069",
@@ -10009,7 +10009,7 @@
     ]
    },
    "Work and energy": {
-    "total": 64,
+    "total": 67,
     "samples": [
      {
       "id": "PHY-0626",

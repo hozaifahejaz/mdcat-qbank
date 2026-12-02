@@ -83,10 +83,10 @@ export function PublicNav({ inside = false, start = "/signup", home = "/" }: { i
         </ul>
         <div className="x3-navend">
           <ThemeToggle />
-          {inside ? <a className="x3-btn x3-dark" href="/dashboard">Open the app</a> : <>
+          {inside ? <a className="x3-btn x3-dark" href="/dashboard">Open<span className="nav-long"> the</span> app</a> : <>
             <a className="x3-signin nav-out" href="/signin">Sign in</a>
             <a className="x3-btn x3-dark nav-out" href={start}>Start free</a>
-            <a className="x3-btn x3-dark nav-in" href="/dashboard">Open the app</a>
+            <a className="x3-btn x3-dark nav-in" href="/dashboard">Open<span className="nav-long"> the</span> app</a>
           </>}
           <details className="x3-menu">
             <summary aria-label="Menu">

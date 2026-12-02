@@ -214,6 +214,12 @@
 .qz-nav button:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
 .qz.js.qz-long .qz-nav { position: relative; flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; }
 .qz.js.qz-long .qz-nav li { flex: none; }
+/* Phones: a short set (8 questions) stays on one row instead of leaving "8" alone on a second line. */
+@media (max-width: 480px) {
+  .qz:not(.qz-long) .qz-nav { flex-wrap: nowrap; gap: 4px; }
+  .qz:not(.qz-long) .qz-nav li { flex: 1 1 0; min-width: 0; max-width: 38px; }
+  .x3 .qz:not(.qz-long) .qz-nav button, .qz:not(.qz-long) .qz-nav button { width: 100%; }
+}
 .pp-anchor { scroll-margin-top: 96px; }
 .pub .pp-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 0 auto 24px; font-weight: 600; }
 .pp-jump a { color: var(--x-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--x-line); }
