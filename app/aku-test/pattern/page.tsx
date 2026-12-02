@@ -17,7 +17,7 @@ const size = round(data.banks.aku ?? 0);
 const science = bank.subjects.filter((s) => s.name !== "Mathematics");
 
 export const metadata = pageMeta({
-  title: "AKU Entry Test Pattern 2027: Sections, Syllabus and Maths",
+  title: "AKU Entry Test Pattern: Sections, Syllabus, Maths and the UCAT",
   description: `The Aga Khan University MBBS entry test pattern: ${all} MCQs in ${hoursText(aku.minutes)}, the two sections, negative marking, what to study and the maths reasoning topics.`,
   path: "/aku-test/pattern",
 });
@@ -28,6 +28,7 @@ const faqs = [
   { q: "What is the AKU test syllabus?", a: "AKU publishes no chapter list. The science questions are at FSc and A level standard in Biology, Chemistry and Physics, and the reasoning section tests working with numbers, data and short experiments." },
   { q: "What maths comes in the AKU entry test?", a: `Reasoning with numbers, not FSc mathematics: ${akuMathematics.slice(0, 6).join(", ").toLowerCase()} and more. A pre-medical student can prepare it with regular short practice.` },
   { q: "Does the AKU test have English?", a: "The MBBS test format for 2026-27 has the two science and reasoning sections only. Confirm the format for your year on aku.edu." },
+  { q: "Will the AKU test pattern change in 2027?", a: "Possibly. AKU says it is likely to use the UCAT from the 2027 admission cycle, with details to follow. Until AKU publishes its 2027-28 admission information, the 2026-27 pattern on this page is the latest official one." },
   { q: "Are AKU past papers available?", a: "AKU does not publish its papers. It gives a sample test and a mathematics reasoning practice set on aku.edu, which show the question types." },
 ];
 
@@ -41,6 +42,7 @@ export default function AkuPattern() {
           The Aga Khan University MBBS test is <b>{all} MCQs in {hoursText(aku.minutes)}</b>, in two sections. Only the first has negative marking.
         </p>
         <p className="asof">Format from AKU&apos;s admission information for 2026-27. Checked {checkedText}.</p>
+        <p className="asof">AKU says it is likely to use the UCAT from the 2027 cycle. <a href="/aku-test/ucat">What is official so far</a>.</p>
       </header>
 
       <div className="pub-stats">
@@ -79,7 +81,7 @@ export default function AkuPattern() {
           </section>
         );
       })}
-      <p className="note">AKU publishes no chapter list. These are the chapters of our AKU bank, {size} MCQs built on the FSc syllabus and AKU&apos;s own practice material. Confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>. Try the <a href="/aku-test/sample-questions">free AKU sample questions</a>. See also <a href="/guides/mdcat-vs-nums-vs-aku">MDCAT vs NUMS vs AKU</a>.</p>
+      <p className="note">AKU publishes no chapter list. These are the chapters of our AKU bank, {size} MCQs built on the FSc syllabus and AKU&apos;s own practice material. Confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>. Try the <a href="/aku-test/sample-questions">free AKU sample questions</a>. See also <a href="/guides/mdcat-vs-nums-vs-aku">MDCAT vs NUMS vs AKU</a> and <a href="/aku-test/ucat">AKU and the UCAT</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">

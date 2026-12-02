@@ -146,7 +146,7 @@ export const guides: Guide[] = [
     title: "MDCAT vs NUMS vs AKU test: what is different and how to prepare for all three",
     description: `The MDCAT, NUMS MDCAT and AKU test compared: number of MCQs, time, subjects and negative marking, and how to prepare for more than one.`,
     answer: `The MDCAT is ${mdcat.mcqs} MCQs in ${mdcat.hours} hours with five subjects. The NUMS MDCAT is ${nums.mcqs} subject MCQs in ${nums.time} plus a psychological test. The AKU test is 100 MCQs in 2 hours with a reasoning section and some negative marking.`,
-    updated: "2026-11-20",
+    updated: "2026-12-02",
     facts: [
       { b: String(mdcat.mcqs), s: "MDCAT MCQs" },
       { b: String(nums.mcqs), s: "NUMS MCQs" },
@@ -167,7 +167,7 @@ export const guides: Guide[] = [
             <tr><td>Negative marking</td><td>No</td><td>No</td><td>0.25 in the science achievement section</td></tr>
           </tbody>
         </table></div>
-        <p>Figures are from each body&apos;s 2026 notices and can change. Check the official notice for your year before the test.</p>
+        <p>Figures are from each body&apos;s 2026 notices and can change. Check the official notice for your year before the test. AKU says it is likely to use the UCAT from the 2027 admission cycle, with details to follow: see <a href="/aku-test/ucat">AKU and the UCAT</a>.</p>
 
         <h2>What overlaps</h2>
         <blockquote>Prepare the MDCAT syllabus well and you have covered most of the other two.</blockquote>
@@ -178,6 +178,7 @@ export const guides: Guide[] = [
           <li><b>NUMS</b> has no Logical Reasoning, gives English more questions, and lists some chapters PMDC does not. See the <a href="/nums-mdcat">NUMS chapter list</a>.</li>
           <li><b>AKU</b> tests reasoning with numbers and data, which FSc does not train directly. Practice quantitative comparison, data sufficiency and reading graphs. See the <a href="/aku-test">AKU page</a>.</li>
           <li><b>AKU</b> has negative marking in one section, so blind guessing costs marks there. In the MDCAT and NUMS tests, always answer every question.</li>
+          <li><b>AKU</b> also asks for a valid MDCAT score, so the MDCAT is part of an AKU application too.</li>
         </ul>
 
         <h2>Preparing for more than one</h2>
