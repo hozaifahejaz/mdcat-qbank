@@ -1,23 +1,22 @@
 import Shell from "@/components/public/Shell";
-import QuizDeck from "@/components/public/QuizDeck";
-import { mdcat, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
+import PaperDeck from "@/components/public/PaperDeck";
+import { paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 
-/* A whole past paper, free to solve: the pattern, where its questions came from chapter by chapter, then one player
-   per subject with every question and its full explanation. `note` says where the paper and its answers come from;
-   `pattern` replaces the opening words of the glance box when a year's pattern differed from today's,
-   and `plain` leaves out the marking note for those years. */
+/* A whole past paper, free to solve: one player with a tab per subject and a whole-paper mixed tab, every question
+   with its full explanation, then where the questions came from chapter by chapter. `note` says where the paper and
+   its answers come from. */
 export const paperMeta = (p: PaperData) => pageMeta({
   title: `UHS MDCAT ${p.year} Past Paper Solved: All ${p.total} MCQs with Answers`,
   description: `The UHS (Punjab) MDCAT ${p.year} paper: pattern, which chapters its questions came from, and all ${p.samples.length} questions to solve free with answers and full explanations.`,
   path: paperPath(p.year),
 });
 
-export default function PaperPage({ p, note, pattern, plain }: { p: PaperData; note: string; pattern?: string; plain?: boolean }) {
+// `pattern` and `plain` described the old glance box, removed 2026-12-02; kept so the year pages need no change.
+export default function PaperPage({ p, note }: { p: PaperData; note: string; pattern?: string; plain?: boolean }) {
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: `${p.year} paper`, href: paperPath(p.year) }];
   const sets = subjects.map((s) => ({ s, qs: p.samples.filter((q) => (q as { subject?: string }).subject === s.name) })).filter((x) => x.qs.length);
-  const top = sets.map((x) => ({ s: x.s, first: p.chapters[x.s.name]?.[0] })).filter((x) => x.first);
   const others = papers.filter((o) => o.year !== p.year);
   const start = signupHref({ area: "medical", exam: "mdcat" });
   return (
@@ -33,13 +32,8 @@ export default function PaperPage({ p, note, pattern, plain }: { p: PaperData; n
         </div>
       </header>
 
-      <aside className="pub-box">
-        <h2>The paper at a glance</h2>
-        <p>
-          {pattern ?? `The paper had ${p.total} MCQs in ${mdcat.hours} hours`} ({sets.map((x) => `${x.s.name} ${x.qs.length}`).join(", ")}){plain ? "" : ", with no negative marking"}.
-          The most tested chapter in each subject was {top.map((x) => `${x.first!.chapter} in ${x.s.name} (${x.first!.n})`).join(", ")}.
-        </p>
-      </aside>
+      <h2 id="solve" className="pp-anchor">Solve the paper</h2>
+      <PaperDeck groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`UHS MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
 
       <h2>Questions per chapter</h2>
       <div className="pub-cols">
@@ -55,16 +49,6 @@ export default function PaperPage({ p, note, pattern, plain }: { p: PaperData; n
           </table>
         ))}
       </div>
-
-      <h2 id="solve" className="pp-anchor">Solve the paper</h2>
-      <p className="pp-jump">
-        {sets.map((x) => <a key={x.s.slug} href={`#${x.s.slug}`}>{x.s.name}<span>{x.qs.length}</span></a>)}
-      </p>
-      {sets.map((x) => (
-        <section key={x.s.slug} id={x.s.slug} className="pp-set pp-anchor">
-          <QuizDeck questions={x.qs} title={`${x.s.name} · UHS MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
-        </section>
-      ))}
 
       <p className="note">
         {note}
