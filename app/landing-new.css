@@ -85,7 +85,17 @@
 @media (max-width: 860px) { .x3-menu { display: block; } }
 /* The narrowest phones (folding phones' outer screens, 280-360px): logo, theme switch and button all fit on one line */
 @media (max-width: 360px) { .x3-nav .x3-wrap { padding-inline: 12px; } .x3-navend { gap: 4px; } .x3-navend .x3-btn { height: 38px; padding-inline: 12px; } .x3 .logo { font-size: 1rem; gap: 6px; } }
-@media (max-width: 320px) { .x3-nav .x3-navend .theme-toggle { display: none; } }
+/* Phones: the wordmark never shrinks under the buttons beside it (it did at 340-430px, most of all when signed in).
+   Sign in lives in the menu, the bar tightens, "Open the app" becomes "Open app", and the theme switch goes below 360px. */
+.x3-nav .logo { flex: none; }
+@media (max-width: 480px) { .x3-nav .x3-signin { display: none; } }
+@media (max-width: 440px) {
+  .x3-navin { gap: 8px; }
+  .x3-navend { gap: 4px; }
+  .x3-nav .x3-navend .x3-btn { padding-inline: 14px; }
+  .x3-nav .nav-long { display: none; }
+}
+@media (max-width: 359px) { .x3-nav .x3-navend .theme-toggle { display: none; } }
 
 /* Hero: a big two-tone headline with product cards floating around it */
 .x3-hero { padding-inline: 24px; background: radial-gradient(60% 50% at 50% 35%, var(--x-card), transparent 70%); }

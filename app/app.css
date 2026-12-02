@@ -355,6 +355,8 @@ ul.legend .cell.flag::after { top: 4px; right: 4px; width: 8px; height: 8px; }
 .pp li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 14px 4px; border-top: 1px solid var(--line); }
 .pp li:first-child { border-top: 0; }
 .pp li > div:first-child { display: grid; }
+.pp li b { white-space: nowrap; }
+.pp-note { margin: 14px 4px 2px; }
 .pp li .muted { font-size: .8125rem; }
 .pp-score { font-variant-numeric: tabular-nums; }
 .pp-act { display: flex; gap: 14px; align-items: center; justify-content: flex-end; }
