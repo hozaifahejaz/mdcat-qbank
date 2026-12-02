@@ -10,7 +10,8 @@
 .hm-exams li + li { border-top: 1px solid var(--x-line); }
 .hm-exams a { display: grid; grid-template-columns: 48px 1fr auto 6.5em 24px; align-items: center; gap: 20px; padding: 22px 24px; transition: background .15s; }
 @media (hover: hover) { .hm-exams a:hover { background: var(--x-bg); } .hm-exams a:hover .hm-ego { transform: translateX(3px); color: var(--x-ink); } }
-.hm-emark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--x-bg); box-shadow: inset 0 0 0 1px var(--x-line); }
+.hm-emark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--x-line); }
+.hm-emark img { width: 40px; height: 40px; display: block; }
 .hm-ename { display: grid; gap: 2px; }
 .hm-ename b { font-size: 1.0625rem; letter-spacing: -0.015em; }
 .hm-ename small, .hm-epaper { font-size: .875rem; color: var(--x-mute); }
@@ -20,6 +21,7 @@
 @media (max-width: 600px) {
   .hm-exams a { grid-template-columns: 40px 1fr auto; gap: 4px 14px; padding: 16px; }
   .hm-emark { width: 40px; height: 40px; border-radius: 12px; grid-row: span 2; }
+  .hm-emark img { width: 33px; height: 33px; }
   .hm-epaper { grid-column: 2; grid-row: 2; font-size: .8125rem; }
   .hm-ename small { display: none; }
   .hm-ecount { grid-column: 3; grid-row: span 2; }
