@@ -74389,5 +74389,3500 @@
     }
    ]
   }
- ]
+ ],
+ "topics": {
+  "digestive-system": {
+   "total": 63,
+   "inPapers": 56,
+   "years": [
+    2026,
+    2025,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "BIO-1283",
+     "topic": "Oral cavity",
+     "stem": "Breaking food physically into smaller pieces by the teeth is called",
+     "options": [
+      "peristalsis",
+      "emulsification",
+      "segmentation",
+      "mastication"
+     ],
+     "answer": 3,
+     "why": "Mastication, or chewing, is the mechanical digestion of food by the teeth in the mouth. It breaks food into smaller, more manageable pieces. This increases the surface area on which digestive enzymes can act.",
+     "wrong": {
+      "0": "Peristalsis is the wave of muscle contraction that pushes food along the GI tract.",
+      "1": "Emulsification is the breaking of fats into small droplets by bile salts in the small intestine.",
+      "2": "Segmentation is a mixing movement of the intestine that churns food with digestive juices."
+     }
+    },
+    {
+     "id": "BIO-1290",
+     "topic": "Swallowing",
+     "stem": "Which statement about swallowing is correct?",
+     "options": [
+      "It is completely involuntary",
+      "It is voluntary throughout",
+      "It starts voluntarily but becomes automatic once food reaches the back of the mouth",
+      "It is controlled by gastrin"
+     ],
+     "answer": 2,
+     "why": "Swallowing begins as a voluntary action, when the tongue pushes the bolus to the back of the mouth. Once food reaches the back of the mouth, the rest of swallowing becomes automatic (a reflex).",
+     "wrong": {
+      "0": "The start of swallowing is under conscious control, so it is not completely involuntary.",
+      "1": "Only the first stage is voluntary. Once food reaches the back of the mouth, swallowing continues automatically.",
+      "3": "Gastrin is a stomach hormone that stimulates secretion of gastric juice. It has no role in swallowing."
+     }
+    },
+    {
+     "id": "BIO-1292",
+     "topic": "Oesophagus",
+     "stem": "In an adult human, the oesophagus is about",
+     "options": [
+      "6 m long",
+      "2.4 m long",
+      "20–25 cm wide",
+      "25 cm long"
+     ],
+     "answer": 3,
+     "why": "The oesophagus is the muscular tube that connects the pharynx to the stomach. In an adult human it is about 25 cm long, and food moves through it by peristalsis.",
+     "wrong": {
+      "0": "About 6 m is the length of the whole small intestine, not the oesophagus.",
+      "1": "About 2.4 m is the length of the jejunum, the middle part of the small intestine.",
+      "2": "20 to 25 cm is the length of the duodenum, and it is a length, not a width. The oesophagus is a narrow tube about 25 cm long."
+     }
+    },
+    {
+     "id": "BIO-1294",
+     "topic": "Motility",
+     "stem": "Peristalsis is",
+     "options": [
+      "back-and-forth mixing in one place",
+      "reverse movement of food causing vomiting",
+      "voluntary contraction of skeletal muscle",
+      "rhythmic waves of smooth-muscle contraction that push food along the tract"
+     ],
+     "answer": 3,
+     "why": "Peristalsis is a rhythmic sequence of waves of contraction in the smooth muscles of the gut wall. Each wave squeezes food forward, moving it along the oesophagus and the rest of the alimentary canal.",
+     "wrong": {
+      "0": "Back-and-forth movement in the same place is segmentation, which mixes food with digestive juices in the intestines.",
+      "1": "Reverse movement of food is antiperistalsis, which pushes contents back towards the stomach and mouth and causes vomiting.",
+      "2": "The walls of the alimentary canal contain smooth muscle, which contracts involuntarily. Peristalsis is not a voluntary skeletal-muscle action."
+     }
+    },
+    {
+     "id": "BIO-1297",
+     "topic": "Stomach",
+     "stem": "The stomach is located",
+     "options": [
+      "on the left side of the abdominal cavity just below the diaphragm",
+      "on the right side below the liver",
+      "in the thoracic cavity",
+      "behind the rectum"
+     ],
+     "answer": 0,
+     "why": "The stomach is an elastic, muscular bag between the oesophagus and duodenum. It lies on the left side of the abdominal cavity, just below the diaphragm.",
+     "wrong": {
+      "1": "The liver occupies the upper right part of the abdomen. The stomach lies on the left side.",
+      "2": "The thoracic cavity holds the lungs and heart. The stomach lies below the diaphragm, in the abdominal cavity.",
+      "3": "The rectum is at the end of the large intestine in the pelvis. The stomach is high in the abdomen, just under the diaphragm."
+     }
+    },
+    {
+     "id": "BIO-1308",
+     "topic": "Gastric regulation",
+     "stem": "Gastrin is released by endocrine cells of the stomach mucosa in response to",
+     "options": [
+      "fats in the duodenum",
+      "acid chyme in the duodenum",
+      "low blood glucose",
+      "proteins in food"
+     ],
+     "answer": 3,
+     "why": "Proteins in food stimulate special endocrine cells in the stomach mucosa to release the hormone gastrin. Gastrin is carried by the blood to the gastric glands and makes them secrete more gastric juice.",
+     "wrong": {
+      "0": "Fats and partly digested proteins in the duodenum stimulate release of cholecystokinin (CCK), not gastrin.",
+      "1": "Acidic chyme in the duodenum stimulates release of secretin, which acts on the pancreas and gallbladder.",
+      "2": "Low blood glucose triggers hunger contractions of the stomach, not release of gastrin."
+     }
+    },
+    {
+     "id": "BIO-1310",
+     "topic": "Small intestine",
+     "stem": "In an adult, the small intestine is about",
+     "options": [
+      "1 m long and 6 cm in diameter",
+      "6 m long and 2–3 cm in diameter",
+      "25 cm long",
+      "3.5 m long in total"
+     ],
+     "answer": 1,
+     "why": "The small intestine is the longest part of the alimentary canal. In an adult it is about 6 m long but only about 2 to 3 cm in diameter, which is why it is called small.",
+     "wrong": {
+      "0": "About 1 m long and wider, about 6 cm, describes the large intestine, which occupies the last metre of the tract.",
+      "2": "About 25 cm is the length of the oesophagus. The duodenum alone is 20 to 25 cm.",
+      "3": "About 3.5 m is the length of the ileum only, not the whole small intestine."
+     }
+    },
+    {
+     "id": "BIO-1312",
+     "topic": "Pancreas",
+     "stem": "Pancreatic juice neutralizes the acidity of chyme because it contains",
+     "options": [
+      "bile salts",
+      "pepsin",
+      "hydrochloric acid",
+      "bicarbonate"
+     ],
+     "answer": 3,
+     "why": "Pancreatic juice contains bicarbonate, which makes it slightly alkaline with a pH of about 8. When it enters the duodenum, the bicarbonate neutralizes the acidity of chyme coming from the stomach, so intestinal enzymes can work.",
+     "wrong": {
+      "0": "Bile salts emulsify fats into small droplets. They come from the liver, not the pancreas.",
+      "1": "Pepsin is a protein-digesting enzyme of the stomach. It does not neutralize acid.",
+      "2": "Hydrochloric acid is secreted in the stomach and would make chyme more acidic, not neutralize it."
+     }
+    },
+    {
+     "id": "BIO-1320",
+     "topic": "Absorption",
+     "stem": "Each villus contains blood capillaries and a lymph vessel called a",
+     "options": [
+      "hepatic portal vein",
+      "thoracic duct",
+      "lacteal",
+      "microvillus"
+     ],
+     "answer": 2,
+     "why": "Each villus is richly supplied with blood capillaries and a small lymphatic vessel called a lacteal. Sugars and amino acids enter the capillaries, while fat products, as chylomicrons, enter the lacteal.",
+     "wrong": {
+      "0": "The hepatic portal vein is formed outside the villi when capillaries from the villi join. It is not inside each villus.",
+      "1": "The thoracic duct is a large lymph vessel that receives lymph from the lacteals. It is not inside a villus.",
+      "3": "Microvilli are tiny projections of the epithelial cells on the villus surface. They are not vessels."
+     }
+    },
+    {
+     "id": "BIO-1324",
+     "topic": "Large intestine",
+     "stem": "Besides water and salts, the large intestine absorbs",
+     "options": [
+      "amino acids from protein digestion",
+      "fatty acids",
+      "vitamin K",
+      "bile pigments"
+     ],
+     "answer": 2,
+     "why": "The large intestine absorbs water and salts from its contents into the blood. It also absorbs vitamin K, which is made by colon bacteria such as E. coli and is needed for blood clotting.",
+     "wrong": {
+      "0": "Amino acids from protein digestion are absorbed in the jejunum and ileum of the small intestine.",
+      "1": "Fatty acids are absorbed in the small intestine and leave the villi as chylomicrons.",
+      "3": "Bile pigments are not absorbed here. They pass out of the body as part of the faeces."
+     }
+    },
+    {
+     "id": "BIO-1329",
+     "topic": "Egestion",
+     "stem": "The internal and external anal sphincters are made of",
+     "options": [
+      "striated and smooth muscle respectively",
+      "smooth muscle both",
+      "smooth muscle and striated muscle respectively",
+      "cartilage both"
+     ],
+     "answer": 2,
+     "why": "The anus is surrounded by two sphincters. The internal sphincter is made of smooth (involuntary) muscle, and the external sphincter is made of striated (skeletal) muscle, which allows conscious control of defecation.",
+     "wrong": {
+      "0": "This reverses the two. The internal sphincter is smooth muscle and the external one is striated.",
+      "1": "Only the internal sphincter is smooth muscle. The external sphincter is striated muscle.",
+      "3": "Sphincters are rings of muscle that contract and relax. They are not made of cartilage."
+     }
+    },
+    {
+     "id": "BIO-1332",
+     "topic": "Accessory organs",
+     "stem": "The endocrine portion of the pancreas secretes",
+     "options": [
+      "insulin and glucagon",
+      "trypsin and lipase",
+      "bile",
+      "secretin"
+     ],
+     "answer": 0,
+     "why": "The pancreas has two parts. Its endocrine (ductless) portion secretes the hormones insulin and glucagon into extracellular fluid, from where they enter capillaries. Its exocrine portion makes pancreatic juice.",
+     "wrong": {
+      "1": "Trypsin and lipase are digestive enzymes of the exocrine (ducted) portion, released into the pancreatic duct.",
+      "2": "Bile is produced by the liver, not by the pancreas.",
+      "3": "Secretin is a hormone released by the duodenal wall in response to acidic chyme."
+     }
+    },
+    {
+     "id": "BIO-1334",
+     "topic": "Hormonal control",
+     "stem": "Secretin is released from the duodenal wall in response to",
+     "options": [
+      "fats in chyme only",
+      "proteins in the stomach",
+      "the sight of food",
+      "the acidity of chyme"
+     ],
+     "answer": 3,
+     "why": "When acidic chyme enters the duodenum from the stomach, its acidity stimulates the duodenal walls to release the hormone secretin. Secretin stimulates the pancreas to release pancreatic juice and the gallbladder to release bile.",
+     "wrong": {
+      "0": "Fats, along with partly digested proteins, stimulate release of cholecystokinin (CCK), not secretin.",
+      "1": "Proteins in the stomach stimulate release of gastrin from the stomach mucosa.",
+      "2": "The sight of food acts through the medulla of the brain to cause a small secretion of gastric juice."
+     }
+    },
+    {
+     "id": "BIO-1336",
+     "topic": "Liver",
+     "stem": "The liver removes harmful ammonia by converting it into",
+     "options": [
+      "urea",
+      "uric acid",
+      "glycogen",
+      "bile salts"
+     ],
+     "answer": 0,
+     "why": "When the liver breaks down excess amino acids, toxic ammonia is produced. The liver removes this ammonia by converting it into urea, which is less toxic and is excreted in urine.",
+     "wrong": {
+      "1": "Uric acid is mainly a product of nucleic acid breakdown in humans. Ammonia from amino acids is turned into urea.",
+      "2": "Glycogen is the form in which the liver stores excess glucose. It is not made from ammonia.",
+      "3": "Bile salts are made from cholesterol and help emulsify fats. They do not remove ammonia."
+     }
+    },
+    {
+     "id": "BIO-7079",
+     "topic": "Bile",
+     "stem": "A gallstone completely blocks the common bile duct. The patient’s faeces are most likely to be",
+     "options": [
+      "pale and fatty, because fats are poorly emulsified and absorbed",
+      "watery and full of undigested starch",
+      "dark and full of undigested protein",
+      "normal, because bile has no digestive role"
+     ],
+     "answer": 0,
+     "why": "Bile salts emulsify fats into small droplets so lipase can digest them, and bile pigments give faeces their brown colour. If a gallstone blocks the common bile duct, no bile reaches the intestine. Fat is poorly digested and absorbed and passes out in the faeces, which are also pale.",
+     "wrong": {
+      "1": "Starch is digested by amylase from saliva and the pancreas, not by bile, so starch would not appear in the faeces.",
+      "2": "Bile pigments darken faeces, so without bile the faeces become pale, not dark. Protein digestion does not depend on bile.",
+      "3": "Bile has no digestive enzymes, but it is essential for emulsifying fats, so the faeces would change."
+     }
+    }
+   ]
+  },
+  "respiratory-system": {
+   "total": 57,
+   "inPapers": 28,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2013,
+    2012,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "BIO-1342",
+     "topic": "Respiratory surface",
+     "stem": "External respiration is best defined as",
+     "options": [
+      "breakdown of glucose in mitochondria",
+      "uptake of oxygen from and disposal of carbon dioxide to the environment at body-system level",
+      "transport of oxygen inside cells",
+      "production of ATP by glycolysis"
+     ],
+     "answer": 1,
+     "why": "External respiration happens at the level of the body system. It is the uptake of oxygen from the environment and the release of carbon dioxide into it, through breathing and gas exchange between the lungs and blood capillaries.",
+     "wrong": {
+      "0": "Breakdown of glucose in mitochondria to release energy is cellular (internal) respiration.",
+      "2": "Movement of oxygen inside cells is part of cellular processes, not exchange with the environment.",
+      "3": "Glycolysis is the first stage of cellular respiration, which produces a little ATP in the cytoplasm."
+     }
+    },
+    {
+     "id": "BIO-1346",
+     "topic": "Upper respiratory tract",
+     "stem": "The upper respiratory tract consists of the",
+     "options": [
+      "trachea, bronchi and lungs",
+      "nasal cavity, trachea and bronchi",
+      "larynx, trachea and alveoli",
+      "nasal cavity, pharynx and larynx"
+     ],
+     "answer": 3,
+     "why": "The respiratory tract has upper and lower divisions. The upper respiratory tract consists of the nasal cavity, pharynx and larynx. These organs move, clean, warm and humidify air, but no gas exchange occurs in them.",
+     "wrong": {
+      "0": "The trachea, bronchi and lungs all belong to the lower respiratory tract.",
+      "1": "The nasal cavity is upper tract, but the trachea and bronchi are part of the lower respiratory tract.",
+      "2": "The larynx is upper tract, but the trachea and alveoli are part of the lower respiratory tract."
+     }
+    },
+    {
+     "id": "BIO-1352",
+     "topic": "Lower respiratory tract",
+     "stem": "The trachea is kept open by",
+     "options": [
+      "complete bony rings",
+      "cartilage plates only",
+      "alveolar surfactant",
+      "C-shaped rings of cartilage"
+     ],
+     "answer": 3,
+     "why": "The walls of the trachea contain smooth muscle and C-shaped rings of cartilage. The cartilage gives strength and support so the windpipe stays open and does not collapse during breathing.",
+     "wrong": {
+      "0": "The trachea has no bone, and its cartilage rings are C-shaped, open at the back, not complete rings.",
+      "1": "Cartilage plates replace the C-shaped rings only in the secondary bronchi, not in the trachea.",
+      "2": "Surfactant acts in the alveoli, where it prevents collapse. It does not support the trachea."
+     }
+    },
+    {
+     "id": "BIO-1359",
+     "topic": "Lungs",
+     "stem": "The pleural fluid between the visceral and parietal pleura",
+     "options": [
+      "carries out gas exchange",
+      "stores oxygen",
+      "produces surfactant",
+      "allows the lungs to expand and contract freely"
+     ],
+     "answer": 3,
+     "why": "Each lung is covered by the visceral pleura, and the thoracic wall is lined by the parietal pleura. The narrow pleural cavity between them is filled with fluid, which lets the lungs expand and contract freely, without friction, during breathing.",
+     "wrong": {
+      "0": "Gas exchange takes place across the thin walls of the alveoli, not in the pleural fluid.",
+      "1": "Oxygen is stored in muscle by myoglobin. Pleural fluid does not store oxygen.",
+      "2": "Surfactant is secreted by some epithelial cells of the alveoli, not by the pleura."
+     }
+    },
+    {
+     "id": "BIO-1364",
+     "topic": "Breathing",
+     "stem": "The two sets of muscles that ventilate the lungs are the",
+     "options": [
+      "diaphragm and abdominal muscles only",
+      "vocal cords and epiglottis",
+      "diaphragm and intercostal muscles",
+      "smooth muscles of bronchioles"
+     ],
+     "answer": 2,
+     "why": "The lungs do not pull air in or push it out by themselves. Ventilation is produced by two sets of muscles: the dome-shaped diaphragm, which separates the thorax from the abdomen, and the intercostal muscles between the ribs.",
+     "wrong": {
+      "0": "The diaphragm is involved, but the other set named is the intercostal muscles, not the abdominal muscles.",
+      "1": "The vocal cords produce sound and the epiglottis guards the glottis. Neither ventilates the lungs.",
+      "3": "Smooth muscle of the bronchioles changes the width of the airways. It does not pump air in and out."
+     }
+    },
+    {
+     "id": "BIO-1371",
+     "topic": "Oxygen transport",
+     "stem": "Whole blood carries far more oxygen than plasma alone because",
+     "options": [
+      "most oxygen is bound to haemoglobin in red blood cells",
+      "plasma has extra oxygen pumps",
+      "oxygen dissolves well in water",
+      "white cells carry oxygen"
+     ],
+     "answer": 0,
+     "why": "Plasma can dissolve only about 3 mL of oxygen per litre, yet whole blood carries almost 200 mL per litre. The difference is that most oxygen is not dissolved but bound to haemoglobin inside red blood cells.",
+     "wrong": {
+      "1": "Plasma has no oxygen pumps. Oxygen enters the blood by diffusion.",
+      "2": "Oxygen dissolves poorly in water, which is exactly why plasma alone carries so little.",
+      "3": "White blood cells defend the body. Oxygen is carried by red blood cells."
+     }
+    },
+    {
+     "id": "BIO-1378",
+     "topic": "CO2 transport",
+     "stem": "Carbon dioxide moves from tissues into blood because",
+     "options": [
+      "it is actively pumped",
+      "its partial pressure is lower in tissues",
+      "haemoglobin pulls it in",
+      "its partial pressure is higher in tissues than in blood"
+     ],
+     "answer": 3,
+     "why": "Carbon dioxide moves by diffusion from high to low partial pressure. Tissues produce CO₂, so its partial pressure is higher in tissues than in blood and it diffuses into the blood. In the lungs alveolar PCO₂ is lower, so it diffuses out.",
+     "wrong": {
+      "0": "CO₂ is not actively pumped. It diffuses down its partial pressure gradient.",
+      "1": "This is reversed. PCO₂ is higher in the tissues, which is why CO₂ moves into the blood.",
+      "2": "Haemoglobin carries some CO₂ once it is in the blood, but it does not pull CO₂ out of tissues."
+     }
+    },
+    {
+     "id": "BIO-1384",
+     "topic": "Respiratory pigments",
+     "stem": "A haemoglobin molecule consists of",
+     "options": [
+      "one polypeptide chain and one haem group",
+      "four alpha chains and two haem groups",
+      "two chains and two haem groups",
+      "two alpha and two beta globin chains with four haem groups"
+     ],
+     "answer": 3,
+     "why": "A haemoglobin molecule has four globin polypeptide chains, two alpha and two beta. Each chain holds one haem group in a pocket, so there are four haem groups, and each can carry one O₂ molecule.",
+     "wrong": {
+      "0": "One polypeptide chain with one haem group describes myoglobin, the oxygen store of muscle.",
+      "1": "Haemoglobin has two alpha and two beta chains, not four alpha chains, and it has four haem groups.",
+      "2": "Haemoglobin has four chains and four haem groups, not two of each."
+     }
+    },
+    {
+     "id": "BIO-1396",
+     "topic": "COPD",
+     "stem": "A genetic cause of COPD and emphysema even in non-smokers is deficiency of",
+     "options": [
+      "alpha-1 antitrypsin",
+      "haemoglobin",
+      "surfactant",
+      "carbonic anhydrase"
+     ],
+     "answer": 0,
+     "why": "Most COPD is caused by smoking or long exposure to pollutants. A small number of people develop COPD or emphysema even without smoking because they have an inherited deficiency of the protein alpha-1 antitrypsin.",
+     "wrong": {
+      "1": "Haemoglobin deficiency causes anaemia, which reduces oxygen carriage. It is not a genetic cause of COPD.",
+      "2": "Surfactant deficiency makes alveoli collapse, mainly in premature babies. It is not the cause named for COPD.",
+      "3": "Carbonic anhydrase helps carry CO₂ as bicarbonate. Its deficiency is not linked to emphysema."
+     }
+    },
+    {
+     "id": "BIO-7073",
+     "topic": "Surfactant",
+     "stem": "Babies born very prematurely often have great difficulty breathing because",
+     "options": [
+      "their haemoglobin cannot carry oxygen",
+      "their diaphragm has not formed",
+      "their trachea lacks cartilage rings",
+      "their lungs have not yet made enough surfactant, so the alveoli tend to collapse"
+     ],
+     "answer": 3,
+     "why": "The alveoli are lined by a thin film of water whose surface tension tends to make them collapse. Surfactant lowers this surface tension and keeps the alveoli open. The lungs make enough surfactant only late in fetal life, so very premature babies often lack it and their alveoli collapse, a condition called respiratory distress syndrome.",
+     "wrong": {
+      "0": "Fetal haemoglobin carries oxygen very well, even better than adult haemoglobin, so it is not the problem.",
+      "1": "The diaphragm forms early in fetal development, long before birth.",
+      "2": "The cartilage rings of the trachea are already present in premature babies."
+     }
+    },
+    {
+     "id": "BIO-7074",
+     "topic": "Effects of smoking",
+     "stem": "In emphysema, caused mainly by smoking, gas exchange becomes poor chiefly because",
+     "options": [
+      "the bronchi are blocked by thick mucus only",
+      "the alveoli make too much surfactant",
+      "the walls between alveoli break down, greatly reducing surface area",
+      "the diaphragm becomes paralysed"
+     ],
+     "answer": 2,
+     "why": "Smoking causes long-term inflammation, and enzymes released by white blood cells destroy the thin walls between alveoli. Many small alveoli merge into fewer, larger air spaces, so the surface area for gas exchange falls sharply. The lungs also lose their elasticity, making it hard to breathe out.",
+     "wrong": {
+      "0": "Thick mucus blocking the airways is the main feature of chronic bronchitis, not emphysema.",
+      "1": "Emphysema does not involve making too much surfactant. The problem is loss of alveolar walls.",
+      "3": "The diaphragm is not paralysed in emphysema. It works, but the damaged lungs exchange gases poorly."
+     }
+    },
+    {
+     "id": "BIO-7075",
+     "topic": "Mechanism of breathing",
+     "stem": "During quiet (normal) expiration,",
+     "options": [
+      "the internal intercostal muscles contract strongly",
+      "the diaphragm contracts and flattens",
+      "the diaphragm relaxes and domes upward, and elastic recoil of the lungs pushes air out",
+      "the external intercostal muscles contract"
+     ],
+     "answer": 2,
+     "why": "Quiet expiration is mostly passive. The diaphragm relaxes and returns to its dome shape, and the external intercostal muscles relax so the ribs move down and in. The stretched, elastic lungs recoil, the volume of the chest falls, pressure in the lungs rises above atmospheric pressure and air flows out.",
+     "wrong": {
+      "0": "The internal intercostal muscles contract strongly only in forced expiration, as during exercise or coughing.",
+      "1": "Contraction and flattening of the diaphragm enlarges the chest during inspiration, not expiration.",
+      "3": "The external intercostal muscles contract to raise the ribs during inspiration."
+     }
+    },
+    {
+     "id": "BIO-7076",
+     "topic": "Control of breathing",
+     "stem": "During exercise the rate and depth of breathing increase mainly because chemoreceptors detect",
+     "options": [
+      "a rise in blood oxygen",
+      "a rise in carbon dioxide (and H⁺) in the blood",
+      "a fall in blood pressure",
+      "a fall in body temperature"
+     ],
+     "answer": 1,
+     "why": "Working muscles release more CO₂, which forms carbonic acid in the blood and raises the H⁺ concentration (lowers pH). Chemoreceptors in the medulla and in the carotid and aortic bodies detect this rise. They signal the breathing centre, which increases the rate and depth of breathing to remove the extra CO₂.",
+     "wrong": {
+      "0": "Blood oxygen does not rise during exercise. If anything it falls slightly as muscles use more O₂.",
+      "2": "Blood pressure usually rises during exercise, and it is not the main signal for faster breathing.",
+      "3": "Body temperature rises during exercise, not falls."
+     }
+    },
+    {
+     "id": "BIO-7078",
+     "topic": "Carbon dioxide transport",
+     "stem": "Most of the carbon dioxide carried from the tissues to the lungs travels as",
+     "options": [
+      "carbaminohaemoglobin",
+      "hydrogen carbonate (bicarbonate) ions in the plasma",
+      "CO₂ dissolved in plasma",
+      "carbonic acid inside red blood cells"
+     ],
+     "answer": 1,
+     "why": "About 70% of CO₂ is carried as hydrogen carbonate ions. In red blood cells, the enzyme carbonic anhydrase quickly combines CO₂ with water to form carbonic acid, which splits into H⁺ and HCO₃⁻. The HCO₃⁻ ions move out into the plasma and are carried to the lungs.",
+     "wrong": {
+      "0": "Carbaminohaemoglobin, CO₂ bound to haemoglobin, carries only about 20 to 23% of the CO₂.",
+      "2": "Only a small part, about 7%, travels as CO₂ dissolved in plasma.",
+      "3": "Carbonic acid splits into H⁺ and HCO₃⁻ almost at once, so it is not the main form in which CO₂ is carried."
+     }
+    },
+    {
+     "id": "BIO-1343",
+     "topic": "Respiratory surface",
+     "stem": "A respiratory surface is located internally mainly so that",
+     "options": [
+      "it receives more light",
+      "gases travel a greater distance",
+      "its moist surface does not lose water to the atmosphere",
+      "it stays dry"
+     ],
+     "answer": 2,
+     "why": "Gases can only diffuse across a moist respiratory surface. If this surface were on the outside of the body, it would quickly lose water to the air and dry out. Keeping it inside the body prevents this water loss.",
+     "wrong": {
+      "0": "Light has no role in gas exchange in humans, so it is not a reason for an internal location.",
+      "1": "Respiratory surfaces are made thin so gases travel a short distance, not a greater one.",
+      "3": "The surface must stay moist for gases to dissolve and diffuse. Drying out would stop gas exchange."
+     }
+    }
+   ]
+  },
+  "heart-and-circulation": {
+   "total": 56,
+   "inPapers": 47,
+   "years": [
+    2026,
+    2025,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "samples": [
+    {
+     "id": "BIO-1400",
+     "topic": "Heart structure",
+     "stem": "The heart is usually felt on the left side of the chest because",
+     "options": [
+      "the heart lies entirely in the left thorax",
+      "the right lung pushes it",
+      "the left side of the heart is larger and stronger",
+      "the aorta is on the left"
+     ],
+     "answer": 2,
+     "why": "The heart lies in the middle of the chest, between the lungs. It is usually felt on the left because its left side, especially the left ventricle, is larger and stronger, since it pumps blood to all parts of the body.",
+     "wrong": {
+      "0": "The heart is not entirely in the left thorax. It sits in the middle of the chest, between the two lungs.",
+      "1": "The right lung does not push the heart. The left lung is actually smaller, with a cardiac notch to make room for the heart.",
+      "3": "The position of the aorta is not the reason. The heart is felt on the left because its left side is bigger and stronger."
+     }
+    },
+    {
+     "id": "BIO-1409",
+     "topic": "Blood flow through heart",
+     "stem": "Deoxygenated blood from the body enters the right atrium through",
+     "options": [
+      "the pulmonary veins",
+      "the aorta",
+      "the superior and inferior venae cavae",
+      "the coronary arteries"
+     ],
+     "answer": 2,
+     "why": "The right atrium receives deoxygenated blood from the body through two large veins: the superior vena cava from the upper body and the inferior vena cava from the lower body.",
+     "wrong": {
+      "0": "The pulmonary veins carry oxygenated blood from the lungs into the left atrium.",
+      "1": "The aorta carries oxygenated blood out of the left ventricle to the body.",
+      "3": "The coronary arteries supply oxygenated blood to the heart muscle itself."
+     }
+    },
+    {
+     "id": "BIO-1411",
+     "topic": "Cardiac cycle",
+     "stem": "In one heartbeat, the durations of diastole, atrial systole and ventricular systole are about",
+     "options": [
+      "0.4 s, 0.1 s and 0.3 s",
+      "0.1 s, 0.4 s and 0.3 s",
+      "0.3 s, 0.1 s and 0.4 s",
+      "0.4 s, 0.3 s and 0.1 s"
+     ],
+     "answer": 0,
+     "why": "One heartbeat lasts about 0.8 s. Diastole, when all chambers relax and fill, lasts about 0.4 s, atrial systole about 0.1 s and ventricular systole about 0.3 s. Check: 0.4 + 0.1 + 0.3 = 0.8 s.",
+     "wrong": {
+      "1": "This swaps diastole and ventricular systole timings wrongly. Diastole is the longest phase, about 0.4 s, not 0.1 s.",
+      "2": "This swaps diastole and ventricular systole. Diastole is 0.4 s and ventricular systole is 0.3 s.",
+      "3": "This swaps the two systoles. Atrial systole is the shortest phase at 0.1 s, and ventricular systole is 0.3 s."
+     }
+    },
+    {
+     "id": "BIO-1416",
+     "topic": "Control of heartbeat",
+     "stem": "The SA node is located in the",
+     "options": [
+      "lower part of the interatrial septum",
+      "interventricular septum",
+      "wall of the left ventricle",
+      "upper wall of the right atrium"
+     ],
+     "answer": 3,
+     "why": "The SA node, or pacemaker, is a small cluster of specialised cardiac muscle cells embedded in the upper wall of the right atrium. It sends out the impulses that start each heartbeat.",
+     "wrong": {
+      "0": "The lower part of the interatrial septum is where the AV node lies.",
+      "1": "The interventricular septum contains the AV bundle (bundle of His).",
+      "2": "The walls of the ventricles contain the Purkinje fibres, not the SA node."
+     }
+    },
+    {
+     "id": "BIO-1428",
+     "topic": "Blood vessels",
+     "stem": "In arteries, the layer that withstands high pressure during ventricular systole is the",
+     "options": [
+      "tunica intima of endothelium",
+      "tunica media of thick muscle and elastic fibres",
+      "tunica externa of connective tissue",
+      "lumen"
+     ],
+     "answer": 1,
+     "why": "Artery walls have three layers. The middle layer, the tunica media, is made of thick muscular tissue with elastic fibres, so it can withstand the high blood pressure produced during ventricular systole.",
+     "wrong": {
+      "0": "The tunica intima is only a thin layer of endothelial cells lining the lumen. It gives little strength.",
+      "2": "The tunica externa is an outer covering of connective and elastic tissue. It is not the main pressure-bearing layer.",
+      "3": "The lumen is the hollow space through which blood flows, not a layer of the wall."
+     }
+    },
+    {
+     "id": "BIO-1440",
+     "topic": "Circulatory pathways",
+     "stem": "Most coronary veins drain into the right atrium through the",
+     "options": [
+      "pulmonary veins",
+      "superior vena cava",
+      "hepatic portal vein",
+      "coronary sinus"
+     ],
+     "answer": 3,
+     "why": "After supplying the heart muscle, coronary capillaries unite into venules and coronary veins. Most coronary veins join to form the coronary sinus, which opens into the right atrium. A few small veins drain directly into the right atrium.",
+     "wrong": {
+      "0": "Pulmonary veins carry oxygenated blood from the lungs into the left atrium.",
+      "1": "The superior vena cava drains the upper body. Coronary veins mainly drain through the coronary sinus.",
+      "2": "The hepatic portal vein carries blood from the gut and spleen to the liver."
+     }
+    },
+    {
+     "id": "BIO-1461",
+     "topic": "Lymphatic system",
+     "stem": "Interstitial fluid becomes lymph when it",
+     "options": [
+      "leaves blood capillaries",
+      "enters the right atrium",
+      "enters lymph capillaries",
+      "is filtered in the kidney"
+     ],
+     "answer": 2,
+     "why": "Fluid that leaks from blood capillaries into the tissues is called interstitial fluid. Its pressure forces some of it into blind-ended lymph capillaries, and once it is inside them it is called lymph.",
+     "wrong": {
+      "0": "Fluid that has just left the blood capillaries is interstitial fluid. It becomes lymph only after entering lymph capillaries.",
+      "1": "Lymph returns to the blood at the subclavian veins, before reaching the heart. Entering the atrium does not create lymph.",
+      "3": "Kidney filtration produces filtrate that becomes urine, not lymph."
+     }
+    },
+    {
+     "id": "BIO-7066",
+     "topic": "Heart sounds",
+     "stem": "The first heart sound (“lub”) is caused by",
+     "options": [
+      "closure of the semilunar valves at the end of ventricular systole",
+      "closure of the atrioventricular valves at the start of ventricular systole",
+      "opening of the atrioventricular valves",
+      "contraction of the atria"
+     ],
+     "answer": 1,
+     "why": "The first heart sound, lub, is heard when the ventricles start to contract. The rising ventricular pressure snaps the atrioventricular valves (tricuspid and bicuspid) shut, and this produces the longer, lower sound. The second sound, dub, comes from closure of the semilunar valves.",
+     "wrong": {
+      "0": "Closure of the semilunar valves at the end of ventricular systole produces the second sound, dub.",
+      "2": "Opening of heart valves is silent in a normal heart. Heart sounds come from valves closing.",
+      "3": "Atrial contraction is normally not heard. It does not produce the first heart sound."
+     }
+    },
+    {
+     "id": "BIO-7067",
+     "topic": "Cardiac output",
+     "stem": "A person’s heart rate is 75 beats per minute and the stroke volume is 80 cm³. The cardiac output is",
+     "options": [
+      "155 cm³ per minute",
+      "6.0 dm³ per minute",
+      "0.94 dm³ per minute",
+      "60 dm³ per minute"
+     ],
+     "answer": 1,
+     "why": "Cardiac output is the volume of blood pumped by one ventricle per minute. Cardiac output = heart rate × stroke volume = 75 × 80 = 6000 cm³ per minute. Since 1 dm³ = 1000 cm³, this is 6.0 dm³ per minute.",
+     "wrong": {
+      "0": "155 comes from adding 75 + 80. The two values must be multiplied, not added.",
+      "2": "0.94 comes from dividing heart rate by stroke volume, 75 ÷ 80. The correct step is to multiply.",
+      "3": "60 dm³ is ten times too large. 6000 cm³ equals 6.0 dm³, not 60 dm³."
+     }
+    },
+    {
+     "id": "BIO-7069",
+     "topic": "Capillary exchange",
+     "stem": "People with very low plasma protein levels, as in severe malnutrition, develop oedema (tissue swelling). The main reason is that",
+     "options": [
+      "blood pressure at the arterial end becomes zero",
+      "lymph vessels secrete extra fluid",
+      "red blood cells leak into the tissues",
+      "lower osmotic pressure of plasma means less tissue fluid returns at the venous end of capillaries"
+     ],
+     "answer": 3,
+     "why": "At the arterial end of a capillary, blood pressure pushes fluid out into the tissues. At the venous end, the osmotic pull of plasma proteins draws most of it back. With very low plasma protein, this pull is weak, so less fluid returns and more stays in the tissues than the lymph vessels can drain. The tissues swell.",
+     "wrong": {
+      "0": "Low plasma protein does not stop the heart from producing blood pressure at the arterial end of capillaries.",
+      "1": "Lymph vessels drain excess tissue fluid back to the blood. They do not secrete fluid.",
+      "2": "Red blood cells stay inside the vessels. Oedema is a build-up of fluid, not of cells."
+     }
+    },
+    {
+     "id": "BIO-7071",
+     "topic": "Conduction of the heartbeat",
+     "stem": "The impulse from the sinoatrial node is delayed by about 0.1 s at the atrioventricular node. This delay is important because it",
+     "options": [
+      "allows the semilunar valves to open first",
+      "gives the SA node time to recharge",
+      "stops the ventricles from ever contracting together",
+      "lets the atria finish contracting and fill the ventricles before the ventricles contract"
+     ],
+     "answer": 3,
+     "why": "The SA node starts each heartbeat, and the impulse spreads over the atria, making them contract. At the AV node the impulse is held back for about 0.1 s. This delay lets the atria finish contracting and fill the ventricles before the impulse passes down the bundle of His and Purkinje fibres to make the ventricles contract.",
+     "wrong": {
+      "0": "The semilunar valves open later, during ventricular ejection. The AV delay is not for them.",
+      "1": "The SA node fires on its own regular rhythm. The AV delay is not a recovery period for it.",
+      "2": "After the delay both ventricles do contract together. The delay only sets the timing after the atria."
+     }
+    },
+    {
+     "id": "BIO-1401",
+     "topic": "Heart structure",
+     "stem": "The fibrous pericardium",
+     "options": [
+      "lines the heart chambers",
+      "protects the heart against shocks and prevents its excessive dilation",
+      "produces pericardial fluid",
+      "conducts impulses to the ventricles"
+     ],
+     "answer": 1,
+     "why": "The pericardium has an outer fibrous layer made of strong connective tissue. This fibrous pericardium protects the heart against outside pressure and shocks, and prevents the heart from dilating excessively.",
+     "wrong": {
+      "0": "The inner lining of the heart chambers is the endocardium, a single layer of epithelial cells.",
+      "2": "Pericardial fluid lies in the pericardial cavity between the parietal and visceral layers of the serous pericardium.",
+      "3": "Impulses are conducted to the ventricles by the AV bundle and Purkinje fibres, not the pericardium."
+     }
+    },
+    {
+     "id": "BIO-1402",
+     "topic": "Heart structure",
+     "stem": "The visceral pericardium is also called the",
+     "options": [
+      "epicardium",
+      "endocardium",
+      "myocardium",
+      "fibrous pericardium"
+     ],
+     "answer": 0,
+     "why": "The serous pericardium has two sub-layers. The inner visceral pericardium is closely attached to the heart and forms the outer lining of the heart wall, so it is also called the epicardium.",
+     "wrong": {
+      "1": "The endocardium is the innermost layer, lining the heart chambers.",
+      "2": "The myocardium is the thick middle layer of cardiac muscle.",
+      "3": "The fibrous pericardium is the tough outermost layer of the sac, not the layer attached to the heart."
+     }
+    },
+    {
+     "id": "BIO-1403",
+     "topic": "Heart structure",
+     "stem": "The pericardial cavity lies between the",
+     "options": [
+      "fibrous and parietal pericardium",
+      "myocardium and endocardium",
+      "two atria",
+      "parietal and visceral pericardium and holds up to 50 mL of fluid"
+     ],
+     "answer": 3,
+     "why": "The pericardial cavity is the space between the parietal and visceral layers of the serous pericardium. It holds up to 50 mL of pericardial fluid, which lubricates the beating heart and helps protect it from infection.",
+     "wrong": {
+      "0": "The parietal pericardium lies directly beneath the fibrous pericardium, with no fluid cavity between them.",
+      "1": "The myocardium and endocardium are layers of the heart wall, joined together without a cavity.",
+      "2": "The space between the two atria is filled by the interatrial septum, not the pericardial cavity."
+     }
+    },
+    {
+     "id": "BIO-1404",
+     "topic": "Heart structure",
+     "stem": "The thickest layer of the heart wall is the",
+     "options": [
+      "epicardium",
+      "endocardium",
+      "pericardium",
+      "myocardium"
+     ],
+     "answer": 3,
+     "why": "The heart wall has three layers: epicardium outside, myocardium in the middle and endocardium inside. The myocardium, made of cardiac muscle, is the thickest layer because it does the work of pumping.",
+     "wrong": {
+      "0": "The epicardium is the thin outer lining of the heart wall, formed by the visceral pericardium.",
+      "1": "The endocardium is only a single layer of epithelial cells lining the chambers.",
+      "2": "The pericardium is the sac around the heart, not a layer of the heart wall itself."
+     }
+    }
+   ]
+  },
+  "skeleton-and-muscles": {
+   "total": 55,
+   "inPapers": 68,
+   "years": [
+    2026,
+    2024,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "BIO-1469",
+     "topic": "Bone",
+     "stem": "The tough membrane covering the surface of a bone is the",
+     "options": [
+      "perichondrium",
+      "sarcolemma",
+      "periosteum",
+      "synovial membrane"
+     ],
+     "answer": 2,
+     "why": "The outer surface of a bone is covered by a tough membrane called the periosteum. Collagen fibres anchor it to the bone tissue underneath. Cartilage has a different covering, the perichondrium.",
+     "wrong": {
+      "0": "The perichondrium is the connective tissue layer that surrounds cartilage, not bone.",
+      "1": "The sarcolemma is the plasma membrane of a muscle fibre.",
+      "3": "The synovial membrane lines the fibrous capsule of a synovial joint and secretes synovial fluid."
+     }
+    },
+    {
+     "id": "BIO-1478",
+     "topic": "Bone cells",
+     "stem": "Osteoblasts become osteocytes when they",
+     "options": [
+      "fuse with macrophages",
+      "become surrounded by the matrix they secrete",
+      "lose their nuclei",
+      "move into cartilage"
+     ],
+     "answer": 1,
+     "why": "Osteoblasts are bone-forming cells that secrete the unmineralized ground substance of bone. As they work, they become trapped and surrounded by the matrix they have made, and they then become osteocytes, mature bone cells.",
+     "wrong": {
+      "0": "Fusion with macrophages is not how osteocytes form. Osteoclasts are the cells that develop from macrophages.",
+      "2": "Osteocytes keep their nuclei. They are living cells that maintain bone tissue.",
+      "3": "Osteoblasts become osteocytes within bone. Moving into cartilage is not part of the process."
+     }
+    },
+    {
+     "id": "BIO-1481",
+     "topic": "Bone development",
+     "stem": "The replacement of cartilage by bone through mineral deposition is called",
+     "options": [
+      "osteoporosis",
+      "ossification",
+      "remodelling only",
+      "chondrification"
+     ],
+     "answer": 1,
+     "why": "In forming long bones, the centre of the cartilage model calcifies and blood vessels bring in osteoblasts. The step in which cartilage is replaced by bone through the deposition of minerals is called ossification.",
+     "wrong": {
+      "0": "Osteoporosis is loss of bone density, which makes bones weak and porous. It is not bone formation.",
+      "2": "Remodelling is the ongoing breakdown and rebuilding of bone after it has formed, not the replacement of cartilage.",
+      "3": "Chondrification would mean forming cartilage, the opposite of replacing cartilage with bone."
+     }
+    },
+    {
+     "id": "BIO-1483",
+     "topic": "Cartilage",
+     "stem": "Cartilage heals very slowly because",
+     "options": [
+      "its matrix has no blood vessels, so cells are supplied by diffusion",
+      "it has too many osteoclasts",
+      "it is covered by periosteum",
+      "it is made of calcium crystals"
+     ],
+     "answer": 0,
+     "why": "Cartilage is surrounded by the perichondrium, which carries blood vessels, but the cartilage matrix itself has no blood vessels. Its cells are supplied only by diffusion, so cartilage heals very slowly after injury.",
+     "wrong": {
+      "1": "Osteoclasts are bone cells. Cartilage contains chondrocytes, not osteoclasts.",
+      "2": "Cartilage is covered by perichondrium. Periosteum covers bone.",
+      "3": "Cartilage matrix has no calcium crystals. It contains collagen, elastin and proteoglycans."
+     }
+    },
+    {
+     "id": "BIO-1496",
+     "topic": "Joints",
+     "stem": "Sutures of the skull are examples of",
+     "options": [
+      "fibrous joints",
+      "cartilaginous joints",
+      "synovial joints",
+      "hinge joints"
+     ],
+     "answer": 0,
+     "why": "In fibrous joints, bones are joined directly by fibrous connective tissue made mainly of collagen, and they permit no movement. Sutures between the skull bones are an example.",
+     "wrong": {
+      "1": "Cartilaginous joints connect bones by cartilage and allow a little movement, as at the pubic symphysis.",
+      "2": "Synovial joints allow free movement, as at the shoulder and knee. Sutures do not move.",
+      "3": "Hinge joints are a type of synovial joint that moves in one plane, like the elbow."
+     }
+    },
+    {
+     "id": "BIO-1503",
+     "topic": "Arthritis",
+     "stem": "Osteoarthritis occurs when",
+     "options": [
+      "articular cartilage gradually softens and disintegrates",
+      "uric acid crystals form in joints",
+      "the synovial membrane is attacked by the immune system",
+      "bones lose calcium after menopause"
+     ],
+     "answer": 0,
+     "why": "Osteoarthritis is the most common type of arthritis. It occurs when the articular cartilage at the ends of bones gradually softens and breaks down. It mostly affects the knees, hips and joints of the spine.",
+     "wrong": {
+      "1": "Uric acid crystals forming in joints cause gouty arthritis (gout), often in the big toe.",
+      "2": "An immune attack that inflames the synovial membrane is rheumatoid arthritis.",
+      "3": "Loss of bone calcium after menopause leads to osteoporosis, which weakens bone but is not arthritis."
+     }
+    },
+    {
+     "id": "BIO-1512",
+     "topic": "Muscle types",
+     "stem": "Smooth muscle fibres are",
+     "options": [
+      "cylindrical, multinucleate and striated",
+      "branched with intercalated discs",
+      "spindle-shaped, uninucleate and without striations",
+      "found only in the heart"
+     ],
+     "answer": 2,
+     "why": "Smooth muscle, found in the walls of the gut, blood vessels and other internal organs, has spindle-shaped fibres. Each fibre has a single nucleus and no striations. It is involuntary muscle.",
+     "wrong": {
+      "0": "Long cylindrical, multinucleate, striated fibres describe skeletal muscle.",
+      "1": "Branched fibres joined by intercalated discs describe cardiac muscle.",
+      "3": "Muscle found only in the heart wall is cardiac muscle. Smooth muscle is in many internal organs."
+     }
+    },
+    {
+     "id": "BIO-1514",
+     "topic": "Muscle ultrastructure",
+     "stem": "The plasma membrane of a skeletal muscle fibre is the",
+     "options": [
+      "sarcolemma",
+      "sarcoplasm",
+      "sarcoplasmic reticulum",
+      "perichondrium"
+     ],
+     "answer": 0,
+     "why": "Each skeletal muscle fibre is enclosed by its own plasma membrane, called the sarcolemma. Its cytoplasm is the sarcoplasm, which contains the sarcoplasmic reticulum.",
+     "wrong": {
+      "1": "The sarcoplasm is the cytoplasm of the muscle fibre, inside the membrane.",
+      "2": "The sarcoplasmic reticulum is an internal membrane network that stores and releases calcium ions.",
+      "3": "The perichondrium is the connective tissue layer around cartilage."
+     }
+    },
+    {
+     "id": "BIO-1522",
+     "topic": "Muscle contraction",
+     "stem": "The neurotransmitter released at the motor neuron–muscle synapse is",
+     "options": [
+      "adrenaline",
+      "dopamine",
+      "acetylcholine",
+      "histamine"
+     ],
+     "answer": 2,
+     "why": "When a nerve impulse reaches the end of a motor neuron, the neuron releases the neurotransmitter acetylcholine at the synapse with the muscle fibre. This makes the sarcolemma produce its own impulse, which leads to contraction.",
+     "wrong": {
+      "0": "Adrenaline is a hormone of the adrenal medulla. It is not the transmitter at the nerve-muscle junction.",
+      "1": "Dopamine is a neurotransmitter in parts of the brain, not at the junction with skeletal muscle.",
+      "3": "Histamine dilates capillaries during inflammation. It does not carry signals to muscle."
+     }
+    },
+    {
+     "id": "BIO-1527",
+     "topic": "Muscle arrangement",
+     "stem": "The end of a muscle attached to the bone that moves is the",
+     "options": [
+      "origin",
+      "belly",
+      "tendon sheath",
+      "insertion"
+     ],
+     "answer": 3,
+     "why": "A skeletal muscle is usually attached by tendons to two different bones. The end on the bone that stays still is the origin, the end on the bone that moves is the insertion, and the thick middle part is the belly.",
+     "wrong": {
+      "0": "The origin is the end attached to the stationary bone.",
+      "1": "The belly is the fleshy middle part of the muscle, not an attachment point.",
+      "2": "A tendon sheath surrounds a tendon. It is not the name of a muscle's moving attachment."
+     }
+    },
+    {
+     "id": "BIO-1471",
+     "topic": "Bone",
+     "stem": "The basic structural units of compact bone are",
+     "options": [
+      "sarcomeres",
+      "trabeculae of cartilage",
+      "myofibrils",
+      "Haversian systems"
+     ],
+     "answer": 3,
+     "why": "Compact bone is built from repeating units called Haversian systems. Each has concentric lamellae of matrix around a central Haversian canal, with osteocytes in lacunae between the lamellae, linked by canaliculi.",
+     "wrong": {
+      "0": "Sarcomeres are the contractile units of muscle myofibrils, between two Z-lines.",
+      "1": "Spongy bone has a lattice of bony spikes. Trabeculae of cartilage are not the units of compact bone.",
+      "2": "Myofibrils are the threadlike bundles of actin and myosin inside muscle fibres."
+     }
+    },
+    {
+     "id": "BIO-1472",
+     "topic": "Bone",
+     "stem": "Bone is both strong and flexible because its matrix contains",
+     "options": [
+      "only collagen",
+      "rigid calcium phosphate crystals and flexible collagen fibres",
+      "only calcium carbonate",
+      "elastin and proteoglycans only"
+     ],
+     "answer": 1,
+     "why": "Bone matrix contains needle-shaped crystals of calcium phosphate and collagen fibres. The crystals are brittle but rigid, giving strength, while collagen is flexible but weak. Together they make bone both strong and flexible.",
+     "wrong": {
+      "0": "Collagen alone is flexible but weak. Bone needs mineral crystals for strength.",
+      "2": "The mineral crystals in bone are calcium phosphate, and collagen is also needed for flexibility.",
+      "3": "A matrix of collagen, elastin and proteoglycans describes cartilage, which has no mineral crystals."
+     }
+    },
+    {
+     "id": "BIO-1473",
+     "topic": "Bone",
+     "stem": "In compact bone, osteocytes are connected to each other and to the Haversian canal by",
+     "options": [
+      "T-tubules",
+      "lacteals",
+      "plasmodesmata",
+      "canaliculi"
+     ],
+     "answer": 3,
+     "why": "Osteocytes sit in small spaces called lacunae between the lamellae of compact bone. They are linked to each other and to the central Haversian canal by tiny channels called canaliculi, through which materials pass.",
+     "wrong": {
+      "0": "T-tubules are infoldings of the sarcolemma in muscle fibres.",
+      "1": "Lacteals are lymph vessels inside the villi of the small intestine.",
+      "2": "Plasmodesmata are channels connecting neighbouring plant cells."
+     }
+    },
+    {
+     "id": "BIO-1474",
+     "topic": "Bone",
+     "stem": "The Haversian canal contains",
+     "options": [
+      "blood vessels, nerves and lymphatic vessels",
+      "bone marrow only",
+      "synovial fluid",
+      "chondrocytes"
+     ],
+     "answer": 0,
+     "why": "Each Haversian system has a central Haversian canal surrounded by lamellae. This canal carries blood vessels, nerves and lymphatic vessels that serve the living bone cells.",
+     "wrong": {
+      "1": "Bone marrow fills spaces in spongy bone and the shafts of long bones, not Haversian canals.",
+      "2": "Synovial fluid is found in synovial joints, secreted by the synovial membrane.",
+      "3": "Chondrocytes are cartilage cells. Bone cells in compact bone are osteocytes."
+     }
+    },
+    {
+     "id": "BIO-1476",
+     "topic": "Bone",
+     "stem": "Yellow bone marrow consists mostly of",
+     "options": [
+      "red blood cell precursors",
+      "fat cells serving as an energy reserve",
+      "osteoclasts",
+      "chondrocytes"
+     ],
+     "answer": 1,
+     "why": "Yellow bone marrow fills the shafts of long bones. It consists mostly of fat cells and serves as an energy reserve. After severe blood loss it can be converted to red marrow to make blood cells.",
+     "wrong": {
+      "0": "Red blood cell precursors are found in red marrow, which produces blood cells.",
+      "2": "Osteoclasts are bone-resorbing cells found on bone surfaces, not the main part of yellow marrow.",
+      "3": "Chondrocytes are cartilage cells, found in lacunae within cartilage."
+     }
+    }
+   ]
+  },
+  "nervous-system": {
+   "total": 155,
+   "inPapers": 78,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "BIO-0094",
+     "topic": "Nervous coordination",
+     "stem": "Receptors are described as transducers because they",
+     "options": [
+      "carry impulses from the CNS to muscles",
+      "store neurotransmitters in vesicles",
+      "convert one form of energy into another, such as light into nerve impulses",
+      "connect sensory neurons to motor neurons"
+     ],
+     "answer": 2,
+     "why": "A transducer is something that changes one form of energy into another. Receptors do this: rod and cone cells of the retina convert light energy into the electrochemical energy of a nerve impulse. The impulse then travels in a sensory neuron.",
+     "wrong": {
+      "0": "Carrying impulses from the CNS to muscles is the job of motor neurons, not receptors.",
+      "1": "Neurotransmitters are stored in synaptic vesicles at axon terminals. This is not what makes receptors transducers.",
+      "3": "Inter-neurons in the brain and spinal cord link sensory neurons to motor neurons."
+     }
+    },
+    {
+     "id": "BIO-0097",
+     "topic": "Neuron structure",
+     "stem": "Which part of a neuron carries impulses toward the cell body?",
+     "options": [
+      "Dendrite",
+      "Axon",
+      "Axon terminal",
+      "Myelin sheath"
+     ],
+     "answer": 0,
+     "why": "Dendrites are branched extensions of the cell body. They receive information from other neurons or cells, turn it into nerve impulses and carry these impulses toward the cell body. From the cell body, the axon then carries impulses away.",
+     "wrong": {
+      "1": "The axon carries impulses away from the cell body toward the axon terminal.",
+      "2": "The axon terminal is the end of the axon. It passes the signal on to a muscle, gland or another neuron.",
+      "3": "The myelin sheath is an insulating covering around the axon. It speeds conduction but does not carry impulses itself."
+     }
+    },
+    {
+     "id": "BIO-0100",
+     "topic": "Neuroglia",
+     "stem": "Which of these is a function of neuroglia?",
+     "options": [
+      "Conducting nerve impulses to effectors",
+      "Detecting stimuli as receptors",
+      "Releasing acetylcholine at synapses",
+      "Supplying nutrients to neurons and removing wastes"
+     ],
+     "answer": 3,
+     "why": "Neuroglia, or glial cells, are supporting cells of the nervous system. They supply nutrients to neurons, remove wastes and provide immunity. Some of them, Schwann cells and oligodendrocytes, also form myelin sheaths around axons.",
+     "wrong": {
+      "0": "Conducting nerve impulses to effectors is done by motor neurons. Glial cells support neurons but do not carry impulses.",
+      "1": "Detecting stimuli is the job of receptors such as rods, cones and taste cells, not glial cells.",
+      "2": "Acetylcholine is a neurotransmitter released from the axon terminals of neurons, not from glial cells."
+     }
+    },
+    {
+     "id": "BIO-0103",
+     "topic": "Types of neurons",
+     "stem": "Where are the cell bodies of sensory neurons located?",
+     "options": [
+      "Inside the grey matter of the spinal cord",
+      "Outside the CNS in clusters called ganglia",
+      "In the white matter of the brain",
+      "In the effector organs"
+     ],
+     "answer": 1,
+     "why": "Sensory neurons carry impulses from receptors to the CNS. Their cell bodies lie outside the CNS in clusters called ganglia. For spinal nerves, these are the dorsal root ganglia beside the spinal cord.",
+     "wrong": {
+      "0": "The grey matter of the spinal cord holds the cell bodies of motor neurons and inter-neurons, not sensory neurons.",
+      "2": "White matter is made of myelinated axons. It does not hold the cell bodies of sensory neurons.",
+      "3": "Effectors are muscles and glands that respond to motor neurons. They do not contain sensory cell bodies."
+     }
+    },
+    {
+     "id": "BIO-0106",
+     "topic": "Reflex arc",
+     "stem": "The reflex arc is best described as",
+     "options": [
+      "a pathway that always involves the cerebrum",
+      "a voluntary response under conscious control",
+      "the simplest neural pathway, producing an immediate, automatic, involuntary response",
+      "a hormonal pathway through the pituitary"
+     ],
+     "answer": 2,
+     "why": "The reflex arc is the simplest neural pathway, made of only a few neurons. It controls reflex actions, which are immediate, automatic and involuntary responses to a stimulus, such as the knee-jerk. Many reflexes are handled by the spinal cord.",
+     "wrong": {
+      "0": "Many reflexes, such as the knee-jerk, are processed in the spinal cord without involving the cerebrum.",
+      "1": "Reflex actions are involuntary. They happen automatically, without conscious decision.",
+      "3": "A reflex arc is made of neurons and works by nerve impulses. Pathways through the pituitary are hormonal."
+     }
+    },
+    {
+     "id": "BIO-0110",
+     "topic": "Membrane potential",
+     "stem": "The resting membrane potential of a neuron is about",
+     "options": [
+      "+70 mV",
+      "–70 mV",
+      "–7 mV",
+      "0 mV"
+     ],
+     "answer": 1,
+     "why": "A resting neuron is polarized: the inside of its membrane is negative and the outside positive. This resting membrane potential is about –70 mV. It is set up by fixed negative anions inside, the sodium-potassium pump and the leak of K⁺ out of the cell.",
+     "wrong": {
+      "0": "The inside of a resting neuron is negative, not positive. A positive inside is seen briefly during an action potential.",
+      "2": "–7 mV is ten times too small. The resting potential is about –70 mV.",
+      "3": "0 mV would mean no charge difference across the membrane. A resting neuron is polarized."
+     }
+    },
+    {
+     "id": "BIO-0114",
+     "topic": "Action potential",
+     "stem": "Depolarization of a neuron membrane is caused by",
+     "options": [
+      "opening of Na⁺ gates and rapid inward movement of Na⁺",
+      "opening of K⁺ gates and outward movement of K⁺",
+      "closing of all ion gates",
+      "inward movement of Cl⁻ ions"
+     ],
+     "answer": 0,
+     "why": "When a neuron is stimulated, Na⁺ gates in the membrane open and Na⁺ rushes into the cell. This sudden inflow of positive charge cancels the negative charge inside, so the potential rises from –70 mV, past zero, to a positive value. This reversal is depolarization.",
+     "wrong": {
+      "1": "Opening K⁺ gates and letting K⁺ flow out makes the inside negative again. That is repolarization.",
+      "2": "If all gates closed, no ions would move and the potential could not change. Depolarization needs Na⁺ gates to open.",
+      "3": "Cl⁻ entering the cell makes the inside more negative. That is how inhibitory transmitters work, not depolarization."
+     }
+    },
+    {
+     "id": "BIO-0118",
+     "topic": "Propagation",
+     "stem": "An action potential moves along an axon because",
+     "options": [
+      "the same ions travel all the way along the axon",
+      "the action potential gets stronger as it moves",
+      "neurotransmitter is released at every point of the axon",
+      "each active region depolarizes the next region, which produces its own action potential"
+     ],
+     "answer": 3,
+     "why": "An action potential does not really travel along the axon. The active region acts as a depolarizing stimulus for the region next to it, which then produces its own action potential. Meanwhile the previous region repolarizes, so the impulse is passed on step by step.",
+     "wrong": {
+      "0": "Ions only cross the membrane at each point. They do not flow along the whole length of the axon.",
+      "1": "The strength of an action potential stays constant. The one at the end of the axon is as strong as the first.",
+      "2": "Neurotransmitters are released only at the synaptic knobs of the axon terminal, not along the axon."
+     }
+    },
+    {
+     "id": "BIO-0122",
+     "topic": "Synapse",
+     "stem": "The fluid-filled gap between the presynaptic neuron and the postsynaptic cell is the",
+     "options": [
+      "synaptic cleft",
+      "node of Ranvier",
+      "synaptic knob",
+      "dorsal root"
+     ],
+     "answer": 0,
+     "why": "At a synapse the two cells do not touch. A narrow, fluid-filled gap separates the presynaptic neuron from the postsynaptic cell, and this gap is the synaptic cleft. Neurotransmitters diffuse across it to carry the signal.",
+     "wrong": {
+      "1": "A node of Ranvier is a small gap in the myelin sheath along one axon, not a gap between two cells.",
+      "2": "A synaptic knob is the swollen end of the axon terminal that holds the synaptic vesicles.",
+      "3": "The dorsal root is the branch of a spinal nerve that carries sensory fibres into the spinal cord."
+     }
+    },
+    {
+     "id": "BIO-0124",
+     "topic": "Synaptic transmission",
+     "stem": "What is the first event when an action potential reaches the synaptic knob?",
+     "options": [
+      "Neurotransmitter binds to the postsynaptic receptors",
+      "Na⁺ gates open in the postsynaptic membrane",
+      "Acetylcholinesterase breaks down the transmitter",
+      "Calcium gates in the presynaptic membrane open"
+     ],
+     "answer": 3,
+     "why": "When an action potential reaches the synaptic knob, the first step is the opening of calcium gates in the presynaptic membrane. Ca²⁺ diffuses into the knob, which makes the synaptic vesicles fuse with the membrane and release their neurotransmitter.",
+     "wrong": {
+      "0": "Neurotransmitter can bind to postsynaptic receptors only after it has been released, which needs Ca²⁺ entry first.",
+      "1": "Postsynaptic Na⁺ gates open only after neurotransmitter binds to the receptors, a later step.",
+      "2": "Acetylcholinesterase breaks down acetylcholine after it has acted. This is the last step, not the first."
+     }
+    },
+    {
+     "id": "BIO-0128",
+     "topic": "Neurotransmitters",
+     "stem": "Excitatory neurotransmitters generate an action potential in the postsynaptic neuron by",
+     "options": [
+      "increasing membrane permeability to Na⁺",
+      "opening chloride channels",
+      "making the inside more negative",
+      "blocking all ion channels"
+     ],
+     "answer": 0,
+     "why": "Excitatory neurotransmitters bind to receptors on the postsynaptic membrane and make it more permeable to Na⁺. Na⁺ flows in and depolarizes the membrane, which can generate an action potential in the postsynaptic neuron.",
+     "wrong": {
+      "1": "Opening chloride channels is how inhibitory neurotransmitters work. Cl⁻ entry makes the cell harder to excite.",
+      "2": "Making the inside more negative is hyperpolarization, which inhibits rather than excites the neuron.",
+      "3": "If all ion channels were blocked, no Na⁺ could enter and no action potential could form."
+     }
+    },
+    {
+     "id": "BIO-0138",
+     "topic": "Meninges",
+     "stem": "Which meningeal layer is the outermost, lies just below the skull and contains larger blood vessels?",
+     "options": [
+      "Arachnoid",
+      "Pia mater",
+      "Dura mater",
+      "Corpus callosum"
+     ],
+     "answer": 2,
+     "why": "The brain and spinal cord are covered by three membranes, the meninges. From outside in they are the dura mater, the arachnoid and the pia mater. The dura mater is the thick outermost layer just below the skull and vertebrae, and it contains the larger blood vessels.",
+     "wrong": {
+      "0": "The arachnoid is the thin middle layer. It separates the cerebrospinal fluid below it from the blood in the dura mater.",
+      "1": "The pia mater is the innermost, very delicate layer. It sticks to the brain surface and has capillaries that nourish it.",
+      "3": "The corpus callosum is a band of axons joining the two cerebral hemispheres. It is not a meningeal layer."
+     }
+    },
+    {
+     "id": "BIO-0140",
+     "topic": "Brain",
+     "stem": "The two cerebral hemispheres are connected at the base of the deep groove by the",
+     "options": [
+      "pons",
+      "thalamus",
+      "pia mater",
+      "corpus callosum"
+     ],
+     "answer": 3,
+     "why": "A deep groove, or fissure, divides the cerebrum into left and right cerebral hemispheres. At the base of this groove the two hemispheres are joined by the corpus callosum, a thick band of axons that lets the two sides exchange information.",
+     "wrong": {
+      "0": "The pons is part of the brainstem. It carries impulses between the cerebral hemispheres and the cerebellum, but it does not join the two hemispheres.",
+      "1": "The thalamus lies in the diencephalon and relays sensory information to the cerebrum.",
+      "2": "The pia mater is the innermost meningeal layer covering the brain surface. It is not a band of axons."
+     }
+    },
+    {
+     "id": "BIO-0155",
+     "topic": "Spinal cord",
+     "stem": "How does the arrangement of grey and white matter in the spinal cord compare with the brain?",
+     "options": [
+      "It is the opposite: grey matter is inside (H-shaped) and white matter outside",
+      "It is the same: grey matter outside and white matter inside",
+      "The spinal cord has only white matter",
+      "The spinal cord has only grey matter"
+     ],
+     "answer": 0,
+     "why": "In the brain, grey matter forms the outer cortex and white matter lies beneath it. The spinal cord has the opposite arrangement: an inner H-shaped or butterfly-shaped zone of grey matter, surrounded by an outer zone of white matter made of myelinated axons.",
+     "wrong": {
+      "1": "The arrangement is not the same. In the spinal cord the grey matter is inside and the white matter is outside.",
+      "2": "The spinal cord has grey matter too. Its H-shaped core holds cell bodies of inter-neurons and motor neurons.",
+      "3": "The spinal cord also has white matter. Its outer zone is made of myelinated axons."
+     }
+    },
+    {
+     "id": "BIO-0156",
+     "topic": "Cranial nerves",
+     "stem": "How many pairs of cranial nerves arise from the human brain?",
+     "options": [
+      "31",
+      "12",
+      "10",
+      "8"
+     ],
+     "answer": 1,
+     "why": "There are 12 pairs of cranial nerves arising from the brain. The first two pairs, the olfactory and optic nerves, arise from the cerebrum, and the other 10 pairs arise from the brainstem. Some are sensory, some motor and some mixed.",
+     "wrong": {
+      "0": "31 is the number of pairs of spinal nerves, which arise from the spinal cord.",
+      "2": "10 pairs arise from the brainstem, but two more arise from the cerebrum, making 12 in all.",
+      "3": "8 is the number of pairs of cervical spinal nerves, not cranial nerves."
+     }
+    }
+   ]
+  },
+  "endocrine-system": {
+   "total": 95,
+   "inPapers": 34,
+   "years": [
+    2024,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "BIO-0187",
+     "topic": "Hormones",
+     "stem": "Compared with nervous coordination, the endocrine system mainly controls",
+     "options": [
+      "long-term processes such as growth, metabolism and reproduction",
+      "high-speed reflex actions",
+      "only voluntary muscle movements",
+      "the conduction of impulses along axons"
+     ],
+     "answer": 0,
+     "why": "The nervous system uses electrical impulses for fast, short-term responses. The endocrine system uses hormones carried in the blood, which act more slowly but for longer. It therefore mainly controls long-term processes such as growth, metabolism and reproduction.",
+     "wrong": {
+      "1": "High-speed reflex actions are carried out by the nervous system through reflex arcs.",
+      "2": "Voluntary movements of skeletal muscles are controlled by the somatic nervous system.",
+      "3": "Conducting impulses along axons is a function of neurons in the nervous system."
+     }
+    },
+    {
+     "id": "BIO-0190",
+     "topic": "Chemical nature",
+     "stem": "Peptide and protein hormones such as insulin act by binding to receptors on the cell surface because they",
+     "options": [
+      "are lipid-soluble and pass easily into the nucleus",
+      "are made from cholesterol",
+      "are water-soluble and cannot pass through the cell membrane",
+      "are too small to be detected inside cells"
+     ],
+     "answer": 2,
+     "why": "Peptide and protein hormones, such as insulin, glucagon and growth hormone, are chains of amino acids. They dissolve easily in blood, but they cannot pass through the lipid bilayer of the cell membrane. Their receptors are therefore on the cell surface.",
+     "wrong": {
+      "0": "Being lipid-soluble and entering the cell to act on the nucleus describes steroid hormones, not peptides.",
+      "1": "Steroid hormones such as cortisol and testosterone are made from cholesterol. Peptides are made of amino acids.",
+      "3": "Size alone is not the reason. Peptide hormones stay outside because they are water-soluble and cannot cross the membrane."
+     }
+    },
+    {
+     "id": "BIO-0198",
+     "topic": "Hypothalamus",
+     "stem": "Neurosecretory cells of the hypothalamus",
+     "options": [
+      "conduct nerve impulses and also secrete hormones",
+      "only store hormones made by the pituitary",
+      "make myelin for the CNS",
+      "secrete digestive enzymes"
+     ],
+     "answer": 0,
+     "why": "The hypothalamus contains special neurosecretory cells. These cells conduct nerve impulses like normal neurons but also secrete hormones. This lets the hypothalamus link the nervous system with the endocrine system and control the pituitary gland.",
+     "wrong": {
+      "1": "Neurosecretory cells make hormones themselves, such as ADH and oxytocin. They do not just store pituitary hormones.",
+      "2": "Myelin in the CNS is made by oligodendrocytes, which are glial cells, not neurosecretory cells.",
+      "3": "Digestive enzymes are made by exocrine glands of the gut, not by cells of the hypothalamus."
+     }
+    },
+    {
+     "id": "BIO-0204",
+     "topic": "Pituitary",
+     "stem": "The pituitary gland is attached to the hypothalamus by a stalk called the",
+     "options": [
+      "infundibulum",
+      "corpus callosum",
+      "hilum",
+      "pons"
+     ],
+     "answer": 0,
+     "why": "The pituitary gland hangs below the hypothalamus, attached to it by a stalk called the infundibulum. The stalk carries both the axons that run to the posterior pituitary and the blood vessels that reach the anterior pituitary.",
+     "wrong": {
+      "1": "The corpus callosum is a band of axons that joins the left and right cerebral hemispheres.",
+      "2": "The hilum is the depressed area on the concave side of the kidney where vessels and the ureter enter or leave.",
+      "3": "The pons is part of the brainstem that relays impulses between the cerebrum and cerebellum."
+     }
+    },
+    {
+     "id": "BIO-0215",
+     "topic": "Thyroid",
+     "stem": "Which statement about thyroid hormones is correct?",
+     "options": [
+      "The thyroid makes much more T4, which is converted into the more active T3",
+      "The thyroid makes mostly T3, which is converted into T4",
+      "T4 lowers the basal metabolic rate",
+      "T3 and T4 slow down heart rate"
+     ],
+     "answer": 0,
+     "why": "The thyroid gland produces much more T4 (thyroxine) than T3 (tri-iodothyronine). T4 is later converted into T3, which is the more active and powerful form. Both raise heart rate and breathing rate and set the basal metabolic rate.",
+     "wrong": {
+      "1": "This reverses the amounts. The thyroid makes mostly T4, which is then converted into the more active T3.",
+      "2": "Thyroid hormones stimulate cellular respiration and raise the basal metabolic rate rather than lower it.",
+      "3": "T3 and T4 increase heart rate. A low heart rate is a sign of hypothyroidism, a lack of these hormones."
+     }
+    },
+    {
+     "id": "BIO-0221",
+     "topic": "Parathyroid",
+     "stem": "The parathyroid glands are",
+     "options": [
+      "two glands on top of the kidneys",
+      "four small glands on the posterior surface of the thyroid",
+      "one gland at the base of the brain",
+      "patches of cells in the pancreas"
+     ],
+     "answer": 1,
+     "why": "The parathyroid glands are four small glands attached to the posterior surface of the thyroid gland in the neck. They secrete parathormone, which raises the calcium level of the blood when it falls too low.",
+     "wrong": {
+      "0": "Two glands on top of the kidneys are the adrenal glands.",
+      "2": "A single gland at the base of the brain describes the pituitary gland.",
+      "3": "Patches of endocrine cells in the pancreas are the islets of Langerhans."
+     }
+    },
+    {
+     "id": "BIO-0224",
+     "topic": "Pancreas",
+     "stem": "In the islets of Langerhans, insulin is secreted by",
+     "options": [
+      "beta cells, which are more numerous",
+      "alpha cells, which are more numerous",
+      "beta cells, which are fewer than alpha cells",
+      "exocrine cells of the pancreatic duct"
+     ],
+     "answer": 0,
+     "why": "The islets of Langerhans are patches of endocrine cells in the pancreas. They have two cell types. Beta (β) cells are more numerous and secrete insulin, while alpha (α) cells secrete glucagon.",
+     "wrong": {
+      "1": "Alpha cells secrete glucagon, not insulin, and they are the smaller group.",
+      "2": "Beta cells do secrete insulin, but they are the larger group, not fewer than alpha cells.",
+      "3": "Exocrine cells of the pancreas make pancreatic juice, which drains into the pancreatic duct. They do not secrete insulin."
+     }
+    },
+    {
+     "id": "BIO-0231",
+     "topic": "Adrenal glands",
+     "stem": "Secretion of hormones from the adrenal medulla is controlled by",
+     "options": [
+      "the nervous system",
+      "ACTH from the anterior pituitary",
+      "renin from the kidneys",
+      "TSH from the anterior pituitary"
+     ],
+     "answer": 0,
+     "why": "The adrenal gland has two parts with different control. The inner adrenal medulla releases epinephrine and norepinephrine when it receives nerve signals during stress, so it is controlled by the nervous system. The outer adrenal cortex is controlled by hormones of the anterior pituitary.",
+     "wrong": {
+      "1": "ACTH from the anterior pituitary controls the adrenal cortex, not the medulla.",
+      "2": "Renin from the kidneys controls aldosterone production by the adrenal cortex, not secretion from the medulla.",
+      "3": "TSH from the anterior pituitary stimulates the thyroid gland, not the adrenal gland."
+     }
+    },
+    {
+     "id": "BIO-0236",
+     "topic": "Gonads",
+     "stem": "Estrogen is secreted by the Graafian follicle in response to",
+     "options": [
+      "FSH",
+      "LH alone",
+      "ADH",
+      "prolactin"
+     ],
+     "answer": 0,
+     "why": "FSH from the anterior pituitary makes ovarian follicles develop. The developing Graafian follicle secretes estrogen in response to FSH. Estrogen then builds up the uterine lining and controls female secondary sexual characteristics.",
+     "wrong": {
+      "1": "LH triggers ovulation and makes the corpus luteum secrete progesterone. Estrogen release from the follicle is the response to FSH.",
+      "2": "ADH acts on the collecting ducts of the kidney to conserve water. It does not act on the ovary.",
+      "3": "Prolactin acts on the mammary glands to make milk. It does not cause estrogen secretion."
+     }
+    },
+    {
+     "id": "BIO-0242",
+     "topic": "Other glands",
+     "stem": "Which hormone from the small intestine wall stimulates the gallbladder to release bile?",
+     "options": [
+      "Gastrin",
+      "Secretin",
+      "Cholecystokinin",
+      "Erythropoietin"
+     ],
+     "answer": 2,
+     "why": "Endocrine cells in the walls of digestive organs control digestion. When food arrives, the small intestine wall releases cholecystokinin, which makes the gallbladder release bile. The same wall also releases secretin, which acts on the pancreas.",
+     "wrong": {
+      "0": "Gastrin comes from the stomach wall and stimulates gastric glands to release gastric juice.",
+      "1": "Secretin from the small intestine stimulates the pancreas to release pancreatic juice, not bile.",
+      "3": "Erythropoietin is made by the kidneys and stimulates red blood cell production."
+     }
+    },
+    {
+     "id": "BIO-0245",
+     "topic": "Feedback",
+     "stem": "Release of oxytocin during childbirth is an example of",
+     "options": [
+      "positive feedback, in which the response speeds up the controlling system",
+      "negative feedback, in which the product stops the process",
+      "a reflex arc without hormones",
+      "antagonism between two hormones"
+     ],
+     "answer": 0,
+     "why": "In positive feedback, the response speeds up the controlling system. During childbirth, uterine contractions signal the hypothalamus, which causes oxytocin release. Oxytocin makes the contractions stronger, which causes more oxytocin release, and the loop continues until the baby is born.",
+     "wrong": {
+      "1": "In negative feedback the product switches the process off, as when normal glucose stops insulin release. Oxytocin release keeps building instead.",
+      "2": "Oxytocin is a hormone, so this loop is not purely nervous. It involves both nerves and a hormone.",
+      "3": "Antagonism means two hormones with opposite effects, like insulin and glucagon. Only oxytocin drives this loop."
+     }
+    },
+    {
+     "id": "BIO-7116",
+     "topic": "Feedback mechanism",
+     "stem": "In iodine deficiency, the thyroid gland enlarges (goitre). The best explanation is that",
+     "options": [
+      "low thyroxine removes negative feedback, so more TSH is released and overstimulates the thyroid",
+      "excess thyroxine stimulates the thyroid to grow",
+      "iodine itself directly causes thyroid cells to divide",
+      "TSH secretion stops completely"
+     ],
+     "answer": 0,
+     "why": "The thyroid needs iodine to make thyroxine. In iodine deficiency, thyroxine falls and no longer inhibits the hypothalamus and anterior pituitary, so negative feedback is lost. The pituitary releases more TSH, which keeps stimulating the thyroid, and the gland grows larger, forming a goitre.",
+     "wrong": {
+      "1": "Thyroxine is low, not high, in iodine deficiency, because iodine is needed to make it.",
+      "2": "Iodine does not directly make thyroid cells divide. It is the lack of iodine, acting through raised TSH, that enlarges the gland.",
+      "3": "TSH secretion rises because negative feedback from thyroxine is removed. It does not stop."
+     }
+    },
+    {
+     "id": "BIO-0188",
+     "topic": "Hormones",
+     "stem": "Endocrine glands differ from exocrine glands because they",
+     "options": [
+      "release secretions into ducts",
+      "are ductless and release secretions directly into blood or tissue fluid",
+      "secrete only digestive enzymes",
+      "are found only in the brain"
+     ],
+     "answer": 1,
+     "why": "Glands are of two types. Exocrine glands release their secretions into ducts, such as salivary glands. Endocrine glands have no ducts: they release their secretions, the hormones, directly into the blood or tissue fluid, which carries them around the body.",
+     "wrong": {
+      "0": "Releasing secretions into ducts is the feature of exocrine glands such as salivary and sweat glands.",
+      "2": "Digestive enzymes are made by exocrine glands, such as the salivary glands and the exocrine part of the pancreas.",
+      "3": "Endocrine glands are found throughout the body, for example the thyroid, adrenals, pancreas and gonads."
+     }
+    },
+    {
+     "id": "BIO-0189",
+     "topic": "Hormones",
+     "stem": "A hormone reaches every cell carried by the blood, yet affects only certain cells because",
+     "options": [
+      "it is destroyed before reaching other cells",
+      "other cells lack a nucleus",
+      "it is released only near its target",
+      "only its target cells have specific receptors for it"
+     ],
+     "answer": 3,
+     "why": "Blood carries a hormone to every cell in the body, but only target cells respond. Target cells have receptors that bind that specific hormone. Binding to the receptor triggers changes inside the cell, while cells without the receptor are not affected.",
+     "wrong": {
+      "0": "The hormone is carried to all cells. Other cells ignore it because they lack the matching receptor.",
+      "1": "Almost all body cells have a nucleus. Having a nucleus is not what decides whether a cell responds.",
+      "2": "Endocrine glands release hormones into the general blood circulation, not only near the target."
+     }
+    },
+    {
+     "id": "BIO-0191",
+     "topic": "Chemical nature",
+     "stem": "Which hormone is a glycoprotein?",
+     "options": [
+      "Insulin",
+      "Thyroid-stimulating hormone",
+      "Thyroxine",
+      "Cortisol"
+     ],
+     "answer": 1,
+     "why": "Glycoproteins are conjugated proteins: a protein joined to a carbohydrate group. Thyroid-stimulating hormone (TSH), follicle-stimulating hormone (FSH) and luteinizing hormone (LH) from the anterior pituitary are glycoprotein hormones. They are large and polar, so they cannot enter cells.",
+     "wrong": {
+      "0": "Insulin is a peptide hormone, a chain of amino acids without a carbohydrate group.",
+      "2": "Thyroxine is an amino acid derivative made from tyrosine, not a glycoprotein.",
+      "3": "Cortisol is a steroid hormone made from cholesterol by the adrenal cortex."
+     }
+    }
+   ]
+  },
+  "kidney-and-excretion": {
+   "total": 93,
+   "inPapers": 53,
+   "years": [
+    2026,
+    2025,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "BIO-0025",
+     "topic": "Nitrogenous wastes",
+     "stem": "One gram of ammonia needs about how much water to dilute it to a non-toxic level?",
+     "options": [
+      "50 mL",
+      "1 mL",
+      "5 mL",
+      "500 mL"
+     ],
+     "answer": 3,
+     "why": "Ammonia is highly toxic and very soluble, so it must be diluted with a lot of water. One gram of ammonia needs about 500 mL of water to bring it to a non-toxic level. Only freshwater animals, which have plenty of water, can afford to excrete ammonia.",
+     "wrong": {
+      "0": "50 mL per gram is the amount of water needed for urea, which is less toxic than ammonia.",
+      "1": "1 mL per gram is the figure for uric acid, the least toxic of the three wastes and the one that saves most water.",
+      "2": "5 mL is far too little. Ammonia is the most toxic nitrogenous waste and needs about 500 mL of water per gram."
+     }
+    },
+    {
+     "id": "BIO-0043",
+     "topic": "Urinary system",
+     "stem": "Besides removing nitrogenous waste and osmoregulation, the urinary system keeps the blood slightly basic at a pH of about",
+     "options": [
+      "6.4",
+      "8.4",
+      "7.4",
+      "7.0"
+     ],
+     "answer": 2,
+     "why": "Besides removing urea and controlling water balance, the urinary system balances sodium, potassium and hydrogen ions in the blood. This keeps blood slightly basic, at a pH of about 7.4. Secretion of H⁺ into the filtrate is one way the kidneys do this.",
+     "wrong": {
+      "0": "A pH of 6.4 is acidic. Blood at this pH would be dangerously acidic, not slightly basic.",
+      "1": "A pH of 8.4 is far more basic than normal blood and would be life-threatening.",
+      "3": "A pH of 7.0 is exactly neutral. Normal blood is slightly basic, a little above 7."
+     }
+    },
+    {
+     "id": "BIO-0048",
+     "topic": "Structure of kidney",
+     "stem": "At the renal hilum,",
+     "options": [
+      "the renal vein enters while the renal artery leaves",
+      "the urethra leaves the kidney",
+      "the renal artery enters while the renal vein and ureter leave",
+      "the adrenal gland is attached"
+     ],
+     "answer": 2,
+     "why": "The renal hilum is a depressed area on the concave side of the kidney. Here the renal artery enters to bring blood in, and the renal vein and the ureter leave, carrying filtered blood and urine away from the kidney.",
+     "wrong": {
+      "0": "This reverses the direction of blood flow. The renal artery brings blood into the kidney and the renal vein carries it out.",
+      "1": "The urethra carries urine from the urinary bladder to the outside. It is not attached to the kidney.",
+      "3": "The adrenal gland sits on top of each kidney, not at the hilum on its concave side."
+     }
+    },
+    {
+     "id": "BIO-0051",
+     "topic": "Nephron",
+     "stem": "Each human kidney contains about how many nephrons?",
+     "options": [
+      "One million",
+      "One thousand",
+      "One hundred million",
+      "Ten thousand"
+     ],
+     "answer": 0,
+     "why": "Nephrons are the microscopic tubules that form urine, so they are the functional units of the kidney. Each human kidney contains about one million of them, which gives a very large total surface for filtration and reabsorption.",
+     "wrong": {
+      "1": "One thousand is about a thousand times too few. Each kidney has roughly one million nephrons.",
+      "2": "One hundred million is about a hundred times too many. The accepted figure is about one million per kidney.",
+      "3": "Ten thousand is about a hundred times too few. Each kidney has roughly one million nephrons."
+     }
+    },
+    {
+     "id": "BIO-0056",
+     "topic": "Blood supply",
+     "stem": "The kidneys receive about what share of the total cardiac output?",
+     "options": [
+      "2–5%",
+      "20–25%",
+      "50–60%",
+      "75%"
+     ],
+     "answer": 1,
+     "why": "The kidneys are highly vascular organs. Although they are small, they receive about 20 to 25% of the total cardiac output, because a large volume of blood must pass through them to be filtered continuously.",
+     "wrong": {
+      "0": "2 to 5% is far too low for organs that filter the whole blood volume many times a day.",
+      "2": "50 to 60% is far too high. The rest of the body, including the brain and muscles, also needs a large share.",
+      "3": "75% is far too high. If the kidneys took three-quarters of the cardiac output, other organs would be starved of blood."
+     }
+    },
+    {
+     "id": "BIO-0060",
+     "topic": "Glomerular filtration",
+     "stem": "Blood in the glomerulus stays under high pressure mainly because",
+     "options": [
+      "the afferent arteriole is narrower than the efferent arteriole",
+      "the glomerulus drains into a venule",
+      "the efferent arteriole is narrower than the afferent arteriole",
+      "the renal vein is blocked by the ureter"
+     ],
+     "answer": 2,
+     "why": "Blood enters the glomerulus through the afferent arteriole and leaves through the efferent arteriole. The efferent arteriole is narrower, so blood cannot leave as easily as it enters. This keeps the pressure in the glomerulus high and drives filtration.",
+     "wrong": {
+      "0": "This reverses the true sizes. A narrower inlet and wider outlet would lower glomerular pressure.",
+      "1": "The glomerulus drains into the efferent arteriole, not a venule, and this is part of why pressure stays high.",
+      "3": "The ureter does not block the renal vein in a healthy kidney. High pressure comes from the narrow efferent arteriole."
+     }
+    },
+    {
+     "id": "BIO-0063",
+     "topic": "Selective reabsorption",
+     "stem": "Most selective reabsorption takes place in the",
+     "options": [
+      "distal convoluted tubule",
+      "collecting duct",
+      "ascending limb of the loop of Henle",
+      "proximal convoluted tubule"
+     ],
+     "answer": 3,
+     "why": "The proximal convoluted tubule is where most reabsorption happens. Most of the filtered water returns to the blood here by osmosis, and glucose, amino acids and salts are taken back by active transport into the peritubular capillaries.",
+     "wrong": {
+      "0": "The distal convoluted tubule reabsorbs only some water and salts. It is also a site of tubular secretion.",
+      "1": "The collecting duct is the final site of water reabsorption, adjusted by ADH, but it does not reabsorb the most.",
+      "2": "The ascending limb pumps salts out but is impermeable to water, so it cannot be the main site of reabsorption."
+     }
+    },
+    {
+     "id": "BIO-0065",
+     "topic": "Hormonal control",
+     "stem": "After a person drinks a lot of water and blood salt concentration falls, which sequence follows?",
+     "options": [
+      "ADH secretion rises, collecting ducts become more permeable, concentrated urine is excreted",
+      "Aldosterone secretion rises, sodium is retained, urine volume falls",
+      "ADH secretion stops, collecting ducts become less permeable, dilute urine is excreted",
+      "ADH secretion stops, collecting ducts become more permeable, blood volume rises"
+     ],
+     "answer": 2,
+     "why": "When blood salt concentration falls after drinking a lot of water, the hypothalamus stops ADH secretion. The collecting duct walls become less permeable to water, so less water is reabsorbed and a large volume of dilute urine is excreted. Blood volume and pressure fall back to normal.",
+     "wrong": {
+      "0": "Rising ADH and concentrated urine are the response to dehydration or salty food, when water must be conserved.",
+      "1": "Aldosterone is released when blood pressure or sodium is low. Retaining sodium and passing less urine would not remove extra water.",
+      "3": "When ADH secretion stops, the collecting ducts become less permeable, not more, and blood volume falls."
+     }
+    },
+    {
+     "id": "BIO-0067",
+     "topic": "Tubular secretion",
+     "stem": "Through tubular secretion of which ions do the kidneys help to keep the pH of blood in balance?",
+     "options": [
+      "Calcium ions",
+      "Chloride ions",
+      "Glucose molecules",
+      "Hydrogen ions"
+     ],
+     "answer": 3,
+     "why": "In tubular secretion, cells of the distal tubule take hydrogen ions from the blood and secrete them into the filtrate. Removing H⁺ in this way stops the blood from becoming too acidic, so it helps keep blood pH near 7.4.",
+     "wrong": {
+      "0": "Calcium ions are reabsorbed from the proximal tubule into the blood. They are not secreted to control pH.",
+      "1": "Chloride ions follow sodium out of the ascending limb into the medulla. They are not secreted to adjust pH.",
+      "2": "Glucose is not an ion and does not affect pH here. It is fully reabsorbed in the proximal tubule."
+     }
+    },
+    {
+     "id": "BIO-0070",
+     "topic": "Counter-current mechanism",
+     "stem": "The counter-current mechanism allows water to be reabsorbed from the loop of Henle and collecting duct by",
+     "options": [
+      "pumping water actively out of the tubule",
+      "keeping a high salt (NaCl) concentration in the fluid around them",
+      "making the ascending limb permeable to water",
+      "lowering the salt concentration of the medulla"
+     ],
+     "answer": 1,
+     "why": "The ascending limb pumps Na⁺ out and Cl⁻ follows, so the fluid around the loop and collecting duct stays very salty. Water then leaves the descending limb and the collecting duct by osmosis into this salty fluid and returns to the blood through the vasa recta.",
+     "wrong": {
+      "0": "Water is never pumped actively. It always moves by osmosis toward the saltier fluid.",
+      "2": "The ascending limb is impermeable to water. This is essential, because it lets salt leave without water following.",
+      "3": "A high, not low, salt concentration in the medulla is needed to draw water out of the tubules."
+     }
+    },
+    {
+     "id": "BIO-0080",
+     "topic": "Disorders",
+     "stem": "Urinary tract infections are most commonly caused by",
+     "options": [
+      "Plasmodium",
+      "Influenza virus",
+      "Escherichia coli",
+      "Candida"
+     ],
+     "answer": 2,
+     "why": "Urinary tract infections are usually caused by bacteria, most commonly Escherichia coli from the gut. The bacteria enter through the urethra and can infect the bladder, ureters or kidneys. UTIs are treated with a course of antibiotics.",
+     "wrong": {
+      "0": "Plasmodium is a protozoan parasite spread by mosquitoes. It causes malaria, not urinary infections.",
+      "1": "The influenza virus infects the respiratory tract and causes flu. UTIs are usually bacterial.",
+      "3": "Candida is a yeast, a type of fungus. It can occasionally infect the urinary tract, but bacteria such as E. coli are the usual cause."
+     }
+    },
+    {
+     "id": "BIO-0085",
+     "topic": "Kidney failure",
+     "stem": "Which statement about kidney failure is correct?",
+     "options": [
+      "Acute kidney failure is always irreversible",
+      "Chronic kidney failure develops slowly and is irreversible",
+      "Chronic kidney failure is mainly caused by NSAIDs taken once",
+      "Acute kidney failure develops over many years"
+     ],
+     "answer": 1,
+     "why": "Chronic kidney failure develops slowly over a long time and is irreversible. It is often caused by long-standing diabetes, high blood pressure or kidney disease such as inflammation of the glomeruli. Acute failure, in contrast, starts suddenly and often improves with treatment.",
+     "wrong": {
+      "0": "Acute kidney failure, also called acute kidney injury, often resolves with treatment, so it is not always irreversible.",
+      "2": "NSAIDs, a group of painkillers, are listed as a cause of acute failure. Chronic failure usually follows diabetes or high blood pressure.",
+      "3": "Acute kidney failure occurs suddenly. Developing over many years describes chronic failure."
+     }
+    },
+    {
+     "id": "BIO-0087",
+     "topic": "Dialysis",
+     "stem": "In haemodialysis, the semipermeable membrane of the dialyzer is made of",
+     "options": [
+      "plasma proteins",
+      "the peritoneum",
+      "cellulose",
+      "keratin"
+     ],
+     "answer": 2,
+     "why": "A dialyzer is a filter that contains a semipermeable membrane made of cellulose. Blood flows on one side and a fluid called dialysate on the other. Wastes, extra water and salts pass from the blood through the membrane into the dialysate.",
+     "wrong": {
+      "0": "Plasma proteins are large molecules in the blood. They are not used to build the dialyzer membrane.",
+      "1": "The peritoneum is the body's own membrane used in peritoneal dialysis, not the membrane inside a dialyzer.",
+      "3": "Keratin is a tough protein of skin, hair and nails. It is not used in a dialyzer."
+     }
+    },
+    {
+     "id": "BIO-0090",
+     "topic": "Transplant",
+     "stem": "The best kidney donor is usually a",
+     "options": [
+      "genetically related person such as a parent or sibling",
+      "co-worker with a different blood group",
+      "unrelated friend with no tissue matching",
+      "person of any age without testing"
+     ],
+     "answer": 0,
+     "why": "A genetically related person such as a parent, sibling or child is usually the best kidney donor. Relatives are more likely to share blood group and tissue type with the recipient, so the risk of the immune system rejecting the new kidney is lower.",
+     "wrong": {
+      "1": "A donor's blood group must match the recipient's. A different blood group would lead to rejection.",
+      "2": "Unrelated donors can succeed only if blood group and tissue type are matched. Skipping matching is not acceptable.",
+      "3": "Every donor needs careful evaluation and matching. Donating without testing would put both people at risk."
+     }
+    },
+    {
+     "id": "BIO-5025",
+     "topic": "Urine elimination",
+     "stem": "On a hot day a person sweats a lot. Their kidneys are most likely to produce",
+     "options": [
+      "no change in urine volume",
+      "urine containing glucose",
+      "a larger volume of dilute urine",
+      "a smaller volume of concentrated urine"
+     ],
+     "answer": 3,
+     "why": "On a hot day, much water is lost as sweat. To keep body water balanced, more ADH is released, the collecting ducts reabsorb more water, and the kidneys produce a smaller volume of concentrated urine.",
+     "wrong": {
+      "0": "Urine output does change. The kidneys respond to water lost in sweat by saving water.",
+      "1": "Glucose is normally fully reabsorbed in the proximal tubule. Sweating does not make it appear in urine.",
+      "2": "A large volume of dilute urine is made when there is excess water in the body, not after heavy sweating."
+     }
+    }
+   ]
+  },
+  "hydrocarbons": {
+   "total": 131,
+   "inPapers": 43,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "CHE-0474",
+     "topic": "Nomenclature of alkanes",
+     "stem": "The IUPAC name of CH₃CH₂CH(CH₃)CH(CH₃)CH₂CH₃ is",
+     "options": [
+      "4,5-Dimethylhexane",
+      "2-Ethyl-3-methylpentane",
+      "2,3-Diethylbutane",
+      "3,4-Dimethylhexane"
+     ],
+     "answer": 3,
+     "why": "The longest continuous chain has six carbons, so the parent is hexane. Numbering from either end puts the two methyl groups on carbons 3 and 4. The prefix di- shows two identical groups, so the name is 3,4-dimethylhexane.",
+     "wrong": {
+      "0": "Numbering must give the substituents the lowest possible numbers. 3,4 is lower than 4,5.",
+      "1": "This picks a five-carbon chain, but the longest chain has six carbons, so the ethyl is part of the main chain.",
+      "2": "This picks a four-carbon chain. The ethyl groups are really part of the longest six-carbon chain."
+     }
+    },
+    {
+     "id": "CHE-0476",
+     "topic": "Shapes of alkanes",
+     "stem": "In alkanes, each carbon atom is",
+     "options": [
+      "sp hybridized with bond angles of 180°.",
+      "sp² hybridized with bond angles of 120°.",
+      "unhybridized.",
+      "sp³ hybridized with bond angles of about 109.5° and C–C bond length 1.54 Å."
+     ],
+     "answer": 3,
+     "why": "Each carbon in an alkane forms four σ bonds using four sp³ hybrid orbitals. These point to the corners of a tetrahedron, giving bond angles of about 109.5°. The C–C single bond length is 1.54 Å.",
+     "wrong": {
+      "0": "sp hybridization with 180° bond angles is found in alkynes such as ethyne, not alkanes.",
+      "1": "sp² hybridization with 120° bond angles is found in alkenes such as ethene.",
+      "2": "Alkane carbons do hybridize, forming four equivalent sp³ orbitals for their four σ bonds."
+     }
+    },
+    {
+     "id": "CHE-0477",
+     "topic": "Structure of alkenes",
+     "stem": "The π bond in ethene is formed by",
+     "options": [
+      "head-on overlap of two sp² orbitals.",
+      "head-on overlap of two sp³ orbitals.",
+      "lateral (sideways) overlap of two parallel unhybridized p orbitals.",
+      "overlap of an sp² orbital with a hydrogen 1s orbital."
+     ],
+     "answer": 2,
+     "why": "Each carbon in ethene is sp² hybridized and keeps one unhybridized p orbital at right angles to the plane of the molecule. These two parallel p orbitals overlap sideways, above and below the C–C axis, to form the π bond.",
+     "wrong": {
+      "0": "Head-on overlap of two sp² orbitals forms the C–C σ bond, not the π bond.",
+      "1": "The carbons in ethene are sp² hybridized, not sp³, and head-on overlap gives σ bonds.",
+      "3": "Overlap of a carbon sp² orbital with a hydrogen 1s orbital forms a C–H σ bond."
+     }
+    },
+    {
+     "id": "CHE-0479",
+     "topic": "Physical properties of alkanes",
+     "stem": "Which isomer of C₅H₁₂ is expected to have the lowest boiling point?",
+     "options": [
+      "Pentane",
+      "2-Methylbutane",
+      "2,2-Dimethylpropane",
+      "All have the same boiling point."
+     ],
+     "answer": 2,
+     "why": "Branching makes an alkane molecule more compact, reducing its surface area and the van der Waals forces between molecules. So branched isomers boil lower than straight-chain ones; for example butane boils at −0.5 °C and isobutane at −11.7 °C. 2,2-Dimethylpropane is the most branched C₅H₁₂ isomer, so it boils lowest.",
+     "wrong": {
+      "0": "Pentane is the straight-chain isomer, with the largest surface area, so it has the highest boiling point.",
+      "1": "2-Methylbutane has one branch and is less compact than 2,2-dimethylpropane, so it boils higher.",
+      "3": "Isomers have the same formula, but branching changes intermolecular forces and therefore boiling points."
+     }
+    },
+    {
+     "id": "CHE-0482",
+     "topic": "Reactivity of alkanes",
+     "stem": "Alkanes (paraffins) are unreactive towards polar reagents mainly because",
+     "options": [
+      "their C–H and C–C bonds are almost non-polar and their σ bonds are strong.",
+      "they have lone pairs on carbon.",
+      "they are ionic compounds.",
+      "they contain π bonds."
+     ],
+     "answer": 0,
+     "why": "Carbon (2.5) and hydrogen (2.1) have similar electronegativities, so C–H and C–C bonds are almost non-polar and offer no charged site for polar reagents to attack. Their σ bonds also hold electrons tightly between the nuclei and are strong, so a lot of energy is needed to break them.",
+     "wrong": {
+      "1": "Each carbon in an alkane uses all four valence electrons in bonds, so there are no lone pairs on carbon.",
+      "2": "Alkanes are covalent compounds, not ionic ones.",
+      "3": "Alkanes contain only σ bonds. π bonds are found in alkenes and would make them more reactive."
+     }
+    },
+    {
+     "id": "CHE-0483",
+     "topic": "Free radical substitution",
+     "stem": "The initiation step in the chlorination of methane in UV light is",
+     "options": [
+      "CH₄ + Cl• → CH₃• + HCl",
+      "CH₄ → CH₃⁺ + H⁻",
+      "CH₃• + Cl• → CH₃Cl",
+      "Cl₂ → 2Cl• (homolytic fission by UV light)"
+     ],
+     "answer": 3,
+     "why": "Free radical chlorination begins with initiation, in which UV light supplies the energy to break the Cl–Cl bond evenly. Homolytic fission gives two chlorine free radicals: Cl₂ → 2Cl•. These radicals then start the chain of propagation steps.",
+     "wrong": {
+      "0": "A Cl• radical taking an H from methane to form CH₃• and HCl is a propagation step, not initiation.",
+      "1": "This reaction goes by free radicals. Methane does not split into ions such as CH₃⁺ and H⁻.",
+      "2": "Two radicals joining to form CH₃Cl is a termination step, which removes radicals."
+     }
+    },
+    {
+     "id": "CHE-0487",
+     "topic": "Preparation of alkenes",
+     "stem": "Ethene is prepared in the laboratory by heating ethanol with excess concentrated sulphuric acid at about",
+     "options": [
+      "25 °C",
+      "80 °C",
+      "500 °C",
+      "180 °C"
+     ],
+     "answer": 3,
+     "why": "Heating ethanol with excess concentrated sulphuric acid at about 180 °C removes a molecule of water (dehydration). The reaction goes through ethyl hydrogen sulphate as an intermediate, which then breaks down to give ethene, CH₂=CH₂.",
+     "wrong": {
+      "0": "At room temperature (25 °C) no dehydration takes place.",
+      "1": "80 °C is too low for ethene to form from ethanol by this method.",
+      "2": "500 °C is far higher than needed. The method uses about 180 °C."
+     }
+    },
+    {
+     "id": "CHE-0489",
+     "topic": "Reactivity of alkenes",
+     "stem": "Alkenes are more reactive than alkanes because",
+     "options": [
+      "the π electrons lie away from the line joining the nuclei, are less firmly held and are exposed to electrophiles.",
+      "alkenes contain more hydrogen atoms.",
+      "σ bonds are weaker than π bonds.",
+      "alkenes are ionic."
+     ],
+     "answer": 0,
+     "why": "A π bond's electron cloud lies above and below the line joining the two carbon nuclei. These electrons are held less firmly than σ electrons and are exposed, so they attract electrophiles (electron-seeking species). The π bond breaks easily, so alkenes readily undergo electrophilic addition.",
+     "wrong": {
+      "1": "Alkenes have fewer hydrogens than the alkanes with the same number of carbons, not more.",
+      "2": "This is reversed. A π bond is weaker than a σ bond, which is why alkenes are more reactive.",
+      "3": "Alkenes are covalent compounds, not ionic ones."
+     }
+    },
+    {
+     "id": "CHE-0491",
+     "topic": "Carbocations",
+     "stem": "The carbocation (CH₃)₂CH⁺ is classified as",
+     "options": [
+      "secondary",
+      "primary",
+      "methyl",
+      "tertiary"
+     ],
+     "answer": 0,
+     "why": "Carbocations are classified by how many carbon atoms are bonded to the positively charged carbon. In (CH₃)₂CH⁺, the positive carbon carries two methyl groups and one hydrogen, so it is bonded to two carbons and is a secondary (2°) carbocation.",
+     "wrong": {
+      "1": "A primary carbocation has only one alkyl group on the positive carbon, as in CH₃CH₂⁺.",
+      "2": "A methyl carbocation, CH₃⁺, has only hydrogen atoms on the positive carbon.",
+      "3": "A tertiary carbocation has three alkyl groups on the positive carbon, as in (CH₃)₃C⁺."
+     }
+    },
+    {
+     "id": "CHE-0492",
+     "topic": "Halogenation of alkenes",
+     "stem": "Decolourization of red-brown bromine solution is used as a test for",
+     "options": [
+      "alkanes",
+      "alcohols",
+      "carbon–carbon unsaturation",
+      "carboxylic acids"
+     ],
+     "answer": 2,
+     "why": "When bromine solution is added to an alkene, bromine adds across the C=C double bond and its red-brown colour disappears at once. For example, ethene gives colourless 1,2-dibromoethane. This quick colour change is used to detect carbon–carbon unsaturation.",
+     "wrong": {
+      "0": "Alkanes have no double bonds and do not decolourize bromine solution in the dark.",
+      "1": "Alcohols have no C=C bond and do not decolourize bromine. This is not a test for alcohols.",
+      "3": "Carboxylic acids are identified by tests such as fizzing with NaHCO₃, not by bromine."
+     }
+    },
+    {
+     "id": "CHE-0494",
+     "topic": "Hydrohalogenation",
+     "stem": "The rate of addition of hydrogen halides to alkenes increases in the order",
+     "options": [
+      "HI < HBr < HCl < HF",
+      "All hydrogen halides add at the same rate.",
+      "HCl < HF < HI < HBr",
+      "HF < HCl < HBr < HI"
+     ],
+     "answer": 3,
+     "why": "All hydrogen halides add across a C=C bond in the same way, but their rates differ. Going from HF to HI the H–X bond gets longer and weaker, so it breaks more easily and gives up H⁺ more readily. The rate therefore increases in the order HF < HCl < HBr < HI.",
+     "wrong": {
+      "0": "This is the reverse order. HI, with the weakest H–X bond, reacts fastest, not slowest.",
+      "1": "The rates are not equal. They increase from HF to HI as the H–X bond weakens.",
+      "2": "This order is mixed up. The rate rises steadily down the group, HF < HCl < HBr < HI."
+     }
+    },
+    {
+     "id": "CHE-0495",
+     "topic": "Markovnikov's rule",
+     "stem": "The major product of the addition of HCl to 2-methylpropene, (CH₃)₂C=CH₂, is",
+     "options": [
+      "1-chloro-2-methylpropane",
+      "2-chloro-2-methylpropane",
+      "1-chlorobutane",
+      "2-chlorobutane"
+     ],
+     "answer": 1,
+     "why": "By Markovnikov's rule, the H of HCl adds to the double-bonded carbon that already has more hydrogens, the =CH₂ carbon. This forms the more stable tertiary carbocation (CH₃)₃C⁺. Cl⁻ then attacks it, giving (CH₃)₃CCl, which is 2-chloro-2-methylpropane.",
+     "wrong": {
+      "0": "1-chloro-2-methylpropane would come from a less stable primary carbocation, so it is only a minor product.",
+      "2": "1-chlorobutane has a straight carbon chain. Adding HCl cannot straighten the branched skeleton of 2-methylpropene.",
+      "3": "2-chlorobutane also has a straight four-carbon chain, but 2-methylpropene has a branched skeleton."
+     }
+    },
+    {
+     "id": "CHE-0496",
+     "topic": "Hydrogenation",
+     "stem": "On an industrial scale, the hydrogenation of alkenes over a nickel catalyst is used to",
+     "options": [
+      "make PVC.",
+      "convert vegetable oil into margarine (banaspati ghee).",
+      "make ethanol.",
+      "make chloroform."
+     ],
+     "answer": 1,
+     "why": "Hydrogen adds across the C=C double bonds of unsaturated vegetable oils when heated with a finely divided nickel catalyst. This raises their melting point and turns liquid oils into solid fats such as margarine (banaspati ghee).",
+     "wrong": {
+      "0": "PVC is made by polymerizing chloroethene (vinyl chloride), not by hydrogenation.",
+      "2": "Ethanol is made industrially by adding steam to ethene with an acid catalyst, which is hydration.",
+      "3": "Chloroform is made by chlorinating methane, a free radical substitution."
+     }
+    },
+    {
+     "id": "CHE-0497",
+     "topic": "Hydration",
+     "stem": "When propene reacts with steam in the presence of an acid catalyst, the major product (following Markovnikov's rule) is",
+     "options": [
+      "propan-1-ol",
+      "propan-2-ol",
+      "propanal",
+      "propane"
+     ],
+     "answer": 1,
+     "why": "Acid-catalysed hydration of an alkene goes through a carbocation, like the addition of HX. H⁺ adds to the CH₂ end of propene, forming the more stable secondary carbocation CH₃CH⁺CH₃. Water attacks this carbon and loses H⁺, giving CH₃CH(OH)CH₃, propan-2-ol.",
+     "wrong": {
+      "0": "Propan-1-ol would come from the less stable primary carbocation, so it is only a minor product.",
+      "2": "Adding water to an alkene gives an alcohol, not an aldehyde such as propanal.",
+      "3": "Propane is formed by adding hydrogen (hydrogenation), not steam."
+     }
+    },
+    {
+     "id": "CHE-0498",
+     "topic": "Epoxidation",
+     "stem": "Ethene reacts with oxygen over a silver catalyst to form a product that gives ethane-1,2-diol on acid hydrolysis. The product is",
+     "options": [
+      "ethanol",
+      "ethylene oxide (an epoxide)",
+      "ethanal",
+      "ethanoic acid"
+     ],
+     "answer": 1,
+     "why": "Passing ethene and oxygen over a silver catalyst adds one oxygen atom across the double bond, giving ethylene oxide (epoxyethane). This is an epoxide, a three-membered ring of two carbons and one oxygen. Acid hydrolysis opens the strained ring to give ethane-1,2-diol, HOCH₂CH₂OH.",
+     "wrong": {
+      "0": "Ethanol is made by adding steam to ethene. It is not hydrolysed to a diol.",
+      "2": "Ethanal is a carbonyl compound obtained by other reactions such as ozonolysis or oxidation of ethanol, not by epoxidation.",
+      "3": "Ethanoic acid is made by oxidizing ethanol with acidified dichromate, not from ethene and O₂ over silver."
+     }
+    }
+   ]
+  },
+  "gas-laws": {
+   "total": 40,
+   "inPapers": 24,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2018,
+    2017,
+    2015,
+    2014,
+    2013,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "CHE-0204",
+     "topic": "Properties of gases",
+     "stem": "The cooling of a gas when it expands suddenly is called",
+     "options": [
+      "the Joule–Thomson effect.",
+      "the Tyndall effect.",
+      "Brownian motion.",
+      "the greenhouse effect."
+     ],
+     "answer": 0,
+     "why": "When a gas expands suddenly, the molecules do work against the attractions between them, and the gas cools down. This cooling on sudden expansion is called the Joule–Thomson effect. It is used in refrigeration and in liquefying gases.",
+     "wrong": {
+      "1": "The Tyndall effect is the scattering of a beam of light by colloidal particles.",
+      "2": "Brownian motion is the random, zig-zag movement of tiny particles suspended in a fluid.",
+      "3": "The greenhouse effect is the trapping of heat in the atmosphere by gases such as CO₂."
+     }
+    },
+    {
+     "id": "CHE-0209",
+     "topic": "Ideal gas equation",
+     "stem": "2.0 mol of an ideal gas is kept in a 24.63 dm³ container at 300 K. What is its pressure? (R = 0.0821 atm dm³ K⁻¹ mol⁻¹)",
+     "options": [
+      "0.5 atm",
+      "1.0 atm",
+      "2.0 atm",
+      "4.0 atm"
+     ],
+     "answer": 2,
+     "why": "Rearranging PV = nRT gives P = nRT ÷ V. Substituting: P = (2.0 × 0.0821 × 300) ÷ 24.63 = 49.26 ÷ 24.63 = 2.0 atm. A quick check: doubling n at fixed V and T doubles P, and 1 mol here would give 1.0 atm.",
+     "wrong": {
+      "0": "0.5 atm comes from dividing by n instead of multiplying by it.",
+      "1": "1.0 atm is the pressure of only 1 mol of gas under these conditions.",
+      "3": "4.0 atm is double the correct value, as if n were counted twice."
+     }
+    },
+    {
+     "id": "CHE-0210",
+     "topic": "Relative molecular mass from PV = nRT",
+     "stem": "3.2 g of a gas occupies 1.231 dm³ at 300 K and 2.0 atm. What is its relative molecular mass? (R = 0.0821 atm dm³ K⁻¹ mol⁻¹)",
+     "options": [
+      "32",
+      "16",
+      "64",
+      "44"
+     ],
+     "answer": 0,
+     "why": "Since n = m ÷ M, the ideal gas equation becomes PV = (m ÷ M)RT, so M = mRT ÷ PV. Substituting: M = (3.2 × 0.0821 × 300) ÷ (2.0 × 1.231) = 78.8 ÷ 2.462 ≈ 32. The relative molecular mass is 32, as for O₂.",
+     "wrong": {
+      "1": "16 is half the correct value, as if an extra factor of 2 were divided out.",
+      "2": "64 comes from leaving out the pressure of 2.0 atm, dividing 78.8 by 1.231 only.",
+      "3": "44 is the molar mass of CO₂. It does not come from these data."
+     }
+    },
+    {
+     "id": "CHE-1258",
+     "topic": "Gas laws",
+     "stem": "A fixed amount of gas is kept at constant temperature. If its pressure is doubled, its volume",
+     "options": [
+      "doubles.",
+      "stays the same.",
+      "becomes half.",
+      "becomes one-quarter."
+     ],
+     "answer": 2,
+     "why": "Boyle's law states that for a fixed amount of gas at constant temperature, volume is inversely proportional to pressure: V ∝ 1/P, or P₁V₁ = P₂V₂. If the pressure is doubled, the volume becomes half.",
+     "wrong": {
+      "0": "Volume doubles when pressure is halved, not doubled. The two change in opposite directions.",
+      "1": "At constant temperature and amount, volume stays the same only if the pressure does not change.",
+      "3": "One-quarter of the volume would need the pressure to rise four times, since PV is constant."
+     }
+    },
+    {
+     "id": "CHE-6011",
+     "topic": "Kinetic molecular theory",
+     "stem": "Which statement is NOT a postulate of the kinetic molecular theory of gases?",
+     "options": [
+      "Gas molecules are in constant, random, straight-line motion.",
+      "Collisions between gas molecules are perfectly elastic.",
+      "The actual volume of gas molecules is negligible compared with the volume of the container.",
+      "Gas molecules attract each other strongly."
+     ],
+     "answer": 3,
+     "why": "Kinetic molecular theory assumes that ideal gas molecules have no attractive or repulsive forces between them. So \"gas molecules attract each other strongly\" is not a postulate. Real gases do attract weakly, which is one reason they deviate from ideal behaviour.",
+     "wrong": {
+      "0": "This is a postulate: gas molecules move constantly and randomly in straight lines between collisions.",
+      "1": "This is a postulate: collisions are perfectly elastic, so no kinetic energy is lost overall.",
+      "2": "This is a postulate: the molecules' own volume is tiny compared with the container's volume."
+     }
+    },
+    {
+     "id": "CHE-6015",
+     "topic": "Boyle's law",
+     "stem": "A gas occupies 2.0 dm³ at 1.0 atm. At constant temperature it is compressed to 0.50 dm³. Its new pressure is",
+     "options": [
+      "0.25 atm",
+      "2.0 atm",
+      "1.0 atm",
+      "4.0 atm"
+     ],
+     "answer": 3,
+     "why": "Boyle's law at constant temperature: P₁V₁ = P₂V₂. So P₂ = P₁V₁ ÷ V₂ = (1.0 atm × 2.0 dm³) ÷ 0.50 dm³ = 4.0 atm. The volume falls to a quarter, so the pressure rises four times.",
+     "wrong": {
+      "0": "0.25 atm comes from P₁ × V₂ ÷ V₁, using the volume ratio upside down. Compressing a gas raises its pressure.",
+      "1": "2.0 atm would match halving the volume. Here the volume falls to one quarter, so the pressure rises fourfold.",
+      "2": "At constant temperature, pressure must change when volume changes, so it cannot stay at 1.0 atm."
+     }
+    },
+    {
+     "id": "CHE-6018",
+     "topic": "Charles's law",
+     "stem": "A gas occupies 300 cm³ at 27 °C. At constant pressure, what is its volume at 127 °C?",
+     "options": [
+      "400 cm³",
+      "1411 cm³",
+      "225 cm³",
+      "600 cm³"
+     ],
+     "answer": 0,
+     "why": "Charles's law, V₁/T₁ = V₂/T₂, needs Kelvin temperatures. T₁ = 27 + 273 = 300 K and T₂ = 127 + 273 = 400 K. V₂ = 300 cm³ × 400/300 = 400 cm³. The volume grows by one-third because the absolute temperature does.",
+     "wrong": {
+      "1": "1411 cm³ comes from using Celsius values, 300 × 127/27. Gas law calculations must use kelvin.",
+      "2": "225 cm³ comes from the inverted ratio, 300 × 300/400. Heating a gas at constant pressure expands it.",
+      "3": "600 cm³ would need the absolute temperature to double, to 600 K. It only rises from 300 K to 400 K."
+     }
+    },
+    {
+     "id": "CHE-6020",
+     "topic": "Absolute zero",
+     "stem": "Absolute zero, the zero of the Kelvin scale, is equal to",
+     "options": [
+      "−100 °C",
+      "0 °C",
+      "−273.15 °C",
+      "−373.15 °C"
+     ],
+     "answer": 2,
+     "why": "Absolute zero is the zero of the Kelvin scale: 0 K = −273.15 °C, often rounded to −273 °C. A kelvin and a Celsius degree are the same size, so T(K) = t(°C) + 273.15.",
+     "wrong": {
+      "0": "−100 °C has no special meaning; it is 173 K, well above absolute zero.",
+      "1": "0 °C is the freezing point of water, which is 273.15 K, not absolute zero.",
+      "3": "−373.15 °C is 100 degrees below absolute zero, which is impossible."
+     }
+    },
+    {
+     "id": "CHE-6024",
+     "topic": "Gas constant",
+     "stem": "Which of these is NOT a correct value of the gas constant R?",
+     "options": [
+      "8.314 J K⁻¹ mol⁻¹",
+      "0.0821 dm³ atm K⁻¹ mol⁻¹",
+      "62.4 dm³ atm K⁻¹ mol⁻¹",
+      "1.987 cal K⁻¹ mol⁻¹"
+     ],
+     "answer": 2,
+     "why": "R has different values in different units: 8.314 J K⁻¹ mol⁻¹, 0.0821 dm³ atm K⁻¹ mol⁻¹, 1.987 cal K⁻¹ mol⁻¹ and 62.4 dm³ mmHg K⁻¹ mol⁻¹. The number 62.4 belongs with mmHg (torr), not atm, so 62.4 dm³ atm K⁻¹ mol⁻¹ is wrong.",
+     "wrong": {
+      "0": "8.314 J K⁻¹ mol⁻¹ is the SI value of R, so it is correct.",
+      "1": "0.0821 dm³ atm K⁻¹ mol⁻¹ is the correct value of R when pressure is in atm.",
+      "3": "1.987 cal K⁻¹ mol⁻¹ is correct: 8.314 J ÷ 4.184 J per cal ≈ 1.987 cal."
+     }
+    },
+    {
+     "id": "CHE-6025",
+     "topic": "Avogadro's law",
+     "stem": "What volume does 4.0 g of helium occupy at STP? (He = 4)",
+     "options": [
+      "5.6 dm³",
+      "22.4 dm³",
+      "11.2 dm³",
+      "89.6 dm³"
+     ],
+     "answer": 1,
+     "why": "Helium is monatomic with molar mass 4 g/mol, so 4.0 g is 4.0 ÷ 4 = 1 mol. By Avogadro's law, 1 mol of any ideal gas occupies 22.4 dm³ at STP. So 4.0 g of helium occupies 22.4 dm³.",
+     "wrong": {
+      "0": "5.6 dm³ is the volume of 0.25 mol, which would be only 1.0 g of helium.",
+      "2": "11.2 dm³ treats helium as diatomic, He₂ (8 g/mol), giving 0.5 mol. Helium exists as single atoms.",
+      "3": "89.6 dm³ is 22.4 × 4, multiplying by the mass in grams instead of using 1 mol."
+     }
+    },
+    {
+     "id": "CHE-6027",
+     "topic": "Real and ideal gases",
+     "stem": "A real gas behaves most like an ideal gas at",
+     "options": [
+      "high pressure and low temperature",
+      "high pressure and high temperature",
+      "low pressure and low temperature",
+      "low pressure and high temperature"
+     ],
+     "answer": 3,
+     "why": "Kinetic theory assumes negligible molecular volume and no attractions. At low pressure the molecules are far apart, so their own volume hardly matters. At high temperature they move fast enough that attractions have little effect. So real gases behave most ideally at low pressure and high temperature.",
+     "wrong": {
+      "0": "High pressure and low temperature cause the largest deviations; these are the conditions used to liquefy gases.",
+      "1": "High pressure crowds the molecules together, so their own volume becomes important.",
+      "2": "At low temperature molecules move slowly, so attractions between them have a bigger effect."
+     }
+    },
+    {
+     "id": "CHE-7039",
+     "topic": "Partial pressure",
+     "stem": "A vessel contains 4.0 g of hydrogen and 32 g of oxygen at a total pressure of 3.0 atm. The partial pressure of oxygen is",
+     "options": [
+      "0.33 atm",
+      "1.0 atm",
+      "1.5 atm",
+      "2.0 atm"
+     ],
+     "answer": 1,
+     "why": "Partial pressure = mole fraction × total pressure (Dalton's law). Moles: H₂ = 4.0 ÷ 2 = 2.0 mol and O₂ = 32 ÷ 32 = 1.0 mol, so the mole fraction of O₂ is 1.0 ÷ 3.0 = ⅓. p(O₂) = ⅓ × 3.0 atm = 1.0 atm.",
+     "wrong": {
+      "0": "0.33 is the mole fraction of oxygen. It must be multiplied by the total pressure of 3.0 atm.",
+      "2": "1.5 atm splits the pressure equally between the gases, as if they had equal moles. There is twice as much H₂.",
+      "3": "2.0 atm is the partial pressure of hydrogen, which makes up two-thirds of the moles."
+     }
+    },
+    {
+     "id": "CHE-7041",
+     "topic": "Charles's law and absolute zero",
+     "stem": "At constant pressure, to what temperature must a gas at 0 °C be heated to double its volume?",
+     "options": [
+      "546 °C",
+      "273 K",
+      "273 °C",
+      "136.5 °C"
+     ],
+     "answer": 2,
+     "why": "By Charles's law, volume is proportional to temperature in kelvin at constant pressure. 0 °C = 273 K, so doubling the volume needs 2 × 273 = 546 K. Converting back, 546 − 273 = 273 °C.",
+     "wrong": {
+      "0": "546 is the required temperature in kelvin. Expressed in Celsius it is 273 °C, not 546 °C.",
+      "1": "273 K is the same as 0 °C, the starting temperature, so the volume would not change.",
+      "3": "136.5 °C is only 409.5 K, which is 1.5 times 273 K. The volume would grow by half, not double."
+     }
+    },
+    {
+     "id": "CHE-0205",
+     "topic": "Properties of gases",
+     "stem": "The pressure exerted by a gas is due to",
+     "options": [
+      "the weight of the gas molecules.",
+      "attractive forces between gas molecules.",
+      "collisions of the gas molecules with the walls of the container.",
+      "the volume occupied by the molecules."
+     ],
+     "answer": 2,
+     "why": "Gas molecules move randomly at high speed and keep hitting the walls of their container. Each collision pushes on the wall, and the total force of these collisions per unit area is the gas pressure. More collisions per second, or harder collisions, give a higher pressure.",
+     "wrong": {
+      "0": "The weight of gas molecules is negligible compared with the force of their collisions with the walls.",
+      "1": "Intermolecular forces in gases are negligible. Attraction between molecules would actually lower the pressure.",
+      "3": "The molecules take up almost none of the volume. In an ideal gas their volume is treated as zero."
+     }
+    },
+    {
+     "id": "CHE-0206",
+     "topic": "Properties of gases",
+     "stem": "Which statement describes an ideal gas?",
+     "options": [
+      "Its particles have zero volume and negligible intermolecular forces.",
+      "Its particles have large volume and strong attractive forces.",
+      "It has a definite shape.",
+      "It cannot be compressed."
+     ],
+     "answer": 0,
+     "why": "An ideal gas is a model in which the gas particles themselves have zero volume and there are no (negligible) forces between them. Real gases behave close to this at low pressure and high temperature.",
+     "wrong": {
+      "1": "This is the opposite of an ideal gas. Real gases deviate from ideal behaviour because of molecular volume and attractions.",
+      "2": "No gas has a definite shape. A gas takes the shape of its container.",
+      "3": "Gases are easily compressed because most of their volume is empty space."
+     }
+    }
+   ]
+  },
+  "projectile-motion": {
+   "total": 29,
+   "inPapers": 11,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2010,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "PHY-0536",
+     "topic": "Projectile motion",
+     "stem": "Projectile motion is best described as:",
+     "options": [
+      "one-dimensional motion with constant velocity",
+      "two-dimensional motion under the constant acceleration due to gravity",
+      "circular motion at constant speed",
+      "motion with a horizontal acceleration g"
+     ],
+     "answer": 1,
+     "why": "A projectile moves both horizontally and vertically, so its motion is two-dimensional. The only acceleration is g, which is constant and downward. The motion can be split into a horizontal part at constant velocity and a vertical part with constant acceleration g, giving a parabolic path.",
+     "wrong": {
+      "0": "A projectile moves in two dimensions, and its vertical velocity keeps changing, so it is not 1D motion at constant velocity.",
+      "2": "The path of an ideal projectile is a parabola, not a circle, and its speed changes during flight.",
+      "3": "The acceleration g acts vertically downward. There is no horizontal acceleration in ideal projectile motion."
+     }
+    },
+    {
+     "id": "PHY-7018",
+     "topic": "Launch angles with the same range",
+     "stem": "Two balls are launched with the same speed at 30° and 60° above the horizontal and land at the same point on level ground. The ratio of their times of flight t₃₀ : t₆₀ is",
+     "options": [
+      "1 : 1",
+      "1 : √3",
+      "1 : 2",
+      "√3 : 1"
+     ],
+     "answer": 1,
+     "why": "Launch angles of 30° and 60° add up to 90°, so with the same speed they give the same range. Their times of flight differ, though, since T = 2u sin θ/g. So t₃₀ : t₆₀ = sin 30° : sin 60° = (1/2) : (√3/2) = 1 : √3.",
+     "wrong": {
+      "0": "Equal ranges do not mean equal times. The 60° ball goes higher and stays in the air longer.",
+      "2": "1 : 2 is the ratio of the angles themselves. Time of flight depends on sin θ, not on θ.",
+      "3": "√3 : 1 is the ratio upside down. The ball launched at 60° takes longer, so t₃₀ is the smaller."
+     }
+    },
+    {
+     "id": "PHY-7024",
+     "topic": "Projectile from a height",
+     "stem": "A stone is thrown horizontally at 15 m s⁻¹ from the top of a cliff 45 m high. How far from the foot of the cliff does it land? (g = 10 m s⁻²)",
+     "options": [
+      "30 m",
+      "90 m",
+      "67.5 m",
+      "45 m"
+     ],
+     "answer": 3,
+     "why": "The horizontal and vertical motions are independent. Vertically the stone starts from rest: 45 = ½ × 10 × t², so t² = 9 and t = 3 s. Horizontally the speed stays 15 m s⁻¹, so it lands x = 15 × 3 = 45 m from the foot of the cliff.",
+     "wrong": {
+      "0": "30 m uses a fall time of 2 s. Falling 45 m from rest takes 3 s.",
+      "1": "90 m is double the correct distance, as if the stone stayed in the air for 6 s.",
+      "2": "67.5 m is 15 × 4.5, using t² = 4.5 (from forgetting the ½ in ½gt²) as if it were the time."
+     }
+    },
+    {
+     "id": "PHY-0537",
+     "topic": "Projectile motion",
+     "stem": "One ball is dropped and, at the same moment, another is projected horizontally from the same height. Ignoring air resistance:",
+     "options": [
+      "the dropped ball lands first",
+      "the projected ball lands first",
+      "the heavier ball lands first",
+      "both reach the ground at the same time"
+     ],
+     "answer": 3,
+     "why": "The horizontal and vertical motions of a projectile are independent. Both balls start with zero vertical velocity and both accelerate downward at g, so at every instant they have fallen the same distance. They therefore hit the ground together; the horizontal velocity only decides where the second ball lands.",
+     "wrong": {
+      "0": "Both balls start with zero vertical velocity and fall with the same acceleration, so the dropped ball does not land first.",
+      "1": "The horizontal velocity does not affect the vertical fall, so the projected ball does not land first.",
+      "2": "Without air resistance, all bodies fall with the same acceleration g, so mass makes no difference."
+     }
+    },
+    {
+     "id": "PHY-0538",
+     "topic": "Projectile motion",
+     "stem": "For a projectile launched at angle θ with speed vᵢ, the vertical component of velocity after time t is:",
+     "options": [
+      "vᵢ sin θ − gt",
+      "vᵢ cos θ − gt",
+      "vᵢ sin θ + gt",
+      "vᵢ sin θ"
+     ],
+     "answer": 0,
+     "why": "The initial vertical component of velocity is v_{i} sin θ. Taking upward as positive, the vertical acceleration is −g. Using v_{f} = v_{i} + at for the vertical motion, v_{y} = v_{i} sin θ − gt.",
+     "wrong": {
+      "1": "v_{i} cos θ is the horizontal component, which stays constant. It is not part of the vertical velocity.",
+      "2": "Gravity acts downward and reduces the upward velocity, so gt is subtracted, not added.",
+      "3": "v_{i} sin θ is only the initial vertical component. It changes with time because of gravity."
+     }
+    },
+    {
+     "id": "PHY-0539",
+     "topic": "Projectile motion",
+     "stem": "At the highest point of its path, an ideal projectile has:",
+     "options": [
+      "a velocity equal to its horizontal component, vᵢ cos θ",
+      "zero velocity",
+      "zero acceleration",
+      "maximum speed"
+     ],
+     "answer": 0,
+     "why": "At the highest point the vertical component of velocity has fallen to zero, v_{y} = 0. The horizontal component does not change during the flight, so it is still v_{i} cos θ. The projectile's velocity at the top is therefore horizontal and equal to v_{i} cos θ.",
+     "wrong": {
+      "1": "Only the vertical component is zero at the top. The horizontal component v_{i} cos θ remains, so the velocity is not zero.",
+      "2": "The acceleration is g downward at every point of the flight, including the highest point.",
+      "3": "The speed is smallest at the top, because the vertical component is zero there. It is greatest at launch and landing."
+     }
+    },
+    {
+     "id": "PHY-0540",
+     "topic": "Projectile motion",
+     "stem": "The maximum height reached by a projectile launched at speed vᵢ and angle θ is:",
+     "options": [
+      "vᵢ² sin 2θ / g",
+      "vᵢ² sin²θ / 2g",
+      "2vᵢ sin θ / g",
+      "vᵢ² / 2g"
+     ],
+     "answer": 1,
+     "why": "At maximum height the vertical velocity is zero. For the vertical motion, use 2aS = v_{f}² − v_{i}² with a = −g, v_{f} = 0 and v_{i} = v_{i} sin θ. This gives −2gh = −v_{i}² sin²θ, so h = v_{i}² sin²θ ÷ 2g.",
+     "wrong": {
+      "0": "v_{i}² sin 2θ / g is the horizontal range, not the maximum height.",
+      "2": "2v_{i} sin θ / g is the time of flight, not a height. Its unit is seconds.",
+      "3": "v_{i}² / 2g is the maximum height only for a vertical launch, θ = 90°, where sin θ = 1."
+     }
+    },
+    {
+     "id": "PHY-0541",
+     "topic": "Projectile motion",
+     "stem": "A ball is projected at 20 m s⁻¹ at 30° above the horizontal. Its time of flight on level ground is (g = 10 m s⁻²):",
+     "options": [
+      "1 s",
+      "2 s",
+      "3.5 s",
+      "4 s"
+     ],
+     "answer": 1,
+     "why": "The time of flight on level ground is T = 2v_{i} sin θ ÷ g. Substituting, T = 2 × 20 × sin 30° ÷ 10 = 2 × 20 × 0.5 ÷ 10 = 2 s. The ball takes 1 s to rise to its highest point and another 1 s to fall back to the ground.",
+     "wrong": {
+      "0": "1 s is the time to reach the highest point. The total flight is twice as long.",
+      "2": "About 3.5 s comes from using cos 30° (0.866) instead of sin 30° (0.5).",
+      "3": "4 s comes from leaving out sin 30°, as if the ball were thrown straight up."
+     }
+    },
+    {
+     "id": "PHY-0542",
+     "topic": "Projectile motion",
+     "stem": "A projectile is launched at 40 m s⁻¹ at 15° to the horizontal. Its range on level ground is (g = 10 m s⁻²):",
+     "options": [
+      "41 m",
+      "80 m",
+      "138.6 m",
+      "160 m"
+     ],
+     "answer": 1,
+     "why": "The range on level ground is R = v_{i}² sin 2θ ÷ g. Here 2θ = 30°, so R = (40)² × sin 30° ÷ 10 = 1600 × 0.5 ÷ 10 = 80 m. A common slip is to use sin θ instead of sin 2θ, so the angle must be doubled before taking the sine.",
+     "wrong": {
+      "0": "About 41 m comes from using sin 15° instead of sin 2θ = sin 30°.",
+      "2": "About 138.6 m comes from using sin 60° instead of sin 30°.",
+      "3": "160 m is the maximum range, reached at 45° where sin 2θ = sin 90° = 1, not at 15°."
+     }
+    },
+    {
+     "id": "PHY-0543",
+     "topic": "Projectile motion",
+     "stem": "A projectile has a range R at 25°. At which other launch angle, with the same speed, will it have the same range?",
+     "options": [
+      "45°",
+      "50°",
+      "65°",
+      "155°"
+     ],
+     "answer": 2,
+     "why": "The range is R = v_{i}² sin 2θ ÷ g, so it depends on sin 2θ. Since sin 2θ = sin(180° − 2θ), the angles θ and 90° − θ give the same range. With θ = 25°, the other angle is 90° − 25° = 65°. Check: sin 50° = sin 130°.",
+     "wrong": {
+      "0": "45° gives the maximum range, which is larger than the range at 25°.",
+      "1": "50° doubles the angle. The matching angle is the complement, 90° − 25° = 65°.",
+      "3": "155° is 180° − 25°, which would point the projectile backwards. The matching launch angle is 65°."
+     }
+    },
+    {
+     "id": "PHY-0544",
+     "topic": "Projectile motion",
+     "stem": "For a projectile, at what angle of projection does the maximum height equal the range?",
+     "options": [
+      "45°",
+      "tan θ = 1/4 (about 14°)",
+      "tan θ = 4 (about 76°)",
+      "90°"
+     ],
+     "answer": 2,
+     "why": "Set the maximum height equal to the range: v_{i}² sin²θ ÷ 2g = v_{i}² sin 2θ ÷ g = 2v_{i}² sin θ cos θ ÷ g. Cancelling v_{i}² sin θ ÷ g gives sin θ ÷ 2 = 2 cos θ, so sin θ = 4 cos θ and tan θ = 4, which is about 76°.",
+     "wrong": {
+      "0": "At 45° the height is v²/4g while the range is v²/g, so the height is only a quarter of the range.",
+      "1": "tan θ = 1/4 is a low angle, which gives a long range and a small height, so H would be much less than R.",
+      "3": "At 90° the projectile goes straight up and down, so the range is zero while the height is greatest."
+     }
+    },
+    {
+     "id": "PHY-0545",
+     "topic": "Projectile motion",
+     "stem": "A package is dropped from a plane flying horizontally at 100 m s⁻¹ at a height of 500 m. How far horizontally from the drop point does it land? (g = 10 m s⁻², no air resistance)",
+     "options": [
+      "100 m",
+      "500 m",
+      "1000 m",
+      "2000 m"
+     ],
+     "answer": 2,
+     "why": "The package keeps the plane's horizontal velocity of 100 m s⁻¹ and starts with zero vertical velocity. Its fall time comes from h = ½gt²: 500 = ½ × 10 × t², so t² = 100 and t = 10 s. In that time it moves horizontally x = 100 × 10 = 1000 m.",
+     "wrong": {
+      "0": "100 m would mean a fall time of only 1 s. Falling 500 m from rest takes 10 s.",
+      "1": "500 m is the height of the plane, not the horizontal distance travelled.",
+      "3": "2000 m comes from using a fall time of 20 s, twice the correct value."
+     }
+    },
+    {
+     "id": "PHY-6008",
+     "topic": "Projectile motion",
+     "stem": "A ball is thrown at 20 m s⁻¹ at 30° above the horizontal. Ignoring air resistance (g = 10 m s⁻²), its maximum height is",
+     "options": [
+      "10 m",
+      "15 m",
+      "5 m",
+      "20 m"
+     ],
+     "answer": 2,
+     "why": "Only the vertical part of the velocity, v sin θ, decides the height. The maximum height is H = v²sin²θ/2g. Here sin 30° = 0.5, so H = (400 × 0.25) ÷ 20 = 5 m.",
+     "wrong": {
+      "0": "10 m comes from using sin θ instead of sin²θ: (400 × 0.5) ÷ 20.",
+      "1": "15 m comes from using sin²60° = 0.75 instead of sin²30° = 0.25.",
+      "3": "20 m is v²/2g, the height reached if the ball were thrown straight up."
+     }
+    },
+    {
+     "id": "PHY-6011",
+     "topic": "Projectile motion",
+     "stem": "A projectile launched at 45° has horizontal range R. Its maximum height is",
+     "options": [
+      "R",
+      "R/2",
+      "2R",
+      "R/4"
+     ],
+     "answer": 3,
+     "why": "The range of a projectile is R = v²sin 2θ/g, and at 45° this is v²sin 90°/g = v²/g. The maximum height is H = v²sin²θ/2g = v² × ½ ÷ 2g = v²/4g. Comparing the two, H = R/4.",
+     "wrong": {
+      "0": "The height equals the range only for a launch angle of about 76°, where tan θ = 4.",
+      "1": "R/2 forgets the factor sin²45° = ½ in the height formula, giving v²/2g.",
+      "2": "At 45° the maximum height is much less than the range, so it cannot be 2R."
+     }
+    },
+    {
+     "id": "PHY-7019",
+     "topic": "Launch angles with the same range",
+     "stem": "Two projectiles launched with the same speed at 30° and 60° have equal ranges. The ratio of their maximum heights H₃₀ : H₆₀ is",
+     "options": [
+      "1 : √3",
+      "1 : 2",
+      "1 : 3",
+      "1 : 1"
+     ],
+     "answer": 2,
+     "why": "The maximum height of a projectile is H = u² sin²θ/2g. With the same speed, H depends only on sin²θ. So H₃₀ : H₆₀ = sin²30° : sin²60° = (1/4) : (3/4) = 1 : 3, even though the two ranges are equal.",
+     "wrong": {
+      "0": "1 : √3 is the ratio of sin θ, which gives the times of flight. Height depends on sin²θ.",
+      "1": "1 : 2 is just the ratio of the angles, 30 : 60. Height depends on sin²θ, not on θ itself.",
+      "3": "Equal ranges do not mean equal heights. The 60° projectile rises three times as high."
+     }
+    }
+   ]
+  },
+  "simple-harmonic-motion": {
+   "total": 67,
+   "inPapers": 34,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "PHY-0046",
+     "topic": "Terms of oscillation",
+     "stem": "A body makes 30 complete vibrations in 12 s. What are its frequency and time period?",
+     "options": [
+      "f = 0.4 Hz, T = 2.5 s",
+      "f = 360 Hz, T = 0.0028 s",
+      "f = 2.5 Hz, T = 0.4 s",
+      "f = 2.5 Hz, T = 2.5 s"
+     ],
+     "answer": 2,
+     "why": "Frequency is the number of vibrations per second: f = 30 ÷ 12 s = 2.5 Hz. The time period is the time for one vibration, the reciprocal of frequency: T = 1/f = 1 ÷ 2.5 = 0.4 s. Check: 30 vibrations × 0.4 s = 12 s.",
+     "wrong": {
+      "0": "This swaps the two quantities. 12 ÷ 30 = 0.4 s is the time per vibration, the period, not the frequency.",
+      "1": "360 comes from multiplying 30 by 12 instead of dividing the number of vibrations by the time.",
+      "3": "The period must be the reciprocal of the frequency. Since 2.5 × 2.5 is not 1, both cannot be 2.5."
+     }
+    },
+    {
+     "id": "PHY-0050",
+     "topic": "Conditions for SHM",
+     "stem": "The trace of an electrocardiogram (ECG) is periodic but is NOT simple harmonic motion. Why?",
+     "options": [
+      "It does not repeat at regular intervals.",
+      "It has no mean position at all.",
+      "Its restoring force is not proportional to the displacement from the mean position.",
+      "Its period is too short to measure."
+     ],
+     "answer": 2,
+     "why": "Every SHM is periodic, but a periodic motion is SHM only if the restoring force, and so the acceleration, is directly proportional to the displacement from the mean position (F = −kx). The ECG recorder's motion repeats regularly but does not obey this rule.",
+     "wrong": {
+      "0": "The ECG trace does repeat at regular intervals with each heartbeat. That is why it is called periodic.",
+      "1": "The point is about how the restoring force depends on displacement, not about a missing mean position.",
+      "3": "Whether a motion is SHM depends on the force law, not on how long or short its period is."
+     }
+    },
+    {
+     "id": "PHY-0052",
+     "topic": "Mass-spring system",
+     "stem": "A 0.8 kg mass oscillates on a spring of spring constant 20 N m⁻¹. What is its time period?",
+     "options": [
+      "about 1.26 s",
+      "about 0.80 s",
+      "about 5.0 s",
+      "about 0.20 s"
+     ],
+     "answer": 0,
+     "why": "First find ω = √(k/m) = √(20 ÷ 0.8) = √25 = 5 rad s⁻¹. Then the time period is T = 2π/ω = 2π ÷ 5 ≈ 1.26 s. The same result comes directly from T = 2π√(m/k) = 2π√(0.04) = 2π × 0.2 ≈ 1.26 s.",
+     "wrong": {
+      "1": "0.80 is just the value of the mass in kg. The period must be found from T = 2π√(m/k).",
+      "2": "5.0 is the angular frequency ω in rad s⁻¹, not the period.",
+      "3": "0.20 s is 1/ω. The factor 2π in T = 2π/ω has been left out."
+     }
+    },
+    {
+     "id": "PHY-0056",
+     "topic": "Simple pendulum",
+     "stem": "The motion of a simple pendulum is SHM only for small angles (about 10° or less) because",
+     "options": [
+      "only then is sin θ approximately equal to θ in radians, making the restoring force proportional to displacement",
+      "the string becomes slack at large angles",
+      "the mass of the bob changes at large angles",
+      "gravity does not act at large angles"
+     ],
+     "answer": 0,
+     "why": "The restoring force is mg sin θ. For small angles, sin θ ≈ θ in radians (at 5°, θ = 0.0873 rad and sin θ = 0.0872). Then the force becomes proportional to the displacement x = ℓθ, giving a = −(g/ℓ)x, which is the SHM condition.",
+     "wrong": {
+      "1": "The string stays taut in ordinary swings. The real issue is that sin θ is no longer close to θ at large angles.",
+      "2": "The mass of the bob does not depend on the angle of swing.",
+      "3": "Gravity acts on the bob at every angle. The problem at large angles is the sin θ approximation."
+     }
+    },
+    {
+     "id": "PHY-0064",
+     "topic": "SHM and circular motion",
+     "stem": "A ball moves with uniform speed in a circle on a rotating turntable. The shadow of the ball on a screen moves",
+     "options": [
+      "with simple harmonic motion along a straight line",
+      "in a circle at constant speed",
+      "with constant velocity",
+      "with uniformly increasing speed"
+     ],
+     "answer": 0,
+     "why": "The shadow is the projection of the ball's uniform circular motion onto a straight line (a diameter). Such a projection moves to and fro about the centre with simple harmonic motion, matching a mass on a spring with the same period.",
+     "wrong": {
+      "1": "The screen shows only a projection on a line, so the shadow moves back and forth, not around a circle.",
+      "2": "The shadow speeds up towards the centre and slows to rest at the ends, so its velocity is not constant.",
+      "3": "Its speed rises and falls in each cycle. It does not keep increasing."
+     }
+    },
+    {
+     "id": "PHY-0073",
+     "topic": "Energy in SHM",
+     "stem": "A spring of spring constant 200 N m⁻¹ oscillates with amplitude 0.10 m. What is its kinetic energy when the displacement is 0.05 m?",
+     "options": [
+      "0.25 J",
+      "0.75 J",
+      "1.0 J",
+      "0.50 J"
+     ],
+     "answer": 1,
+     "why": "Total energy E = ½kx₀² = ½ × 200 × (0.10)² = 1.0 J. At x = 0.05 m the potential energy is ½kx² = ½ × 200 × (0.05)² = 0.25 J. Energy is conserved, so K.E. = 1.0 − 0.25 = 0.75 J.",
+     "wrong": {
+      "0": "0.25 J is the potential energy at x = 0.05 m, not the kinetic energy.",
+      "2": "1.0 J is the total energy. It is all kinetic only at the mean position, x = 0.",
+      "3": "0.50 J assumes energy is shared in proportion to distance. P.E. depends on x², so halfway gives only a quarter of the total as P.E."
+     }
+    },
+    {
+     "id": "PHY-0078",
+     "topic": "Free and forced oscillations",
+     "stem": "A body oscillating at its natural frequency without any external periodic force is said to perform",
+     "options": [
+      "forced oscillations",
+      "damped forced oscillations",
+      "free oscillations",
+      "resonant oscillations"
+     ],
+     "answer": 2,
+     "why": "When a body is displaced and released with no outside periodic force acting, it oscillates at its own natural frequency. These are free oscillations. A simple pendulum pulled slightly aside and let go is a typical example.",
+     "wrong": {
+      "0": "Forced oscillations need an external periodic force, which makes the body vibrate at the driving frequency.",
+      "1": "A damped forced oscillation still has an external driving force acting on it.",
+      "3": "Resonance needs an external driving force whose frequency matches the natural frequency."
+     }
+    },
+    {
+     "id": "PHY-0080",
+     "topic": "Damping",
+     "stem": "Oscillations whose amplitude decreases with time because of resistive forces such as air resistance and friction are called",
+     "options": [
+      "damped oscillations",
+      "free oscillations",
+      "forced oscillations",
+      "resonant oscillations"
+     ],
+     "answer": 0,
+     "why": "Resistive forces such as air resistance and friction act against the motion and take energy away from the oscillating body. As energy is lost, the amplitude gradually decreases until the body comes to rest. Such oscillations are called damped oscillations.",
+     "wrong": {
+      "1": "Ideal free oscillations have no energy loss, so their amplitude stays constant.",
+      "2": "Forced oscillations are kept going by an external periodic force, not defined by a falling amplitude.",
+      "3": "Resonance is driven by an outside force, and at resonance the amplitude becomes large, not smaller."
+     }
+    },
+    {
+     "id": "PHY-0083",
+     "topic": "Resonance",
+     "stem": "Resonance occurs when",
+     "options": [
+      "the damping force becomes zero",
+      "the amplitude of the driving force is very small",
+      "the body oscillates freely with no external force",
+      "the frequency of the driving force equals the natural frequency of the oscillating body"
+     ],
+     "answer": 3,
+     "why": "Resonance occurs when a body is driven by a periodic force whose frequency equals the body's natural frequency. Energy is then transferred to it most efficiently, so its amplitude of vibration becomes very large.",
+     "wrong": {
+      "0": "Damping changes the height and sharpness of the resonance peak, but resonance is caused by matching frequencies.",
+      "1": "Resonance depends on the frequency of the driving force, not on its amplitude being small.",
+      "2": "A freely oscillating body has no driving force, so there is nothing for it to resonate with."
+     }
+    },
+    {
+     "id": "PHY-7187",
+     "topic": "Simple harmonic motion",
+     "stem": "A particle performs SHM with amplitude 4 cm and period 2 s. Its speed when it is 2 cm from the mean position is",
+     "options": [
+      "12.6 cm s⁻¹",
+      "6.3 cm s⁻¹",
+      "10.9 cm s⁻¹",
+      "21.8 cm s⁻¹"
+     ],
+     "answer": 2,
+     "why": "The angular frequency is ω = 2π/T = 2π/2 = π rad s⁻¹. In SHM the speed at displacement x is v = ω√(A² − x²). So v = π√(4² − 2²) = π√12 ≈ 3.14 × 3.46 ≈ 10.9 cm s⁻¹.",
+     "wrong": {
+      "0": "12.6 cm s⁻¹ is ωA, the maximum speed, reached only at the mean position.",
+      "1": "6.3 cm s⁻¹ is ωx, which uses x instead of √(A² − x²).",
+      "3": "21.8 cm s⁻¹ is double the right answer, from taking ω = 2π instead of π."
+     }
+    },
+    {
+     "id": "PHY-0047",
+     "topic": "Terms of oscillation",
+     "stem": "The SI unit and dimension of angular frequency ω are",
+     "options": [
+      "Hz and [T]",
+      "rad and [T⁻¹]",
+      "m s⁻¹ and [LT⁻¹]",
+      "rad s⁻¹ and [T⁻¹]"
+     ],
+     "answer": 3,
+     "why": "Angular frequency ω is the angle swept per unit time, ω = 2πf = 2π/T. Its SI unit is radian per second, rad s⁻¹. The radian is a ratio of two lengths and has no dimension, so the dimension of ω is [T⁻¹], the same as ordinary frequency.",
+     "wrong": {
+      "0": "Hz is a unit of ordinary frequency, and [T] is the dimension of the time period, not of a frequency.",
+      "1": "The radian alone is a unit of angle. Angular frequency is angle per second, so the unit is rad s⁻¹.",
+      "2": "m s⁻¹ and [LT⁻¹] are the unit and dimension of linear velocity, not of angular frequency."
+     }
+    },
+    {
+     "id": "PHY-0048",
+     "topic": "Terms of oscillation",
+     "stem": "An oscillator has a time period of 0.5 s. Its angular frequency is about",
+     "options": [
+      "12.6 rad s⁻¹",
+      "2 rad s⁻¹",
+      "3.14 rad s⁻¹",
+      "0.08 rad s⁻¹"
+     ],
+     "answer": 0,
+     "why": "Angular frequency is related to the time period by ω = 2π/T. Substituting T = 0.5 s gives ω = 2π ÷ 0.5 = 4π ≈ 12.6 rad s⁻¹. Equivalently, f = 1/T = 2 Hz and ω = 2πf = 12.6 rad s⁻¹.",
+     "wrong": {
+      "1": "2 is the ordinary frequency in hertz, f = 1/T. It must be multiplied by 2π to give ω.",
+      "2": "3.14 rad s⁻¹ is π, which is 2π ÷ 2. That would be the answer for a period of 2 s, not 0.5 s.",
+      "3": "0.08 comes from T ÷ 2π = 0.5 ÷ 6.28, which turns the formula upside down."
+     }
+    },
+    {
+     "id": "PHY-0053",
+     "topic": "Mass-spring system",
+     "stem": "A 0.25 kg mass on a spring of constant 100 N m⁻¹ oscillates with a frequency of about",
+     "options": [
+      "20 Hz",
+      "3.2 Hz",
+      "0.31 Hz",
+      "126 Hz"
+     ],
+     "answer": 1,
+     "why": "The angular frequency is ω = √(k/m) = √(100 ÷ 0.25) = √400 = 20 rad s⁻¹. The frequency is f = ω/2π = 20 ÷ 6.28 ≈ 3.2 Hz, meaning about three complete oscillations each second.",
+     "wrong": {
+      "0": "20 is ω in rad s⁻¹. It must be divided by 2π to give the frequency in hertz.",
+      "2": "0.31 s is the time period, 1/f, not the frequency. The question asks for oscillations per second.",
+      "3": "126 comes from multiplying ω by 2π instead of dividing by it."
+     }
+    },
+    {
+     "id": "PHY-0054",
+     "topic": "Mass-spring system",
+     "stem": "If the mass on a spring is made four times larger, the time period of oscillation",
+     "options": [
+      "becomes four times",
+      "halves",
+      "doubles",
+      "does not change"
+     ],
+     "answer": 2,
+     "why": "The period of a mass-spring system is T = 2π√(m/k), so T ∝ √m for the same spring. Making the mass four times larger multiplies the period by √4 = 2. A heavier mass responds more sluggishly, so it oscillates more slowly.",
+     "wrong": {
+      "0": "Four times would be true if T were proportional to m. It is proportional to √m.",
+      "1": "A heavier mass oscillates more slowly, so the period increases. It halves only if the mass becomes one quarter.",
+      "3": "Unlike a simple pendulum, the period of a mass-spring system does depend on the mass."
+     }
+    },
+    {
+     "id": "PHY-0057",
+     "topic": "Simple pendulum",
+     "stem": "For small oscillations, the time period of a simple pendulum does NOT depend on",
+     "options": [
+      "the length of the string",
+      "the mass of the bob",
+      "the acceleration due to gravity",
+      "the place where it is used"
+     ],
+     "answer": 1,
+     "why": "For small oscillations T = 2π√(ℓ/g). The formula contains only the length ℓ and the acceleration due to gravity g. The mass of the bob cancels out in the derivation, so a light bob and a heavy bob on the same length swing with the same period.",
+     "wrong": {
+      "0": "T ∝ √ℓ, so a longer string gives a longer period. The period does depend on length.",
+      "2": "T ∝ 1/√g, so a stronger gravitational field gives a shorter period.",
+      "3": "The value of g changes slightly from place to place, so the period can change with location."
+     }
+    }
+   ]
+  },
+  "radioactivity": {
+   "total": 61,
+   "inPapers": 68,
+   "years": [
+    2026,
+    2025,
+    2024,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "samples": [
+    {
+     "id": "PHY-0292",
+     "topic": "The nucleus",
+     "stem": "The neutron, predicted by Rutherford in 1920, was discovered in 1932 by",
+     "options": [
+      "James Chadwick",
+      "Ernest Rutherford",
+      "Otto Hahn",
+      "J. J. Thomson"
+     ],
+     "answer": 0,
+     "why": "In 1920 Rutherford predicted that the nucleus contains a neutral particle with a mass close to that of the proton. The prediction came true in 1932, when James Chadwick discovered the neutron.",
+     "wrong": {
+      "1": "Rutherford discovered the nucleus and predicted the neutron, but its discovery was made by Chadwick.",
+      "2": "Otto Hahn, with Fritz Strassmann, discovered nuclear fission, not the neutron.",
+      "3": "J. J. Thomson discovered the electron in 1897, not the neutron."
+     }
+    },
+    {
+     "id": "PHY-0322",
+     "topic": "Radioactive decay",
+     "stem": "The SI unit of activity of a radioactive source is the becquerel (Bq), which equals",
+     "options": [
+      "one decay per minute",
+      "one gram of material decaying per second",
+      "one decay per second",
+      "one half-life per second"
+     ],
+     "answer": 2,
+     "why": "The activity of a radioactive source is the number of nuclei that decay, that is the number of particles emitted, per second. Its SI unit is the becquerel, and 1 Bq means one decay per second. A source of 500 Bq has 500 decays every second.",
+     "wrong": {
+      "0": "The becquerel is defined per second, not per minute. One decay per minute would be only 1/60 Bq.",
+      "1": "Activity counts the number of decays, not the mass of material that decays.",
+      "3": "Half-life is a time interval, measured in seconds or years. It is not a rate of decay and has no place in the definition of the becquerel."
+     }
+    },
+    {
+     "id": "PHY-0323",
+     "topic": "Half-life",
+     "stem": "The half-life of a radioactive substance is the time taken for",
+     "options": [
+      "all of its nuclei to decay",
+      "its mass number to halve",
+      "half of one nucleus to decay",
+      "its activity (or number of undecayed nuclei) to fall to half of any starting value"
+     ],
+     "answer": 3,
+     "why": "Half-life is the time taken for the activity of a sample, or the number of undecayed nuclei, to fall to half of whatever value it had at the start. It is the same no matter which starting value is chosen. For example, after one half-life 1000 nuclei become 500, and after another, 250.",
+     "wrong": {
+      "0": "Each half-life only halves the amount left, so in theory a sample never decays completely. The time for all to decay is not defined.",
+      "1": "The mass number of a nucleus is a whole number fixed by its protons and neutrons. It is the number of undecayed nuclei that halves.",
+      "2": "A single nucleus cannot half-decay. It either decays or not, and half-life is a statistical property of a large number of nuclei."
+     }
+    },
+    {
+     "id": "PHY-0328",
+     "topic": "Activity",
+     "stem": "A sample contains 5.0 × 10¹⁰ undecayed nuclei with a decay constant of 2.0 × 10⁻⁶ s⁻¹. What is its activity?",
+     "options": [
+      "1.0 × 10⁵ Bq",
+      "2.5 × 10¹⁶ Bq",
+      "4.0 × 10⁻¹⁷ Bq",
+      "5.0 × 10¹⁰ Bq"
+     ],
+     "answer": 0,
+     "why": "Activity is the number of decays per second and equals the decay constant times the number of undecayed nuclei, A = λN. Substituting, A = (2.0 × 10⁻⁶ s⁻¹) × (5.0 × 10¹⁰) = 1.0 × 10⁵ decays per second, which is 1.0 × 10⁵ Bq.",
+     "wrong": {
+      "1": "2.5 × 10¹⁶ comes from dividing N by λ, 5.0 × 10¹⁰ ÷ 2.0 × 10⁻⁶, instead of multiplying them.",
+      "2": "4.0 × 10⁻¹⁷ comes from dividing λ by N. Activity is the product λN, not a ratio.",
+      "3": "5.0 × 10¹⁰ is just the number of undecayed nuclei. Only a small fraction, λ, of them decays each second."
+     }
+    },
+    {
+     "id": "PHY-0332",
+     "topic": "Radioactive tracers",
+     "stem": "Which radioactive isotope is used to check whether a person's thyroid gland is working properly?",
+     "options": [
+      "Iodine-131",
+      "Cobalt-60",
+      "Carbon-14",
+      "Uranium-235"
+     ],
+     "answer": 0,
+     "why": "The thyroid gland takes up iodine from the blood, so radioactive iodine is absorbed mostly there. A small dose of iodine-131 is given and detectors measure how much the thyroid absorbs; a diseased or overactive gland takes up more than twice the normal amount. Iodine-131 is also used to treat thyroid cancer.",
+     "wrong": {
+      "1": "Cobalt is taken up mainly by the liver, and cobalt-60 is better known as a gamma source for radiotherapy. It is not used for the thyroid.",
+      "2": "Carbon-14 is used for radiocarbon dating of old organic material, not for testing the thyroid gland.",
+      "3": "U-235 is a fissile reactor fuel. It is not used as a tracer in the body."
+     }
+    },
+    {
+     "id": "PHY-0338",
+     "topic": "Applications of radiation",
+     "stem": "Improved varieties of crops such as rice, chickpea, wheat and cotton, with better disease resistance and yield, have been developed by",
+     "options": [
+      "nuclear fusion",
+      "electron diffraction",
+      "radiation-induced mutations",
+      "electromagnetic induction"
+     ],
+     "answer": 2,
+     "why": "Radiation can cause mutations, which are changes in the genes of seeds or plants. By exposing crops to radiation and selecting the useful mutants, improved varieties of rice, chickpea, wheat and cotton have been developed with better structure, more resistance to disease and pests, and higher yield and grain quality.",
+     "wrong": {
+      "0": "Fusion is the joining of light nuclei that powers the Sun. It is an energy source, not a method of plant breeding.",
+      "1": "Electron diffraction is the experiment that shows electrons behave as waves. It has no role in developing crops.",
+      "3": "Electromagnetic induction is the production of emf in a coil by a changing magnetic flux. It is used in generators, not in plant breeding."
+     }
+    },
+    {
+     "id": "PHY-1017",
+     "topic": "Structure of the nucleus",
+     "stem": "How many neutrons are in the nucleus of uranium-238 (²³⁸₉₂U)?",
+     "options": [
+      "92",
+      "146",
+      "238",
+      "330"
+     ],
+     "answer": 1,
+     "why": "In the symbol ²³⁸₉₂U the lower number is the atomic number Z (protons) and the upper is the mass number A (protons plus neutrons). The neutron number is N = A − Z = 238 − 92 = 146.",
+     "wrong": {
+      "0": "92 is the atomic number, the number of protons, not neutrons.",
+      "2": "238 is the mass number, the total number of nucleons (protons plus neutrons).",
+      "3": "330 comes from adding Z to A, 238 + 92. The protons must be subtracted from A, not added."
+     }
+    },
+    {
+     "id": "PHY-1022",
+     "topic": "Radioactivity",
+     "stem": "Natural radioactivity is shown by nuclei that are naturally unstable. These are nuclei with:",
+     "options": [
+      "atomic numbers less than 20",
+      "equal numbers of protons and neutrons only",
+      "no neutrons",
+      "atomic numbers greater than 82"
+     ],
+     "answer": 3,
+     "why": "Nuclei with atomic numbers greater than 82 are found to be naturally unstable. They emit α, β and γ radiation spontaneously, without any outside cause, which is called natural radioactivity.",
+     "wrong": {
+      "0": "Most light nuclei with Z below 20 are stable, so this does not describe naturally radioactive nuclei.",
+      "1": "Many light nuclei with equal numbers of protons and neutrons, such as carbon-12 and oxygen-16, are stable.",
+      "2": "Only ordinary hydrogen has no neutrons, and it is stable."
+     }
+    },
+    {
+     "id": "PHY-1025",
+     "topic": "Alpha decay",
+     "stem": "Uranium-238 (²³⁸₉₂U) emits an alpha particle. The daughter nucleus is:",
+     "options": [
+      "²³⁴₉₂U",
+      "²³⁸₉₀Th",
+      "²³⁴₉₀Th",
+      "²³⁴₉₁Pa"
+     ],
+     "answer": 2,
+     "why": "An alpha particle is a helium nucleus, ⁴₂He. Emitting it lowers the mass number by 4 and the atomic number by 2. So 238 − 4 = 234 and 92 − 2 = 90, and element 90 is thorium: ²³⁴₉₀Th.",
+     "wrong": {
+      "0": "²³⁴₉₂U keeps Z = 92. Losing two protons lowers Z to 90, which changes the element.",
+      "1": "²³⁸₉₀Th keeps A = 238. Alpha emission removes four nucleons, so A must fall to 234.",
+      "3": "²³⁴₉₁Pa has Z lowered by only 1. Alpha decay lowers Z by 2."
+     }
+    },
+    {
+     "id": "PHY-1029",
+     "topic": "Beta decay",
+     "stem": "In β⁻ decay, the emitted electron:",
+     "options": [
+      "is an orbital electron knocked out of the atom",
+      "was stored inside the nucleus before the decay",
+      "is created in the nucleus when a neutron changes into a proton",
+      "comes from a proton changing into a neutron"
+     ],
+     "answer": 2,
+     "why": "A nucleus contains no electrons. In β⁻ decay a neutron in the nucleus changes into a proton, and an electron and an antineutrino are created at the moment of emission. The created electron is the β particle, which keeps the total charge conserved.",
+     "wrong": {
+      "0": "β particles are not orbital electrons knocked out of the atom. They come from inside the nucleus, though they are identical to ordinary electrons.",
+      "1": "The nucleus holds no electrons. The β electron is created at the moment of decay.",
+      "3": "A proton changing into a neutron is β⁺ decay, which emits a positron, not an electron."
+     }
+    },
+    {
+     "id": "PHY-1033",
+     "topic": "Energy of alpha and beta particles",
+     "stem": "Alpha particles from a given radionuclide have one sharp energy, but beta particles have a continuous spread of energies from zero to a maximum. This is because:",
+     "options": [
+      "β particles lose energy by collisions inside the nucleus",
+      "β decay does not conserve energy",
+      "in β decay the released energy is shared in varying proportions between the β particle and a (anti)neutrino",
+      "α particles are heavier, so they always have more energy"
+     ],
+     "answer": 2,
+     "why": "A given decay always releases the same total energy. In α decay it all goes to the α particle (and recoil), so every α has the same sharp energy. In β decay it is shared in varying proportions between the β particle and a neutrino or antineutrino, so the β energy ranges continuously from zero to a maximum.",
+     "wrong": {
+      "0": "The spread is not due to collisions inside the nucleus. It comes from sharing energy with the (anti)neutrino.",
+      "1": "Energy is conserved in β decay. The (anti)neutrino carries away the part not taken by the β particle.",
+      "3": "Being heavier does not explain why β energies form a continuous spread while α energies are sharp."
+     }
+    },
+    {
+     "id": "PHY-1035",
+     "topic": "Gamma radiation",
+     "stem": "When a nucleus emits a gamma ray:",
+     "options": [
+      "its atomic number and mass number stay the same as it drops from an excited state to a lower energy state",
+      "its atomic number falls by 2",
+      "its mass number falls by 4",
+      "it changes into a different element"
+     ],
+     "answer": 0,
+     "why": "After an α or β decay the nucleus is often left in an excited state. It drops to a lower energy state by emitting a gamma photon, an electromagnetic wave with no charge and no mass. So Z and A stay the same and the element does not change.",
+     "wrong": {
+      "1": "Gamma rays carry no charge, so the atomic number does not change.",
+      "2": "Gamma rays carry no nucleons, so the mass number does not change.",
+      "3": "Since Z is unchanged, the nucleus remains the same element, only with less energy."
+     }
+    },
+    {
+     "id": "PHY-1631",
+     "topic": "Medical uses of radiation",
+     "stem": "Radiotherapy can destroy cancer cells more easily than normal cells because",
+     "options": [
+      "cancer cells are not affected by radiation at all",
+      "cancer cells multiply rapidly and absorb more radiation",
+      "normal cells absorb all the radiation",
+      "radiation only affects cells in the blood"
+     ],
+     "answer": 1,
+     "why": "Experiments show that cells which multiply rapidly, like cancer cells, absorb more radiation and are more easily destroyed by ionising radiation than normal cells. This is why radiotherapy can kill a tumour while doing less harm to healthy tissue.",
+     "wrong": {
+      "0": "If cancer cells were unaffected by radiation, radiotherapy could not work.",
+      "2": "Normal cells absorb some radiation and can be damaged, but cancer cells absorb more.",
+      "3": "Radiation affects cells in any tissue it passes through, not only those in the blood."
+     }
+    },
+    {
+     "id": "PHY-1633",
+     "topic": "Biological effects of radiation",
+     "stem": "Why do patients undergoing radiation treatment often feel ill?",
+     "options": [
+      "The radiation also damages some of their healthy cells.",
+      "The radiation makes them radioactive permanently.",
+      "The radiation cools the body.",
+      "The treatment removes all their red blood cells."
+     ],
+     "answer": 0,
+     "why": "Ionising radiation does not pick out only cancer cells. As it passes through the body it also damages some healthy cells and tissues. This damage to healthy tissue is why patients undergoing radiation treatment often feel ill.",
+     "wrong": {
+      "1": "External radiation treatment does not make the patient permanently radioactive.",
+      "2": "Radiation does not cool the body. Its harmful effect comes from ionising cells.",
+      "3": "Radiation treatment does not remove all of the patient's red blood cells."
+     }
+    },
+    {
+     "id": "PHY-6073",
+     "topic": "Nature of radioactive decay",
+     "stem": "Which statement about what affects the rate of radioactive decay is correct?",
+     "options": [
+      "Heating a radioactive sample speeds up its decay greatly.",
+      "Decay is spontaneous and is not affected by temperature, pressure or chemical combination.",
+      "The decay rate increases at high pressure.",
+      "A radioactive element stops decaying when it forms a compound."
+     ],
+     "answer": 1,
+     "why": "Radioactive decay is a nuclear process. It happens spontaneously, and the rate depends only on the nuclide and the number of nuclei present. Temperature, pressure and chemical bonding affect the electrons around the nucleus, not the nucleus itself, so they do not change the decay rate.",
+     "wrong": {
+      "0": "Heating only makes atoms move faster. It does not reach the nucleus, so the decay rate stays the same.",
+      "2": "Pressure acts on whole atoms and molecules, not on the nucleus. It has no effect on the decay rate.",
+      "3": "Forming a compound involves only the outer electrons. The nucleus keeps decaying at the same rate."
+     }
+    }
+   ]
+  }
+ }
 }

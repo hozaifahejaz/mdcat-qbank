@@ -6,6 +6,7 @@ import Notes from "@/components/public/Notes";
 import { data, faqData, ld, abs, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { noteFor } from "@/lib/notes";
+import { topicPath, topicsOf } from "@/lib/topics";
 import "../../../landing-new.css";
 import "../../../public.css";
 import { signupHref } from "@/lib/exams";
@@ -47,10 +48,10 @@ export default async function Chapter({ params }: { params: Params }) {
     { name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" },
     { name: s.name, href: `/mdcat/${s.slug}` }, { name: c.name, href: `/mdcat/${s.slug}/${c.slug}` },
   ];
-  const at = s.chapters.indexOf(c);
   const topics = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
   const note = noteFor(s.name, c.slug);
+  const parts = topicsOf(s.slug, c.slug);
   const faqs = [
     { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
       ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
@@ -64,11 +65,6 @@ export default async function Chapter({ params }: { params: Params }) {
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>{c.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
-        <p className="lede">
-          {c.name} is chapter {at + 1} of {s.chapters.length} in the MDCAT {s.name} syllabus.
-          Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>{note ? " and short notes for revision" : ""}.
-          {c.aka.length > 0 && <> It covers {list(c.aka)}.</>}
-        </p>
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
         </div>
@@ -87,6 +83,17 @@ export default async function Chapter({ params }: { params: Params }) {
       {topics.length > 0 && <p className="note">Topics in these questions: {topics.join(", ")}.</p>}
 
       {note && <Notes note={note} chapter={c.name} />}
+
+      {parts.length > 0 && (
+        <>
+          <h2>Practice by topic</h2>
+          <div className="pub-grid">
+            {parts.map((x) => (
+              <a key={x.slug} className="tile" href={topicPath(x)}><b>{x.name} MCQs</b><em>{x.samples.length} free questions</em></a>
+            ))}
+          </div>
+        </>
+      )}
 
       <h2>Common questions</h2>
       <div className="pub-faq">

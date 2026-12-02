@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
+import { topicPath, topics } from "@/lib/topics";
 import { signupHref } from "@/lib/exams";
 import { data, faqData, ld, mdcat, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -39,9 +40,6 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>MDCAT {s.name} MCQs<br /><span>by chapter</span></h1>
-        <p className="lede">
-          {s.name} is <b>{s.count} of the {mdcat.mcqs} questions</b> in the MDCAT, which is {Math.round((s.count / mdcat.mcqs) * 100)}% of the paper.
-        </p>
       </header>
 
       <div className="pub-stats three">
@@ -59,6 +57,17 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
           </a>
         ))}
       </div>
+
+      {topics.some((t) => t.subject.slug === s.slug) && (
+        <>
+          <h2>{s.name} MCQs by topic</h2>
+          <div className="pub-grid">
+            {topics.filter((t) => t.subject.slug === s.slug).map((t) => (
+              <a key={t.slug} className="tile" href={topicPath(t)}><b>{t.name}</b><em>{t.chapter.name}</em></a>
+            ))}
+          </div>
+        </>
+      )}
 
       {first && (
         <>
