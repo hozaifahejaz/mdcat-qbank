@@ -7,9 +7,13 @@
    What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to eight with easy or
    moderate questions that need no figure, one per topic first. For the AKU test, three questions from each
    Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, every question (the whole paper is free to solve on its page) and
-   the count of questions per chapter. Everything else stays behind sign-in. */
+   the count of questions per chapter. For each topic page (lib/topic-match.json), up to fifteen more questions on that
+   topic that no chapter page shows, and how many past paper questions were on it. Everything else stays behind sign-in.
+
+   ONLY=topics node scripts/public-samples.mjs  rewrites just the `topics` block and leaves the rest of the file as it is,
+   so a local database that differs a little from the live one cannot change the other pages. */
 import { DatabaseSync } from "node:sqlite";
-import { readdirSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = join(".wrangler", "state", "v3", "d1", "miniflare-D1DatabaseObject");
@@ -68,10 +72,47 @@ for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served
   (aku[g.subject] ??= {})[g.chapter] = { total: g.n, samples: spread(rows, 3).map(shape) };
 }
 
+/* Topic pages: a topic is a set of the bank's topic labels inside one chapter, picked by a pattern. Questions already shown
+   on a chapter page are left out, so a topic page never repeats one. Past papers file the same content under slightly
+   different labels, which the same pattern catches. */
+const only = process.env.ONLY;
+const out = join("lib", "public-data.json");
+const before = only ? JSON.parse(readFileSync(out, "utf8")) : null;
+const TOPIC_PER = 15;
+const shownOnChapters = new Set(Object.values((before ?? { chapters }).chapters).flatMap((s) => Object.values(s)).flatMap((c) => c.samples.map((q) => q.id)));
+const topics = {};
+for (const t of JSON.parse(readFileSync(join("lib", "topic-match.json"), "utf8"))) {
+  const yes = new RegExp(t.match, "i"), no = t.not ? new RegExp(t.not, "i") : null;
+  const fits = (topic) => !!topic && yes.test(topic) && !(no && no.test(topic));
+  const bankRows = all(`SELECT ${cols}, s.free, s.figure FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? ORDER BY s.id`, t.subject, t.chapter).filter((r) => fits(r.topic));
+  // Leave out near-repeats: a question whose stem opens the same way, or whose right answer is the same, as one before it.
+  const seen = new Set();
+  const fresh = bankRows.filter((r) => !shownOnChapters.has(r.id) && !r.free && !r.figure && length(r.why) > 150).filter((r) => {
+    const keys = [`s:${r.stem.toLowerCase().slice(0, 30)}`, `a:${JSON.parse(r.options)[r.answer].toLowerCase()}`];
+    if (keys.some((k) => seen.has(k))) return false;
+    keys.forEach((k) => seen.add(k));
+    return true;
+  });
+  const pick = spread(fresh, TOPIC_PER);
+  const inPapers = all("SELECT s.paper, s.topic FROM served s WHERE s.paper IS NOT NULL AND s.subject = ? AND s.chapter = ?", t.subject, t.chapter).filter((r) => fits(r.topic));
+  topics[t.slug] = {
+    total: bankRows.length,
+    inPapers: inPapers.length,
+    years: [...new Set(inPapers.map((r) => r.paper))].sort((a, b) => b - a),
+    samples: pick.map(shape),
+  };
+}
+function length(s) { return (s ?? "").length; }
+
 const totals = Object.fromEntries(all(`SELECT s.subject, count(*) AS n FROM served s WHERE ${inMdcat} GROUP BY 1`).map((r) => [r.subject, r.n]));
 const bank = all("SELECT count(*) AS n FROM served")[0].n;
 const banks = Object.fromEntries(all("SELECT bank, count(*) AS n FROM bank_served GROUP BY 1").map((r) => [r.bank, r.n]));
-const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper, older };
-writeFileSync(join("lib", "public-data.json"), JSON.stringify(data, null, 1) + "\n");
+if (only === "topics") {
+  writeFileSync(out, JSON.stringify({ ...before, topics }, null, 1) + "\n");
+  console.log(`public-data.json: topics only, ${Object.values(topics).reduce((n, t) => n + t.samples.length, 0)} questions on ${Object.keys(topics).length} topic pages`);
+  process.exit(0);
+}
+const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper, older, topics };
+writeFileSync(out, JSON.stringify(data, null, 1) + "\n");
 const shown = Object.values(chapters).flatMap((s) => Object.values(s)).reduce((n, c) => n + c.samples.length, 0);
 console.log(`public-data.json: ${shown} chapter questions and ${paper.samples.length + older.reduce((n, p) => n + p.samples.length, 0)} paper questions out of ${bank}`);
