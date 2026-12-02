@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Ahead, { AheadReading } from "@/components/Ahead";
 import { PublicFooter } from "@/components/public/Frame";
-import { ExamMark } from "@/components/Marks";
 import Plans from "@/components/landing/Plans";
 import { startHref } from "@/lib/exams";
 import { PublicNav } from "@/components/public/Frame";
@@ -22,12 +21,13 @@ const faqs = medicalFaqs();
 
 const mcqs = (id: keyof typeof mockFormats) => mockFormats[id].split.reduce((n, s) => n + s.count, 0);
 
-/* The tests, one row each: who sets it, the paper, and how many questions its bank holds. */
+/* The tests, one row each: the body's logo, who sets it, the paper, and how many questions its bank holds.
+   Logos are 160px WebP in public/logos (MDCAT shows PMDC, FSc shows the Federal Board). */
 const exams = [
-  { id: "mdcat", name: "MDCAT", by: "Set by PMDC", paper: `${mcqs("mdcat")} MCQs · ${hoursText(mockFormats.mdcat.minutes)}`, count: round(data.banks.mdcat ?? 0), href: "/mdcat" },
-  { id: "nums", name: "NUMS MDCAT", by: "Set by NUMS", paper: `${mcqs("nums")} MCQs · ${hoursText(mockFormats.nums.minutes)}`, count: round(data.banks.nums ?? 0), href: "/nums-mdcat" },
-  { id: "aku", name: "AKU test", by: "Aga Khan University", paper: `${mcqs("aku")} MCQs · ${hoursText(mockFormats.aku.minutes)}`, count: round(data.banks.aku ?? 0), href: "/aku-test" },
-  { id: "fsc1", name: "FSc Pre-Medical", by: "Part 1 and Part 2", paper: "Chapter by chapter", count: round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0)), href: "/mdcat/syllabus" },
+  { id: "mdcat", logo: "pmdc", name: "MDCAT", by: "Set by PMDC", paper: `${mcqs("mdcat")} MCQs · ${hoursText(mockFormats.mdcat.minutes)}`, count: round(data.banks.mdcat ?? 0), href: "/mdcat" },
+  { id: "nums", logo: "nums", name: "NUMS MDCAT", by: "Set by NUMS", paper: `${mcqs("nums")} MCQs · ${hoursText(mockFormats.nums.minutes)}`, count: round(data.banks.nums ?? 0), href: "/nums-mdcat" },
+  { id: "aku", logo: "aku", name: "AKU test", by: "Aga Khan University", paper: `${mcqs("aku")} MCQs · ${hoursText(mockFormats.aku.minutes)}`, count: round(data.banks.aku ?? 0), href: "/aku-test" },
+  { id: "fsc1", logo: "fbise", name: "FSc Pre-Medical", by: "Part 1 and Part 2", paper: "Chapter by chapter", count: round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0)), href: "/mdcat/syllabus" },
 ];
 
 const Arrow = () => (
@@ -91,7 +91,7 @@ export default function Home() {
               {exams.map((e) => (
                 <li key={e.id}>
                   <a href={e.href}>
-                    <span className="hm-emark"><ExamMark id={e.id} size={22} /></span>
+                    <span className="hm-emark"><img src={`/logos/${e.logo}.webp`} alt="" width={40} height={40} loading="lazy" decoding="async" /></span>
                     <span className="hm-ename"><b>{e.name}</b><small>{e.by}</small></span>
                     <span className="hm-epaper">{e.paper}</span>
                     <span className="hm-ecount">{e.count}<small>MCQs</small></span>
