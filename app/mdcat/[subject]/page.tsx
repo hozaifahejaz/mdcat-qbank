@@ -40,9 +40,6 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>MDCAT {s.name} MCQs<br /><span>by chapter</span></h1>
-        <p className="lede">
-          {s.name} is <b>{s.count} of the {mdcat.mcqs} questions</b> in the MDCAT, which is {Math.round((s.count / mdcat.mcqs) * 100)}% of the paper.
-        </p>
       </header>
 
       <div className="pub-stats three">

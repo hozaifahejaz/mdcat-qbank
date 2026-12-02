@@ -59,10 +59,6 @@ export default async function TopicPage({ params }: { params: Params }) {
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>{t.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
-        <p className="lede">
-          {t.name} is part of <a href={chapterHref}>{t.chapter.name}</a> and covers {t.covers}.
-          Below are <b>{t.samples.length} MCQs with answers and explanations</b> and the points to know before you start.
-        </p>
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this topic free</a>
         </div>

@@ -48,7 +48,6 @@ export default async function Chapter({ params }: { params: Params }) {
     { name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" },
     { name: s.name, href: `/mdcat/${s.slug}` }, { name: c.name, href: `/mdcat/${s.slug}/${c.slug}` },
   ];
-  const at = s.chapters.indexOf(c);
   const topics = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
   const note = noteFor(s.name, c.slug);
@@ -66,11 +65,6 @@ export default async function Chapter({ params }: { params: Params }) {
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>{c.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
-        <p className="lede">
-          {c.name} is chapter {at + 1} of {s.chapters.length} in the MDCAT {s.name} syllabus.
-          Below are <b>{c.samples.length} sample MCQs with answers and explanations</b>{note ? " and short notes for revision" : ""}.
-          {c.aka.length > 0 && <> It covers {list(c.aka)}.</>}
-        </p>
         <div className="pub-acts">
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
         </div>
