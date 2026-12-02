@@ -13,7 +13,7 @@ export const site = {
   payments: true,
   /* What the landing page says before /api/stats answers (and if it can't): the bank's size rounded down to a
      hundred, and the past-paper years. Keep roughly in step with the bank so the line doesn't change as it loads. */
-  bank: { questions: 7200, papers: [2026, 2025, 2024, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009] },
+  bank: { questions: 7200, papers: [2026, 2025, 2024, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008] },
   /* The sign-in methods switched on in the live site (docs/auth-setup.md). Sign-in pages draw from this at once
      and correct themselves when the server answers, so keep it in step when a method is switched on or off. */
   signIn: { email: true, emailVerification: true, passwordReset: true, phone: false, google: true, apple: false, turnstileSiteKey: "" },
