@@ -12,7 +12,7 @@
 .pub-head h1 span { display: inline-block; margin-top: 10px; color: var(--x-green); font-size: .56em; letter-spacing: -0.03em; line-height: 1.2; }
 .pub .pub-head .lede { font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; color: var(--x-mute); max-width: 40rem; text-wrap: pretty; }
 .pub-head .lede b { color: var(--x-ink); font-weight: 600; }
-.pub-head .lede a { color: var(--x-blue); text-decoration: underline; text-underline-offset: 3px; }
+.pub-head .lede a, .pub-head .asof a { color: var(--x-blue); text-decoration: underline; text-underline-offset: 3px; }
 .pub .pub-head .asof { font-size: .875rem; color: var(--x-faint); }
 .pub-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
 .pub .x3-line { background: var(--x-card); color: var(--x-ink); box-shadow: inset 0 0 0 1px var(--x-line), 0 1px 2px rgba(15,17,21,.04); }

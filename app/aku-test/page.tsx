@@ -21,7 +21,8 @@ export const metadata = pageMeta({
 });
 
 const faqs = [
-  { q: "Does AKU accept the MDCAT?", a: "Aga Khan University runs its own admission test for the MBBS programme. Check AKU's admission information for the current year's requirements, since they are set by the university and can change." },
+  { q: "Is AKU moving to the UCAT?", a: "AKU's admission information for 2026-27 says it is likely to use the UCAT from the 2027 admission cycle, with details to follow on its website. It is not confirmed yet. See AKU and the UCAT on this site for what is official so far." },
+  { q: "Do I need the MDCAT for AKU?", a: "Yes. AKU runs its own test, and for 2026-27 it also asked every candidate for a valid MDCAT score to meet PMDC's requirements, used for final selection. That stays whichever test AKU uses." },
   { q: "Is there negative marking in the AKU test?", a: "In AKU's admission information for 2026-27, the Science Achievement section deducts 0.25 marks for a wrong answer and the Science and Mathematics Reasoning section has no negative marking." },
   { q: "What should I practice for the AKU test?", a: "Science MCQs in Biology, Chemistry and Physics at FSc and A level standard, plus mathematics reasoning. The AKU bank here is arranged the same way." },
   { q: "Is the AKU bank separate from the MDCAT bank?", a: "It is its own bank with its own chapter list, and it shares questions with the MDCAT bank where the content overlaps. One paid plan opens both." },
@@ -49,12 +50,13 @@ export default function Aku() {
       },
       extra: (
         <LinkRows title={["More for", "the AKU test."]} rows={[
+          { t: "AKU and the UCAT", s: "What AKU has said about the UCAT from 2027, and what is not confirmed", href: "/aku-test/ucat" },
           { t: "Test pattern", s: "The two sections, negative marking and maths topics", href: "/aku-test/pattern" },
           { t: "Sample questions", s: "Free maths and science reasoning questions with answers", href: "/aku-test/sample-questions" },
         ]} />
       ),
       faqs,
-      note: <>Test format from AKU&apos;s MBBS admission information for 2026-27, checked {checkedText}. AKU has said it may change its test for later cycles, so confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>.</>,
+      note: <>Test format from AKU&apos;s MBBS admission information for 2026-27, checked {checkedText}. AKU says it is likely to use the UCAT from the 2027 cycle (<a href="/aku-test/ucat">what that means</a>), so confirm the format for your year on <a href="https://www.aku.edu/admissions" rel="noopener">aku.edu/admissions</a>.</>,
     }} />
   );
 }
