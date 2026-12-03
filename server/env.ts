@@ -16,6 +16,7 @@ export interface Env {
   APPLE_TEAM_ID?: string;
   APPLE_KEY_ID?: string;
   APPLE_PRIVATE_KEY?: string; // contents of the .p8 file
+  APPLE_APP_BUNDLE_ID?: string; // the iPhone app's bundle ID; com.markhorprep.app when unset
 
   TWILIO_ACCOUNT_SID?: string;
   TWILIO_AUTH_TOKEN?: string;
