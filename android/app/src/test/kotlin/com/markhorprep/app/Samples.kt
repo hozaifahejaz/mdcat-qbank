@@ -8,6 +8,7 @@ import com.markhorprep.core.model.ChapterStat
 import com.markhorprep.core.model.Dashboard
 import com.markhorprep.core.model.DayActivity
 import com.markhorprep.core.model.FullQuestion
+import com.markhorprep.core.model.Mistake
 import com.markhorprep.core.model.PastPaper
 import com.markhorprep.core.model.Pool
 import com.markhorprep.core.model.Resume
@@ -76,4 +77,10 @@ object Samples {
         wrong = mapOf("0" to "Allowed: l = 1 is below n = 2 and m lies between −l and +l.", "1" to "Allowed: l = 2 is below n = 3.", "3" to "Allowed: the ground state of hydrogen."),
     )
     val stats = Stats(40, listOf(6, 5, 26, 3))
+
+    val mistakes = listOf(
+        Mistake(question, 1, "2026-11-20"), Mistake(question.copy(id = "S2"), 0, "2026-11-21"),
+        Mistake(question.copy(id = "S3", subject = "Biology", chapter = "Excretion"), 2, "2026-11-22"),
+        Mistake(question.copy(id = "S4", subject = "Physics", chapter = "Motion and force"), 3, "2026-11-22"),
+    )
 }

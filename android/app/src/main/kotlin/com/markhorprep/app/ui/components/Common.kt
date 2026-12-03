@@ -39,6 +39,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -53,22 +54,24 @@ import com.markhorprep.app.ui.theme.tint
 /* The one sentence the app may say about paying. Nothing in it can be tapped. */
 const val PASS_SENTENCE = "Get a pass on our website to open this."
 
+/* The app's main button: a rounded rectangle, solid blue ([filled]) or outlined. Never pill-shaped. */
 @Composable
-fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false, dark: Boolean = true) {
+fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false, dark: Boolean = true) {
     val c = Ex.c
+    val shape = RoundedCornerShape(16.dp)
     Button(
         onClick = onClick,
         enabled = enabled && !busy,
-        modifier = modifier.heightIn(min = 48.dp),
-        shape = RoundedCornerShape(999.dp),
+        modifier = modifier.heightIn(min = 52.dp).then(if (!dark) Modifier.border(1.dp, c.outline, shape) else Modifier),
+        shape = shape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (dark) c.pill else c.bg, contentColor = if (dark) c.onPill else c.ink,
-            disabledContainerColor = c.line, disabledContentColor = c.muted,
+            containerColor = if (dark) c.blue else Color.Transparent, contentColor = if (dark) c.onBlue else c.ink,
+            disabledContainerColor = if (dark) c.line else Color.Transparent, disabledContentColor = c.muted,
         ),
         contentPadding = PaddingValues(horizontal = 22.dp, vertical = 12.dp),
     ) {
         if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = c.muted)
-        else Text(text, style = MaterialTheme.typography.labelLarge)
+        else Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = if (dark) FontWeight.Bold else FontWeight.SemiBold)
     }
 }
 
@@ -112,7 +115,7 @@ fun Field(
 fun Panel(modifier: Modifier = Modifier, padding: Dp = 18.dp, content: @Composable ColumnScope.() -> Unit) {
     val c = Ex.c
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.card).padding(padding),
+        modifier.fillMaxWidth().card(18.dp).padding(padding),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         content = content,
     )
@@ -122,7 +125,7 @@ fun Panel(modifier: Modifier = Modifier, padding: Dp = 18.dp, content: @Composab
 @Composable
 fun Note(text: String, kind: String = "plain", modifier: Modifier = Modifier) {
     val c = Ex.c
-    val bg = when (kind) { "good" -> c.tint(c.good, .11f); "bad" -> c.tint(c.bad, .10f); "warn" -> c.tint(c.warn, .12f); else -> c.sky }
+    val bg = when (kind) { "good" -> c.goodSoft; "bad" -> c.badSoft; "warn" -> c.warnSoft; else -> c.blueSoft }
     Text(text, modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(bg).padding(horizontal = 12.dp, vertical = 10.dp),
         style = MaterialTheme.typography.bodyMedium, color = c.ink)
 }
@@ -150,7 +153,7 @@ fun ErrorState(message: String, onRetry: (() -> Unit)?, modifier: Modifier = Mod
         Text(message, style = MaterialTheme.typography.bodyLarge, color = c.ink, textAlign = TextAlign.Center)
         if (onRetry != null) {
             Spacer(Modifier.height(16.dp))
-            PillButton("Try again", onRetry, dark = false)
+            MainButton("Try again", onRetry, dark = false)
         }
     }
 }
@@ -170,11 +173,11 @@ fun EmptyState(title: String, text: String, modifier: Modifier = Modifier) {
 fun TopBar(title: String, onBack: (() -> Unit)? = null, actions: @Composable () -> Unit = {}) {
     val c = Ex.c
     Row(
-        Modifier.fillMaxWidth().background(c.bg).height(56.dp).padding(horizontal = if (onBack != null) 4.dp else 18.dp),
+        Modifier.fillMaxWidth().background(c.bg).height(64.dp).padding(horizontal = if (onBack != null) 4.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = c.ink) }
-        Text(title, style = MaterialTheme.typography.titleLarge, color = c.ink, modifier = Modifier.weight(1f), maxLines = 1)
+        Text(title, style = MaterialTheme.typography.headlineSmall, color = c.ink, modifier = Modifier.weight(1f), maxLines = 1)
         actions()
     }
 }
@@ -199,20 +202,33 @@ fun Divider() {
     Box(Modifier.fillMaxWidth().height(1.dp).background(Ex.c.line))
 }
 
+/* A choice in a row of choices: a rounded rectangle, never a pill. Picked is soft blue with blue text. */
 @Composable
 fun Chip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val c = Ex.c
+    val shape = RoundedCornerShape(10.dp)
     Text(
         text,
         modifier
-            .clip(RoundedCornerShape(999.dp))
-            .background(if (selected) c.pill else c.bg)
-            .then(if (!selected) Modifier.border(1.dp, c.line, RoundedCornerShape(999.dp)) else Modifier)
+            .clip(shape)
+            .background(if (selected) c.blueSoft else Color.Transparent)
+            .border(1.dp, if (selected) c.blue else c.outline, shape)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        color = if (selected) c.onPill else if (enabled) c.ink else c.muted,
+            .heightIn(min = 40.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        color = if (selected) c.blue else if (enabled) c.ink else c.muted,
         style = MaterialTheme.typography.labelMedium,
+        fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
     )
+}
+
+/* A white card with the website's soft shadow (a thin ring in dark mode). */
+@Composable
+fun Modifier.card(radius: Dp = 18.dp, color: Color = Ex.c.card): Modifier {
+    val c = Ex.c
+    val shape = RoundedCornerShape(radius)
+    return if (c.dark) this.clip(shape).background(color).border(1.dp, Color(0xFF222328), shape)
+    else this.shadow(10.dp, shape, ambientColor = Color(0x1F0F1115), spotColor = Color(0x1F0F1115)).clip(shape).background(color)
 }
 
 /* Percent with no decimals; 0 when there is nothing to divide. */

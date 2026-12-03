@@ -28,6 +28,15 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import com.markhorprep.app.ui.components.card
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import kotlinx.coroutines.delay
@@ -38,7 +47,7 @@ import com.markhorprep.app.ui.R
 import com.markhorprep.app.ui.components.Field
 import com.markhorprep.app.ui.components.LinkButton
 import com.markhorprep.app.ui.components.Note
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.reset
 import com.markhorprep.app.ui.start.Logo
 import com.markhorprep.app.ui.theme.Ex
@@ -74,6 +83,26 @@ fun AuthPage(title: String, subtitle: String? = null, onBack: (() -> Unit)? = nu
     }
 }
 
+/* The first page a signed-out student sees: the markhor, the headline, and the ways in at the bottom. */
+@Composable
+fun Welcome(buttons: @Composable ColumnScope.() -> Unit) {
+    val c = Ex.c
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 24.dp, bottom = 32.dp)) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 420.dp), verticalArrangement = Arrangement.Center) {
+            Box(Modifier.size(88.dp).card(24.dp), contentAlignment = Alignment.Center) { Logo(54) }
+            Spacer(Modifier.height(26.dp))
+            Text(
+                buildAnnotatedString { append("Practice smart.\n"); withStyle(SpanStyle(color = c.faint)) { append("Walk in ready.") } },
+                style = MaterialTheme.typography.displaySmall, color = c.ink,
+            )
+            Spacer(Modifier.height(18.dp))
+            Text("MDCAT, NUMS and AKU questions, every answer explained.", style = MaterialTheme.typography.bodyLarge, color = c.muted, modifier = Modifier.widthIn(max = 300.dp))
+        }
+        Spacer(Modifier.height(24.dp))
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp), content = buttons)
+    }
+}
+
 @Composable
 private fun rememberAuthConfig(container: AppContainer): AuthConfig? {
     var cfg by remember { mutableStateOf<AuthConfig?>(null) }
@@ -84,12 +113,12 @@ private fun rememberAuthConfig(container: AppContainer): AuthConfig? {
 /* "Continue with Google": the phone's own account picker, then the server checks the token Google gave us. Shown when
    the server has Google switched on and has told the app its client ID. Works for new and existing accounts alike. */
 @Composable
-private fun GoogleButton(container: AppContainer, nav: NavHostController, busy: Boolean, setBusy: (Boolean) -> Unit, onError: (String?) -> Unit) {
+private fun GoogleButton(container: AppContainer, nav: NavHostController, busy: Boolean, setBusy: (Boolean) -> Unit, onError: (String?) -> Unit, primary: Boolean = false) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val webClientId = container.config.config.value?.google?.webClientId
     if (webClientId.isNullOrBlank()) return
-    PillButton("Continue with Google", dark = false, modifier = Modifier.fillMaxWidth(), busy = busy, onClick = {
+    MainButton("Continue with Google", dark = primary, modifier = Modifier.fillMaxWidth().height(56.dp), busy = busy, onClick = {
         setBusy(true); onError(null)
         scope.launch {
             try {
@@ -114,8 +143,23 @@ fun SignInScreen(container: AppContainer, nav: NavHostController) {
     var unconfirmed by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf<String?>(null) }
     val autofill = LocalAutofillManager.current
+    var withEmail by remember { mutableStateOf(false) }
+    val google = cfg?.google == true && !container.config.config.value?.google?.webClientId.isNullOrBlank()
 
-    AuthPage("Sign in", "Welcome back. Pick up where you left off.") {
+    // First the welcome: the headline and the quick ways in. Email and password open on their own page.
+    if (!withEmail && cfg != null) {
+        Welcome {
+            error?.let { Note(it, "bad") }
+            if (google) GoogleButton(container, nav, busy, { busy = it }, { error = it }, primary = true)
+            MainButton(if (google) "Use email instead" else "Sign in with email", { withEmail = true }, dark = !google, modifier = Modifier.fillMaxWidth().height(56.dp))
+            if (cfg.phone) MainButton("Use phone number", { nav.navigate(R.PHONE) }, dark = false, modifier = Modifier.fillMaxWidth().height(56.dp))
+            LinkButton("New here? Create an account", { nav.navigate(R.SIGNUP) }, modifier = Modifier.align(Alignment.CenterHorizontally))
+            Text("By continuing you accept the Terms and Privacy Policy.", style = MaterialTheme.typography.bodySmall, color = Ex.c.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        }
+        return
+    }
+
+    AuthPage("Sign in", "Welcome back. Pick up where you left off.", onBack = if (cfg != null) ({ withEmail = false }) else null) {
         Field(email, { email = it }, "Email", keyboard = KeyboardType.Email, autofill = ContentType.Username + ContentType.EmailAddress)
         Field(password, { password = it }, "Password", password = true, autofill = ContentType.Password)
         error?.let { Note(it, "bad") }
@@ -127,7 +171,7 @@ fun SignInScreen(container: AppContainer, nav: NavHostController) {
                     .onFailure { error = it.message }
             }
         })
-        PillButton("Sign in", busy = busy, enabled = email.isNotBlank() && password.isNotEmpty(), modifier = Modifier.fillMaxWidth(), onClick = {
+        MainButton("Sign in", busy = busy, enabled = email.isNotBlank() && password.isNotEmpty(), modifier = Modifier.fillMaxWidth(), onClick = {
             busy = true; error = null; info = null; unconfirmed = false
             scope.launch {
                 try {
@@ -142,8 +186,6 @@ fun SignInScreen(container: AppContainer, nav: NavHostController) {
                 } finally { busy = false }
             }
         })
-        if (cfg?.google == true) GoogleButton(container, nav, busy, { busy = it }, { error = it; info = null })
-        if (cfg?.phone == true) PillButton("Use phone number", { nav.navigate(R.PHONE) }, dark = false, modifier = Modifier.fillMaxWidth())
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             LinkButton("Create an account", { nav.navigate(R.SIGNUP) })
             if (cfg?.passwordReset == true) LinkButton("Forgot password?", { nav.navigate(R.FORGOT) }, color = Ex.c.muted)
@@ -167,7 +209,7 @@ fun SignUpScreen(container: AppContainer, nav: NavHostController) {
         AuthPage("Check your email", "We sent a link to $email. Open it, then sign in here.") {
             info?.let { Note(it, "good") }
             error?.let { Note(it, "bad") }
-            PillButton("Send it again", dark = false, busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
+            MainButton("Send it again", dark = false, busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
                 busy = true
                 scope.launch {
                     runCatching { container.account.resend(email) }
@@ -176,7 +218,7 @@ fun SignUpScreen(container: AppContainer, nav: NavHostController) {
                     busy = false
                 }
             })
-            PillButton("Sign in", { nav.reset(R.SIGNIN) }, modifier = Modifier.fillMaxWidth())
+            MainButton("Sign in", { nav.reset(R.SIGNIN) }, modifier = Modifier.fillMaxWidth())
         }
         return
     }
@@ -186,7 +228,7 @@ fun SignUpScreen(container: AppContainer, nav: NavHostController) {
         Field(email, { email = it }, "Email", keyboard = KeyboardType.Email, autofill = ContentType.Username + ContentType.EmailAddress)
         Field(password, { password = it }, "Password (8 or more characters)", password = true, autofill = ContentType.NewPassword)
         error?.let { Note(it, "bad") }
-        PillButton("Create account", busy = busy, enabled = name.isNotBlank() && email.isNotBlank() && password.length >= 8, modifier = Modifier.fillMaxWidth(), onClick = {
+        MainButton("Create account", busy = busy, enabled = name.isNotBlank() && email.isNotBlank() && password.length >= 8, modifier = Modifier.fillMaxWidth(), onClick = {
             busy = true; error = null
             scope.launch {
                 try {
@@ -229,14 +271,14 @@ fun PhoneScreen(container: AppContainer, nav: NavHostController) {
         AuthPage("Use your phone", "We'll text you a 6-digit code.", onBack = { nav.popBackStack() }) {
             Field(phone, { phone = it }, "Mobile number (0300 1234567)", keyboard = KeyboardType.Phone)
             error?.let { Note(it, "bad") }
-            PillButton("Send code", busy = busy, enabled = phone.count(Char::isDigit) >= 10, modifier = Modifier.fillMaxWidth(), onClick = ::send)
+            MainButton("Send code", busy = busy, enabled = phone.count(Char::isDigit) >= 10, modifier = Modifier.fillMaxWidth(), onClick = ::send)
         }
     } else {
         AuthPage("Enter the code", "Sent to $sentTo.", onBack = { sentTo = null; code = "" }) {
             Field(code, { code = it.filter(Char::isDigit).take(6) }, "6-digit code", keyboard = KeyboardType.NumberPassword)
             Field(name, { name = it }, "Your name (new accounts)")
             error?.let { Note(it, "bad") }
-            PillButton("Continue", busy = busy, enabled = code.length == 6, modifier = Modifier.fillMaxWidth(), onClick = {
+            MainButton("Continue", busy = busy, enabled = code.length == 6, modifier = Modifier.fillMaxWidth(), onClick = {
                 busy = true; error = null
                 scope.launch {
                     try {
@@ -262,7 +304,7 @@ fun ForgotScreen(container: AppContainer, nav: NavHostController) {
         Field(email, { email = it }, "Email", keyboard = KeyboardType.Email)
         error?.let { Note(it, "bad") }
         if (sent) Note("If that email has an account, a link is on its way.", "good")
-        PillButton("Send link", busy = busy, enabled = email.isNotBlank(), modifier = Modifier.fillMaxWidth(), onClick = {
+        MainButton("Send link", busy = busy, enabled = email.isNotBlank(), modifier = Modifier.fillMaxWidth(), onClick = {
             busy = true; error = null
             scope.launch {
                 try { container.account.forgot(email); sent = true } catch (e: ApiError) { error = e.message } finally { busy = false }

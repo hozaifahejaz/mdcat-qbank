@@ -18,10 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,19 +29,25 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.markhorprep.app.ui.components.LinkButton
 import com.markhorprep.app.ui.theme.Ex
-import com.markhorprep.app.ui.theme.tint
+import com.markhorprep.app.ui.components.card
 import com.markhorprep.core.model.FullQuestion
 import com.markhorprep.core.model.Stats
 
 val LETTERS = listOf("A", "B", "C", "D", "E")
 
 /* Question text in three sizes, remembered on the phone. */
-fun textSize(step: Int): TextUnit = when (step) { 1 -> 18.sp; 2 -> 20.sp; else -> 16.sp }
+fun textSize(step: Int): TextUnit = when (step) { 1 -> 19.sp; 2 -> 21.sp; else -> 17.sp }
 
 fun share(stats: Stats?, k: Int): Int? = if (stats != null && stats.n > 0) Math.round((stats.picks.getOrElse(k) { 0 } * 100f) / stats.n) else null
 
@@ -54,75 +56,70 @@ fun spent(seconds: Int): String = if (seconds < 60) "$seconds sec" else "${secon
 @Composable
 fun Stem(text: String, size: TextUnit) {
     // Plain text with its line breaks. Not selectable: question text is never copied out of the app.
-    Text(text, style = MaterialTheme.typography.bodyLarge.copy(fontSize = size, lineHeight = size * 1.5f), color = Ex.c.ink)
+    Text(text, style = MaterialTheme.typography.bodyLarge.copy(fontSize = size * 1.12f, lineHeight = size * 1.12f * 1.38f, fontWeight = FontWeight.Bold, letterSpacing = (-0.2).sp), color = Ex.c.ink)
 }
 
-/* One option before the answer is out: radio, letter, text. Long-press crosses it out (kept on the phone only). */
-@OptIn(ExperimentalFoundationApi::class)
+/* How an option card is drawn: its fill, ring, text and letter circle. */
+private data class Look(val bg: Color, val ring: Color, val fg: Color, val dotBg: Color, val dotFg: Color, val dotRing: Color, val ringWidth: Dp = 1.5.dp)
+
 @Composable
-fun OptionRow(index: Int, text: String, selected: Boolean, crossed: Boolean, size: TextUnit, enabled: Boolean, onClick: () -> Unit, onCross: () -> Unit) {
+private fun OptionCard(index: Int, text: String, look: Look, size: TextUnit, modifier: Modifier = Modifier, crossed: Boolean = false, extra: String? = null) {
     val c = Ex.c
+    val shape = RoundedCornerShape(14.dp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
-            .background(if (selected) c.blueSoft else c.card)
-            .combinedClickable(enabled = enabled, onClick = onClick, onLongClick = onCross)
-            .padding(horizontal = 8.dp, vertical = 10.dp),
+        modifier.fillMaxWidth().heightIn(min = 54.dp).clip(shape).background(look.bg).border(look.ringWidth, look.ring, shape).padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Radio(selected, if (selected) c.blue else c.muted)
-        Spacer(Modifier.width(10.dp))
-        val style = MaterialTheme.typography.bodyLarge.copy(fontSize = size, lineHeight = size * 1.45f)
+        Box(Modifier.size(28.dp).clip(CircleShape).background(look.dotBg).border(1.5.dp, look.dotRing, CircleShape), contentAlignment = Alignment.Center) {
+            Text(LETTERS[index], style = MaterialTheme.typography.labelMedium, color = look.dotFg, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.width(12.dp))
         Text(
             buildAnnotatedString {
-                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append("${LETTERS[index]}. ") }
                 append(text)
+                if (extra != null) withStyle(SpanStyle(color = c.muted, fontWeight = FontWeight.Medium)) { append("  $extra") }
             },
-            style = style,
-            color = if (crossed) c.muted else c.ink,
+            style = MaterialTheme.typography.bodyLarge.copy(fontSize = size * 0.92f, lineHeight = size * 0.92f * 1.4f),
+            fontWeight = FontWeight.SemiBold,
+            color = if (crossed) c.faint else look.fg,
             textDecoration = if (crossed) TextDecoration.LineThrough else null,
         )
     }
 }
 
+/* One option before the answer is out. Long-press crosses it out (kept on the phone only). */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Radio(on: Boolean, color: androidx.compose.ui.graphics.Color) {
-    Box(Modifier.size(20.dp).border(2.dp, color, CircleShape), contentAlignment = Alignment.Center) {
-        if (on) Box(Modifier.size(10.dp).clip(CircleShape).background(color))
-    }
+fun OptionRow(index: Int, text: String, selected: Boolean, crossed: Boolean, size: TextUnit, enabled: Boolean, onClick: () -> Unit, onCross: () -> Unit) {
+    val c = Ex.c
+    val look = if (selected) Look(c.blueSoft, c.blue, c.ink, c.blue, c.onBlue, c.blue, 2.dp)
+    else Look(c.card, c.line, c.ink, Color.Transparent, c.muted, c.outline)
+    OptionCard(
+        index, text, look, size, crossed = crossed,
+        modifier = Modifier.clip(RoundedCornerShape(14.dp)).combinedClickable(enabled = enabled, role = Role.RadioButton, onClick = onClick, onLongClick = onCross, onLongClickLabel = "Cross out")
+            .semantics { this.selected = selected },
+    )
 }
 
-/* The options once the answer is out: a tick by the key, a cross by a wrong pick, and how many students chose each. */
+/* The options once the answer is out: green for the key, red for a wrong pick, the rest quiet, and how many students
+   chose each. */
 @Composable
 fun AnsweredOptions(q: FullQuestion, chosen: Int?, stats: Stats?, size: TextUnit) {
     val c = Ex.c
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         q.options.forEachIndexed { k, o ->
             val key = k == q.answer
             val mine = k == chosen
-            val bg = if (key) c.tint(c.good, .11f) else if (mine) c.tint(c.bad, .09f) else c.card
-            val markColor = if (key) c.good else c.bad
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).background(bg).padding(horizontal = 6.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.width(20.dp)) {
-                    if (key) Icon(Icons.Filled.Check, contentDescription = if (mine) "Your answer, correct" else "Correct answer", tint = markColor, modifier = Modifier.size(18.dp))
-                    else if (mine) Icon(Icons.Filled.Close, contentDescription = "Your answer", tint = markColor, modifier = Modifier.size(18.dp))
-                }
-                Spacer(Modifier.width(6.dp))
-                Radio(mine, if (mine) markColor else c.muted)
-                Spacer(Modifier.width(10.dp))
-                val p = share(stats, k)
-                Text(
-                    buildAnnotatedString {
-                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append("${LETTERS[k]}. ") }
-                        append(o)
-                        if (p != null) withStyle(SpanStyle(color = c.muted)) { append(" ($p%)") }
-                    },
-                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = size, lineHeight = size * 1.45f),
-                    color = c.ink,
-                )
+            val look = when {
+                key -> Look(c.goodSoft, c.good, c.ink, c.good, Color.White, c.good)
+                mine -> Look(c.badSoft, c.bad, c.ink, c.bad, Color.White, c.bad)
+                else -> Look(c.card, c.line, c.muted, Color.Transparent, c.muted, c.line)
             }
+            val p = share(stats, k)
+            OptionCard(
+                k, o, look, size, extra = p?.let { "$it%" },
+                modifier = Modifier.semantics { contentDescription = when { key && mine -> "Your answer, correct"; key -> "Correct answer"; mine -> "Your answer, wrong"; else -> "" } },
+            )
         }
     }
 }
@@ -134,23 +131,20 @@ fun ResultStrip(q: FullQuestion, chosen: Int?, stats: Stats?, seconds: Int?) {
     val c = Ex.c
     val color = when { chosen == null -> c.warn; chosen == q.answer -> c.good; else -> c.bad }
     val verdict = when { chosen == null -> "Not answered"; chosen == q.answer -> "Correct"; else -> "Incorrect" }
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp, topStart = 4.dp, bottomStart = 4.dp)).background(c.bg)) {
-        Box(Modifier.width(4.dp).heightIn(min = 56.dp).background(color))
-        FlowRow(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(Modifier.fillMaxWidth().padding(horizontal = 2.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column {
+            Text(verdict, style = MaterialTheme.typography.titleMedium, color = color, fontWeight = FontWeight.Bold)
+            Text(if (chosen != q.answer) "Answer ${LETTERS[q.answer]}" else "your answer", style = MaterialTheme.typography.bodySmall, color = c.muted)
+        }
+        share(stats, q.answer)?.let {
             Column {
-                Text(verdict, style = MaterialTheme.typography.titleMedium, color = color)
-                if (chosen != q.answer) Text("Correct answer ${LETTERS[q.answer]}", style = MaterialTheme.typography.bodySmall, color = c.muted)
+                Text("$it%", style = MaterialTheme.typography.titleMedium, color = c.ink, fontWeight = FontWeight.Bold)
+                Text("got it right", style = MaterialTheme.typography.bodySmall, color = c.muted)
             }
-            share(stats, q.answer)?.let {
-                Column {
-                    Text("$it%", style = MaterialTheme.typography.titleMedium, color = c.ink)
-                    Text("answered correctly", style = MaterialTheme.typography.bodySmall, color = c.muted)
-                }
-            }
-            if (seconds != null && seconds > 0) Column {
-                Text(spent(seconds), style = MaterialTheme.typography.titleMedium, color = c.ink)
-                Text("time spent", style = MaterialTheme.typography.bodySmall, color = c.muted)
-            }
+        }
+        if (seconds != null && seconds > 0) Column {
+            Text(spent(seconds), style = MaterialTheme.typography.titleMedium, color = c.ink, fontWeight = FontWeight.Bold)
+            Text("time spent", style = MaterialTheme.typography.bodySmall, color = c.muted)
         }
     }
 }
@@ -160,20 +154,19 @@ fun ResultStrip(q: FullQuestion, chosen: Int?, stats: Stats?, seconds: Int?) {
 @Composable
 fun Explanation(q: FullQuestion, chosen: Int?, size: TextUnit, onReport: (() -> Unit)? = null) {
     val c = Ex.c
-    val body = MaterialTheme.typography.bodyLarge.copy(fontSize = size, lineHeight = size * 1.5f)
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Explanation", style = MaterialTheme.typography.titleMedium, color = c.ink)
+    val body = MaterialTheme.typography.bodyLarge.copy(fontSize = size * 0.88f, lineHeight = size * 0.88f * 1.55f)
+    Column(Modifier.fillMaxWidth().card(18.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(buildAnnotatedString {
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("${LETTERS[q.answer]} is correct. ") }
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = c.good)) { append("${LETTERS[q.answer]} is right. ") }
             append(q.why)
         }, style = body, color = c.ink)
         q.options.indices.filter { it != q.answer && q.wrongFor(it) != null }.forEach { i ->
             Text(buildAnnotatedString {
                 withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = if (i == chosen) c.bad else c.ink)) {
-                    append("Choice ${LETTERS[i]}${if (i == chosen) " (your answer)" else ""}: ")
+                    append("Why not ${LETTERS[i]}${if (i == chosen) " (your answer)" else ""}: ")
                 }
                 append(q.wrongFor(i)!!)
-            }, style = body, color = c.ink)
+            }, style = body, color = c.muted)
         }
         if (q.source.isNotBlank()) Column {
             Text("Reference", style = MaterialTheme.typography.labelLarge, color = c.ink)

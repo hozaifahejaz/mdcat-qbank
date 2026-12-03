@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -21,8 +22,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import com.markhorprep.app.ui.Load
 import com.markhorprep.app.ui.auth.AuthPage
+import com.markhorprep.app.ui.auth.Welcome
 import com.markhorprep.app.ui.components.Field
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.home.HomeContent
 import com.markhorprep.app.ui.home.HomeData
@@ -35,6 +37,7 @@ import com.markhorprep.app.ui.practice.PracticeContent
 import com.markhorprep.app.ui.practice.PracticeState
 import com.markhorprep.app.ui.practice.Selection
 import com.markhorprep.app.ui.progress.ProgressContent
+import com.markhorprep.app.ui.progress.MistakesContent
 import com.markhorprep.app.ui.review.RItem
 import com.markhorprep.app.ui.review.ReviewContent
 import com.markhorprep.app.ui.review.ReviewData
@@ -70,22 +73,33 @@ open class ScreenshotTest {
         AuthPage("Sign in", "Welcome back. Pick up where you left off.") {
             Field("student@example.pk", {}, "Email")
             Field("password", {}, "Password", password = true)
-            PillButton("Sign in", {})
-            PillButton("Continue with Google", {}, dark = false)
+            MainButton("Sign in", {})
+            MainButton("Continue with Google", {}, dark = false)
         }
     }
 
     @Test fun home() = shot("home") {
-        Column { TopBar("Home"); HomeContent(Load(HomeData(Samples.banks, Samples.dashboard), loading = false), true, {}, {}, {}, {}, {}) }
+        HomeContent(Load(HomeData(Samples.banks, Samples.dashboard), loading = false), "Sara Khan", true, {}, {}, {}, {}, {}, {})
     }
 
     @Test fun homeOffline() = shot("home_offline") {
-        Column { TopBar("Home"); HomeContent(Load(HomeData(Samples.banks, Samples.dashboard), loading = false, offline = true), true, {}, {}, {}, {}, {}) }
+        HomeContent(Load(HomeData(Samples.banks, Samples.dashboard), loading = false, offline = true), "Sara Khan", true, {}, {}, {}, {}, {}, {})
+    }
+
+    @Test fun welcome() = shot("welcome") {
+        Welcome {
+            MainButton("Continue with Google", {}, modifier = Modifier.fillMaxWidth())
+            MainButton("Use email instead", {}, dark = false, modifier = Modifier.fillMaxWidth())
+        }
+    }
+
+    @Test fun mistakes() = shot("mistakes") {
+        Column { TopBar("Mistakes"); MistakesContent(Samples.mistakes, null, null, {}, {}) }
     }
 
     @Test fun practice() = shot("practice") {
         Column {
-            TopBar("Create a test")
+            TopBar("Practice")
             PracticeContent(
                 PracticeState(Samples.banks, "mdcat", Samples.catalog, Selection.Chapters("Biology", setOf("Cell structure")), filters = setOf(Filter.Unused), pool = Samples.pool, loading = false),
                 {}, {}, {}, {}, {}, {}, {}, {}, {},

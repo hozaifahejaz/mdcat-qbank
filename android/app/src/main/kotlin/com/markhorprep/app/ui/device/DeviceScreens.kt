@@ -33,7 +33,7 @@ import com.markhorprep.app.ui.components.LinkButton
 import com.markhorprep.app.ui.components.Loading
 import com.markhorprep.app.ui.components.Note
 import com.markhorprep.app.ui.components.Panel
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.RowItem
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.components.shortDate
@@ -79,7 +79,7 @@ fun GateScreen(container: AppContainer, nav: NavHostController) {
         waitUntil != null -> Message(
             "You've switched devices too often today",
             "You can switch to this phone again on ${shortDate(waitUntil)}. Until then, keep using your other device.",
-        ) { PillButton("Sign out", { scope.launch { signOutTo(container, nav) } }, dark = false, modifier = Modifier.fillMaxWidth()) }
+        ) { MainButton("Sign out", { scope.launch { signOutTo(container, nav) } }, dark = false, modifier = Modifier.fillMaxWidth()) }
         error != null -> ErrorState(error!!, onRetry = { attempt++ })
         else -> Loading()
     }
@@ -172,7 +172,7 @@ fun LockedScreen(container: AppContainer, nav: NavHostController) {
         "Use it here instead, and the other device will stop.",
     ) {
         note?.let { Note(it, "warn") }
-        PillButton("Use it here", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
+        MainButton("Use it here", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
             busy = true; note = null
             scope.launch {
                 try {
@@ -184,7 +184,7 @@ fun LockedScreen(container: AppContainer, nav: NavHostController) {
                 } catch (e: ApiError) { note = e.message } finally { busy = false }
             }
         })
-        PillButton("Sign out", { scope.launch { signOutTo(container, nav) } }, dark = false, modifier = Modifier.fillMaxWidth())
+        MainButton("Sign out", { scope.launch { signOutTo(container, nav) } }, dark = false, modifier = Modifier.fillMaxWidth())
     }
 }
 
