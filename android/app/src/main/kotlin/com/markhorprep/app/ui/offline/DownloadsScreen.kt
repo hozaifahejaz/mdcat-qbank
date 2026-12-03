@@ -39,7 +39,7 @@ import com.markhorprep.app.ui.components.Panel
 import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.components.shortDate
-import com.markhorprep.app.ui.practice.BankChips
+import com.markhorprep.app.ui.practice.ExamSegments
 import com.markhorprep.app.ui.practice.ChapterPicker
 import com.markhorprep.app.ui.practice.Selection
 import com.markhorprep.app.ui.theme.Ex
@@ -145,7 +145,7 @@ private fun DownloadPicker(container: AppContainer, onDone: (Int) -> Unit) {
     }
     val bank = banks.firstOrNull { it.id == bankId }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        BankChips(banks, bankId) { bankId = it; sel = Selection.None }
+        ExamSegments(banks, bankId) { bankId = it; sel = Selection.None }
         if (bank != null) ChapterPicker(bank, catalog, sel, paid = true) { sel = it }
         Text("How many", style = MaterialTheme.typography.titleMedium, color = c.ink)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { PACK_SIZES.forEach { n -> Chip("$n", count == n, { count = n }) } }
