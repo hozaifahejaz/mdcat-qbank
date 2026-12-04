@@ -44,7 +44,7 @@ import com.markhorprep.app.ui.components.ErrorState
 import com.markhorprep.app.ui.components.Loading
 import com.markhorprep.app.ui.components.Note
 import com.markhorprep.app.ui.components.Panel
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.RowItem
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.components.pct
@@ -53,6 +53,12 @@ import com.markhorprep.app.ui.rememberLoad
 import com.markhorprep.app.ui.review.RItem
 import com.markhorprep.app.ui.review.ReviewList
 import com.markhorprep.app.ui.theme.Ex
+import com.markhorprep.app.ui.components.Glyphs
+import com.markhorprep.app.ui.components.SubjectTile
+import com.markhorprep.core.model.Mistake
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import com.markhorprep.app.ui.watermark.Watermarked
 import com.markhorprep.core.api.ApiError
 import com.markhorprep.core.model.Dashboard
@@ -64,7 +70,7 @@ fun ProgressScreen(container: AppContainer, nav: NavHostController) {
     val vm = rememberLoad("progress", cached = { container.study.cachedDashboard() }, fresh = { container.study.dashboard() })
     val state by vm.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
-        TopBar("Progress")
+        TopBar("Progress", onBack = { nav.popBackStack() })
         val d = state.data
         when {
             d == null && state.error != null -> ErrorState(state.error!!, vm::refresh)
@@ -196,34 +202,66 @@ private suspend fun practice(container: AppContainer, nav: NavHostController, id
     nav.navigate(R.player(r.id)); null
 } catch (e: ApiError) { e.message }
 
+/* The Mistakes tab: questions answered wrong and not yet put right, a row per chapter. A chapter's row starts a
+   practice set of just those; the button retries the lot. */
 @Composable
 fun MistakesScreen(container: AppContainer, nav: NavHostController) {
     val vm = rememberLoad("mistakes") { container.study.mistakes() }
     val state by vm.state.collectAsStateWithLifecycle()
-    val user by container.account.user.collectAsStateWithLifecycle()
-    val size by container.prefs.textSize.collectAsState(initial = 0)
     val scope = rememberCoroutineScope()
     var note by remember { mutableStateOf<String?>(null) }
-    var busy by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf<String?>(null) }
+    fun go(key: String, ids: List<String>, title: String) {
+        busy = key
+        scope.launch { note = practice(container, nav, ids, title); busy = null }
+    }
     Column(Modifier.fillMaxSize()) {
-        TopBar("Mistakes", onBack = { nav.popBackStack() })
+        TopBar("Mistakes")
         val list = state.data
-        Watermarked(user?.id) {
-            when {
-                list == null && state.error != null -> ErrorState(state.error!!, vm::refresh)
-                list == null -> Loading()
-                list.isEmpty() -> EmptyState("No mistakes to retry", "Questions you get wrong show here until you get them right.")
-                else -> ReviewList(list.map { RItem(it.q, it.chosen) }, size) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        note?.let { Note(it, "bad") }
-                        PillButton("Practice these", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
-                            busy = true
-                            scope.launch { note = practice(container, nav, list.map { it.q.id }, "Mistakes"); busy = false }
-                        })
+        when {
+            list == null && state.error != null -> ErrorState(state.error!!, vm::refresh)
+            list == null -> Loading()
+            list.isEmpty() -> EmptyState("No mistakes to retry", "Questions you get wrong show here until you get them right.")
+            else -> MistakesContent(list, busy, note, onChapter = { g -> go(g.key, g.ids, g.chapter) }, onAll = { go("all", list.map { it.q.id }, "Mistakes") })
+        }
+    }
+}
+
+data class MistakeGroup(val subject: String, val chapter: String, val ids: List<String>) { val key get() = "$subject|$chapter" }
+
+fun groupMistakes(list: List<Mistake>): List<MistakeGroup> = list
+    .groupBy { it.q.subject to it.q.chapter.ifBlank { it.q.subject } }
+    .map { (k, v) -> MistakeGroup(k.first, k.second, v.map { it.q.id }) }
+    .sortedByDescending { it.ids.size }
+
+@Composable
+fun MistakesContent(list: List<Mistake>, busy: String?, note: String?, onChapter: (MistakeGroup) -> Unit, onAll: () -> Unit) {
+    val c = Ex.c
+    val groups = remember(list) { groupMistakes(list) }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 96.dp)) {
+            Text("${list.size} question${if (list.size == 1) "" else "s"} to try again", style = MaterialTheme.typography.bodyMedium, color = c.muted, modifier = Modifier.padding(bottom = 8.dp))
+            note?.let { Note(it, "bad", Modifier.padding(bottom = 8.dp)) }
+            groups.forEachIndexed { i, g ->
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 68.dp).clickable(enabled = busy == null, onClickLabel = "Practice these") { onChapter(g) },
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    SubjectTile(g.subject, 40.dp)
+                    Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
+                        Text(g.chapter, style = MaterialTheme.typography.titleMedium, color = c.ink)
+                        Text("${g.subject} · ${g.ids.size} question${if (g.ids.size == 1) "" else "s"}", style = MaterialTheme.typography.bodySmall, color = c.muted)
                     }
+                    if (busy == g.key) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = c.muted)
+                    else Icon(Glyphs.Chevron, contentDescription = null, tint = c.faint, modifier = Modifier.size(18.dp))
                 }
+                if (i < groups.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(c.line))
             }
         }
+        MainButton(
+            "Retry all ${list.size}", onAll, busy = busy == "all",
+            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).height(56.dp),
+        )
     }
 }
 
@@ -247,7 +285,7 @@ fun BookmarksScreen(container: AppContainer, nav: NavHostController) {
                 else -> ReviewList(list.map { RItem(it, null) }, size) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         note?.let { Note(it, "bad") }
-                        PillButton("Practice these", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
+                        MainButton("Practice these", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
                             busy = true
                             scope.launch { note = practice(container, nav, list.map { it.id }, "Saved questions"); busy = false }
                         })

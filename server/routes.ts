@@ -3,9 +3,9 @@ import { claimDevice, checkDevice, listDevices, releaseDevice, removeDevice } fr
 import type { Env } from "./env";
 import { HttpError, assertJson, assertSameOrigin, body, clientIp, fail, json, redirect, safeNext, str } from "./http";
 import { linkEmail, mailConfigured, sendMail } from "./mail";
-import { type Provider, appleConfigured, clearStateCookie, finishOAuth, googleConfigured, startOAuth, verifyGoogleIdToken } from "./oauth";
+import { type Provider, appleConfigured, clearStateCookie, finishOAuth, googleConfigured, startOAuth, verifyAppleIdToken, verifyGoogleIdToken } from "./oauth";
 import { hit, overLimit, peeked, rateLimit, usedStmt } from "./ratelimit";
-import { type NewSession, type Session, appVersion, bearer, clearSessionCookie, createSession, forgetReusedSessions, getSession, isApp, newSession, note, requireSession, reuseSession, rotateSession } from "./session";
+import { type NewSession, type Session, appPlatform, appVersion, bearer, clearSessionCookie, createSession, forgetReusedSessions, getSession, isAndroid, isApp, newSession, note, requireSession, reuseSession, rotateSession } from "./session";
 import { adminRoutes } from "./admin";
 import { visitRoutes } from "./visits";
 import { studyRoutes } from "./study";
@@ -35,8 +35,8 @@ const signedIn = (request: Request, s: NewSession, extra: Record<string, unknown
 /* Proof that a person, not a script, is signing in: Turnstile on the website; in the app, which can't show Turnstile,
    Google's Play Integrity check (server/integrity.ts). */
 async function humanCheck(c: Ctx, b: Record<string, unknown>): Promise<void> {
-  if (isApp(c.request)) await checkIntegrity(c.env, { action: "auth", deviceKey: str(b.deviceKey, 64), token: b.integrity });
-  else await checkCaptcha(c.env, b.captcha, c.ip);
+  if (isAndroid(c.request)) await checkIntegrity(c.env, { action: "auth", deviceKey: str(b.deviceKey, 64), token: b.integrity });
+  else if (!isApp(c.request)) await checkCaptcha(c.env, b.captcha, c.ip);
 }
 
 function password(v: unknown): string {
@@ -300,7 +300,7 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     return enter(c, b, userId, { created: !u });
   },
 
-  /* Google sign-in from the Android app: the phone sends the ID token it got from Google. */
+  /* Google sign-in from the apps: the phone sends the ID token it got from Google. */
   "POST /api/auth/google/native": async (c) => {
     if (!googleConfigured(c.env)) throw fail(503, "provider_off", "Google sign-in isn't switched on yet.");
     const b = await body(c.request);
@@ -308,6 +308,17 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     await humanCheck(c, b);
     const profile = await verifyGoogleIdToken(c.env, str(b.idToken, 4096));
     const userId = await userForOAuth(c.db, "google", profile);
+    return signedIn(c.request, await createSession(c.db, userId, c.request));
+  },
+
+  /* Sign in with Apple from the iPhone app: the phone sends the identity token it got from Apple, and the name,
+     which Apple gives the app only on the very first sign-in. */
+  "POST /api/auth/apple/native": async (c) => {
+    const b = await body(c.request);
+    await rateLimit(c.db, `anative:ip:${c.ip}`, 30, HOUR);
+    await humanCheck(c, b);
+    const profile = await verifyAppleIdToken(c.env, str(b.idToken, 4096));
+    const userId = await userForOAuth(c.db, "apple", { ...profile, name: str(b.name, 80) });
     return signedIn(c.request, await createSession(c.db, userId, c.request));
   },
 
@@ -351,12 +362,11 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
   "POST /api/device/claim": async ({ db, request, env }) => {
     const s = await requireSession(db, request);
     const b = await body(request);
-    const app = isApp(request);
-    const trusted = app && await checkIntegrity(env, {
+    const trusted = isAndroid(request) && await checkIntegrity(env, {
       action: "claim", deviceKey: str(b.deviceKey, 64), token: b.integrity,
       noteFailure: (why) => note(db, s.user_id, "integrity", why).run(),
     });
-    const res = await claimDevice(db, s, str(b.deviceKey, 64), str(b.label, 80), { platform: isApp(request) ? "android" : "web", appVersion: appVersion(request) });
+    const res = await claimDevice(db, s, str(b.deviceKey, 64), str(b.label, 80), { platform: appPlatform(request) ?? "web", appVersion: appVersion(request) });
     if (res.status !== "active") return json(res);
     if (trusted) await db.prepare("UPDATE devices SET integrity_at = ? WHERE user_id = ? AND device_key = ? AND removed_at IS NULL").bind(Date.now(), s.user_id, str(b.deviceKey, 64).toLowerCase()).run();
     const { took_over, device_id: _device, ...out } = res;

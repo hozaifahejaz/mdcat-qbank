@@ -35,7 +35,7 @@ import com.markhorprep.app.AppContainer
 import com.markhorprep.app.BuildConfig
 import com.markhorprep.app.ui.R
 import com.markhorprep.app.ui.components.ErrorState
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.reset
 import com.markhorprep.app.ui.theme.Ex
 import com.markhorprep.core.api.ApiError
@@ -84,7 +84,7 @@ fun UpdateScreen() {
         Spacer(Modifier.height(8.dp))
         Text("This version no longer works. The new one is waiting on Google Play.", style = MaterialTheme.typography.bodyLarge, color = c.muted, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
-        PillButton("Update", onClick = {
+        MainButton("Update", onClick = {
             val pkg = context.packageName.removeSuffix(".debug")
             val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg"))
             runCatching { context.startActivity(market) }.onFailure {
@@ -105,7 +105,7 @@ fun BlockedScreen(message: String, container: AppContainer, nav: NavHostControll
         Text(message.ifBlank { "This device can't open Markhor Prep. Please use the website instead." },
             style = MaterialTheme.typography.titleMedium, color = c.ink, textAlign = TextAlign.Center)
         Spacer(Modifier.height(24.dp))
-        PillButton("Sign out", onClick = {
+        MainButton("Sign out", onClick = {
             scope.launch {
                 container.account.signOut()
                 container.forgetAccount()

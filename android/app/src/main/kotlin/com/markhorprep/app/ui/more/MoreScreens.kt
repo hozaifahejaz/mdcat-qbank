@@ -36,7 +36,7 @@ import com.markhorprep.app.ui.components.Divider
 import com.markhorprep.app.ui.components.Field
 import com.markhorprep.app.ui.components.Note
 import com.markhorprep.app.ui.components.Panel
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.RowItem
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.components.shortDate
@@ -70,7 +70,7 @@ fun MoreScreen(container: AppContainer, nav: NavHostController) {
     fun open(url: String) { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
 
     Column(Modifier.fillMaxSize()) {
-        TopBar("More")
+        TopBar("Account", onBack = { nav.popBackStack() })
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             user?.let { u ->
                 Panel {
@@ -83,7 +83,7 @@ fun MoreScreen(container: AppContainer, nav: NavHostController) {
                 RowItem("Edit name", onClick = { nav.navigate(R.EDIT_NAME) })
                 Divider(); RowItem("Devices", onClick = { nav.navigate(R.DEVICES) })
                 Divider(); RowItem("History", onClick = { nav.navigate(R.HISTORY) })
-                Divider(); RowItem("Mistakes", onClick = { nav.navigate(R.MISTAKES) })
+                Divider(); RowItem("Progress", onClick = { nav.navigate(R.PROGRESS) })
                 Divider(); RowItem("Saved questions", onClick = { nav.navigate(R.BOOKMARKS) })
                 if (offlineOn) { Divider(); RowItem("Downloads", onClick = { nav.navigate(R.DOWNLOADS) }) }
             }
@@ -134,7 +134,7 @@ fun EditNameScreen(container: AppContainer, nav: NavHostController) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Field(name, { name = it.take(80) }, "Your name")
             error?.let { Note(it, "bad") }
-            PillButton("Save", busy = busy, enabled = name.isNotBlank(), modifier = Modifier.fillMaxWidth(), onClick = {
+            MainButton("Save", busy = busy, enabled = name.isNotBlank(), modifier = Modifier.fillMaxWidth(), onClick = {
                 busy = true; error = null
                 scope.launch {
                     try { container.account.rename(name); nav.popBackStack() } catch (e: ApiError) { error = e.message } finally { busy = false }
@@ -168,7 +168,7 @@ fun DeleteAccountScreen(container: AppContainer, nav: NavHostController) {
                 Text("I understand this can't be undone", style = MaterialTheme.typography.bodyMedium, color = c.ink)
             }
             error?.let { Note(it, "bad") }
-            PillButton("Delete my account", busy = busy, enabled = sure && (!hasPassword || password.isNotEmpty()), modifier = Modifier.fillMaxWidth(), onClick = {
+            MainButton("Delete my account", busy = busy, enabled = sure && (!hasPassword || password.isNotEmpty()), modifier = Modifier.fillMaxWidth(), onClick = {
                 busy = true; error = null
                 scope.launch {
                     try {

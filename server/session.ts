@@ -34,8 +34,16 @@ export const note = (db: D1Database, userId: string, kind: string, detail = "") 
    it for the website, and when it ends. */
 export type NewSession = { token: string; cookie: string; expiresAt: number };
 
-/* Requests from the Android app say so in a header. They carry the session as "Authorization: Bearer", not a cookie. */
-export const isApp = (request: Request) => request.headers.get("x-client") === "android";
+/* Requests from the Android and iPhone apps say so in a header. They carry the session as "Authorization: Bearer",
+   not a cookie. */
+export type AppPlatform = "android" | "ios";
+export const appPlatform = (request: Request): AppPlatform | null => {
+  const v = request.headers.get("x-client");
+  return v === "android" || v === "ios" ? v : null;
+};
+export const isApp = (request: Request) => appPlatform(request) !== null;
+/* Play Integrity only applies to the Android app. */
+export const isAndroid = (request: Request) => appPlatform(request) === "android";
 export const appVersion = (request: Request) => {
   const v = Number(request.headers.get("x-app-version"));
   return Number.isInteger(v) && v > 0 ? v : null;

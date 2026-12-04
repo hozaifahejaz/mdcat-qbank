@@ -36,10 +36,10 @@ import com.markhorprep.app.ui.components.EmptyState
 import com.markhorprep.app.ui.components.LinkButton
 import com.markhorprep.app.ui.components.Note
 import com.markhorprep.app.ui.components.Panel
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.components.shortDate
-import com.markhorprep.app.ui.practice.BankChips
+import com.markhorprep.app.ui.practice.ExamSegments
 import com.markhorprep.app.ui.practice.ChapterPicker
 import com.markhorprep.app.ui.practice.Selection
 import com.markhorprep.app.ui.theme.Ex
@@ -75,7 +75,7 @@ fun DownloadsScreen(container: AppContainer, nav: NavHostController) {
             val held = packs?.sumOf { it.questionCount } ?: 0
             Text("$held of $cap saved", style = MaterialTheme.typography.titleMedium, color = c.ink)
             note?.let { Note(it, "good") }
-            PillButton("Download questions", { note = null; picking = true }, enabled = held < cap, modifier = Modifier.fillMaxWidth())
+            MainButton("Download questions", { note = null; picking = true }, enabled = held < cap, modifier = Modifier.fillMaxWidth())
             val list = packs
             if (list != null && list.isEmpty()) EmptyState("Nothing downloaded", "Download questions to practice without a connection.")
             if (!list.isNullOrEmpty()) Panel(padding = 0.dp) {
@@ -90,7 +90,7 @@ fun DownloadsScreen(container: AppContainer, nav: NavHostController) {
                                 style = MaterialTheme.typography.bodySmall, color = if (ok) c.muted else c.warn,
                             )
                         }
-                        if (ok && p.answered < p.questionCount) PillButton("Practice", { nav.navigate(R.offlinePlayer(p.id)) }, dark = false)
+                        if (ok && p.answered < p.questionCount) MainButton("Practice", { nav.navigate(R.offlinePlayer(p.id)) }, dark = false)
                         LinkButton("Delete", { deleting = p }, color = c.bad)
                     }
                 }
@@ -145,12 +145,12 @@ private fun DownloadPicker(container: AppContainer, onDone: (Int) -> Unit) {
     }
     val bank = banks.firstOrNull { it.id == bankId }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        BankChips(banks, bankId) { bankId = it; sel = Selection.None }
+        ExamSegments(banks, bankId) { bankId = it; sel = Selection.None }
         if (bank != null) ChapterPicker(bank, catalog, sel, paid = true) { sel = it }
         Text("How many", style = MaterialTheme.typography.titleMedium, color = c.ink)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { PACK_SIZES.forEach { n -> Chip("$n", count == n, { count = n }) } }
         error?.let { Note(it, "warn") }
-        PillButton("Download ${sel.summary()}", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
+        MainButton("Download ${sel.summary()}", busy = busy, modifier = Modifier.fillMaxWidth(), onClick = {
             busy = true; error = null
             scope.launch {
                 try { onDone(container.offline.download(bankId, sel.subjects, sel.chapters, count)) }

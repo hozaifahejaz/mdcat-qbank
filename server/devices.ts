@@ -14,8 +14,8 @@ const MAX_TAKEOVERS = 6;
 const unlimited = (s: Session) => s.role === "admin";
 
 export type DeviceRow = { id: string; label: string; platform: string; created_at: number; last_seen_at: number; active: boolean };
-/* Where a device runs: "web" (any browser) or "android" (the app), and the app's version. */
-export type DeviceMeta = { platform: "web" | "android"; appVersion: number | null };
+/* Where a device runs: "web" (any browser), "android" or "ios" (the apps), and the app's version. */
+export type DeviceMeta = { platform: "web" | "android" | "ios"; appVersion: number | null };
 
 export async function listDevices(db: D1Database, userId: string): Promise<DeviceRow[]> {
   const { results } = await db

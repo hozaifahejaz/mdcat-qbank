@@ -3,8 +3,6 @@ package com.markhorprep.app.ui.practice
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -30,10 +28,12 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
-import com.markhorprep.app.ui.components.Chip
-import com.markhorprep.app.ui.components.Divider
-import com.markhorprep.app.ui.components.Panel
 import com.markhorprep.app.ui.theme.Ex
+import com.markhorprep.app.ui.theme.subject
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import com.markhorprep.core.model.Bank
 import com.markhorprep.core.model.Catalog
 
@@ -83,37 +83,29 @@ fun Catalog?.counts(subjects: List<String>, chapters: List<String> = emptyList()
     return Counts(rows.sumOf { it.open }, rows.sumOf { it.total }, rows.sumOf { it.answered }, rows.sumOf { it.correct })
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun BankChips(banks: List<Bank>, selected: String, onPick: (String) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        banks.forEach { b -> Chip(b.short, b.id == selected, { onPick(b.id) }) }
-    }
-}
-
 @Composable
 fun ChapterPicker(bank: Bank, catalog: Catalog?, sel: Selection, paid: Boolean, onChange: (Selection) -> Unit) {
     val c = Ex.c
     var open by remember(bank.id) { mutableStateOf(setOf<String>()) }
-    Panel(padding = 0.dp) {
+    Column(Modifier.fillMaxWidth()) {
         bank.subjects.forEachIndexed { i, s ->
-            if (i > 0) Divider()
             val checked = sel is Selection.Subjects && s.name in sel.set
             val partial = sel is Selection.Chapters && sel.subject == s.name
             val expanded = s.name in open
             val n = catalog.counts(listOf(s.name))
-            Row(Modifier.fillMaxWidth().clickable { onChange(sel.toggleSubject(s.name)) }.padding(start = 6.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().clickable { onChange(sel.toggleSubject(s.name)) }.padding(start = 0.dp, end = 0.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 TriStateCheckbox(
                     state = if (checked) ToggleableState.On else if (partial) ToggleableState.Indeterminate else ToggleableState.Off,
                     onClick = { onChange(sel.toggleSubject(s.name)) },
                     colors = CheckboxDefaults.colors(checkedColor = c.blue),
                 )
                 Column(Modifier.weight(1f)) {
-                    Text(s.name, style = MaterialTheme.typography.titleMedium, color = c.ink)
+                    Text(s.name, style = MaterialTheme.typography.bodyLarge, color = c.ink, fontWeight = FontWeight.Medium)
                     val picked = if (partial) " · ${(sel as Selection.Chapters).set.size} picked" else ""
                     Text("${s.chapters.size} chapters$picked", style = MaterialTheme.typography.bodySmall, color = c.muted)
                 }
                 Score(n, paid)
+                Box(Modifier.padding(start = 10.dp).size(10.dp).clip(RoundedCornerShape(3.dp)).background(c.subject(s.name)))
                 IconButton(onClick = { open = if (expanded) open - s.name else open + s.name }) {
                     Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = if (expanded) "Hide ${s.name} chapters" else "Show ${s.name} chapters", tint = c.muted)
                 }
@@ -121,7 +113,7 @@ fun ChapterPicker(bank: Bank, catalog: Catalog?, sel: Selection, paid: Boolean, 
             if (expanded) {
                 s.chapters.forEachIndexed { k, ch ->
                     val on = checked || (partial && ch in (sel as Selection.Chapters).set)
-                    Row(Modifier.fillMaxWidth().clickable { onChange(sel.toggleChapter(bank, s.name, ch)) }.padding(start = 30.dp, end = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().clickable { onChange(sel.toggleChapter(bank, s.name, ch)) }.padding(start = 24.dp, end = 68.dp), verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(on, onCheckedChange = { onChange(sel.toggleChapter(bank, s.name, ch)) }, colors = CheckboxDefaults.colors(checkedColor = c.blue))
                         Text("${k + 1}. $ch", Modifier.weight(1f).padding(vertical = 10.dp), style = MaterialTheme.typography.bodyMedium, color = c.ink)
                         Score(catalog.counts(listOf(s.name), listOf(ch)), paid)

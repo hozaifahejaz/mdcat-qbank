@@ -8,17 +8,22 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.PlaylistAddCheck
-import androidx.compose.material.icons.filled.Timer
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import com.markhorprep.app.ui.components.Glyphs
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -105,19 +110,19 @@ object R {
     fun offlinePlayer(pack: String) = "offline-player/${Uri.encode(pack)}"
     fun localReview(session: String) = "local-review/${Uri.encode(session)}"
 
-    val tabs = listOf(HOME, PRACTICE, MOCKS, PROGRESS, MORE)
+    val tabs = listOf(HOME, PRACTICE, MOCKS, MISTAKES)
     /* Screens a lock or sign-out shouldn't stack on top of. */
     val outside = setOf(SPLASH, UPDATE, BLOCKED, SIGNIN, SIGNUP, PHONE, FORGOT, GATE, DEVICE_LIMIT, LOCKED)
 }
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector, val go: String)
 
+/* Four tabs. Progress opens from Home, and the account and settings from the initial at the top of Home. */
 private val tabs = listOf(
-    Tab(R.HOME, "Home", Icons.Filled.Home, R.HOME),
-    Tab(R.PRACTICE, "Practice", Icons.Filled.PlaylistAddCheck, R.practice()),
-    Tab(R.MOCKS, "Mocks", Icons.Filled.Timer, R.MOCKS),
-    Tab(R.PROGRESS, "Progress", Icons.Filled.BarChart, R.PROGRESS),
-    Tab(R.MORE, "More", Icons.Filled.Menu, R.MORE),
+    Tab(R.HOME, "Home", Glyphs.Home, R.HOME),
+    Tab(R.PRACTICE, "Practice", Glyphs.Practice, R.practice()),
+    Tab(R.MOCKS, "Mocks", Glyphs.Mocks, R.MOCKS),
+    Tab(R.MISTAKES, "Mistakes", Glyphs.Retry, R.MISTAKES),
 )
 
 /* Clears everything and opens [route]. */
@@ -214,18 +219,22 @@ fun MarkhorPrepRoot(container: AppContainer) {
                 }
             }
             if (showTabs) {
-                NavigationBar(containerColor = c.card, tonalElevation = 0.dp) {
+                // The tab bar. The picked tab's icon sits on a soft blue rounded rectangle (not a pill).
+                Row(Modifier.fillMaxWidth().background(c.bar).padding(top = 12.dp, bottom = 14.dp).selectableGroup()) {
                     tabs.forEach { t ->
-                        NavigationBarItem(
-                            selected = route == t.route,
-                            onClick = { if (route != t.route) nav.navigate(t.go) { popUpTo(R.HOME) { saveState = false }; launchSingleTop = true } },
-                            icon = { Icon(t.icon, contentDescription = null) },
-                            label = { Text(t.label) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = c.ink, selectedTextColor = c.ink, indicatorColor = c.blueSoft,
-                                unselectedIconColor = c.muted, unselectedTextColor = c.muted,
-                            ),
-                        )
+                        val on = route == t.route
+                        Column(
+                            Modifier.weight(1f).selectable(on, role = Role.Tab, onClick = {
+                                if (!on) nav.navigate(t.go) { popUpTo(R.HOME) { saveState = false }; launchSingleTop = true }
+                            }),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Box(Modifier.size(56.dp, 32.dp).clip(RoundedCornerShape(10.dp)).background(if (on) c.blueSoft else Color.Transparent), contentAlignment = Alignment.Center) {
+                                Icon(t.icon, contentDescription = null, tint = if (on) c.ink else c.muted, modifier = Modifier.size(22.dp))
+                            }
+                            Text(t.label, style = MaterialTheme.typography.labelSmall, color = if (on) c.ink else c.muted)
+                        }
                     }
                 }
             }

@@ -1,6 +1,24 @@
 package com.markhorprep.app.ui.practice
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import com.markhorprep.app.ui.components.Glyphs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,9 +62,8 @@ import com.markhorprep.app.ui.components.ErrorState
 import com.markhorprep.app.ui.components.LinkButton
 import com.markhorprep.app.ui.components.Loading
 import com.markhorprep.app.ui.components.Note
-import com.markhorprep.app.ui.components.Panel
 import com.markhorprep.app.ui.components.PassLine
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.theme.Ex
 import com.markhorprep.core.api.ApiError
@@ -56,7 +73,9 @@ import com.markhorprep.core.model.Filter
 import com.markhorprep.core.model.Pool
 import com.markhorprep.core.model.StartRequest
 
-val COUNTS = listOf(10, 25, 50, 100)
+/* The question count goes up and down in fives, 5 to 100 (the server's limit). */
+const val COUNT_STEP = 5
+const val COUNT_MAX = 100
 
 data class PracticeState(
     val banks: List<Bank> = emptyList(),
@@ -66,7 +85,7 @@ data class PracticeState(
     val tutor: Boolean = true,
     val timed: Boolean = false,
     val filters: Set<Filter> = emptySet(),
-    val count: Int = 25,
+    val count: Int = 20,
     val pool: Pool? = null,
     val loading: Boolean = true,
     val error: String? = null,
@@ -180,7 +199,7 @@ fun PracticeScreen(container: AppContainer, nav: NavHostController, bank: String
     val user by container.account.user.collectAsStateWithLifecycle()
     val offlineOn = container.config.config.value?.offline?.enabled == true && user?.isFree == false
     Column(Modifier.fillMaxSize()) {
-        TopBar("Create a test", actions = { if (offlineOn) LinkButton("Downloads", { nav.navigate(R.DOWNLOADS) }) })
+        TopBar("Practice", actions = { if (offlineOn) LinkButton("Downloads", { nav.navigate(R.DOWNLOADS) }) })
         PracticeContent(
             state,
             onRetry = vm::retry, onBank = vm::pickBank, onSelect = vm::select, onTutor = vm::setTutor, onTimed = vm::setTimed,
@@ -212,65 +231,99 @@ fun PracticeContent(
     }
     Box(Modifier.fillMaxSize()) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 120.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            BankChips(state.banks, state.bankId, onBank)
-            Panel {
-                Text("Mode", style = MaterialTheme.typography.titleMedium, color = c.ink)
-                Toggle("Tutor", "See the answer and explanation after each question", state.tutor, onTutor)
-                Toggle("Timed", "Answer against a clock", state.timed, onTimed)
+            if (state.banks.size > 1) ExamSegments(state.banks, state.bankId, onBank)
+            Column {
+                Text("Subjects", style = MaterialTheme.typography.labelMedium, color = c.blue, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 6.dp))
+                if (state.catalog == null && state.loading) Loading(Modifier.height(120.dp))
+                else ChapterPicker(bank!!, state.catalog, state.sel, state.paid, onSelect)
+                if (!state.paid && state.catalog != null) {
+                    val n = state.catalog.counts(state.sel.subjects, state.sel.chapters)
+                    if (n.open < n.total) PassLine(Modifier.padding(top = 8.dp))
+                }
             }
-            Panel {
-                Text("Questions from", style = MaterialTheme.typography.titleMedium, color = c.ink)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(c.line))
+            Column {
+                Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Questions", style = MaterialTheme.typography.bodyLarge, color = c.ink, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    Stepper(state.count, onCount)
+                }
+                Toggle("Explain as I go", state.tutor, onTutor)
+                Toggle("A minute a question", state.timed, onTimed)
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Only questions that are", style = MaterialTheme.typography.labelMedium, color = c.blue, fontWeight = FontWeight.Bold)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Filter.entries.forEach { f ->
                         val n = state.pool?.count(f)
                         Chip("${f.label} ${n?.toString() ?: "…"}", f in state.filters, { onFilter(f) })
                     }
                 }
-                Text(if (state.filters.isEmpty()) "None picked means every question." else "", style = MaterialTheme.typography.bodySmall, color = c.muted)
-            }
-            Text("Subjects and chapters", style = MaterialTheme.typography.titleMedium, color = c.ink)
-            if (state.catalog == null && state.loading) Loading(Modifier.height(120.dp))
-            else ChapterPicker(bank!!, state.catalog, state.sel, state.paid, onSelect)
-            if (!state.paid && state.catalog != null) {
-                val n = state.catalog.counts(state.sel.subjects, state.sel.chapters)
-                if (n.open < n.total) PassLine()
-            }
-            Panel {
-                Text("Number of questions", style = MaterialTheme.typography.titleMedium, color = c.ink)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { COUNTS.forEach { n -> Chip("$n", state.count == n, { onCount(n) }) } }
+                if (state.filters.isEmpty()) Text("Leave these off for every question.", style = MaterialTheme.typography.bodySmall, color = c.muted)
             }
             state.startError?.let {
                 Note(it, if (state.needsPass) "warn" else "bad")
                 if (state.needsPass) PassLine()
-                state.openTest?.let { id -> PillButton("Resume that test", { onResume(id) }, dark = false, modifier = Modifier.fillMaxWidth()) }
+                state.openTest?.let { id -> MainButton("Resume that test", { onResume(id) }, dark = false, modifier = Modifier.fillMaxWidth()) }
             }
         }
-        // The Start bar stays at the bottom.
-        Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(c.card).padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(state.sel.summary(), style = MaterialTheme.typography.bodySmall, color = c.muted, maxLines = 1)
-                Text(if (state.match == 0) "Nothing matches" else "${state.starts} question${if (state.starts == 1) "" else "s"}", style = MaterialTheme.typography.titleMedium, color = c.ink)
+        // Start stays at the bottom, above the tabs.
+        MainButton(
+            when { state.match == 0 -> "Nothing matches"; else -> "Start ${state.starts} question${if (state.starts == 1) "" else "s"}" },
+            onStart, enabled = state.match > 0, busy = state.starting,
+            modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).height(56.dp),
+        )
+    }
+}
+
+/* The exams as one segmented control: rounded rectangle, the picked one soft blue with a tick. */
+@Composable
+fun ExamSegments(banks: List<Bank>, selected: String, onPick: (String) -> Unit) {
+    val c = Ex.c
+    val shape = RoundedCornerShape(12.dp)
+    Row(Modifier.fillMaxWidth().height(44.dp).clip(shape).border(1.dp, c.outline, shape).selectableGroup()) {
+        banks.forEachIndexed { i, b ->
+            val on = b.id == selected
+            if (i > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(c.outline))
+            Row(
+                Modifier.weight(1f).fillMaxHeight().background(if (on) c.blueSoft else Color.Transparent).selectable(on, role = Role.Tab) { onPick(b.id) },
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (on) Icon(Glyphs.Tick, contentDescription = null, tint = c.blue, modifier = Modifier.padding(end = 6.dp).size(14.dp))
+                Text(b.short, style = MaterialTheme.typography.labelMedium, color = if (on) c.blue else c.ink, fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1)
             }
-            Spacer(Modifier.padding(4.dp))
-            PillButton("Start", onStart, enabled = state.match > 0, busy = state.starting)
         }
     }
 }
 
 @Composable
-private fun Toggle(title: String, text: String, on: Boolean, onChange: (Boolean) -> Unit) {
+private fun Stepper(count: Int, onCount: (Int) -> Unit) {
     val c = Ex.c
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = c.ink)
-            Text(text, style = MaterialTheme.typography.bodySmall, color = c.muted)
-        }
-        Switch(on, onChange, colors = SwitchDefaults.colors(checkedTrackColor = c.blue))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        StepButton("−", "Fewer questions", count > COUNT_STEP) { onCount((count - COUNT_STEP).coerceAtLeast(COUNT_STEP)) }
+        Text("$count", style = MaterialTheme.typography.titleMedium, color = c.ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.width(30.dp))
+        StepButton("+", "More questions", count < COUNT_MAX) { onCount((count + COUNT_STEP).coerceAtMost(COUNT_MAX)) }
+    }
+}
+
+@Composable
+private fun StepButton(text: String, label: String, enabled: Boolean, onClick: () -> Unit) {
+    val c = Ex.c
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        Modifier.size(40.dp).clip(shape).border(1.dp, c.outline, shape).clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { Text(text, style = MaterialTheme.typography.titleLarge, color = if (enabled) c.ink else c.faint) }
+}
+
+@Composable
+private fun Toggle(title: String, on: Boolean, onChange: (Boolean) -> Unit) {
+    val c = Ex.c
+    Row(Modifier.fillMaxWidth().height(56.dp).toggleable(on, role = Role.Switch, onValueChange = onChange), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, style = MaterialTheme.typography.bodyLarge, color = c.ink, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+        Switch(on, null, colors = SwitchDefaults.colors(checkedTrackColor = c.blue, uncheckedTrackColor = c.bar, uncheckedBorderColor = c.outline, uncheckedThumbColor = c.outline))
     }
 }

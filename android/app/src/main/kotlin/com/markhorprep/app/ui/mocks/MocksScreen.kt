@@ -1,6 +1,15 @@
 package com.markhorprep.app.ui.mocks
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,7 +43,7 @@ import com.markhorprep.app.ui.components.Loading
 import com.markhorprep.app.ui.components.Note
 import com.markhorprep.app.ui.components.Panel
 import com.markhorprep.app.ui.components.PassLine
-import com.markhorprep.app.ui.components.PillButton
+import com.markhorprep.app.ui.components.MainButton
 import com.markhorprep.app.ui.components.TopBar
 import com.markhorprep.app.ui.components.pct
 import com.markhorprep.app.ui.components.shortDate
@@ -115,9 +124,23 @@ fun MocksContent(
         note?.let {
             Note(it, if (needsPass) "warn" else "bad")
             if (needsPass) PassLine()
-            openTest?.let { id -> PillButton("Resume that test", { onResume(id) }, dark = false, modifier = Modifier.fillMaxWidth()) }
+            openTest?.let { id -> MainButton("Resume that test", { onResume(id) }, dark = false, modifier = Modifier.fillMaxWidth()) }
         }
-        Text("180 MCQs in 3 hours, split by subject like the real paper.", style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        if (paid && cat.mockReady && "Full mock $nextMock" !in taken) Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.blue).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("Up next", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = .8f))
+            Column {
+                Text("Full mock $nextMock", style = MaterialTheme.typography.headlineSmall, color = Color.White, fontWeight = FontWeight.ExtraBold)
+                Text("180 MCQs · 3 hours · split like the real paper", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = .8f))
+            }
+            Box(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).background(Color.White)
+                    .clickable(enabled = busy == null, role = Role.Button) { onStart("mock$nextMock", StartRequest(kind = "mock", mock = nextMock)) },
+                contentAlignment = Alignment.Center,
+            ) { Text(if (busy == "mock$nextMock") "Starting…" else "Start the mock", style = MaterialTheme.typography.labelLarge, color = Color(0xFF2F55F0)) }
+        } else Text("180 MCQs in 3 hours, split by subject like the real paper.", style = MaterialTheme.typography.bodyMedium, color = c.muted)
 
         if (!paid) Panel {
             Text("Your free mini mock", style = MaterialTheme.typography.titleMedium, color = c.ink)
@@ -129,11 +152,11 @@ fun MocksContent(
                 cat.miniOpen != null -> {
                     val open = cat.miniOpen.orEmpty()
                     Text("You started your mini mock. Its clock keeps running, so finish it while you can.", style = MaterialTheme.typography.bodyMedium, color = c.muted)
-                    PillButton("Resume the mini mock", { onResume(open) }, modifier = Modifier.fillMaxWidth())
+                    MainButton("Resume the mini mock", { onResume(open) }, modifier = Modifier.fillMaxWidth())
                 }
                 cat.miniReady && !cat.miniUsed -> {
                     Text("30 questions in 30 minutes, in the real paper's proportions. One per free account.", style = MaterialTheme.typography.bodyMedium, color = c.muted)
-                    PillButton("Start the mini mock", { onStart("mini", StartRequest(kind = "mini-mock")) }, busy = busy == "mini", modifier = Modifier.fillMaxWidth())
+                    MainButton("Start the mini mock", { onStart("mini", StartRequest(kind = "mini-mock")) }, busy = busy == "mini", modifier = Modifier.fillMaxWidth())
                 }
                 else -> Text("Opens once the free set has a few more questions.", style = MaterialTheme.typography.bodyMedium, color = c.muted)
             }
@@ -157,14 +180,14 @@ fun MocksContent(
                     }
                     when {
                         t != null -> LinkButton("Review", { onReview(t.id) })
-                        paid -> PillButton("Start", { onStart("mock$k", StartRequest(kind = "mock", mock = k)) }, dark = k == nextMock, busy = busy == "mock$k")
+                        paid -> MainButton("Start", { onStart("mock$k", StartRequest(kind = "mock", mock = k)) }, dark = k == nextMock, busy = busy == "mock$k")
                     }
                 }
             }
         }
 
         Text("Past papers", style = MaterialTheme.typography.titleLarge, color = c.ink)
-        if (cat.papers.isEmpty()) EmptyState("Past papers coming soon", "PMDC MDCAT papers from recent years, each with a full explanation on every question.")
+        if (cat.papers.isEmpty()) EmptyState("Past papers coming soon", "MDCAT papers from recent years, each with a full explanation on every question.")
         else Panel(padding = 0.dp) {
             if (!paid) Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) { PassLine() }
             cat.papers.forEachIndexed { i, p ->
@@ -172,14 +195,14 @@ fun MocksContent(
                 val t = data.history.firstOrNull { it.kind == "past-paper" && it.title.endsWith(p.year.toString()) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("PMDC MDCAT ${p.year}", style = MaterialTheme.typography.titleMedium, color = c.ink)
+                        Text("MDCAT ${p.year}", style = MaterialTheme.typography.titleMedium, color = c.ink)
                         Text(
                             if (t != null) "${t.score}/${t.total} · ${shortDate(t.date)}" else "${p.count} MCQs · ${p.count} minutes",
                             style = MaterialTheme.typography.bodySmall, color = c.muted,
                         )
                     }
                     if (t != null) LinkButton("Review", { onReview(t.id) })
-                    if (paid) PillButton(if (t != null) "Retake" else "Start", { onStart("paper${p.year}", StartRequest(kind = "past-paper", paper = p.year)) }, dark = false, busy = busy == "paper${p.year}")
+                    if (paid) MainButton(if (t != null) "Retake" else "Start", { onStart("paper${p.year}", StartRequest(kind = "past-paper", paper = p.year)) }, dark = false, busy = busy == "paper${p.year}")
                 }
             }
         }
