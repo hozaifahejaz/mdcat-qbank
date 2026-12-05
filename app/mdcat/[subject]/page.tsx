@@ -27,7 +27,8 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
   const s = subjectBySlug((await params).subject);
   if (!s) notFound();
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: s.name, href: `/mdcat/${s.slug}` }];
-  const first = s.chapters.find((c) => c.samples.length);
+  /* Ten mixed questions: the first sample of each chapter in syllabus order, so the set spans the subject. */
+  const mixed = s.chapters.filter((c) => c.samples.length).slice(0, 10).map((c) => c.samples[0]!);
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 4);
   const inPaper = (name: string) => data.paper.chapters[s.name]?.find((x) => x.chapter === name)?.n ?? 0;
   const faqs = [
@@ -71,10 +72,10 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         </>
       )}
 
-      {first && (
+      {mixed.length > 0 && (
         <>
-          <h2>Try one: {first.name}</h2>
-          <QuizDeck questions={first.samples.slice(0, 2)} title={`${first.name} · ${s.name}`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+          <h2>Try {mixed.length} mixed {s.name} MCQs</h2>
+          <QuizDeck questions={mixed} title={`MDCAT ${s.name} · mixed`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
         </>
       )}
 
