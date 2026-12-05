@@ -10,8 +10,8 @@ import "../../tools.css";
 const w = mdcat.weights;
 
 export const metadata = pageMeta({
-  title: `MDCAT Aggregate Calculator ${site.season} (Merit Calculator for UHS, NUMS, KMU)`,
-  description: `Free MDCAT aggregate and merit calculator for ${site.season}. Enter your MDCAT, FSc and matric marks to get your MBBS or BDS aggregate with the PMDC formula: MDCAT ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%. With the 2026 closing merit of every public college in Punjab.`,
+  title: `MDCAT Merit and Aggregate Calculator ${site.season} (UHS, KMU, NUMS)`,
+  description: `Aggregate = ${w.mdcat}% MDCAT + ${w.hssc}% FSc + ${w.ssc}% matric. Enter your marks to get your MBBS or BDS merit for ${site.season}, with a worked example and the 2026 closing merit of every public college in Punjab.`,
   path: "/mdcat/aggregate-calculator",
 });
 

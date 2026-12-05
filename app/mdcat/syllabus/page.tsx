@@ -7,7 +7,7 @@ import "../../landing-new.css";
 import "../../public.css";
 
 export const metadata = pageMeta({
-  title: `MDCAT Syllabus ${next.year}: Chapter-wise Topics and Paper Pattern`,
+  title: `MDCAT Syllabus ${next.year} (and What Changed Since 2022)`,
   description: `The MDCAT syllabus for ${next.year}, chapter by chapter, with the paper pattern: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, passing marks, what changed since 2022, and practice MCQs for every chapter.`,
   path: "/mdcat/syllabus",
 });

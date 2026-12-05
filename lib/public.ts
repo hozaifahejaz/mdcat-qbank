@@ -28,6 +28,7 @@ export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(
    pages can name it in their title and text without promising anything the page does not hold. */
 const aka: Record<string, string[]> = {
   "Biology/Cell structure and function": ["cell biology", "prokaryotes"],
+  "Biology/Biological molecules": ["biomolecules"],
   "Biology/Acellular life": ["viruses"],
   "Biology/Human physiology": ["digestion", "gaseous exchange", "transport", "support and movement"],
   "Biology/Homeostasis": ["excretion", "kidney", "thermoregulation"],
