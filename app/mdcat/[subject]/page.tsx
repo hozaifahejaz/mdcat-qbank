@@ -58,6 +58,8 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         ))}
       </div>
 
+      <p className="note">Solve every {s.name} question from the UHS papers, sorted by chapter: <a href={`/mdcat/${s.slug}/past-papers`}>MDCAT {s.name} past papers</a>.</p>
+
       {topics.some((t) => t.subject.slug === s.slug) && (
         <>
           <h2>{s.name} MCQs by topic</h2>

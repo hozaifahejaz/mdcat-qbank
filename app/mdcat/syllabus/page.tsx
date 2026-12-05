@@ -1,6 +1,6 @@
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import { checkedText, data, faqData, ld, mdcat, next, subjects } from "@/lib/public";
+import { checkedText, data, faqData, ld, mdcat, next, patternHistory as history, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { site } from "@/lib/site";
 import "../../landing-new.css";
@@ -12,13 +12,6 @@ export const metadata = pageMeta({
   path: "/mdcat/syllabus",
 });
 
-/* How the paper changed. 2022 and 2023 (same split): PMC's published pattern, news reports of June 2022 and June 2023.
-   2025: UHS MDCAT 2025 Information Guide. 2026: lib/public.ts. 2024 is left out until it is checked. Subjects are in
-   the order of lib/banks.ts mdcatSyllabus. Laid out with years as columns so it fits a phone. */
-const history = [
-  { year: "2022 and 2023", total: 200, time: "3½ hours", split: [68, 54, 54, 18, 6] },
-  { year: "2025", total: 180, time: "3 hours", split: [81, 45, 36, 9, 9] },
-];
 
 /* How many questions of the UHS paper came from a chapter: the weightage students ask for. */
 const weight = (subject: string, chapter: string) => {
@@ -93,7 +86,7 @@ export default function Syllabus() {
           <tr><td>Time</td>{history.map((h) => <td key={h.year} className="n">{h.time}</td>)}<td className="n">{mdcat.hours} hours</td></tr>
         </tfoot>
       </table>
-      <p className="note">If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
+      <p className="note">The marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>. If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
 
       {subjects.map((s) => (
         <section key={s.slug}>

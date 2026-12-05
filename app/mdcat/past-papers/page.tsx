@@ -65,6 +65,13 @@ export default function PastPapers() {
         </section>
 
         <section className="tl-sec">
+          <ToolHead title="Past papers by subject" sub="Every paper's questions for one subject, sorted by chapter." />
+          <div className="pub-grid">
+            {subjects.map((s) => <a key={s.slug} className="tile" href={`/mdcat/${s.slug}/past-papers`}><b>{s.name}</b><em>Chapter-wise past paper MCQs</em></a>)}
+          </div>
+        </section>
+
+        <section className="tl-sec">
           <ToolHead title="How to use a past paper" />
           <ol className="tl-how">
             <li className="x3-card"><b>Sit it timed</b><p>All {mdcat.mcqs} questions in {mdcat.hours} hours, no notes.</p></li>
