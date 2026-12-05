@@ -77,6 +77,14 @@ export const mdcat = {
   pass: { mbbs: 55, bds: 50 },
 };
 
+/* How the paper changed. 2022 and 2023 (same split): PMC's published pattern, news reports of June 2022 and June 2023.
+   2025: UHS MDCAT 2025 Information Guide. 2026: `mdcat` above. 2024 is left out until it is checked. Subjects are in
+   the order of lib/banks.ts mdcatSyllabus. Laid out with years as columns so it fits a phone. */
+export const patternHistory = [
+  { year: "2022 and 2023", total: 200, time: "3½ hours", split: [68, 54, 54, 18, 6] },
+  { year: "2025", total: 180, time: "3 hours", split: [81, 45, 36, 9, 9] },
+];
+
 /* Who may sit the test and how long a result lasts. PMDC raised the least FSc (pre-medical) or equivalent marks from
    60% to 65% by its notification of June 2025. A result stays valid for three years (PMDC statement, The News,
    20 November 2025). PMDC requires the test for MBBS and BDS only. */
