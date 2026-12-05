@@ -19,7 +19,7 @@ const size = round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0));
 const w = mdcat.weights;
 
 export const metadata = pageMeta({
-  title: "FSc Pre-Medical: Subjects, Total Marks and Fields After FSc",
+  title: "FSc Pre-Medical: Total Marks, Subjects and Fields After",
   description: `FSc pre-medical explained: subjects in 1st and 2nd year, total marks, the marks you need for MBBS, fields after FSc with and without MDCAT, and ${size} chapter-wise MCQs from both books.`,
   path: "/fsc-pre-medical",
   updated,

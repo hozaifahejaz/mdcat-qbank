@@ -9,8 +9,8 @@ import "../exam.css";
 /* The MDCAT page: the test as PMDC sets it, its 180 questions drawn square by square, the five subjects with every
    chapter linking to its sample MCQs, the MDCAT tools, pricing and the FAQ (components/exam/ExamLanding.tsx). */
 export const metadata = pageMeta({
-  title: `MDCAT MCQs ${site.season}: ${bankSize} Chapter-wise Questions and Mock Tests`,
-  description: `MDCAT question bank with ${bankSize} chapter-wise MCQs for all 5 PMDC subjects, each with the answer and a full explanation, plus timed online mock tests. Free sample MCQs for every chapter.`,
+  title: `MDCAT MCQs ${site.season}: Question Bank by Chapter, with Answers`,
+  description: `${bankSize} MDCAT MCQs with answers and full explanations, by chapter for all 5 subjects. Free samples for every chapter and timed online mocks.`,
   path: "/mdcat",
 });
 

@@ -99,9 +99,9 @@ export const guides: Guide[] = [
   {
     slug: "how-to-practice-mcqs",
     title: "How to practice MCQs so your score actually goes up",
-    description: "A method for MCQ practice: untimed first, then timed, review every wrong answer, and redo mistakes after a few days.",
+    description: "A method for MCQ practice: untimed first, then timed, review every wrong answer, redo mistakes after a few days, and how to guess MCQs correctly when you are stuck.",
     answer: "Practice a chapter untimed until you understand it, then timed at one minute a question, and review every wrong or guessed answer the same day. Redo those questions a few days later.",
-    updated: "2026-11-20",
+    updated: "2026-12-05",
     facts: [
       { b: "70%", s: "on a chapter before timing" },
       { b: "1 minute", s: "a question, timed" },
@@ -135,6 +135,17 @@ export const guides: Guide[] = [
 
         <h2>Mix chapters once you are confident</h2>
         <p>The real paper jumps between chapters. After a subject is covered, practice mixed sets from the whole subject so you learn to recognise which chapter a question belongs to.</p>
+
+        <h2>How to guess MCQs correctly</h2>
+        <p>The MDCAT has no negative marking, so never leave a question blank. When you are not sure, a careful guess still beats a random one:</p>
+        <ul>
+          <li><b>Cross out what you know is wrong.</b> Removing two options turns a one in four guess into one in two.</li>
+          <li><b>Be careful with always, never and only.</b> Biology and chemistry facts have exceptions, so an option with an absolute word is wrong more often than not.</li>
+          <li><b>Look at opposite pairs.</b> When two options say the opposite of each other, the answer is often one of them.</li>
+          <li><b>Check the units in physics.</b> An option with the wrong unit or a number of the wrong size can be dropped without any working.</li>
+          <li><b>Go with your first reasoned choice.</b> Change an answer only when you find a real reason, not a feeling.</li>
+        </ul>
+        <p>Mark every guess in practice and review it afterwards. Guessing well is a skill for the exam hall; it does not replace knowing the chapter.</p>
 
         <h2>How many MCQs is enough?</h2>
         <p>There is no magic number. Two hundred questions reviewed properly beat a thousand rushed. A useful check is your score on questions you have never seen: when that is steady above your target across every chapter, you are ready for full mocks.</p>

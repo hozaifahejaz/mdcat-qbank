@@ -43,7 +43,7 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
       <Aggregate weights={w} mdcatTotal={total} test={test} />
 
       <section className="tl-sec">
-        <ToolHead title="How it adds up" sub="Each result as a percentage, times its weight, then added." />
+        <ToolHead title={`The ${test} aggregate formula`} sub={`Aggregate = (${test} marks ÷ ${total} × ${w.mdcat}) + (FSc marks ÷ FSc total × ${w.hssc}) + (matric marks ÷ matric total × ${w.ssc}). A worked example:`} />
         <div className="tl-sum">
           {parts.map((p, i) => (
             <Fragment key={p.label}>

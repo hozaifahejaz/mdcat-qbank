@@ -8,8 +8,8 @@ import { signupHref } from "@/lib/exams";
    with its full explanation, then where the questions came from chapter by chapter. `note` says where the paper and
    its answers come from. */
 export const paperMeta = (p: PaperData) => pageMeta({
-  title: `UHS MDCAT ${p.year} Past Paper Solved: All ${p.total} MCQs with Answers`,
-  description: `The UHS (Punjab) MDCAT ${p.year} paper: pattern, which chapters its questions came from, and all ${p.samples.length} questions to solve free with answers and full explanations.`,
+  title: `UHS MDCAT ${p.year} Question Paper with Answers (Solved)`,
+  description: `All ${p.samples.length} MCQs of the UHS MDCAT ${p.year} paper (Punjab) with answers and full explanations. Free to solve, with the chapter each question came from.`,
   path: paperPath(p.year),
 });
 
