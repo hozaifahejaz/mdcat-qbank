@@ -15,7 +15,7 @@ const otherList = boards.map((b) => `${b.body} ${b.year}`).join(", ").replace(/,
 
 export const metadata = pageMeta({
   title: "MDCAT Past Papers with Answers (Solved, Chapter-wise)",
-  description: `Solved MDCAT past papers with answers: UHS papers from ${papers[papers.length - 1].year} to ${papers[0].year}${byBody ? `, plus ${byBody}` : ""}, free to solve in full, sorted by chapter.`,
+  description: `Solved MDCAT past papers with answers: UHS ${papers[papers.length - 1].year} to ${papers[0].year}${byBody ? `, plus ${byBody}` : ""}. Free to solve in full, by chapter.`,
   path: "/mdcat/past-papers",
 });
 

@@ -84,7 +84,7 @@ function setOf(body, year) {
   p.total = rows.length;
   return p;
 }
-const boards = [setOf("KMU", 2025), setOf("SZABMU", 2025), setOf("SZABMU", 2026)];
+const boards = [setOf("KMU", 2025), setOf("SZABMU", 2025), setOf("SZABMU", 2026), setOf("SIBA", 2025)];
 
 const aku = {};
 for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {
