@@ -10,6 +10,7 @@ import { topicPath, topicsOf } from "@/lib/topics";
 import "../../../landing-new.css";
 import "../../../public.css";
 import { signupHref } from "@/lib/exams";
+import { chapterPapers, chapterPapersPath } from "@/lib/chapter-papers";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => subjects.flatMap((s) => s.chapters.map((c) => ({ subject: s.slug, chapter: c.slug })));
@@ -82,7 +83,7 @@ export default async function Chapter({ params }: { params: Params }) {
         {inPaper > 0
           ? <a href="/mdcat/past-paper-2026"><b>{inPaper}</b><span>in the {data.paper.year} paper, see the analysis</span></a>
           : <div><b>0</b><span>in the {data.paper.year} paper</span></div>}
-        <a href={`/mdcat/${s.slug}/past-papers`}><b>{allPapers}</b><span>in {years.length} past {years.length === 1 ? "paper" : "papers"}, {papers.at(-1)!.year} to {papers[0]!.year}</span></a>
+        <a href={chapterPapers(s.name, c.name).length ? chapterPapersPath(s.slug, c.slug) : `/mdcat/${s.slug}/past-papers`}><b>{allPapers}</b><span>in {years.length} past {years.length === 1 ? "paper" : "papers"}, {papers.at(-1)!.year} to {papers[0]!.year}</span></a>
       </div>
 
       <h2>Try {c.samples.length} questions</h2>
@@ -106,7 +107,7 @@ export default async function Chapter({ params }: { params: Params }) {
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, see the <a href={`/mdcat/${s.slug}/past-papers`}>{s.name} past papers chapter-wise</a>, check the <a href="/mdcat/syllabus">MDCAT syllabus</a> or work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, solve every <a href={chapterPapers(s.name, c.name).length ? chapterPapersPath(s.slug, c.slug) : `/mdcat/${s.slug}/past-papers`}>{c.name} past paper question</a>, check the <a href="/mdcat/syllabus">MDCAT syllabus</a> or work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
 
       <h2>More {s.name} chapters</h2>
       <div className="pub-grid">

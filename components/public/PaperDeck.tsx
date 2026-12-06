@@ -5,14 +5,14 @@ import type { PublicQuestion } from "@/lib/public";
    subjects. not 4 players. and an option to do the whole paper mixed"). Every question is in the page once, in
    paper order; the tabs above the number strip pick a subject, or the whole paper with the subjects shuffled
    together. Answers carry over between tabs. Without script the questions simply show one under another. */
-export default function PaperDeck({ groups, title, more }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string } }) {
+export default function PaperDeck({ groups, title, more, all: allName = "Whole paper" }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string }; all?: string }) {
   const all = groups.flatMap((g) => g.qs.map((q) => ({ q, sub: g.name })));
   const n = all.length;
   return (
     <section className="qz qz-long pd" data-pd aria-label={title}>
       <div className="qz-top">
         <div className="pd-tabs" role="tablist" aria-label="Choose what to solve">
-          <button type="button" role="tab" data-pd-tab="" aria-selected="true">Whole paper<span>{n}</span></button>
+          <button type="button" role="tab" data-pd-tab="" aria-selected="true">{allName}<span>{n}</span></button>
           {groups.map((g) => <button key={g.name} type="button" role="tab" data-pd-tab={g.name} aria-selected="false">{g.name}<span>{g.qs.length}</span></button>)}
         </div>
         <p><b data-pd-title>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
