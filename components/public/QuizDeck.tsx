@@ -8,7 +8,7 @@ import type { PublicQuestion } from "@/lib/public";
 export default function QuizDeck({ questions, title, more }: { questions: PublicQuestion[]; title: string; more: { label: string; href: string } }) {
   const n = questions.length;
   return (
-    <section className={n > 20 ? "qz qz-long" : "qz"} data-qz aria-label={title}>
+    <section className={n > 12 ? "qz qz-long" : "qz"} data-qz aria-label={title}>
       <div className="qz-top">
         <p><b>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
         <ol className="qz-nav" aria-label="Questions">

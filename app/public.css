@@ -68,6 +68,8 @@
 .pub .pub-table thead th { font-size: .8125rem; color: var(--x-mute); font-weight: 700; }
 .pub .pub-table td:first-child { font-weight: 500; color: var(--x-ink); }
 .pub-table td.n, .pub-table th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pub-table :is(td, th) > small { display: block; font-size: .8125rem; font-weight: 400; color: var(--x-mute); }
+@media (max-width: 480px) { .pub-table.tight th, .pub-table.tight td { padding-inline: 12px; } }
 .pub .pub-table tfoot td { font-weight: 700; border-top: 1px solid var(--x-line); border-bottom: 0; background: color-mix(in srgb, var(--x-ink) 2%, var(--x-card)); }
 .pub .pub-table td a { text-decoration: none; display: block; padding-block: 10px; margin-block: -10px; }
 @media (hover: hover) { .pub .pub-table td a:hover { color: var(--x-blue); } }

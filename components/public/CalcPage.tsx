@@ -70,20 +70,20 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
               </tbody>
             </table>
           </div>
-          <p className="tl-note">{merit.seats.toLocaleString("en-GB")} open merit seats in {merit.colleges.length} public colleges in Punjab. The 2025 column is the first list of {merit.listed.before}. Later lists close a little lower. <a href="/guides/medical-colleges-in-pakistan">All medical colleges</a>.</p>
+          <p className="tl-note">{merit.seats.toLocaleString("en-GB")} open merit seats in {merit.colleges.length} public colleges in Punjab. The 2025 column is the first list of {merit.listed.before}. Later lists close a little lower. <a href="/mdcat/merit-list/uhs">UHS merit list in full</a>.</p>
         </section>
       )}
 
       {uni?.slug === "kmu" && (
         <section className="tl-sec" id="closing-merit">
-          <ToolHead title="Closing merit" sub={`The aggregate of the last student admitted to MBBS on open merit, KMU final round, ${meritKmu.session}.`} />
+          <ToolHead title="Closing merit" sub={`The aggregate of the last student admitted to MBBS on open merit, KMU ${meritKmu.now.round} of ${meritKmu.now.session} and the final round of ${meritKmu.session}.`} />
           <table className="pub-table tl-merit">
-            <thead><tr><th>College</th><th className="n">{meritKmu.session}</th></tr></thead>
+            <thead><tr><th>College</th><th className="n">{meritKmu.now.session}</th><th className="n">{meritKmu.session}</th></tr></thead>
             <tbody>
-              {meritKmu.colleges.map(([name, city, m]) => <tr key={name}><td>{name}<small>{city}</small></td><td className="n">{m.toFixed(2)}%</td></tr>)}
+              {meritKmu.colleges.map(([name, city, now, before]) => <tr key={name}><td>{name}<small>{city}</small></td><td className="n">{now.toFixed(2)}%</td><td className="n">{before === null ? "" : `${before.toFixed(2)}%`}</td></tr>)}
             </tbody>
           </table>
-          <p className="tl-note">Public colleges in Khyber Pakhtunkhwa. Confirm against KMU&apos;s own merit list for your year. <a href="/medical-colleges/peshawar">Medical colleges in Peshawar</a>.</p>
+          <p className="tl-note">Public colleges in Khyber Pakhtunkhwa. Later rounds close a little lower. <a href="/mdcat/merit-list/kmu">KMU merit list, BDS too</a>.</p>
         </section>
       )}
       {uni?.slug === "sindh" && (

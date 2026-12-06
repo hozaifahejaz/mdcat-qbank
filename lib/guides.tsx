@@ -240,17 +240,17 @@ export const guides: Guide[] = [
             {merit.colleges.slice(0, 10).map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
           </tbody>
         </table></div>
-        <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/aggregate-calculator#closing-merit">closing merit table</a>.</p>
+        <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/merit-list/uhs">UHS merit list page</a>.</p>
 
         <h2>Top government medical colleges in Khyber Pakhtunkhwa by merit</h2>
-        <p>KMU fills the public colleges of Khyber Pakhtunkhwa. These are the closing merits for MBBS on open merit in the final round of the {meritKmu.session} session.</p>
+        <p>KMU fills the public colleges of Khyber Pakhtunkhwa. These are the closing merits for MBBS on open merit in {meritKmu.now.round} of the {meritKmu.now.session} session ({meritKmu.now.date}).</p>
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
           <tbody>
-            {meritKmu.colleges.map(([name, city, m], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{m.toFixed(2)}%</td></tr>)}
+            {meritKmu.colleges.map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
           </tbody>
         </table></div>
-        <p>Work out where you stand with the <a href="/mdcat/aggregate-calculator/kmu">KMU aggregate calculator</a>. Sindh&apos;s universities publish merit lists by candidate rather than a closing merit for each college.</p>
+        <p>Last year&apos;s figures and BDS are on the <a href="/mdcat/merit-list/kmu">KMU merit list page</a>; work out where you stand with the <a href="/mdcat/aggregate-calculator/kmu">KMU aggregate calculator</a>. Sindh&apos;s universities publish merit lists by candidate rather than a closing merit for each college.</p>
 
         <h2>Government medical colleges by province</h2>
         {publicColleges.map((r) => (

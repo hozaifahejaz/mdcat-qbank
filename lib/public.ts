@@ -96,6 +96,19 @@ export const entry = { hssc: 65, validYears: 3 };
 export const merit = {
   listed: { now: "18 November 2026", before: "9 December 2025" },
   seats: 3796,
+  /* The lowest open merit aggregate selected in each 2026-27 public MBBS list, with its date. The second list's figure is
+     from Bloom Pakistan, 25 November 2026; UHS published no college-wise figure for the second or third list. */
+  lists: [
+    { name: "First", date: "18 November 2026", lowest: 93.297 },
+    { name: "Second", date: "24 November 2026", lowest: 93.2165 },
+    { name: "Third", date: "3 December 2026", lowest: null },
+  ] as { name: string; date: string; lowest: number | null }[],
+  /* Closing merit of the reserved MBBS seats in the 2026 first list (24 News and Zahid Notes, 18 and 19 November 2026). */
+  reserved: [
+    ["Overseas Pakistanis", 87.4717],
+    ["Students with disabilities", 89.9609],
+    ["Underdeveloped districts", 88.3778],
+  ] as [string, number][],
   colleges: [
     ["King Edward Medical University", "Lahore", 95.3697, 94.9167],
     ["Allama Iqbal Medical College", "Lahore", 94.875, 94.4955],
@@ -119,22 +132,38 @@ export const merit = {
   ] as [string, string, number, number | null][],
 };
 
-/* KMU closing merit for MBBS on open merit in Khyber Pakhtunkhwa's public colleges, final round of the 2025-26
-   session (KMU central admission system). Only colleges whose figure two independent listings agree on are kept;
-   Saidu Medical College and KMU-IMS Kohat are left out until checked against KMU's own list. */
+/* KMU closing merit for MBBS and BDS on open merit in Khyber Pakhtunkhwa's public colleges. `now`: round 1 of the
+   2026-27 session, KMU's "Round 1 Day 4 Closing Aggregate" notice of 19 November 2026 (as read by Education in Karachi,
+   22 November 2026; KMU's round 2 interview bands of 1 to 3 December run from the same 95.3950 down). `before`: final
+   round of 2025-26, kept only where two listings agree (null: not checked). Later rounds close lower as seats move. */
 export const meritKmu = {
   session: "2025-26",
+  now: { session: "2026-27", round: "round 1", date: "19 November 2026" },
   colleges: [
-    ["Khyber Medical College", "Peshawar", 94.77],
-    ["Ayub Medical College", "Abbottabad", 94.19],
-    ["Khyber Girls Medical College", "Peshawar", 93.89],
-    ["Bacha Khan Medical College", "Mardan", 93.81],
-    ["Nowshera Medical College", "Nowshera", 93.62],
-    ["Gajju Khan Medical College", "Swabi", 93.56],
-    ["Gomal Medical College", "Dera Ismail Khan", 93.42],
-    ["Bannu Medical College", "Bannu", 93.4],
+    ["Khyber Medical College", "Peshawar", 95.395, 94.77],
+    ["Ayub Medical College", "Abbottabad", 94.9242, 94.19],
+    ["Khyber Girls Medical College", "Peshawar", 94.7667, 93.89],
+    ["Bacha Khan Medical College", "Mardan", 94.5717, 93.81],
+    ["Saidu Medical College", "Swat", 94.4546, null],
+    ["Gajju Khan Medical College", "Swabi", 94.4194, 93.56],
+    ["Nowshera Medical College", "Nowshera", 94.3748, 93.62],
+    ["Gomal Medical College", "Dera Ismail Khan", 94.2717, 93.42],
+    ["Bannu Medical College", "Bannu", 94.2323, 93.4],
+    ["KMU Institute of Medical Sciences", "Kohat", 94.0056, null],
+  ] as [string, string, number, number | null][],
+  bds: [
+    ["Khyber College of Dentistry", "Peshawar", 93.9917],
+    ["Ayub Dental Section", "Abbottabad", 94.0576],
+    ["Bacha Khan Dental Section", "Mardan", 93.9758],
+    ["Saidu College of Dentistry", "Swat", 93.9556],
+    ["KMU Institute of Dental Sciences", "Kohat", 93.7546],
   ] as [string, string, number][],
 };
+
+/* The MDCAT score (out of 180) a student needs to reach an aggregate, given FSc and matric percentages, on PMDC's
+   weights. Above 180 means the aggregate is out of reach with those marks. */
+export const mdcatNeeded = (agg: number, fsc: number, matric: number) =>
+  Math.max(0, Math.ceil(((agg - (fsc * mdcat.weights.hssc) / 100 - (matric * mdcat.weights.ssc) / 100) / (mdcat.weights.mdcat / 100)) * 180 / 100 - 1e-9));
 
 /* What is known about MDCAT 2027 as of `checked`. PMDC has announced no date, registration or new syllabus yet. The
    federal health minister has said the test should move closer to the FSc exams from 2027; PMDC has not confirmed it.

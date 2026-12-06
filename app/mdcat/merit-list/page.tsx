@@ -1,0 +1,62 @@
+import Shell from "@/components/public/Shell";
+import { faqData, ld, merit, meritKmu } from "@/lib/public";
+import { pageMeta } from "@/lib/public-meta";
+
+const meritChecked = { date: "2026-12-06", text: "6 December 2026" };
+import "../../landing-new.css";
+import "../../public.css";
+
+/* MBBS merit lists across Pakistan in one place: the closing merit range in each province, with links to the full
+   tables. Sindh and NUMS publish no college-wise closing merit, which the page says plainly. */
+const fmt = (n: number) => `${n.toFixed(2)}%`;
+const uhsTop = merit.colleges[0]!, uhsLow = merit.colleges.at(-1)!;
+const kmuTop = meritKmu.colleges[0]!, kmuLow = meritKmu.colleges.at(-1)!;
+
+export const metadata = pageMeta({
+  title: "MBBS Merit List 2026: Closing Merit in Punjab and KPK",
+  description: `MBBS closing merit 2026 in public medical colleges: Punjab ${fmt(uhsLow[2])} to ${fmt(uhsTop[2])}, KPK ${fmt(kmuLow[2])} to ${fmt(kmuTop[2])}, with every college and the MDCAT marks needed.`,
+  path: "/mdcat/merit-list",
+  updated: meritChecked.date,
+});
+
+const faqs = [
+  { q: "What was the lowest MBBS merit in a government college in 2026?", a: `In Punjab, ${fmt(uhsLow[2])} at ${uhsLow[0]} in the UHS first list, falling to ${fmt(merit.lists[1]!.lowest!)} in the second list. In Khyber Pakhtunkhwa, ${fmt(kmuLow[2])} at ${kmuLow[0]} in KMU round 1.` },
+  { q: "Which medical college has the highest merit in Pakistan?", a: `Among the public colleges with published figures, ${kmuTop[0]} (${fmt(kmuTop[2])}) and ${uhsTop[0]} (${fmt(uhsTop[2])}) closed highest in 2026.` },
+  { q: "Is the merit the same in every province?", a: "No. Each province admits its own domicile holders on its own MDCAT, so merit in Punjab, Khyber Pakhtunkhwa and Sindh cannot be compared one to one." },
+  { q: "Why is there no closing merit for Sindh?", a: "Sindh's universities (DUHS, JSMU, LUMHS and others) publish merit lists by candidate and allot colleges at counselling, so no college-wise closing merit is published." },
+  { q: "How is MBBS merit calculated?", a: "Aggregate = 50% MDCAT + 40% FSc + 10% matric, the same for public and private colleges under PMDC's rules for 2026-27." },
+];
+
+export default function MeritLists() {
+  const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: "Merit lists", href: "/mdcat/merit-list" }];
+  const rows = [
+    { href: "/mdcat/merit-list/uhs", body: "UHS", region: "Punjab", list: `First list, ${merit.listed.now}`, top: uhsTop[2], low: uhsLow[2], n: merit.colleges.length },
+    { href: "/mdcat/merit-list/kmu", body: "KMU", region: "Khyber Pakhtunkhwa", list: `Round 1, ${meritKmu.now.date}`, top: kmuTop[2], low: kmuLow[2], n: meritKmu.colleges.length },
+  ];
+  return (
+    <Shell trail={trail}>
+      <header className="pub-head">
+        <h1>MBBS merit lists 2026<br /><span>closing merit in Pakistan&apos;s public colleges</span></h1>
+        <p className="lede">Public MBBS seats in Punjab closed at <b>{fmt(uhsLow[2])}</b> and in Khyber Pakhtunkhwa at <b>{fmt(kmuLow[2])}</b> on open merit.</p>
+        <p className="asof">From the universities&apos; 2026-27 lists. Checked {meritChecked.text}.</p>
+      </header>
+
+      <h2>By province</h2>
+      <table className="pub-table tight">
+        <thead><tr><th>Province</th><th className="n">Highest</th><th className="n">Lowest</th></tr></thead>
+        <tbody>
+          {rows.map((r) => <tr key={r.body}><td><a href={r.href}>{r.region} ({r.body})</a><small>{r.n} colleges, {r.list}</small></td><td className="n">{fmt(r.top)}</td><td className="n">{fmt(r.low)}</td></tr>)}
+          <tr><td>Sindh<small>Merit lists by candidate, no college-wise closing merit</small></td><td className="n"></td><td className="n"></td></tr>
+          <tr><td>NUMS colleges<small>No college-wise closing merit published</small></td><td className="n"></td><td className="n"></td></tr>
+        </tbody>
+      </table>
+      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> or the <a href="/mdcat/merit-list/kmu">KMU merit list</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. Work out your own aggregate with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+
+      <h2>Common questions</h2>
+      <div className="pub-faq">
+        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
+    </Shell>
+  );
+}
