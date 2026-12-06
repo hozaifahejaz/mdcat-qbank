@@ -255,4 +255,5 @@ export const boards: PaperData[] = data.boards ?? [];
 export const boardPath = (body: string, year: number) => `/mdcat/${body.toLowerCase()}-past-paper-${year}`;
 export const bodyInfo: Record<string, { full: string; region: string }> = {
   KMU: { full: "Khyber Medical University", region: "Khyber Pakhtunkhwa" },
+  SZABMU: { full: "Shaheed Zulfiqar Ali Bhutto Medical University", region: "Islamabad, AJK and Gilgit-Baltistan" },
 };

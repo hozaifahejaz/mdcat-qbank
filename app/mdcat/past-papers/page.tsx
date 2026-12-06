@@ -14,12 +14,12 @@ const otherList = boards.map((b) => `${b.body} ${b.year}`).join(", ").replace(/,
 
 export const metadata = pageMeta({
   title: "MDCAT Past Papers with Answers (Solved, Chapter-wise)",
-  description: `Solved MDCAT past papers with answers: UHS papers from ${papers[papers.length - 1].year} to ${papers[0].year}${otherList ? ` and ${otherList}` : ""}, free to solve in full, sorted chapter by chapter.`,
+  description: `Solved MDCAT past papers with answers: UHS papers from ${papers[papers.length - 1].year} to ${papers[0].year}${otherList ? `, plus ${otherList}` : ""}, free to solve in full, sorted chapter by chapter.`,
   path: "/mdcat/past-papers",
 });
 
 const faqs = [
-  { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers${otherList ? `, and the ${otherList} paper` : ""}, are here with answers and explanations for every question.` },
+  { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers${otherList ? `, and the ${otherList} paper${boards.length > 1 ? "s" : ""}` : ""}, are here with answers and explanations for every question.` },
   { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and full explanations. Every question of each paper is free to solve." },
   { q: "Do MDCAT questions repeat?", a: "Exact questions rarely repeat, but the same topics come up year after year. The chart above shows where the marks in the last paper came from." },
   { q: "Are other provinces' past papers here?", a: `Yes: ${otherList ? `the ${otherList} paper${boards.length > 1 ? "s are" : " is"} here too, solved in full` : "they are being added"}, and more are being added. NUMS has not published its papers, so the NUMS bank follows the NUMS syllabus chapter by chapter instead.` },
