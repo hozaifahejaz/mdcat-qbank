@@ -10,6 +10,7 @@
    the count of questions per chapter. For each topic page (lib/topic-match.json), up to fifteen more questions on that
    topic that no chapter page shows, and how many past paper questions were on it. Everything else stays behind sign-in.
 
+   ONLY=boards node scripts/public-samples.mjs  does the same for the `boards` block (other bodies' papers).
    ONLY=topics node scripts/public-samples.mjs  rewrites just the `topics` block and leaves the rest of the file as it is,
    so a local database that differs a little from the live one cannot change the other pages. */
 import { DatabaseSync } from "node:sqlite";
@@ -27,6 +28,8 @@ const shape = (r) => ({ id: r.id, topic: r.topic, stem: r.stem, options: JSON.pa
 const cols = "s.id, s.topic, s.stem, s.options, s.answer, s.why, s.wrong";
 const inMdcat = "s.paper IS NULL AND s.open_reports < 3 AND s.id NOT IN (SELECT id FROM questions WHERE mdcat = 0)";
 
+// Other boards' papers (paper_sets) count in the chapter totals but are shown on their own paper page, not as chapter samples.
+const notSet = "s.id NOT IN (SELECT question_id FROM paper_sets)";
 const PER = 15;
 const plain = "(s.figure IS NULL OR s.figure = '') AND s.difficulty IN ('easy', 'moderate') AND length(s.why) > 150";
 /* Up to n rows, one per topic not yet shown first, then in id order. */
@@ -39,9 +42,9 @@ function spread(rows, n, shown = []) {
 
 const chapters = {};
 for (const c of all(`SELECT s.subject, s.chapter, count(*) AS total FROM served s WHERE ${inMdcat} GROUP BY 1, 2 ORDER BY 1, 2`)) {
-  const free = all(`SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 1 ORDER BY s.id LIMIT 5`, c.subject, c.chapter);
+  const free = all(`SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 1 AND ${notSet} ORDER BY s.id LIMIT 5`, c.subject, c.chapter);
   const rest = all(
-    `SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 0 AND ${plain} ORDER BY s.id`,
+    `SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 0 AND ${plain} AND ${notSet} ORDER BY s.id`,
     c.subject, c.chapter);
   const more = spread(rest, PER - free.length, free.map((q) => q.topic));
   (chapters[c.subject] ??= {})[c.chapter] = { total: c.total, samples: [...free, ...more].map(shape) };
@@ -65,6 +68,23 @@ function paperOf(year) {
 // `paper` is the latest paper, which the chapter and subject pages count from; `older` holds the papers before it.
 const paper = paperOf(2026);
 const older = [paperOf(2025), paperOf(2024), paperOf(2019), paperOf(2018), paperOf(2017), paperOf(2016), paperOf(2015), paperOf(2014), paperOf(2013), paperOf(2012), paperOf(2011), paperOf(2010), paperOf(2009), paperOf(2008)];
+
+/* Papers of the other testing bodies (KMU, SZABMU, SIBA...), listed in paper_sets by body, year and question number,
+   shaped like paperOf and in the paper's own order. */
+function setOf(body, year) {
+  const p = { body, year, total: 0, chapters: {}, samples: [] };
+  const rows = all(`SELECT ${cols}, s.subject, s.chapter, s.figure FROM paper_sets ps JOIN served s ON s.id = ps.question_id WHERE ps.body = ? AND ps.year = ? ORDER BY ps.n`, body, year);
+  const per = {};
+  for (const r of rows) { per[r.subject] ??= {}; per[r.subject][r.chapter] = (per[r.subject][r.chapter] ?? 0) + 1; }
+  for (const subject of ["Biology", "Chemistry", "Physics", "English", "Logical Reasoning"]) {
+    if (!per[subject]) continue;
+    p.chapters[subject] = Object.entries(per[subject]).map(([chapter, n]) => ({ chapter, n })).sort((a, b) => b.n - a.n || a.chapter.localeCompare(b.chapter));
+    for (const r of rows.filter((x) => x.subject === subject)) p.samples.push({ subject, ...shape(r), ...(r.figure ? { figure: r.figure } : {}) });
+  }
+  p.total = rows.length;
+  return p;
+}
+const boards = [setOf("KMU", 2025)];
 
 const aku = {};
 for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {
@@ -107,12 +127,17 @@ function length(s) { return (s ?? "").length; }
 const totals = Object.fromEntries(all(`SELECT s.subject, count(*) AS n FROM served s WHERE ${inMdcat} GROUP BY 1`).map((r) => [r.subject, r.n]));
 const bank = all("SELECT count(*) AS n FROM served")[0].n;
 const banks = Object.fromEntries(all("SELECT bank, count(*) AS n FROM bank_served GROUP BY 1").map((r) => [r.bank, r.n]));
+if (only === "boards") {
+  writeFileSync(out, JSON.stringify({ ...before, boards }, null, 1) + "\n");
+  console.log(`public-data.json: boards only, ${boards.map((b) => `${b.body} ${b.year} (${b.samples.length})`).join(", ")}`);
+  process.exit(0);
+}
 if (only === "topics") {
   writeFileSync(out, JSON.stringify({ ...before, topics }, null, 1) + "\n");
   console.log(`public-data.json: topics only, ${Object.values(topics).reduce((n, t) => n + t.samples.length, 0)} questions on ${Object.keys(topics).length} topic pages`);
   process.exit(0);
 }
-const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper, older, topics };
+const data = { made: new Date().toISOString().slice(0, 10), bank, banks, totals, chapters, aku, paper, older, boards, topics };
 writeFileSync(out, JSON.stringify(data, null, 1) + "\n");
 const shown = Object.values(chapters).flatMap((s) => Object.values(s)).reduce((n, c) => n + c.samples.length, 0);
 console.log(`public-data.json: ${shown} chapter questions and ${paper.samples.length + older.reduce((n, p) => n + p.samples.length, 0)} paper questions out of ${bank}`);

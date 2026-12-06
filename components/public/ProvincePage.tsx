@@ -1,5 +1,5 @@
 import Shell from "@/components/public/Shell";
-import { faqData, ld, mdcat, merit, meritKmu, next, paperPath, papers, provinces } from "@/lib/public";
+import { boardPath, boards, faqData, ld, mdcat, merit, meritKmu, next, paperPath, papers, provinces } from "@/lib/public";
 import { publicColleges } from "@/lib/colleges";
 import { pageMeta } from "@/lib/public-meta";
 
@@ -74,7 +74,7 @@ export default function ProvincePage({ slug }: { slug: string }) {
       <div className="pub-cols">
         <div>
           <p>Every province tests the same chapters, so any MDCAT paper is good practice. Start with the latest UHS papers, each solved with full explanations:</p>
-          <ul>{latest.map((x) => <li key={x.year}><a href={paperPath(x.year)}>UHS MDCAT {x.year} paper</a></li>)}<li><a href="/mdcat/past-papers">All past papers</a></li></ul>
+          <ul>{boards.filter((b) => b.body === p.body).map((b) => <li key={b.year}><a href={boardPath(b.body!, b.year)}>{b.body} MDCAT {b.year} paper</a></li>)}{latest.map((x) => <li key={x.year}><a href={paperPath(x.year)}>UHS MDCAT {x.year} paper</a></li>)}<li><a href="/mdcat/past-papers">All past papers</a></li></ul>
         </div>
         <div>
           <p>Then check where you stand:</p>
