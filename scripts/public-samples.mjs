@@ -4,7 +4,7 @@
    It reads the local copy of the database that wrangler keeps, so what it writes is what the migrations hold. The
    file is committed, which keeps the site build free of any database.
 
-   What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to eight with easy or
+   What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to fifteen with easy or
    moderate questions that need no figure, one per topic first. For the AKU test, three questions from each
    Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, every question (the whole paper is free to solve on its page) and
    the count of questions per chapter. For each topic page (lib/topic-match.json), up to fifteen more questions on that
@@ -27,7 +27,7 @@ const shape = (r) => ({ id: r.id, topic: r.topic, stem: r.stem, options: JSON.pa
 const cols = "s.id, s.topic, s.stem, s.options, s.answer, s.why, s.wrong";
 const inMdcat = "s.paper IS NULL AND s.open_reports < 3 AND s.id NOT IN (SELECT id FROM questions WHERE mdcat = 0)";
 
-const PER = 8;
+const PER = 15;
 const plain = "(s.figure IS NULL OR s.figure = '') AND s.difficulty IN ('easy', 'moderate') AND length(s.why) > 150";
 /* Up to n rows, one per topic not yet shown first, then in id order. */
 function spread(rows, n, shown = []) {
