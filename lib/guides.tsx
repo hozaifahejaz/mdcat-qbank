@@ -2,7 +2,7 @@
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
 import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
-import { data, entry, mdcat, merit, nums, subjects } from "@/lib/public";
+import { data, entry, mdcat, merit, meritKmu, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 
 /* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
@@ -241,6 +241,16 @@ export const guides: Guide[] = [
           </tbody>
         </table></div>
         <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/aggregate-calculator#closing-merit">closing merit table</a>.</p>
+
+        <h2>Top government medical colleges in Khyber Pakhtunkhwa by merit</h2>
+        <p>KMU fills the public colleges of Khyber Pakhtunkhwa. These are the closing merits for MBBS on open merit in the final round of the {meritKmu.session} session.</p>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
+          <tbody>
+            {meritKmu.colleges.map(([name, city, m], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{m.toFixed(2)}%</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>Work out where you stand with the <a href="/mdcat/aggregate-calculator/kmu">KMU aggregate calculator</a>. Sindh&apos;s universities publish merit lists by candidate rather than a closing merit for each college.</p>
 
         <h2>Government medical colleges by province</h2>
         {publicColleges.map((r) => (
