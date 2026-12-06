@@ -10,11 +10,12 @@ import "../../tools.css";
 const p = data.paper;
 
 const years = papers.map((x) => x.year).reverse().join(", ").replace(/, (\d+)$/, " and $1");
+const byBody = [...new Set(boards.map((b) => b.body))].map((body) => `${body} ${boards.filter((b) => b.body === body).map((b) => b.year).sort().join(" and ")}`).join(", ");
 const otherList = boards.map((b) => `${b.body} ${b.year}`).join(", ").replace(/, ([^,]+)$/, " and $1");
 
 export const metadata = pageMeta({
   title: "MDCAT Past Papers with Answers (Solved, Chapter-wise)",
-  description: `Solved MDCAT past papers with answers: UHS papers from ${papers[papers.length - 1].year} to ${papers[0].year}${otherList ? `, plus ${otherList}` : ""}, free to solve in full, sorted chapter by chapter.`,
+  description: `Solved MDCAT past papers with answers: UHS papers from ${papers[papers.length - 1].year} to ${papers[0].year}${byBody ? `, plus ${byBody}` : ""}, free to solve in full, sorted by chapter.`,
   path: "/mdcat/past-papers",
 });
 
