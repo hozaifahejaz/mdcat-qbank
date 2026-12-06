@@ -6,7 +6,7 @@ import { mdcatSyllabus } from "@/lib/banks";
 import { paper, site } from "@/lib/site";
 
 export type PublicQuestion = { id: string; topic: string; stem: string; figure?: string; options: string[]; answer: number; why: string; wrong: Record<string, string>; subject?: string };
-export type PaperData = { year: number; total: number; chapters: Record<string, { chapter: string; n: number }[]>; samples: PublicQuestion[] };
+export type PaperData = { body?: string; year: number; total: number; chapters: Record<string, { chapter: string; n: number }[]>; samples: PublicQuestion[] };
 type ChapterData = { total: number; samples: PublicQuestion[] };
 type Data = {
   made: string; bank: number; banks: Record<string, number>; totals: Record<string, number>;
@@ -14,6 +14,7 @@ type Data = {
   aku?: Record<string, Record<string, ChapterData>>;
   paper: PaperData;
   older: PaperData[];
+  boards?: PaperData[];
 };
 export const data = raw as unknown as Data;
 
@@ -248,3 +249,10 @@ export const ld = (o: unknown) => ({ __html: JSON.stringify(o).replace(/</g, "\\
 /* Every past paper on the site, newest first. Each is free to solve in full on its own page. */
 export const papers: PaperData[] = [data.paper, ...data.older];
 export const paperPath = (year: number) => `/mdcat/past-paper-${year}`;
+
+/* Papers of the other testing bodies (KMU, SZABMU, SIBA...), each rebuilt in our own words and free to solve. */
+export const boards: PaperData[] = data.boards ?? [];
+export const boardPath = (body: string, year: number) => `/mdcat/${body.toLowerCase()}-past-paper-${year}`;
+export const bodyInfo: Record<string, { full: string; region: string }> = {
+  KMU: { full: "Khyber Medical University", region: "Khyber Pakhtunkhwa" },
+};
