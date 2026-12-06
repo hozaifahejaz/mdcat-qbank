@@ -1,24 +1,24 @@
 {
  "made": "2026-12-02",
- "bank": 10903,
+ "bank": 11083,
  "banks": {
   "aku": 5968,
   "fsc1": 3576,
   "fsc2": 3305,
-  "mdcat": 8956,
+  "mdcat": 9136,
   "nums": 4287
  },
  "totals": {
-  "Biology": 1745,
-  "Chemistry": 1585,
-  "English": 779,
-  "Logical Reasoning": 581,
-  "Physics": 1100
+  "Biology": 1826,
+  "Chemistry": 1630,
+  "English": 788,
+  "Logical Reasoning": 590,
+  "Physics": 1136
  },
  "chapters": {
   "Biology": {
    "Acellular life": {
-    "total": 39,
+    "total": 42,
     "samples": [
      {
       "id": "BIO-0740",
@@ -293,7 +293,7 @@
     ]
    },
    "Bioenergetics": {
-    "total": 64,
+    "total": 67,
     "samples": [
      {
       "id": "BIO-1049",
@@ -568,7 +568,7 @@
     ]
    },
    "Biological molecules": {
-    "total": 117,
+    "total": 121,
     "samples": [
      {
       "id": "BIO-0931",
@@ -843,7 +843,7 @@
     ]
    },
    "Biotechnology": {
-    "total": 85,
+    "total": 88,
     "samples": [
      {
       "id": "BIO-0458",
@@ -1118,7 +1118,7 @@
     ]
    },
    "Cell structure and function": {
-    "total": 111,
+    "total": 115,
     "samples": [
      {
       "id": "BIO-0773",
@@ -1393,7 +1393,7 @@
     ]
    },
    "Chromosomes and DNA": {
-    "total": 149,
+    "total": 154,
     "samples": [
      {
       "id": "BIO-0376",
@@ -1668,7 +1668,7 @@
     ]
    },
    "Coordination and control": {
-    "total": 270,
+    "total": 276,
     "samples": [
      {
       "id": "BIO-0105",
@@ -1943,7 +1943,7 @@
     ]
    },
    "Enzymes": {
-    "total": 70,
+    "total": 76,
     "samples": [
      {
       "id": "BIO-1002",
@@ -2218,7 +2218,7 @@
     ]
    },
    "Evolution": {
-    "total": 81,
+    "total": 85,
     "samples": [
      {
       "id": "BIO-0603",
@@ -2493,7 +2493,7 @@
     ]
    },
    "Homeostasis": {
-    "total": 168,
+    "total": 174,
     "samples": [
      {
       "id": "BIO-0001",
@@ -2768,7 +2768,7 @@
     ]
    },
    "Human physiology": {
-    "total": 264,
+    "total": 287,
     "samples": [
      {
       "id": "BIO-1307",
@@ -3043,7 +3043,7 @@
     ]
    },
    "Immunity": {
-    "total": 100,
+    "total": 104,
     "samples": [
      {
       "id": "BIO-0480",
@@ -3318,7 +3318,7 @@
     ]
    },
    "Inheritance": {
-    "total": 145,
+    "total": 151,
     "samples": [
      {
       "id": "BIO-0294",
@@ -3593,7 +3593,7 @@
     ]
    },
    "Reproduction": {
-    "total": 82,
+    "total": 86,
     "samples": [
      {
       "id": "BIO-0263",
@@ -3870,7 +3870,7 @@
   },
   "Chemistry": {
    "Alcohols and phenols": {
-    "total": 43,
+    "total": 46,
     "samples": [
      {
       "id": "CHE-0874",
@@ -4145,7 +4145,7 @@
     ]
    },
    "Aldehydes, ketones and carboxylic acids": {
-    "total": 82,
+    "total": 86,
     "samples": [
      {
       "id": "CHE-0922",
@@ -4420,7 +4420,7 @@
     ]
    },
    "Alkyl halides": {
-    "total": 45,
+    "total": 46,
     "samples": [
      {
       "id": "CHE-0870",
@@ -4695,7 +4695,7 @@
     ]
    },
    "Atomic structure": {
-    "total": 77,
+    "total": 80,
     "samples": [
      {
       "id": "CHE-0101",
@@ -4970,7 +4970,7 @@
     ]
    },
    "Chemical bonding": {
-    "total": 83,
+    "total": 85,
     "samples": [
      {
       "id": "CHE-0134",
@@ -5245,7 +5245,7 @@
     ]
    },
    "Chemical equilibrium": {
-    "total": 117,
+    "total": 120,
     "samples": [
      {
       "id": "CHE-0358",
@@ -5520,7 +5520,7 @@
     ]
    },
    "Electrochemistry": {
-    "total": 63,
+    "total": 64,
     "samples": [
      {
       "id": "CHE-0445",
@@ -5795,7 +5795,7 @@
     ]
    },
    "Fundamental concepts": {
-    "total": 75,
+    "total": 78,
     "samples": [
      {
       "id": "CHE-0163",
@@ -6070,7 +6070,7 @@
     ]
    },
    "Fundamental principles of organic chemistry": {
-    "total": 65,
+    "total": 68,
     "samples": [
      {
       "id": "CHE-0785",
@@ -6345,7 +6345,7 @@
     ]
    },
    "Industrial chemistry": {
-    "total": 86,
+    "total": 87,
     "samples": [
      {
       "id": "CHE-1148",
@@ -6620,7 +6620,7 @@
     ]
    },
    "Macromolecules": {
-    "total": 90,
+    "total": 91,
     "samples": [
      {
       "id": "CHE-1029",
@@ -6895,7 +6895,7 @@
     ]
    },
    "Organic chemistry": {
-    "total": 216,
+    "total": 222,
     "samples": [
      {
       "id": "CHE-0478",
@@ -7170,7 +7170,7 @@
     ]
    },
    "Periodic table and periodicity": {
-    "total": 68,
+    "total": 70,
     "samples": [
      {
       "id": "CHE-0046",
@@ -7445,7 +7445,7 @@
     ]
    },
    "Reaction kinetics": {
-    "total": 72,
+    "total": 74,
     "samples": [
      {
       "id": "CHE-0337",
@@ -7720,7 +7720,7 @@
     ]
    },
    "States of matter": {
-    "total": 125,
+    "total": 133,
     "samples": [
      {
       "id": "CHE-0227",
@@ -8270,7 +8270,7 @@
     ]
    },
    "Transition elements": {
-    "total": 47,
+    "total": 48,
     "samples": [
      {
       "id": "CHE-0768",
@@ -8820,7 +8820,7 @@
     ]
    },
    "s-block elements": {
-    "total": 48,
+    "total": 49,
     "samples": [
      {
       "id": "CHE-0713",
@@ -9647,7 +9647,7 @@
     ]
    },
    "Direct and indirect speech": {
-    "total": 38,
+    "total": 39,
     "samples": [
      {
       "id": "ENG-0232",
@@ -9922,7 +9922,7 @@
     ]
    },
    "Infinitives and gerunds": {
-    "total": 50,
+    "total": 51,
     "samples": [
      {
       "id": "ENG-0597",
@@ -10472,7 +10472,7 @@
     ]
    },
    "Prepositions": {
-    "total": 46,
+    "total": 47,
     "samples": [
      {
       "id": "ENG-0141",
@@ -11022,7 +11022,7 @@
     ]
    },
    "Punctuation": {
-    "total": 47,
+    "total": 48,
     "samples": [
      {
       "id": "ENG-0179",
@@ -11297,7 +11297,7 @@
     ]
    },
    "Reading and figurative language": {
-    "total": 63,
+    "total": 64,
     "samples": [
      {
       "id": "ENG-0057",
@@ -11572,7 +11572,7 @@
     ]
    },
    "Sentence correction and spelling": {
-    "total": 80,
+    "total": 81,
     "samples": [
      {
       "id": "ENG-0464",
@@ -11847,7 +11847,7 @@
     ]
    },
    "Subject-verb agreement": {
-    "total": 42,
+    "total": 43,
     "samples": [
      {
       "id": "ENG-0247",
@@ -12122,7 +12122,7 @@
     ]
    },
    "Synonyms and antonyms": {
-    "total": 71,
+    "total": 72,
     "samples": [
      {
       "id": "ENG-0032",
@@ -12397,7 +12397,7 @@
     ]
    },
    "Tenses": {
-    "total": 52,
+    "total": 53,
     "samples": [
      {
       "id": "ENG-0095",
@@ -13499,7 +13499,7 @@
     ]
    },
    "Course of action": {
-    "total": 74,
+    "total": 76,
     "samples": [
      {
       "id": "LR-0197",
@@ -13774,7 +13774,7 @@
     ]
    },
    "Critical thinking": {
-    "total": 81,
+    "total": 82,
     "samples": [
      {
       "id": "LR-0232",
@@ -14049,7 +14049,7 @@
     ]
    },
    "Logical deductions": {
-    "total": 81,
+    "total": 82,
     "samples": [
      {
       "id": "LR-0349",
@@ -14324,7 +14324,7 @@
     ]
    },
    "Logical problems": {
-    "total": 82,
+    "total": 86,
     "samples": [
      {
       "id": "LR-0077",
@@ -14599,7 +14599,7 @@
     ]
    },
    "Patterns and sequences": {
-    "total": 189,
+    "total": 190,
     "samples": [
      {
       "id": "LR-0032",
@@ -14876,7 +14876,7 @@
   },
   "Physics": {
    "Alternating current": {
-    "total": 51,
+    "total": 53,
     "samples": [
      {
       "id": "PHY-0184",
@@ -15151,7 +15151,7 @@
     ]
    },
    "Circular motion": {
-    "total": 75,
+    "total": 78,
     "samples": [
      {
       "id": "PHY-0575",
@@ -15426,7 +15426,7 @@
     ]
    },
    "Current electricity": {
-    "total": 72,
+    "total": 75,
     "samples": [
      {
       "id": "PHY-0945",
@@ -15701,7 +15701,7 @@
     ]
    },
    "Electromagnetic induction": {
-    "total": 51,
+    "total": 53,
     "samples": [
      {
       "id": "PHY-0983",
@@ -15976,7 +15976,7 @@
     ]
    },
    "Electromagnetism": {
-    "total": 39,
+    "total": 41,
     "samples": [
      {
       "id": "PHY-6059",
@@ -16251,7 +16251,7 @@
     ]
    },
    "Electronics": {
-    "total": 32,
+    "total": 33,
     "samples": [
      {
       "id": "PHY-0228",
@@ -16526,7 +16526,7 @@
     ]
    },
    "Electrostatics": {
-    "total": 136,
+    "total": 137,
     "samples": [
      {
       "id": "PHY-0152",
@@ -16801,7 +16801,7 @@
     ]
    },
    "Fluid dynamics": {
-    "total": 48,
+    "total": 51,
     "samples": [
      {
       "id": "PHY-7164",
@@ -17076,7 +17076,7 @@
     ]
    },
    "Force and motion": {
-    "total": 117,
+    "total": 121,
     "samples": [
      {
       "id": "PHY-0564",
@@ -17351,7 +17351,7 @@
     ]
    },
    "Modern and nuclear physics": {
-    "total": 109,
+    "total": 113,
     "samples": [
      {
       "id": "PHY-0333",
@@ -17626,7 +17626,7 @@
     ]
    },
    "Thermodynamics": {
-    "total": 80,
+    "total": 82,
     "samples": [
      {
       "id": "PHY-0757",
@@ -17901,7 +17901,7 @@
     ]
    },
    "Vectors and equilibrium": {
-    "total": 33,
+    "total": 35,
     "samples": [
      {
       "id": "PHY-0510",
@@ -18176,7 +18176,7 @@
     ]
    },
    "Waves": {
-    "total": 186,
+    "total": 190,
     "samples": [
      {
       "id": "PHY-0069",
@@ -18451,7 +18451,7 @@
     ]
    },
    "Work and energy": {
-    "total": 71,
+    "total": 74,
     "samples": [
      {
       "id": "PHY-0626",
@@ -93760,6 +93760,3681 @@
       "0": "Less oxygen usually makes people tired, not energetic.",
       "1": "Breathing becomes harder because each breath holds less oxygen.",
       "3": "Low oxygen tends to make people feel unwell."
+     }
+    }
+   ]
+  },
+  {
+   "body": "SZABMU",
+   "year": 2026,
+   "total": 180,
+   "chapters": {
+    "Biology": [
+     {
+      "chapter": "Human physiology",
+      "n": 23
+     },
+     {
+      "chapter": "Coordination and control",
+      "n": 6
+     },
+     {
+      "chapter": "Enzymes",
+      "n": 6
+     },
+     {
+      "chapter": "Homeostasis",
+      "n": 6
+     },
+     {
+      "chapter": "Inheritance",
+      "n": 6
+     },
+     {
+      "chapter": "Chromosomes and DNA",
+      "n": 5
+     },
+     {
+      "chapter": "Biological molecules",
+      "n": 4
+     },
+     {
+      "chapter": "Cell structure and function",
+      "n": 4
+     },
+     {
+      "chapter": "Evolution",
+      "n": 4
+     },
+     {
+      "chapter": "Immunity",
+      "n": 4
+     },
+     {
+      "chapter": "Reproduction",
+      "n": 4
+     },
+     {
+      "chapter": "Acellular life",
+      "n": 3
+     },
+     {
+      "chapter": "Bioenergetics",
+      "n": 3
+     },
+     {
+      "chapter": "Biotechnology",
+      "n": 3
+     }
+    ],
+    "Chemistry": [
+     {
+      "chapter": "States of matter",
+      "n": 8
+     },
+     {
+      "chapter": "Organic chemistry",
+      "n": 6
+     },
+     {
+      "chapter": "Aldehydes, ketones and carboxylic acids",
+      "n": 4
+     },
+     {
+      "chapter": "Alcohols and phenols",
+      "n": 3
+     },
+     {
+      "chapter": "Atomic structure",
+      "n": 3
+     },
+     {
+      "chapter": "Chemical equilibrium",
+      "n": 3
+     },
+     {
+      "chapter": "Fundamental concepts",
+      "n": 3
+     },
+     {
+      "chapter": "Fundamental principles of organic chemistry",
+      "n": 3
+     },
+     {
+      "chapter": "Chemical bonding",
+      "n": 2
+     },
+     {
+      "chapter": "Periodic table and periodicity",
+      "n": 2
+     },
+     {
+      "chapter": "Reaction kinetics",
+      "n": 2
+     },
+     {
+      "chapter": "Alkyl halides",
+      "n": 1
+     },
+     {
+      "chapter": "Electrochemistry",
+      "n": 1
+     },
+     {
+      "chapter": "Industrial chemistry",
+      "n": 1
+     },
+     {
+      "chapter": "Macromolecules",
+      "n": 1
+     },
+     {
+      "chapter": "s-block elements",
+      "n": 1
+     },
+     {
+      "chapter": "Transition elements",
+      "n": 1
+     }
+    ],
+    "Physics": [
+     {
+      "chapter": "Force and motion",
+      "n": 4
+     },
+     {
+      "chapter": "Modern and nuclear physics",
+      "n": 4
+     },
+     {
+      "chapter": "Waves",
+      "n": 4
+     },
+     {
+      "chapter": "Circular motion",
+      "n": 3
+     },
+     {
+      "chapter": "Current electricity",
+      "n": 3
+     },
+     {
+      "chapter": "Fluid dynamics",
+      "n": 3
+     },
+     {
+      "chapter": "Work and energy",
+      "n": 3
+     },
+     {
+      "chapter": "Alternating current",
+      "n": 2
+     },
+     {
+      "chapter": "Electromagnetic induction",
+      "n": 2
+     },
+     {
+      "chapter": "Electromagnetism",
+      "n": 2
+     },
+     {
+      "chapter": "Thermodynamics",
+      "n": 2
+     },
+     {
+      "chapter": "Vectors and equilibrium",
+      "n": 2
+     },
+     {
+      "chapter": "Electronics",
+      "n": 1
+     },
+     {
+      "chapter": "Electrostatics",
+      "n": 1
+     }
+    ],
+    "English": [
+     {
+      "chapter": "Direct and indirect speech",
+      "n": 1
+     },
+     {
+      "chapter": "Infinitives and gerunds",
+      "n": 1
+     },
+     {
+      "chapter": "Prepositions",
+      "n": 1
+     },
+     {
+      "chapter": "Punctuation",
+      "n": 1
+     },
+     {
+      "chapter": "Reading and figurative language",
+      "n": 1
+     },
+     {
+      "chapter": "Sentence correction and spelling",
+      "n": 1
+     },
+     {
+      "chapter": "Subject-verb agreement",
+      "n": 1
+     },
+     {
+      "chapter": "Synonyms and antonyms",
+      "n": 1
+     },
+     {
+      "chapter": "Tenses",
+      "n": 1
+     }
+    ],
+    "Logical Reasoning": [
+     {
+      "chapter": "Logical problems",
+      "n": 4
+     },
+     {
+      "chapter": "Course of action",
+      "n": 2
+     },
+     {
+      "chapter": "Critical thinking",
+      "n": 1
+     },
+     {
+      "chapter": "Logical deductions",
+      "n": 1
+     },
+     {
+      "chapter": "Patterns and sequences",
+      "n": 1
+     }
+    ]
+   },
+   "samples": [
+    {
+     "subject": "Biology",
+     "id": "BIO-11001",
+     "topic": "Antibody structure",
+     "stem": "Within one class of antibody (for example IgG), the amino acid sequence of the constant region is:",
+     "options": [
+      "The same in every antibody of that class",
+      "Different in every antibody",
+      "Highly variable, matching each antigen",
+      "Made only of hydrophobic amino acids"
+     ],
+     "answer": 0,
+     "why": "An antibody is a Y-shaped molecule of two heavy and two light polypeptide chains. The tips of the arms form the variable region, whose amino acid sequence differs from one antibody to the next so that each can bind its own antigen. The rest of the molecule is the constant region, which has the same sequence in all antibodies of a given class; it decides the class (IgG, IgA, IgM, IgE, IgD) and how the antibody works with other parts of the immune system.",
+     "wrong": {
+      "1": "Differences in sequence are found in the variable region, not the constant region.",
+      "2": "Matching the antigen is the job of the variable region.",
+      "3": "The constant region contains many kinds of amino acids, not only hydrophobic ones."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11002",
+     "topic": "Primary and secondary response",
+     "stem": "The primary immune response, on first meeting an antigen, is characterised by:",
+     "options": [
+      "Rapid antibody production",
+      "Slow and low antibody production",
+      "No antibody formation",
+      "Immediate, strong immunity"
+     ],
+     "answer": 1,
+     "why": "On first exposure, only a few B and T cells can recognise the antigen. They must be selected, multiply and turn into plasma cells, which takes several days, so antibodies appear slowly and their level stays fairly low. Memory cells are also made. On a second exposure, these memory cells respond at once, giving the secondary response: faster, stronger and longer-lasting. This is the basis of vaccination.",
+     "wrong": {
+      "0": "Rapid production is typical of the secondary response.",
+      "2": "Antibodies are made in the primary response, just slowly.",
+      "3": "Immediate, strong immunity comes from memory cells in the secondary response."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11003",
+     "topic": "Breathing",
+     "stem": "Breathing is also called:",
+     "options": [
+      "Internal respiration",
+      "Cellular respiration",
+      "Inspiration",
+      "Ventilation"
+     ],
+     "answer": 3,
+     "why": "Breathing is the mechanical process of moving air into and out of the lungs, also called ventilation. It has two phases: inspiration (breathing in) and expiration (breathing out). It is different from respiration in the chemical sense: cellular (internal) respiration is the breakdown of food in cells to release energy, and gas exchange happens across the alveoli and in tissues.",
+     "wrong": {
+      "0": "Internal respiration is gas exchange between the blood and the tissues.",
+      "1": "Cellular respiration is the release of energy from food inside cells.",
+      "2": "Inspiration is only one half of breathing, breathing in."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11004",
+     "topic": "Nasal cavity",
+     "stem": "Air is warmed in the nasal cavity by blood capillaries that lie:",
+     "options": [
+      "Just beneath the mucous membrane",
+      "Around the cilia",
+      "Around the cartilages",
+      "Only in the nasopharynx"
+     ],
+     "answer": 0,
+     "why": "The nasal cavity is lined by a moist mucous membrane with a dense network of thin-walled blood capillaries just beneath it. As air passes over this lining, heat from the warm blood raises its temperature towards body temperature, and the moist surface adds water vapour. Mucus traps dust and microbes, and cilia sweep it towards the throat. So the lungs receive air that is warm, moist and clean.",
+     "wrong": {
+      "1": "Cilia are on the surface cells; the capillaries lie beneath the membrane.",
+      "2": "Cartilage gives the nose its shape; it is not where warming happens.",
+      "3": "Warming happens along the whole nasal cavity, mainly before the nasopharynx."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11005",
+     "topic": "Breathing muscles",
+     "stem": "The intercostal muscles between the ribs are:",
+     "options": [
+      "Skeletal muscles",
+      "Involuntary smooth muscles",
+      "Voluntary smooth muscles",
+      "Cardiac muscles"
+     ],
+     "answer": 0,
+     "why": "Intercostal muscles join the ribs to each other and move the rib cage during breathing. Like the diaphragm, they are skeletal (striated) muscles supplied by motor nerves. They normally work automatically under control of the breathing centre in the medulla, but because they are skeletal we can also control them at will, for example to hold our breath or breathe deeply.",
+     "wrong": {
+      "1": "Smooth muscle lines hollow organs such as the gut and blood vessels.",
+      "2": "There is no such category; smooth muscle is involuntary.",
+      "3": "Cardiac muscle is found only in the heart."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11006",
+     "topic": "Mechanism of breathing",
+     "stem": "Expansion and contraction of the lungs during breathing is brought about by:",
+     "options": [
+      "Smooth muscle in the bronchioles",
+      "Smooth muscle in the alveoli",
+      "The intercostal muscles alone",
+      "The diaphragm and the intercostal muscles"
+     ],
+     "answer": 3,
+     "why": "The lungs have no muscles of their own to inflate them. During inspiration, the diaphragm contracts and flattens, and the external intercostal muscles lift the ribs up and out. The chest cavity gets bigger, pressure inside falls, and air flows in. During quiet expiration the muscles relax and the elastic lungs recoil, pushing air out. Both the diaphragm and the intercostals are needed.",
+     "wrong": {
+      "0": "Bronchiole smooth muscle changes the width of the airways, not the lung volume.",
+      "1": "Alveoli have no muscle; their walls are thin and elastic.",
+      "2": "The diaphragm does most of the work in quiet breathing, so the intercostals alone are not enough."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11007",
+     "topic": "Gas exchange",
+     "stem": "An oxygen molecule passes from the air in an alveolus into a red blood cell in a nearby capillary. How many cell membranes does it cross?",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "answer": 3,
+     "why": "Count the membranes. The alveolar wall is one thin cell: in through its inner membrane, out through its outer membrane (2). The capillary wall is one thin endothelial cell: in and out again (2 more, 4 in all). Finally the oxygen enters the red blood cell through its plasma membrane (5). The whole barrier is less than a micrometre thick, so this happens quickly by diffusion.",
+     "wrong": {
+      "0": "Two membranes would take the oxygen only through the alveolar cell.",
+      "1": "This misses the second membrane of one of the two cells.",
+      "2": "Four membranes bring the oxygen into the plasma but not into the red cell."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11008",
+     "topic": "Digestion in the stomach",
+     "stem": "Pepsinogen, secreted by the stomach, is converted into active pepsin by:",
+     "options": [
+      "Trypsin",
+      "Chymotrypsin",
+      "The acidic medium (hydrochloric acid)",
+      "An alkaline medium"
+     ],
+     "answer": 2,
+     "why": "Chief cells of the gastric glands release pepsinogen, an inactive form, so the enzyme does not digest the cells that make it. Parietal cells release hydrochloric acid, which lowers the pH to about 2 and converts pepsinogen into active pepsin; the pepsin formed then activates more pepsinogen. Pepsin begins protein digestion, breaking proteins into smaller peptides.",
+     "wrong": {
+      "0": "Trypsin acts in the small intestine and is activated by enterokinase.",
+      "1": "Chymotrypsin is a pancreatic enzyme of the small intestine.",
+      "3": "An alkaline medium stops pepsin working; it needs acid."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11009",
+     "topic": "Disorders of the gut",
+     "stem": "Backflow of acidic stomach contents into the oesophagus, causing a burning feeling in the chest, is called:",
+     "options": [
+      "Pyrosis (heartburn)",
+      "Cirrhosis",
+      "Segmentation",
+      "Peristalsis"
+     ],
+     "answer": 0,
+     "why": "Normally the cardiac (lower oesophageal) sphincter stops stomach contents from rising. If it relaxes at the wrong time, acidic chyme flows back up into the oesophagus, whose lining has no protection against acid. This causes a burning pain behind the breastbone, called heartburn or pyrosis. Large meals, lying down after eating and fatty foods make it worse.",
+     "wrong": {
+      "1": "Cirrhosis is scarring of the liver.",
+      "2": "Segmentation is a mixing movement of the small intestine.",
+      "3": "Peristalsis is the wave of contraction that pushes food along."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11010",
+     "topic": "Gallstones",
+     "stem": "Which component of bile most often forms gallstones?",
+     "options": [
+      "Iron",
+      "Bilirubin",
+      "Cholesterol",
+      "Lipase"
+     ],
+     "answer": 2,
+     "why": "Bile is stored and concentrated in the gall bladder. If it holds too much cholesterol for the bile salts to keep dissolved, the cholesterol crystallises and the crystals grow into stones. Most gallstones are cholesterol stones; a smaller number are pigment stones from bilirubin. A stone that blocks the bile duct causes pain and jaundice.",
+     "wrong": {
+      "0": "Iron is not a component of bile.",
+      "1": "Bilirubin forms pigment stones, which are less common than cholesterol stones.",
+      "3": "Bile contains no lipase; lipase comes from the pancreas."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11011",
+     "topic": "Pancreatic enzymes",
+     "stem": "What does chymotrypsin in pancreatic juice do?",
+     "options": [
+      "Digests lipids to glycerol and fatty acids",
+      "Digests DNA and RNA into nucleotides",
+      "Digests proteins into smaller peptides",
+      "Digests polysaccharides into maltose"
+     ],
+     "answer": 2,
+     "why": "Pancreatic juice contains several enzymes. Trypsin and chymotrypsin are proteases (endopeptidases) that break proteins and large polypeptides into smaller peptides; carboxypeptidase then removes amino acids from the ends. Lipase digests fats, amylase digests starch, and nucleases digest nucleic acids. Chymotrypsin is released as inactive chymotrypsinogen and is activated by trypsin in the duodenum.",
+     "wrong": {
+      "0": "That is the job of pancreatic lipase.",
+      "1": "That is the job of nucleases.",
+      "3": "That is the job of pancreatic amylase."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11012",
+     "topic": "Pancreatic enzymes",
+     "stem": "What does pancreatic amylase do to carbohydrates?",
+     "options": [
+      "Breaks polysaccharides into maltose",
+      "Breaks polysaccharides into sucrose",
+      "Breaks polysaccharides into lactose",
+      "Breaks polysaccharides into galactose"
+     ],
+     "answer": 0,
+     "why": "Pancreatic amylase continues the starch digestion that salivary amylase began. It breaks starch and glycogen into the disaccharide maltose (and short chains). Maltase in the intestinal lining then splits maltose into glucose, which is absorbed. Sucrose and lactose are not made from starch; they come in the diet and are digested by sucrase and lactase.",
+     "wrong": {
+      "1": "Sucrose is glucose + fructose and is not a product of starch digestion.",
+      "2": "Lactose is milk sugar and is not made from starch.",
+      "3": "Galactose comes from lactose, not starch."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11013",
+     "topic": "Hunger",
+     "stem": "When you have been fasting, which change is most likely to trigger hunger pangs?",
+     "options": [
+      "A low sodium level in the blood",
+      "Antiperistalsis of the gut",
+      "A low blood glucose level",
+      "Dehydration"
+     ],
+     "answer": 2,
+     "why": "When the stomach has been empty for some hours and blood glucose falls, the hypothalamus is signalled (helped by the hormone ghrelin from the empty stomach). It produces the feeling of hunger, and the empty stomach starts strong contractions that are felt as hunger pangs. Eating raises blood glucose and stretches the stomach, and the pangs stop.",
+     "wrong": {
+      "0": "Low sodium causes cramps and weakness, not hunger pangs.",
+      "1": "Antiperistalsis is reverse movement, as in vomiting.",
+      "3": "Dehydration causes thirst, not hunger."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11014",
+     "topic": "Kidney filtration",
+     "stem": "Which step of urine formation depends directly on hydrostatic (blood) pressure?",
+     "options": [
+      "Pressure filtration (ultrafiltration)",
+      "Selective reabsorption",
+      "Tubular secretion",
+      "Osmoregulation"
+     ],
+     "answer": 0,
+     "why": "The afferent arteriole entering the glomerulus is wider than the efferent arteriole leaving it, so blood pressure in the glomerular capillaries is high. This hydrostatic pressure forces water and small solutes (glucose, salts, urea, amino acids) out through the capillary walls into Bowman's capsule, forming the filtrate. Large proteins and cells stay in the blood. Reabsorption and secretion rely mainly on active transport and diffusion.",
+     "wrong": {
+      "1": "Reabsorption relies mainly on active transport and osmosis.",
+      "2": "Secretion is active transport of substances into the tubule.",
+      "3": "Osmoregulation is the overall control of water balance, largely by ADH."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11015",
+     "topic": "Parathyroid hormone",
+     "stem": "High blood calcium and high urinary calcium, which can cause kidney stones, are typically caused by:",
+     "options": [
+      "Hypothyroidism",
+      "Hyperthyroidism",
+      "Hypoparathyroidism",
+      "Hyperparathyroidism"
+     ],
+     "answer": 3,
+     "why": "Parathyroid hormone raises blood calcium by drawing it from bone, increasing reabsorption in the kidney and activating vitamin D. In hyperparathyroidism too much is made. Blood calcium rises (hypercalcaemia) and so much is filtered that more spills into the urine (hypercalciuria); the calcium can crystallise as kidney stones, and the bones become weak. Hypoparathyroidism causes the opposite: low calcium and muscle spasms (tetany).",
+     "wrong": {
+      "0": "Hypothyroidism lowers metabolic rate; it does not cause high calcium.",
+      "1": "Hyperthyroidism raises metabolic rate and is not the usual cause.",
+      "2": "Hypoparathyroidism lowers blood calcium."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11016",
+     "topic": "ADH",
+     "stem": "When the body is dehydrated, the kidneys respond by:",
+     "options": [
+      "Lowering blood pressure",
+      "Reducing ADH secretion",
+      "Increasing water reabsorption",
+      "Increasing urine output"
+     ],
+     "answer": 2,
+     "why": "Dehydration makes the blood more concentrated. Osmoreceptors in the hypothalamus detect this, and the posterior pituitary releases more ADH. ADH makes the walls of the collecting ducts more permeable to water, so more water is reabsorbed into the blood, and a small volume of concentrated urine is produced. This saves water until the person can drink.",
+     "wrong": {
+      "0": "The body tries to maintain blood pressure, not lower it.",
+      "1": "ADH secretion increases in dehydration.",
+      "3": "Urine output falls in dehydration to save water."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11017",
+     "topic": "Functions of the kidney",
+     "stem": "Which of these is NOT a function of the kidney?",
+     "options": [
+      "Regulating ions",
+      "Regulating water",
+      "Regulating body temperature",
+      "Removing wastes"
+     ],
+     "answer": 2,
+     "why": "The kidneys remove nitrogenous wastes such as urea, and keep the blood's water and salt (ion) content and pH steady; they also make hormones such as renin and erythropoietin. Body temperature is controlled by the hypothalamus through the skin (sweating, changing blood flow) and shivering, not by the kidneys.",
+     "wrong": {
+      "0": "The kidneys control sodium, potassium and other ions.",
+      "1": "The kidneys control water balance under ADH.",
+      "3": "Removing wastes such as urea is a main kidney function."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11018",
+     "topic": "Aldosterone",
+     "stem": "What does increased aldosterone secretion cause?",
+     "options": [
+      "Loss of sodium ions",
+      "Retention of sodium ions",
+      "A rise in blood glucose",
+      "Lower blood volume"
+     ],
+     "answer": 1,
+     "why": "Aldosterone, from the adrenal cortex, acts on the distal tubule and collecting duct. It increases the reabsorption of sodium ions into the blood (and the secretion of potassium into the urine). Water follows the sodium by osmosis, so blood volume and blood pressure rise. Its release is triggered by the renin-angiotensin system when blood pressure or sodium is low.",
+     "wrong": {
+      "0": "Aldosterone conserves sodium, it does not cause its loss.",
+      "2": "Blood glucose is raised by glucagon and cortisol.",
+      "3": "Retaining sodium and water raises blood volume."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11019",
+     "topic": "Monoclonal antibodies",
+     "stem": "Monoclonal antibodies joined to fluorescent labels are used to show where particular molecules are in cells and tissues. This technique is:",
+     "options": [
+      "Fluorescence microscopy (immunofluorescence)",
+      "Fluorescence crystallography",
+      "Fluorescence therapy",
+      "Fluorescence biography"
+     ],
+     "answer": 0,
+     "why": "A monoclonal antibody binds only one specific antigen. If a fluorescent dye is attached to it and it is added to a tissue sample, it sticks only where that antigen is present. Under a fluorescence microscope, those places glow. This is used to identify cell types, find cancer markers or detect microbes. The other names are not real techniques of this kind.",
+     "wrong": {
+      "1": "Crystallography studies the structure of crystals using X-rays.",
+      "2": "This is not the name of the technique.",
+      "3": "This is not a real technique."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11020",
+     "topic": "DNA ligase",
+     "stem": "Which enzyme joins two pieces of DNA together?",
+     "options": [
+      "DNA polymerase I",
+      "DNA polymerase III",
+      "DNA ligase",
+      "Restriction endonuclease"
+     ],
+     "answer": 2,
+     "why": "DNA ligase forms phosphodiester bonds between the sugar-phosphate backbones of two DNA fragments, sealing them together. In genetic engineering it joins a gene into a plasmid after both have been cut with the same restriction enzyme. In cells it also joins the Okazaki fragments of the lagging strand during replication. DNA polymerases add nucleotides one at a time; restriction enzymes cut DNA.",
+     "wrong": {
+      "0": "DNA polymerase I replaces RNA primers with DNA.",
+      "1": "DNA polymerase III adds new nucleotides during replication.",
+      "3": "Restriction endonucleases cut DNA at specific sites."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11021",
+     "topic": "DNA probes",
+     "stem": "DNA probes are best described as:",
+     "options": [
+      "Enzymes that cut DNA",
+      "Short, single-stranded DNA sequences complementary to a target DNA",
+      "Double-stranded RNA molecules",
+      "Antibodies that bind proteins"
+     ],
+     "answer": 1,
+     "why": "A DNA probe is a short single strand of DNA, labelled with a radioactive or fluorescent tag, whose base sequence is complementary to the gene being looked for. When it meets that sequence, it pairs with it (hybridises), and the label shows where it has bound. Probes are used to detect faulty genes, identify microbes and in DNA fingerprinting.",
+     "wrong": {
+      "0": "DNA-cutting enzymes are restriction endonucleases.",
+      "2": "Probes are single-stranded so that they can pair with a target.",
+      "3": "Antibodies are proteins, not DNA probes."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11022",
+     "topic": "Bacteriophages",
+     "stem": "What is the shape of a bacteriophage such as T4?",
+     "options": [
+      "Spherical",
+      "Helical",
+      "Tadpole-like",
+      "Comma-shaped"
+     ],
+     "answer": 2,
+     "why": "A T4 bacteriophage looks like a tadpole: a polyhedral head holding the DNA, attached to a hollow tail with a base plate and tail fibres. The fibres attach to the bacterium, the tail contracts, and the DNA is injected through the tail into the cell. Influenza viruses are roughly spherical, tobacco mosaic virus is helical, and comma shape describes Vibrio bacteria.",
+     "wrong": {
+      "0": "Spherical viruses include influenza.",
+      "1": "Helical viruses include tobacco mosaic virus.",
+      "3": "Comma shape describes bacteria such as Vibrio cholerae."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11023",
+     "topic": "HIV",
+     "stem": "Inside a helper T cell, which enzyme converts HIV's RNA into DNA (cDNA)?",
+     "options": [
+      "Transcriptase",
+      "RNA polymerase",
+      "DNA polymerase",
+      "Reverse transcriptase"
+     ],
+     "answer": 3,
+     "why": "HIV is a retrovirus. It brings its own enzyme, reverse transcriptase, into the cell. This enzyme uses the viral RNA as a template to make a complementary DNA copy, reversing the usual flow from DNA to RNA. The DNA is then built into the host's chromosome by the enzyme integrase. Many anti-HIV drugs work by blocking reverse transcriptase.",
+     "wrong": {
+      "0": "Ordinary transcription makes RNA from DNA, the opposite direction.",
+      "1": "RNA polymerase makes RNA from a DNA template.",
+      "2": "The host's DNA polymerase copies DNA from DNA, not from RNA."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11024",
+     "topic": "HIV",
+     "stem": "The virus that causes AIDS is classified as a:",
+     "options": [
+      "DNA virus",
+      "Retrovirus",
+      "Viroid",
+      "Bacteriophage"
+     ],
+     "answer": 1,
+     "why": "HIV (human immunodeficiency virus) is an enveloped RNA virus of the retrovirus group. Retroviruses copy their RNA into DNA using reverse transcriptase and insert that DNA into the host's chromosomes. HIV attacks helper T cells, slowly destroying them and leading to AIDS. Viroids are naked RNA that infect plants, and bacteriophages infect bacteria.",
+     "wrong": {
+      "0": "HIV's genome is RNA, not DNA.",
+      "2": "Viroids are tiny naked RNA molecules that infect plants.",
+      "3": "Bacteriophages infect bacteria, not human cells."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11025",
+     "topic": "Oxidation and reduction",
+     "stem": "The loss of electrons from a substance, often by adding oxygen or removing hydrogen, is called:",
+     "options": [
+      "Oxidation",
+      "Reduction",
+      "Phosphorylation",
+      "Dephosphorylation"
+     ],
+     "answer": 0,
+     "why": "Oxidation is the loss of electrons, which in living cells often happens as the removal of hydrogen (dehydrogenation) or the addition of oxygen. Reduction is the opposite: gain of electrons or hydrogen. In respiration, glucose is oxidised and NAD+ and FAD are reduced to NADH and FADH2, which carry the electrons to the electron transport chain.",
+     "wrong": {
+      "1": "Reduction is the gain of electrons or hydrogen.",
+      "2": "Phosphorylation is adding a phosphate group.",
+      "3": "Dephosphorylation is removing a phosphate group."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11026",
+     "topic": "Anaerobic respiration",
+     "stem": "What is the main benefit of anaerobic respiration in human muscles during hard exercise?",
+     "options": [
+      "Glucose is fully oxidised",
+      "It can supply ATP very rapidly for a short time",
+      "It produces useful by-products",
+      "It can supply ATP indefinitely"
+     ],
+     "answer": 1,
+     "why": "During intense exercise, oxygen cannot reach the muscles fast enough. Glycolysis can still run without oxygen, with pyruvate turned into lactate to regenerate NAD+. This gives only 2 ATP per glucose, but very quickly, so muscles can keep working for a short burst. Lactate builds up and causes fatigue, so this cannot last long; afterwards extra oxygen (the oxygen debt) is needed to clear it.",
+     "wrong": {
+      "0": "In anaerobic respiration glucose is only partly broken down.",
+      "2": "Lactate is a waste that causes fatigue, not a useful product.",
+      "3": "Lactate build-up means it can last only a short time."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11027",
+     "topic": "Link reaction",
+     "stem": "Pyruvate is oxidised, loses CO2 and is joined to coenzyme A. What is produced?",
+     "options": [
+      "Acetyl CoA",
+      "Phosphoenolpyruvate",
+      "Glucose 6-phosphate",
+      "Citrate"
+     ],
+     "answer": 0,
+     "why": "This is the link reaction, in the mitochondrial matrix. Each 3-carbon pyruvate loses one carbon as CO2 (decarboxylation), loses hydrogen to NAD+ (oxidation), and the remaining 2-carbon acetyl group joins coenzyme A to form acetyl CoA. Acetyl CoA then enters the Krebs cycle by combining with oxaloacetate to form citrate.",
+     "wrong": {
+      "1": "Phosphoenolpyruvate is formed in glycolysis before pyruvate.",
+      "2": "Glucose 6-phosphate is formed at the start of glycolysis.",
+      "3": "Citrate is formed in the next step, when acetyl CoA joins oxaloacetate."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11028",
+     "topic": "Water and macromolecules",
+     "stem": "Water helps keep the shape of large biological molecules such as proteins mainly through:",
+     "options": [
+      "Covalent bonding",
+      "Hydrogen bonding and hydrophobic interactions",
+      "Ionic bonds only",
+      "Disulphide bridges"
+     ],
+     "answer": 1,
+     "why": "In water, the non-polar (hydrophobic) side chains of a protein cluster together inside, away from water, while polar side chains face outward and hydrogen bond with water. This drives the folding of proteins and the formation of membranes. Water also forms hydrogen bonds with the molecule's surface. Covalent and disulphide bonds are within the molecule and are not formed by water.",
+     "wrong": {
+      "0": "Water does not form covalent bonds with macromolecules to hold their shape.",
+      "2": "Ionic bonds help but are not the main effect of water.",
+      "3": "Disulphide bridges are covalent bonds between cysteines, not an effect of water."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11029",
+     "topic": "Prokaryotes and eukaryotes",
+     "stem": "What do prokaryotic and eukaryotic cells have in common?",
+     "options": [
+      "A plasma membrane only",
+      "Ribosomes only",
+      "Genetic material only",
+      "A plasma membrane, ribosomes and genetic material"
+     ],
+     "answer": 3,
+     "why": "All cells share some basic features: a plasma membrane enclosing the cytoplasm, ribosomes to make proteins, and DNA as genetic material. Prokaryotes differ in having no nucleus (their DNA lies in a nucleoid), no membrane-bound organelles, and smaller 70S ribosomes, compared with the 80S ribosomes of eukaryotes.",
+     "wrong": {
+      "0": "They also share ribosomes and DNA.",
+      "1": "They also share a plasma membrane and DNA.",
+      "2": "They also share a plasma membrane and ribosomes."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11030",
+     "topic": "Biopolymers",
+     "stem": "Which of these is a biopolymer?",
+     "options": [
+      "Water",
+      "Phospholipid",
+      "Histone",
+      "Wax"
+     ],
+     "answer": 2,
+     "why": "A polymer is a large molecule made of many similar units joined in a chain. Histones are proteins, polymers of amino acids joined by peptide bonds. Water is a small inorganic molecule. Phospholipids and waxes are lipids; they are made of a few parts (glycerol, fatty acids, alcohols) joined together, not long chains of repeating units, so they are not polymers.",
+     "wrong": {
+      "0": "Water is a small inorganic molecule.",
+      "1": "Phospholipids are lipids built of a few parts, not repeating units.",
+      "3": "Waxes are lipids, esters of long-chain alcohols, not polymers."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11031",
+     "topic": "Role of biological molecules",
+     "stem": "Information about an organism's body processes, from building its structures to the flow of information out of the nucleus, comes from the study of:",
+     "options": [
+      "Biogenic elements",
+      "Biological molecules",
+      "Inorganic molecules only",
+      "Organic molecules in general"
+     ],
+     "answer": 1,
+     "why": "Biological molecules (biomolecules) such as proteins, carbohydrates, lipids and nucleic acids build the body's structures and run its processes. Proteins form structures and act as enzymes; nucleic acids store genetic information in the nucleus and pass it out as mRNA to make proteins. Studying these molecules explains how life works. Biogenic elements are only the atoms, and many organic molecules are not biological.",
+     "wrong": {
+      "0": "Biogenic elements are the atoms, such as C, H, O and N, not the working molecules.",
+      "2": "Inorganic molecules such as water and salts are only part of the picture.",
+      "3": "Many organic molecules, such as plastics, have no role in life."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11032",
+     "topic": "Peptide bond",
+     "stem": "A peptide bond forms between:",
+     "options": [
+      "The carboxyl ends of two amino acids",
+      "The amino (N-terminal) group of one amino acid and the carboxyl (C-terminal) group of another",
+      "The amino groups of two amino acids",
+      "The carboxyl group and the side chain OH"
+     ],
+     "answer": 1,
+     "why": "In a condensation reaction, the -COOH group of one amino acid reacts with the -NH2 group of the next. A molecule of water is removed and a -CO-NH- link, the peptide bond, forms. A chain of amino acids joined this way is a polypeptide, with a free amino group at one end (the N-terminus) and a free carboxyl group at the other (the C-terminus).",
+     "wrong": {
+      "0": "Two carboxyl groups do not form a peptide bond.",
+      "2": "Two amino groups do not form a peptide bond.",
+      "3": "A peptide bond joins the backbone amino and carboxyl groups, not side chains."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11033",
+     "topic": "Transcription",
+     "stem": "Where does transcription take place in a eukaryotic cell?",
+     "options": [
+      "Ribosomes",
+      "Golgi complex",
+      "Lysosomes",
+      "Nucleus"
+     ],
+     "answer": 3,
+     "why": "Transcription is the copying of a gene's DNA into messenger RNA by RNA polymerase. In eukaryotes the DNA stays inside the nucleus, so transcription happens there. The mRNA is processed and then leaves through the nuclear pores to the cytoplasm, where ribosomes translate it into protein. In prokaryotes, which have no nucleus, both happen in the cytoplasm.",
+     "wrong": {
+      "0": "Ribosomes carry out translation, the next step.",
+      "1": "The Golgi complex modifies and packages proteins.",
+      "2": "Lysosomes digest materials."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11034",
+     "topic": "Chromatin packing",
+     "stem": "In the FSc textbook's model of chromatin packing, what is the approximate width of the chromatin fibre at the level of supercoiling (looped domains)?",
+     "options": [
+      "250 nm",
+      "300 nm",
+      "350 nm",
+      "400 nm"
+     ],
+     "answer": 1,
+     "why": "DNA is packed in stages. The double helix (2 nm) wraps around histone octamers to form nucleosomes, the 'beads on a string' (about 11 nm). These coil into a 30 nm fibre. The 30 nm fibre forms loops attached to a protein scaffold, giving a fibre about 300 nm wide. Further coiling in a metaphase chromosome gives a width of about 700 nm.",
+     "wrong": {
+      "0": "250 nm is not one of the textbook stages.",
+      "2": "350 nm is not one of the textbook stages.",
+      "3": "400 nm is not one of the textbook stages."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11035",
+     "topic": "Mitochondria",
+     "stem": "Which organelle produces most of a cell's ATP?",
+     "options": [
+      "Nucleus",
+      "Ribosome",
+      "Mitochondrion",
+      "Endosome"
+     ],
+     "answer": 2,
+     "why": "Mitochondria are the sites of aerobic respiration. The Krebs cycle runs in the matrix, and the electron transport chain and ATP synthase sit in the folded inner membrane (cristae). Together they make about 34 of the roughly 36 to 38 ATP formed from each glucose molecule, which is why mitochondria are called the powerhouses of the cell.",
+     "wrong": {
+      "0": "The nucleus holds the DNA and controls the cell.",
+      "1": "Ribosomes make proteins; they use ATP rather than make it.",
+      "3": "Endosomes sort material taken in by endocytosis."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11036",
+     "topic": "Mitochondria",
+     "stem": "In mitochondria, the small knob-like F1 particles (ATP synthase heads) are found on the:",
+     "options": [
+      "Outer membrane",
+      "Inner membrane (cristae)",
+      "Outer compartment",
+      "Matrix only"
+     ],
+     "answer": 1,
+     "why": "The inner mitochondrial membrane is folded into cristae, and its matrix side carries many stalked knobs, the F1 particles (elementary particles). These are the heads of ATP synthase. As protons flow back through the enzyme from the intermembrane space, it makes ATP from ADP and phosphate. The outer membrane is smooth and has no such particles.",
+     "wrong": {
+      "0": "The outer membrane is smooth and permeable; it has no F1 particles.",
+      "2": "The intermembrane space holds protons, not F1 particles.",
+      "3": "F1 particles stick into the matrix but are attached to the inner membrane."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11037",
+     "topic": "Starch digestion",
+     "stem": "Which disaccharide is formed when starch is digested?",
+     "options": [
+      "Sucrose",
+      "Cellobiose",
+      "Lactose",
+      "Maltose"
+     ],
+     "answer": 3,
+     "why": "Starch is a polymer of alpha-glucose. Amylase from saliva and the pancreas breaks it into maltose, a disaccharide of two glucose units. Maltase then splits maltose into glucose for absorption. Cellobiose comes from cellulose (beta-glucose), which humans cannot digest. Sucrose and lactose are eaten as such and are not formed from starch.",
+     "wrong": {
+      "0": "Sucrose is glucose + fructose and is not a product of starch.",
+      "1": "Cellobiose comes from cellulose, not starch.",
+      "2": "Lactose is milk sugar and is not formed from starch."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11038",
+     "topic": "Nucleotides",
+     "stem": "Which statement about a nucleotide is correct?",
+     "options": [
+      "It may have one to five nitrogenous bases",
+      "It may have one or two pentose sugars",
+      "It may have one to three phosphate groups",
+      "It may have a pentose or a hexose sugar"
+     ],
+     "answer": 2,
+     "why": "A nucleotide has three parts: one nitrogenous base, one pentose sugar (ribose or deoxyribose) and phosphate. The number of phosphates can vary from one to three: AMP has one, ADP two and ATP three. So only the statement about phosphate groups is correct. There is always exactly one base and one five-carbon sugar.",
+     "wrong": {
+      "0": "A nucleotide has exactly one base.",
+      "1": "A nucleotide has exactly one pentose sugar.",
+      "3": "Nucleotides always have a five-carbon (pentose) sugar, never a hexose."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11039",
+     "topic": "Purines",
+     "stem": "Which two nitrogenous bases have a double-ring structure?",
+     "options": [
+      "Adenine and guanine",
+      "Cytosine and thymine",
+      "Adenine and thymine",
+      "Cytosine and guanine"
+     ],
+     "answer": 0,
+     "why": "Bases are of two kinds. Purines, adenine and guanine, have two fused rings. Pyrimidines, cytosine, thymine and uracil, have a single ring. In DNA a purine always pairs with a pyrimidine (A with T, G with C), which keeps the width of the double helix the same.",
+     "wrong": {
+      "1": "Cytosine and thymine are single-ringed pyrimidines.",
+      "2": "Thymine is a single-ringed pyrimidine.",
+      "3": "Cytosine is a single-ringed pyrimidine."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11040",
+     "topic": "Golgi apparatus",
+     "stem": "Which organelle is especially abundant in secretory cells?",
+     "options": [
+      "Mitochondria",
+      "Golgi complex",
+      "Nuclei",
+      "Nucleoli"
+     ],
+     "answer": 1,
+     "why": "Secretory cells, such as those of the pancreas, salivary glands and goblet cells, release large amounts of protein. The Golgi complex modifies, packages and sends these proteins out in secretory vesicles that fuse with the plasma membrane, so it is large and well developed in such cells (along with plenty of rough ER).",
+     "wrong": {
+      "0": "Mitochondria are abundant in active cells like muscle, but packaging secretions is the Golgi's role.",
+      "2": "Most cells have only one nucleus.",
+      "3": "Nucleoli make ribosomes; they are not the secretion organelle."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11041",
+     "topic": "Smell",
+     "stem": "Where is the olfactory bulb located?",
+     "options": [
+      "In the nose",
+      "In the nasal cavity",
+      "In the throat",
+      "In the brain"
+     ],
+     "answer": 3,
+     "why": "Smell receptors (olfactory neurons) sit in the roof of the nasal cavity. Their axons pass up through small holes in the skull into the olfactory bulb, which is part of the forebrain lying just above the nasal cavity. The bulb processes the signals and sends them on to the smell areas of the cerebrum.",
+     "wrong": {
+      "0": "The nose contains receptors, but the bulb lies in the brain.",
+      "1": "The receptors are in the nasal cavity; the bulb is above it in the brain.",
+      "2": "The throat has no part in smell processing."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11042",
+     "topic": "Motor neurons",
+     "stem": "The axon of a motor neuron forms synapses with:",
+     "options": [
+      "The axon of a sensory neuron",
+      "The dendron of a sensory neuron",
+      "Receptors",
+      "Muscle cells or other effectors"
+     ],
+     "answer": 3,
+     "why": "A motor neuron carries impulses from the brain or spinal cord to an effector. Its axon ends on muscle fibres (at the neuromuscular junction) or gland cells, where it releases a neurotransmitter, such as acetylcholine, that makes the effector respond. Sensory neurons, not motor neurons, receive signals from receptors.",
+     "wrong": {
+      "0": "Motor neurons pass signals to effectors, not to sensory neurons.",
+      "1": "Motor neurons pass signals onward to effectors.",
+      "2": "Receptors pass information to sensory neurons."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11043",
+     "topic": "Cerebrum",
+     "stem": "Which part of the brain stores human memory?",
+     "options": [
+      "Cerebrum",
+      "Medulla oblongata",
+      "Hypothalamus",
+      "Corpus callosum"
+     ],
+     "answer": 0,
+     "why": "Long-term memories are stored in the cerebral cortex, the outer layer of the cerebrum, spread across its association areas. The hippocampus, deep in the cerebrum, helps turn short-term memories into long-term ones. The medulla controls breathing and heart rate, the hypothalamus controls internal conditions, and the corpus callosum is a band of fibres joining the two cerebral hemispheres.",
+     "wrong": {
+      "1": "The medulla controls automatic functions such as breathing.",
+      "2": "The hypothalamus controls temperature, hunger and hormones.",
+      "3": "The corpus callosum connects the two hemispheres."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11044",
+     "topic": "Hypothalamus",
+     "stem": "Damage to the hypothalamus is most likely to affect:",
+     "options": [
+      "Coordination during walking",
+      "Short-term memory",
+      "Regulation of body temperature",
+      "Decision making"
+     ],
+     "answer": 2,
+     "why": "The hypothalamus is the main control centre for homeostasis. It holds the body's thermostat and starts sweating, shivering and changes in skin blood flow; it controls hunger, thirst and water balance (through ADH), and controls the pituitary gland. Coordination of movement is the job of the cerebellum, and memory and decisions depend mainly on the cerebrum.",
+     "wrong": {
+      "0": "Coordination of movement is controlled by the cerebellum.",
+      "1": "Memory depends mainly on the cerebrum and hippocampus.",
+      "3": "Decision making is a function of the frontal lobe of the cerebrum."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11045",
+     "topic": "Reflexes",
+     "stem": "Blinking when something comes near the eye is an example of a:",
+     "options": [
+      "Spinal reflex",
+      "Cranial reflex",
+      "Membrane reflex",
+      "Nuclear reflex"
+     ],
+     "answer": 1,
+     "why": "Reflexes are classed by where the reflex arc passes through the central nervous system. Spinal reflexes, such as the knee jerk and pulling the hand away from a hot object, go through the spinal cord. Cranial reflexes go through the brain (brainstem) using cranial nerves; examples are blinking, the pupil reflex, sneezing and coughing.",
+     "wrong": {
+      "0": "Spinal reflexes pass through the spinal cord, like the knee jerk.",
+      "2": "There is no such kind of reflex.",
+      "3": "There is no such kind of reflex."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11046",
+     "topic": "Brain stem",
+     "stem": "The brain stem includes all of the following EXCEPT the:",
+     "options": [
+      "Cerebrum",
+      "Pons",
+      "Midbrain",
+      "Medulla oblongata"
+     ],
+     "answer": 0,
+     "why": "The brain stem joins the brain to the spinal cord and is made of the midbrain, the pons and the medulla oblongata. It controls automatic functions such as breathing, heart rate and swallowing, and relays signals between the brain and the body. The cerebrum is the large forebrain above it, responsible for thought, senses and voluntary movement.",
+     "wrong": {
+      "1": "The pons is part of the brain stem.",
+      "2": "The midbrain is part of the brain stem.",
+      "3": "The medulla oblongata is the lowest part of the brain stem."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11047",
+     "topic": "Lock and key model",
+     "stem": "Which model explains enzyme specificity by saying the substrate fits the active site the way a particular key fits a lock?",
+     "options": [
+      "Induced fit model",
+      "Lock and key model",
+      "Fluid mosaic model",
+      "Sliding filament model"
+     ],
+     "answer": 1,
+     "why": "Emil Fischer's lock and key model (1894) pictured the active site as a rigid shape into which only the correctly shaped substrate can fit, as only the right key fits a lock. This explains why each enzyme works on one substrate. Koshland's later induced fit model refined this by saying the active site is flexible and moulds itself around the substrate. The fluid mosaic model describes membranes and the sliding filament model describes muscle contraction.",
+     "wrong": {
+      "0": "The induced fit model says the active site changes shape; it does not use the rigid key idea.",
+      "2": "The fluid mosaic model describes cell membranes.",
+      "3": "The sliding filament model describes muscle contraction."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11048",
+     "topic": "Activation energy",
+     "stem": "Which statement correctly describes activation energy?",
+     "options": [
+      "The total energy of the reacting system",
+      "The minimum energy needed to start a chemical reaction",
+      "The energy lost during the reaction",
+      "The difference in energy between reactants and products"
+     ],
+     "answer": 1,
+     "why": "Activation energy is the energy barrier that reactants must get over before they can turn into products: the minimum energy needed to start the reaction. Enzymes lower this barrier, so many more molecules have enough energy to react at body temperature. The difference in energy between reactants and products is the enthalpy change, which enzymes do not alter.",
+     "wrong": {
+      "0": "The total energy of the system is not the same as the barrier to reaction.",
+      "2": "Energy lost during a reaction relates to the enthalpy change.",
+      "3": "That is the overall energy change (Delta H), which enzymes do not change."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11049",
+     "topic": "Mechanism of enzyme action",
+     "stem": "How does an enzyme speed up a reaction?",
+     "options": [
+      "By holding the reacting molecules in exactly the right orientation, lowering the activation energy",
+      "By increasing random collisions between molecules",
+      "By shifting the equilibrium point",
+      "By supplying the energy needed to start the reaction"
+     ],
+     "answer": 0,
+     "why": "An enzyme binds its substrates in the active site, holding them close together and in exactly the right orientation, and may strain their bonds. This provides a reaction route with a lower activation energy, so the reaction goes much faster. The enzyme does not supply energy, and it speeds up the forward and reverse reactions equally, so the equilibrium position is unchanged.",
+     "wrong": {
+      "1": "Raising random collisions is how heat or concentration act, not enzymes.",
+      "2": "Enzymes speed up both directions equally and do not change the equilibrium.",
+      "3": "Enzymes lower the energy barrier; they do not supply energy."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11050",
+     "topic": "Properties of enzymes",
+     "stem": "Enzymes speed up reactions without:",
+     "options": [
+      "Converting substrate into products",
+      "Being used up in the reaction",
+      "Lowering the activation energy",
+      "Forming an enzyme-substrate complex"
+     ],
+     "answer": 1,
+     "why": "Enzymes are biological catalysts. They form an enzyme-substrate complex, lower the activation energy and turn substrate into products, but at the end of the reaction the enzyme is released unchanged and can be used again. That is why a small amount of enzyme can process a large amount of substrate.",
+     "wrong": {
+      "0": "Converting substrate to products is exactly what enzymes do.",
+      "2": "Lowering activation energy is how enzymes work.",
+      "3": "Forming an enzyme-substrate complex is a step in every enzyme reaction."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11051",
+     "topic": "Darwinism",
+     "stem": "Darwin saw a unity of life in which ___ are related through descent from ___.",
+     "options": [
+      "All organisms; common ancestors",
+      "A few organisms; different ancestors",
+      "A few organisms; common ancestors",
+      "All organisms; different ancestors"
+     ],
+     "answer": 0,
+     "why": "Darwin proposed that all living things, however different they look today, share common ancestors and are related through descent with modification. Over long periods, populations changed and split into new species. This explains why very different organisms share the same basic features, such as the cell, DNA and the genetic code.",
+     "wrong": {
+      "1": "Darwin's idea covered all organisms, with shared ancestry.",
+      "2": "Darwin applied common descent to all organisms, not just a few.",
+      "3": "Darwin argued for common ancestors, not different ones."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11052",
+     "topic": "Darwinism",
+     "stem": "In Darwin's theory, 'struggle for existence' means:",
+     "options": [
+      "Fighting for territory",
+      "Competition among individuals to survive and reproduce",
+      "Fighting in order to evolve",
+      "Respecting the rights of others"
+     ],
+     "answer": 1,
+     "why": "Organisms produce far more offspring than the environment can support. Since food, space and mates are limited, individuals must compete for them, and many die before reproducing. Darwin called this the struggle for existence. It includes competition within and between species and coping with the physical environment, not just fighting. Those with favourable variations survive and reproduce more.",
+     "wrong": {
+      "0": "Fighting over territory is only one form; the term means competition to survive.",
+      "2": "Organisms do not try to evolve; evolution results from selection.",
+      "3": "This has nothing to do with Darwin's idea."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11053",
+     "topic": "Descent with modification",
+     "stem": "The Darwinian idea that the history of life is like a branching tree is called:",
+     "options": [
+      "Natural selection",
+      "Descent with modification",
+      "Struggle for existence",
+      "Overproduction"
+     ],
+     "answer": 1,
+     "why": "Descent with modification means that species descended from ancestors and changed over time. As populations split and adapted to different conditions, one ancestral species gave rise to several, which branched again, like the limbs of a tree; the tips are living species and the branch points their common ancestors. Natural selection is the process that drives the changes.",
+     "wrong": {
+      "0": "Natural selection is the mechanism, not the branching history itself.",
+      "2": "Struggle for existence describes competition among individuals.",
+      "3": "Overproduction is producing more offspring than can survive."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11054",
+     "topic": "Lamarckism",
+     "stem": "A researcher claims that the environment directly causes organisms to develop useful traits, which are then passed on to their offspring. This idea matches:",
+     "options": [
+      "Lamarckism",
+      "Darwinism",
+      "Special creation",
+      "Neo-Darwinism"
+     ],
+     "answer": 0,
+     "why": "Lamarck proposed that organisms change in response to the environment by using or not using organs, and that these acquired characters are inherited. The giraffe's long neck from stretching is his famous example. Darwin's theory says variation arises randomly and the environment selects among it; neo-Darwinism adds genetics and mutation. Special creation holds that species were created as they are.",
+     "wrong": {
+      "1": "Darwinism says the environment selects existing variation; it does not create traits.",
+      "2": "Special creation says species were created unchanged.",
+      "3": "Neo-Darwinism combines natural selection with genetics; acquired traits are not inherited."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11055",
+     "topic": "Menstrual cycle",
+     "stem": "The first menstrual period in a girl's life is called:",
+     "options": [
+      "Menopause",
+      "Menstruation",
+      "Menarche",
+      "Ovulation"
+     ],
+     "answer": 2,
+     "why": "Menarche is the first menstrual period, which usually happens between about 10 and 15 years of age as puberty begins. Menstruation is the monthly shedding of the uterine lining. Ovulation is the release of an egg from the ovary, and menopause is the end of menstrual cycles later in life.",
+     "wrong": {
+      "0": "Menopause is the permanent end of menstruation.",
+      "1": "Menstruation is each monthly period, not specifically the first.",
+      "3": "Ovulation is the release of an egg."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11056",
+     "topic": "Joints",
+     "stem": "Which of these is NOT a feature of a cartilaginous joint?",
+     "options": [
+      "Slight movement",
+      "No synovial fluid",
+      "Bones joined by cartilage",
+      "A joint cavity"
+     ],
+     "answer": 3,
+     "why": "In a cartilaginous joint, such as those between the vertebrae (with intervertebral discs) or at the pubic symphysis, the bones are joined by cartilage. They allow only slight movement, and there is no cavity and no synovial fluid. A joint cavity filled with synovial fluid is the feature of freely movable synovial joints, such as the knee and shoulder.",
+     "wrong": {
+      "0": "Cartilaginous joints do allow slight movement.",
+      "1": "Cartilaginous joints have no synovial fluid.",
+      "2": "The bones are joined by cartilage, hence the name."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11057",
+     "topic": "Nature of enzymes",
+     "stem": "Protein enzymes are generally:",
+     "options": [
+      "Globular and insoluble in water",
+      "Globular and soluble in water",
+      "Fibrous and insoluble in water",
+      "Fibrous and soluble in water"
+     ],
+     "answer": 1,
+     "why": "Enzymes are mostly globular proteins: their polypeptide chains fold into compact, roughly spherical shapes with polar groups on the outside, which makes them soluble in water so they can work in the cytoplasm and body fluids. Their folding creates a precisely shaped active site. Fibrous proteins such as collagen and keratin are long, insoluble and structural. (A few catalysts, the ribozymes, are RNA, not protein.)",
+     "wrong": {
+      "0": "Enzymes must dissolve in cell water to work.",
+      "2": "Fibrous, insoluble proteins such as keratin are structural, not catalysts.",
+      "3": "Enzymes are globular, not fibrous."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11058",
+     "topic": "Effect of temperature",
+     "stem": "A large rise in temperature lowers the rate of an enzyme-catalysed reaction because it:",
+     "options": [
+      "Lowers the kinetic energy of the substrate",
+      "Changes the pH of the medium",
+      "Destroys the tertiary structure of the enzyme",
+      "Lowers the activation energy"
+     ],
+     "answer": 2,
+     "why": "Up to the optimum temperature, warming speeds up the reaction because molecules collide more often and with more energy. Above it, the extra heat breaks the hydrogen and ionic bonds holding the enzyme in its folded tertiary structure. The active site loses its shape, the substrate can no longer fit, and the enzyme is denatured; the rate drops sharply. Most human enzymes work best at about 37 C.",
+     "wrong": {
+      "0": "Heating raises the kinetic energy of molecules.",
+      "1": "Temperature does not directly change the pH.",
+      "3": "A lower activation energy would speed the reaction up."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11059",
+     "topic": "Menopause",
+     "stem": "The permanent end of menstruation in a woman is called:",
+     "options": [
+      "Menarche",
+      "The menstrual cycle",
+      "Menopause",
+      "Maturation"
+     ],
+     "answer": 2,
+     "why": "Menopause usually occurs between about 45 and 55 years of age. The ovaries stop releasing eggs and greatly reduce their output of oestrogen and progesterone, so menstrual cycles stop for good. Menarche is the first period, and the menstrual cycle is the monthly series of changes between them.",
+     "wrong": {
+      "0": "Menarche is the first period, at puberty.",
+      "1": "The menstrual cycle is the monthly cycle itself.",
+      "3": "Maturation is a general term for development."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11060",
+     "topic": "Menstrual cycle hormones",
+     "stem": "A sudden rise in oestrogen in the middle of the menstrual cycle triggers:",
+     "options": [
+      "Menstruation",
+      "The LH surge",
+      "Implantation",
+      "A drop in progesterone"
+     ],
+     "answer": 1,
+     "why": "As the follicle grows, its oestrogen output rises. At low levels oestrogen holds back the pituitary, but when it reaches a high peak it has a positive feedback effect, causing a sudden surge of LH (and some FSH). The LH surge triggers ovulation about a day later and turns the follicle into the corpus luteum.",
+     "wrong": {
+      "0": "Menstruation follows a fall in progesterone at the end of the cycle.",
+      "2": "Implantation happens about a week after fertilisation.",
+      "3": "Progesterone falls at the end of the cycle, not because of the oestrogen peak."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11061",
+     "topic": "Menstrual cycle hormones",
+     "stem": "Which hormone rises soon after ovulation (about day 14), falls at the end of the cycle if there is no pregnancy, and is kept high by the placenta if fertilisation happens?",
+     "options": [
+      "FSH",
+      "LH",
+      "Progesterone",
+      "Both LH and FSH"
+     ],
+     "answer": 2,
+     "why": "After ovulation the empty follicle becomes the corpus luteum, which secretes progesterone (and some oestrogen). Progesterone thickens and maintains the uterine lining ready for an embryo. If no pregnancy occurs, the corpus luteum breaks down, progesterone falls and menstruation begins. If an embryo implants, hCG keeps the corpus luteum going, and later the placenta itself makes progesterone throughout pregnancy.",
+     "wrong": {
+      "0": "FSH is highest early in the cycle, when follicles develop.",
+      "1": "LH peaks just before ovulation and then falls.",
+      "3": "Both peak around ovulation and are not kept high by the placenta."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11062",
+     "topic": "Muscle contraction",
+     "stem": "Through which structure is the nerve impulse carried directly to the sarcoplasmic reticulum deep in the muscle fibre?",
+     "options": [
+      "Sarcolemma",
+      "Sarcoplasm",
+      "Nerve fibre",
+      "T-tubule"
+     ],
+     "answer": 3,
+     "why": "The action potential spreads over the sarcolemma and then down the transverse (T) tubules, which are inward folds of the sarcolemma running deep into the fibre. Each T-tubule lies next to the sacs of the sarcoplasmic reticulum. When the impulse arrives, the sarcoplasmic reticulum releases calcium ions, which start contraction.",
+     "wrong": {
+      "0": "The sarcolemma carries the impulse over the surface, then the T-tubules take it inside.",
+      "1": "The sarcoplasm is the cytoplasm of the fibre; it does not conduct the impulse.",
+      "2": "The nerve fibre brings the impulse only as far as the neuromuscular junction."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11063",
+     "topic": "Muscle contraction",
+     "stem": "After calcium binds to troponin, binding sites on which protein are uncovered?",
+     "options": [
+      "Actin",
+      "Myosin",
+      "Myoglobin",
+      "Tropomyosin"
+     ],
+     "answer": 0,
+     "why": "In a resting muscle, tropomyosin lies along the actin filament and covers its myosin-binding sites. When calcium is released, it binds troponin, which changes shape and pulls tropomyosin aside. The binding sites on actin are uncovered, so myosin heads can attach to actin, form cross-bridges and pull the filaments past each other.",
+     "wrong": {
+      "1": "Myosin heads attach to the uncovered sites; their own sites are not blocked.",
+      "2": "Myoglobin stores oxygen in muscle.",
+      "3": "Tropomyosin is the protein that moves aside; it is not uncovered."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11064",
+     "topic": "Skeletal disorders",
+     "stem": "Osteoarthritis most commonly affects the large weight-bearing joints, especially the:",
+     "options": [
+      "Toes",
+      "Neck",
+      "Knees",
+      "Wrists"
+     ],
+     "answer": 2,
+     "why": "Osteoarthritis is the wearing away of the cartilage that covers the ends of bones in a joint, usually with age, heavy use or injury. Bone then rubs on bone, causing pain, stiffness and swelling. It is most common in large weight-bearing joints such as the knees and hips, which carry the body's weight. Gout typically affects the big toe, and rheumatoid arthritis the small joints of the hands and wrists.",
+     "wrong": {
+      "0": "The big toe is the classic site of gout.",
+      "1": "The neck can be affected, but the knee is the most typical site.",
+      "3": "Wrists are typically affected by rheumatoid arthritis."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11065",
+     "topic": "Sliding filament model",
+     "stem": "What change is seen in a sarcomere when a skeletal muscle contracts?",
+     "options": [
+      "The A-bands shorten",
+      "The I-bands shorten",
+      "The Z-lines move further apart",
+      "The H-zone becomes wider"
+     ],
+     "answer": 1,
+     "why": "In the sliding filament model, the thin actin filaments slide inward over the thick myosin filaments; neither filament changes length. The Z-lines are pulled closer together. The A-band, which is the length of the myosin filaments, stays the same. The I-band (actin only) and the H-zone (myosin only) both get shorter as the filaments overlap more.",
+     "wrong": {
+      "0": "The A-band equals the length of the myosin filaments, which does not change.",
+      "2": "The Z-lines move closer together.",
+      "3": "The H-zone narrows or disappears."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11066",
+     "topic": "Law of segregation",
+     "stem": "A male parent with genotype RR is crossed with a female parent with genotype rr. What is the genotype of all F1 offspring?",
+     "options": [
+      "RR",
+      "Rr",
+      "rr",
+      "Rrr"
+     ],
+     "answer": 1,
+     "why": "By the law of segregation, each parent's two alleles separate when gametes form, so each gamete carries one allele. The RR parent makes only R gametes and the rr parent only r gametes. Every offspring therefore gets one R and one r: all are Rr (heterozygous), and all show the dominant trait. Each offspring has two alleles, never three.",
+     "wrong": {
+      "0": "Each offspring gets an r from the rr parent, so none can be RR.",
+      "2": "Each offspring gets an R from the RR parent, so none can be rr.",
+      "3": "Each offspring has only two alleles of a gene, one from each parent."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11067",
+     "topic": "Haemophilia",
+     "stem": "Which genetic disorder causes a bleeding disease, in which blood fails to clot properly?",
+     "options": [
+      "Sickle cell anaemia",
+      "Haemophilia",
+      "Thalassaemia",
+      "Cystic fibrosis"
+     ],
+     "answer": 1,
+     "why": "Haemophilia is an X-linked recessive disorder in which a clotting factor (factor VIII in haemophilia A, factor IX in B) is missing or faulty. Blood clots very slowly, so cuts bleed for a long time and bleeding into joints and muscles can occur. It mostly affects males. Sickle cell anaemia and thalassaemia are haemoglobin disorders, and cystic fibrosis affects mucus.",
+     "wrong": {
+      "0": "Sickle cell anaemia affects the shape of red cells, not clotting.",
+      "2": "Thalassaemia reduces haemoglobin production, causing anaemia.",
+      "3": "Cystic fibrosis causes thick mucus in the lungs and pancreas."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11068",
+     "topic": "Y-linked inheritance",
+     "stem": "A Y-linked trait is always passed from a father to:",
+     "options": [
+      "His sons only (all of them)",
+      "His daughters only",
+      "Half his sons and half his daughters",
+      "Three quarters of his sons and a quarter of his daughters"
+     ],
+     "answer": 0,
+     "why": "Only males have a Y chromosome, and a father passes his Y to every son and never to a daughter. So a gene on the Y chromosome goes from father to all his sons, and on down the male line. Daughters receive their father's X instead, so they can never inherit a Y-linked trait.",
+     "wrong": {
+      "1": "Daughters receive the father's X, not his Y.",
+      "2": "Daughters never receive the Y chromosome.",
+      "3": "All sons receive the Y, and no daughters do."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11069",
+     "topic": "Dihybrid cross",
+     "stem": "In peas, round (R) is dominant to wrinkled (r) and yellow (Y) is dominant to green (y). How many different genotypes give the round, yellow phenotype?",
+     "options": [
+      "1",
+      "2",
+      "4",
+      "8"
+     ],
+     "answer": 2,
+     "why": "A round seed must have at least one R (RR or Rr), and a yellow seed at least one Y (YY or Yy). Combining these gives 2 x 2 = 4 genotypes: RRYY, RRYy, RrYY and RrYy. In a cross between two RrYy plants, these four together make up 9 of every 16 offspring, the round yellow class of the 9:3:3:1 ratio.",
+     "wrong": {
+      "0": "RRYY is only one of four possible genotypes.",
+      "1": "Each trait has two possible genotypes, so there are 2 x 2.",
+      "3": "Each trait has only two dominant genotypes, giving 4, not 8."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11070",
+     "topic": "Crossing over",
+     "stem": "In which phase does crossing over between homologous chromosomes take place?",
+     "options": [
+      "Telophase",
+      "Prophase I",
+      "Metaphase I",
+      "Prophase II"
+     ],
+     "answer": 1,
+     "why": "During prophase I of meiosis, homologous chromosomes pair up (synapsis) to form bivalents. Non-sister chromatids then exchange segments at points called chiasmata. This crossing over makes new combinations of alleles on each chromosome. There is no pairing of homologues in meiosis II, so no crossing over happens then.",
+     "wrong": {
+      "0": "Telophase is when new nuclei form at the end of division.",
+      "2": "In metaphase I the bivalents line up; crossing over has already happened.",
+      "3": "In prophase II homologues are no longer paired."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11071",
+     "topic": "Independent assortment",
+     "stem": "New combinations of alleles in daughter cells, caused by the random way bivalents line up on the equator in metaphase I, are due to:",
+     "options": [
+      "Segregation",
+      "Sex linkage",
+      "Crossing over",
+      "Independent assortment"
+     ],
+     "answer": 3,
+     "why": "In metaphase I each pair of homologous chromosomes lines up on the equator, and which way each pair faces is random and independent of the others. So the maternal and paternal chromosomes are shuffled into the gametes in many combinations (2^23 in humans). This is independent assortment, Mendel's second law. Crossing over is a different source of variation, swapping segments within a pair.",
+     "wrong": {
+      "0": "Segregation is the separation of the two alleles of one gene.",
+      "1": "Sex linkage concerns genes on the sex chromosomes.",
+      "2": "Crossing over swaps segments between homologues in prophase I."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11072",
+     "topic": "Sex-linked recessive",
+     "stem": "A genetic disease is passed from a carrier woman, who is herself normal, to only some of her sons. The disease is:",
+     "options": [
+      "Autosomal dominant",
+      "Autosomal recessive",
+      "Sex-linked dominant",
+      "Sex-linked (X-linked) recessive"
+     ],
+     "answer": 3,
+     "why": "A woman who carries the allele but shows no sign of it must have one normal and one faulty X (XAXa), so the allele is recessive. Each son gets one of her two X chromosomes, so half her sons are expected to be affected; daughters get a normal X from the father and are at most carriers. This pattern is typical of X-linked recessive diseases such as haemophilia and colour blindness.",
+     "wrong": {
+      "0": "With a dominant allele the carrier mother would herself be affected.",
+      "1": "An autosomal recessive disease would affect sons and daughters alike.",
+      "2": "With a dominant allele the carrier mother would herself be affected."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11073",
+     "topic": "Heart",
+     "stem": "Which chamber of the heart pumps blood to the lungs?",
+     "options": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "answer": 1,
+     "why": "Deoxygenated blood from the body enters the right atrium and passes into the right ventricle. The right ventricle pumps it through the pulmonary artery to the lungs, where it picks up oxygen. Oxygenated blood returns to the left atrium, and the left ventricle pumps it into the aorta for the whole body.",
+     "wrong": {
+      "0": "The right atrium receives blood from the body and passes it to the right ventricle.",
+      "2": "The left atrium receives oxygenated blood from the lungs.",
+      "3": "The left ventricle pumps blood to the body."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11074",
+     "topic": "Antibody structure",
+     "stem": "Antigens bind to which part of an antibody?",
+     "options": [
+      "The constant region of the antibody",
+      "The variable region of the antigen",
+      "The constant region of the antigen",
+      "The variable region of the antibody"
+     ],
+     "answer": 3,
+     "why": "Each arm of the Y-shaped antibody ends in a variable region, formed by the tips of one heavy and one light chain. Its amino acid sequence differs between antibodies and gives an antigen-binding site that fits one particular antigen, like a lock and key. The constant region forms the stem and decides how the antibody works with other immune cells.",
+     "wrong": {
+      "0": "The constant region does not bind the antigen.",
+      "1": "Antigens do not have variable and constant regions; antibodies do.",
+      "2": "Antigens do not have variable and constant regions; antibodies do."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11075",
+     "topic": "Muscle proteins",
+     "stem": "Which statement about troponin is correct?",
+     "options": [
+      "It is an ATPase",
+      "It binds only to actin",
+      "It is made of three polypeptide chains",
+      "It is the protein that makes myosin heads swing"
+     ],
+     "answer": 2,
+     "why": "Troponin is a complex of three polypeptides that sits on the thin filament: troponin C binds calcium, troponin I helps hold tropomyosin over the binding sites, and troponin T attaches the complex to tropomyosin. When calcium binds, the complex shifts tropomyosin away from actin's binding sites. The ATPase that powers the swing of the myosin head is part of myosin itself.",
+     "wrong": {
+      "0": "The ATPase is in the myosin head, not troponin.",
+      "1": "Troponin binds tropomyosin and calcium as well as actin.",
+      "3": "The swing (power stroke) is done by myosin using ATP."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11076",
+     "topic": "Bone cells",
+     "stem": "Which cells break down (dissolve) bone?",
+     "options": [
+      "Osteoclasts",
+      "Osteocytes",
+      "Osteoblasts",
+      "All of these"
+     ],
+     "answer": 0,
+     "why": "Bone is constantly remodelled. Osteoclasts are large cells that dissolve bone matrix, releasing calcium into the blood; parathyroid hormone stimulates them. Osteoblasts build new bone by laying down matrix, and when they become trapped in it they mature into osteocytes, which maintain the bone. A simple memory aid: osteoClasts Cut, osteoBlasts Build.",
+     "wrong": {
+      "1": "Osteocytes maintain mature bone.",
+      "2": "Osteoblasts build new bone.",
+      "3": "Only osteoclasts dissolve bone."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11077",
+     "topic": "Blood vessels",
+     "stem": "Which statement about the circulatory system is INCORRECT?",
+     "options": [
+      "All arteries carry blood away from the heart",
+      "All veins carry blood towards the heart",
+      "All arteries carry oxygenated blood",
+      "Veins carry blood at low pressure"
+     ],
+     "answer": 2,
+     "why": "Arteries and veins are defined by the direction of flow, not by oxygen content. The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs, and the pulmonary veins carry oxygenated blood back to the heart. So 'all arteries carry oxygenated blood' is wrong. The other statements are true: arteries leave the heart, veins return to it, and veins carry blood at low pressure.",
+     "wrong": {
+      "0": "This is true: arteries always carry blood away from the heart.",
+      "1": "This is true: veins always return blood to the heart.",
+      "3": "This is true: venous pressure is low, which is why veins have valves."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11078",
+     "topic": "Heart valves",
+     "stem": "Which valves control the flow of blood into the ventricles?",
+     "options": [
+      "Atrioventricular valves",
+      "Semilunar valves",
+      "The pulmonary valve only",
+      "The aortic valve only"
+     ],
+     "answer": 0,
+     "why": "The atrioventricular valves (tricuspid on the right, bicuspid or mitral on the left) lie between each atrium and its ventricle. They open to let blood flow into the ventricles and close when the ventricles contract, stopping backflow. The semilunar valves (pulmonary and aortic) guard the exits from the ventricles into the arteries.",
+     "wrong": {
+      "1": "Semilunar valves control blood leaving the ventricles.",
+      "2": "The pulmonary valve guards the exit from the right ventricle.",
+      "3": "The aortic valve guards the exit from the left ventricle."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11079",
+     "topic": "Heart valves",
+     "stem": "Through which valve does only oxygenated blood pass?",
+     "options": [
+      "Tricuspid",
+      "Bicuspid (mitral)",
+      "Pulmonary semilunar",
+      "Both bicuspid and tricuspid"
+     ],
+     "answer": 1,
+     "why": "The left side of the heart handles oxygenated blood from the lungs. The bicuspid (mitral) valve lies between the left atrium and left ventricle, so only oxygenated blood flows through it (as does the aortic valve). The tricuspid and pulmonary valves are on the right side and carry deoxygenated blood.",
+     "wrong": {
+      "0": "The tricuspid valve is on the right side, carrying deoxygenated blood.",
+      "2": "The pulmonary valve carries deoxygenated blood to the lungs.",
+      "3": "The tricuspid carries deoxygenated blood."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11080",
+     "topic": "Heart valves",
+     "stem": "The bicuspid valve guards the opening between:",
+     "options": [
+      "The stomach and intestine",
+      "The pulmonary vein and left atrium",
+      "The right atrium and right ventricle",
+      "The left atrium and left ventricle"
+     ],
+     "answer": 3,
+     "why": "The bicuspid (mitral) valve has two cusps and lies between the left atrium and the left ventricle. It lets oxygenated blood flow down into the left ventricle and closes when the ventricle contracts, so blood goes into the aorta instead of back into the atrium. The tricuspid valve, with three cusps, is between the right atrium and right ventricle.",
+     "wrong": {
+      "0": "Between the stomach and intestine is the pyloric sphincter.",
+      "1": "There is no valve where the pulmonary veins enter the left atrium.",
+      "2": "That opening is guarded by the tricuspid valve."
+     }
+    },
+    {
+     "subject": "Biology",
+     "id": "BIO-11081",
+     "topic": "Antigens",
+     "stem": "In immune recognition, antigens are typically:",
+     "options": [
+      "Hormones released during infection",
+      "Self-identifying lipids in plasma",
+      "Proteins and oligosaccharides on cell surfaces (or on microbes)",
+      "Enzymes released by B cells"
+     ],
+     "answer": 2,
+     "why": "An antigen is any molecule the immune system can recognise and respond to. Most antigens are large molecules, mainly proteins and glycoproteins or polysaccharide chains, on the surfaces of microbes, foreign cells or toxins. The body's own cells also carry surface proteins (such as MHC markers) that mark them as 'self'. Lymphocytes recognise antigens through their receptors and antibodies.",
+     "wrong": {
+      "0": "Hormones are signalling molecules, not what defines antigens.",
+      "1": "Lipids in plasma are not the main antigens.",
+      "3": "B cells release antibodies, not antigens."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11001",
+     "topic": "Acidity of alkynes",
+     "stem": "Alkenes are less acidic than terminal alkynes because the C-H bond in an alkene uses an orbital with:",
+     "options": [
+      "Higher s character",
+      "Less s character",
+      "Stronger bonding",
+      "Higher electronegativity of hydrogen"
+     ],
+     "answer": 1,
+     "why": "A C-H in an alkyne uses an sp carbon (50% s character), while one in an alkene uses an sp2 carbon (33% s). s orbitals hold electrons close to the nucleus, so the more s character, the more electronegative the carbon. An sp carbon holds the electron pair left behind after H+ leaves more stably, so alkynes are more acidic. Having less s character, alkenes hold the negative charge less well and are less acidic.",
+     "wrong": {
+      "0": "Alkenes have less s character than alkynes, not more.",
+      "2": "Bond strength is not the reason given.",
+      "3": "It is the carbon's electronegativity that changes, not hydrogen's."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11002",
+     "topic": "Conjugated dienes",
+     "stem": "Buta-1,3-diene is more stable than but-1-ene because it is a:",
+     "options": [
+      "Conjugated diene",
+      "Cumulated diene",
+      "Isolated diene",
+      "Separated diene"
+     ],
+     "answer": 0,
+     "why": "In buta-1,3-diene, CH2=CH-CH=CH2, the two double bonds alternate with a single bond. The four p orbitals overlap side by side along the whole chain, so the pi electrons are delocalised over four carbons. This delocalisation lowers the energy and makes conjugated dienes extra stable. In cumulated dienes the double bonds share a carbon, and in isolated dienes they are separated by two or more single bonds.",
+     "wrong": {
+      "1": "Cumulated dienes have adjacent double bonds, like allene.",
+      "2": "Isolated dienes have double bonds separated by more than one single bond.",
+      "3": "This is not a standard class; it would mean isolated."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11003",
+     "topic": "Naming",
+     "stem": "What is the name of (C2H5)4C?",
+     "options": [
+      "Triethylmethane",
+      "Tetramethylmethane",
+      "Tetraethylmethane",
+      "Trimethylethane"
+     ],
+     "answer": 2,
+     "why": "(C2H5)4C is a central carbon with four ethyl groups attached. Named as a derivative of methane, it is tetraethylmethane. Its IUPAC name is 3,3-diethylpentane: the longest chain runs through two ethyl groups and the central carbon (five carbons), with the other two ethyl groups on carbon 3. Tetramethylmethane, C(CH3)4, is neopentane.",
+     "wrong": {
+      "0": "Triethylmethane would have three ethyl groups and one hydrogen.",
+      "1": "Tetramethylmethane is C(CH3)4, with methyl groups.",
+      "3": "Trimethylethane does not match this structure."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11004",
+     "topic": "Activating groups",
+     "stem": "Compared with benzene, toluene undergoes nitration at a:",
+     "options": [
+      "Same rate",
+      "Slower rate",
+      "Faster rate",
+      "Much slower rate"
+     ],
+     "answer": 2,
+     "why": "The methyl group of toluene is electron-donating (by its inductive effect and hyperconjugation). It pushes electron density into the ring, making it more attractive to electrophiles such as NO2+, so toluene is nitrated about 25 times faster than benzene. The methyl group also directs the incoming group to the ortho and para positions.",
+     "wrong": {
+      "0": "The methyl group changes the reactivity of the ring.",
+      "1": "An electron-donating group speeds up, not slows, electrophilic substitution.",
+      "3": "Strongly slowed rates are seen with electron-withdrawing groups like NO2."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11005",
+     "topic": "Markovnikov's rule",
+     "stem": "When a hydrogen halide adds to an unsymmetrical alkene, which rule describes the formation of the more stable secondary carbocation rather than a primary one?",
+     "options": [
+      "Hydration rule",
+      "Anti-Markovnikov's rule",
+      "Markovnikov's rule",
+      "Saytzeff's rule"
+     ],
+     "answer": 2,
+     "why": "Markovnikov's rule says that in the addition of HX to an unsymmetrical alkene, the hydrogen adds to the carbon that already has more hydrogens. The reason is that the H+ adds first so as to give the more stable carbocation, secondary or tertiary rather than primary, and the halide then joins that carbon. For propene and HBr, the main product is 2-bromopropane.",
+     "wrong": {
+      "0": "There is no 'hydration rule' of this kind.",
+      "1": "Anti-Markovnikov addition happens with HBr and peroxides by a radical route.",
+      "3": "Saytzeff's rule concerns which alkene forms in elimination."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11006",
+     "topic": "Terminal alkynes",
+     "stem": "Which reagent can distinguish but-1-yne from but-2-yne?",
+     "options": [
+      "Water with mercuric sulphate and sulphuric acid",
+      "Ammoniacal silver nitrate (Tollens' reagent)",
+      "Acidified potassium manganate(VII)",
+      "Bromine water"
+     ],
+     "answer": 1,
+     "why": "But-1-yne is a terminal alkyne (CH≡C-CH2CH3) with an acidic hydrogen on the triply bonded carbon. It reacts with ammoniacal silver nitrate to give a white precipitate of silver butynide. But-2-yne has no such hydrogen and does not react. Both alkynes react with bromine water, acidified KMnO4 and acidic water with HgSO4, so those do not tell them apart.",
+     "wrong": {
+      "0": "Both alkynes are hydrated by this reagent, giving ketones.",
+      "2": "Both alkynes are oxidised by KMnO4.",
+      "3": "Both alkynes decolourise bromine water."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11007",
+     "topic": "Nucleophilic substitution",
+     "stem": "Which reagent, added to an alkyl halide, increases the number of carbon atoms in the chain?",
+     "options": [
+      "HCN in ethanol",
+      "KCN in ethanol",
+      "Iodoform",
+      "An amine"
+     ],
+     "answer": 1,
+     "why": "The cyanide ion (CN-) from KCN is a nucleophile. It replaces the halogen in an SN reaction, forming a nitrile, R-CN, which has one more carbon than the alkyl halide; for example, CH3Br gives CH3CN. The nitrile can then be hydrolysed to a carboxylic acid or reduced to an amine, so this is a useful way to lengthen a carbon chain. HCN is a weak acid and gives too few cyanide ions to react well.",
+     "wrong": {
+      "0": "HCN gives very few CN- ions, so it is not used for this substitution.",
+      "2": "Iodoform does not react with alkyl halides to add carbon.",
+      "3": "An amine adds nitrogen, not carbon, to the chain."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11008",
+     "topic": "Reactions of phenol",
+     "stem": "Which reagent gives a white precipitate when added to phenol?",
+     "options": [
+      "Bromine water",
+      "Aqueous sodium carbonate",
+      "Aqueous sodium hydroxide",
+      "Aqueous NaOH with benzoyl chloride"
+     ],
+     "answer": 0,
+     "why": "The OH group strongly activates the benzene ring of phenol. With bromine water, substitution happens at once at all three ortho and para positions, without a catalyst, giving a white precipitate of 2,4,6-tribromophenol, and the bromine is decolourised. This is a test for phenol. Phenol dissolves in NaOH (forming sodium phenoxide) and is too weak an acid to react with sodium carbonate.",
+     "wrong": {
+      "1": "Phenol is too weak an acid to react with sodium carbonate.",
+      "2": "Phenol dissolves in NaOH to form a clear solution of sodium phenoxide.",
+      "3": "This makes phenyl benzoate, which is not the standard white precipitate test."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11009",
+     "topic": "Acidity of phenols",
+     "stem": "Which of these is the most acidic?",
+     "options": [
+      "Phenol",
+      "2-Methylphenol",
+      "2-Nitrophenol",
+      "2-Aminophenol"
+     ],
+     "answer": 2,
+     "why": "Phenol is acidic because its anion, phenoxide, is stabilised by spreading the negative charge into the ring. An electron-withdrawing group such as NO2 pulls more charge out of the ring and further stabilises the anion, so nitrophenols are more acidic than phenol (2-nitrophenol pKa about 7.2, phenol about 10). Electron-donating groups such as CH3 and NH2 push charge into the ring, destabilise the anion and make the phenol less acidic.",
+     "wrong": {
+      "0": "Phenol is less acidic than nitrophenol, which has an electron-withdrawing group.",
+      "1": "The methyl group donates electrons, making it less acidic than phenol.",
+      "3": "The amino group donates electrons, making it less acidic than phenol."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11010",
+     "topic": "Lucas test",
+     "stem": "Which compound reacts at once with Lucas reagent (conc. HCl + ZnCl2), turning the solution cloudy with an oily layer?",
+     "options": [
+      "Butan-2-ol",
+      "2-Methylbutan-2-ol",
+      "Propan-1-ol",
+      "4-Methylphenol"
+     ],
+     "answer": 1,
+     "why": "The Lucas test tells primary, secondary and tertiary alcohols apart by how fast they form an insoluble alkyl chloride. Tertiary alcohols react immediately, because they form a stable tertiary carbocation; secondary ones go cloudy in about 5 minutes; primary ones hardly react at room temperature. 2-Methylbutan-2-ol has its OH on a carbon joined to three other carbons, so it is tertiary. Phenols do not give the test.",
+     "wrong": {
+      "0": "Butan-2-ol is secondary and takes several minutes.",
+      "2": "Propan-1-ol is primary and shows no cloudiness at room temperature.",
+      "3": "Phenols do not react with Lucas reagent this way."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11011",
+     "topic": "Tollens' test",
+     "stem": "Which compound gives a positive silver mirror (Tollens') test?",
+     "options": [
+      "CH3CH2OH",
+      "CH3CHO",
+      "CH3COOH",
+      "CH3COCH3"
+     ],
+     "answer": 1,
+     "why": "Tollens' reagent is ammoniacal silver nitrate. Aldehydes are easily oxidised to carboxylic acids, and in doing so they reduce Ag+ ions to metallic silver, which coats the inside of the tube as a mirror. Ethanal (CH3CHO) is an aldehyde, so it gives the test. Ethanol, ethanoic acid and propanone (a ketone) do not reduce Tollens' reagent.",
+     "wrong": {
+      "0": "Ethanol is an alcohol and does not reduce Tollens' reagent.",
+      "2": "Ethanoic acid is already oxidised and gives no mirror.",
+      "3": "Propanone is a ketone and is not oxidised by Tollens' reagent."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11012",
+     "topic": "Nucleophilic addition",
+     "stem": "Which addition to a carbonyl compound is acid-catalysed?",
+     "options": [
+      "Addition of a Grignard reagent",
+      "Addition of sodium bisulphite",
+      "Addition of an alcohol",
+      "Addition of hydrogen cyanide"
+     ],
+     "answer": 2,
+     "why": "Alcohols are weak nucleophiles, so their addition to a carbonyl group needs an acid catalyst. The acid protonates the carbonyl oxygen, making the carbon more positive and easier to attack. The alcohol then adds to give a hemiacetal, and with more alcohol an acetal. Grignard reagents, bisulphite and cyanide are strong nucleophiles that add without acid; HCN addition is in fact base-catalysed, as base produces CN- ions.",
+     "wrong": {
+      "0": "Grignard reagents are strong nucleophiles and acid would destroy them.",
+      "1": "Bisulphite is a strong nucleophile and adds without acid.",
+      "3": "HCN addition is base-catalysed, as base supplies CN- ions."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11013",
+     "topic": "Reduction of carbonyls",
+     "stem": "When an aldehyde or a ketone is reduced with LiAlH4 and then hydrolysed, what is formed?",
+     "options": [
+      "A primary alcohol from both",
+      "A primary alcohol from the aldehyde and a secondary alcohol from the ketone",
+      "A secondary alcohol from both",
+      "A secondary alcohol from the aldehyde and a tertiary alcohol from the ketone"
+     ],
+     "answer": 1,
+     "why": "LiAlH4 adds a hydride ion to the carbonyl carbon, and hydrolysis then adds H to the oxygen. An aldehyde, RCHO, has one carbon group on the carbonyl carbon, so it becomes RCH2OH, a primary alcohol. A ketone, R2CO, has two, so it becomes R2CHOH, a secondary alcohol. Tertiary alcohols cannot be made by reduction; they come from ketones and Grignard reagents.",
+     "wrong": {
+      "0": "A ketone's carbonyl carbon has two carbon groups, so it gives a secondary alcohol.",
+      "2": "An aldehyde gives a primary alcohol.",
+      "3": "Reduction adds only H, so it cannot make a tertiary alcohol."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11014",
+     "topic": "Bond cleavage",
+     "stem": "Free radicals are formed by:",
+     "options": [
+      "Homolytic cleavage",
+      "Heterolytic cleavage",
+      "Reducing agents",
+      "Oxidising agents"
+     ],
+     "answer": 0,
+     "why": "In homolytic cleavage a covalent bond breaks evenly, with each atom keeping one of the two shared electrons. Each fragment then has an unpaired electron: a free radical. This happens with heat or ultraviolet light, as when Cl2 splits into two Cl radicals. In heterolytic cleavage one atom takes both electrons, forming a cation and an anion instead.",
+     "wrong": {
+      "1": "Heterolytic cleavage gives ions, not radicals.",
+      "2": "Reducing agents donate electrons; they do not define how radicals form.",
+      "3": "Oxidising agents accept electrons; they do not define how radicals form."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11015",
+     "topic": "Esterification",
+     "stem": "What is produced when acetic acid reacts with ethanol (with an acid catalyst)?",
+     "options": [
+      "An aldehyde",
+      "Ethyl acetate",
+      "A nitrile",
+      "A ketone"
+     ],
+     "answer": 1,
+     "why": "A carboxylic acid and an alcohol react, with concentrated sulphuric acid as catalyst, to form an ester and water. This is esterification, and it is reversible. CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O. The product, ethyl acetate (ethyl ethanoate), has a fruity smell and is used as a solvent, for example in nail varnish remover.",
+     "wrong": {
+      "0": "Aldehydes come from oxidising primary alcohols.",
+      "2": "Nitriles contain a -CN group, from cyanide.",
+      "3": "Ketones come from oxidising secondary alcohols."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11016",
+     "topic": "Proteins",
+     "stem": "Prosthetic groups are found in which type of protein?",
+     "options": [
+      "Derived proteins",
+      "Conjugated proteins",
+      "Simple proteins",
+      "Non-derived proteins"
+     ],
+     "answer": 1,
+     "why": "Simple proteins are made only of amino acids. Conjugated proteins have a protein part joined to a non-protein part called the prosthetic group. Haemoglobin is a conjugated protein with haem (containing iron) as its prosthetic group; glycoproteins have carbohydrate and lipoproteins have lipid. Derived proteins are breakdown products of proteins, such as peptones.",
+     "wrong": {
+      "0": "Derived proteins are breakdown products, such as peptones.",
+      "2": "Simple proteins contain only amino acids.",
+      "3": "This is not a standard class of proteins."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11017",
+     "topic": "Adhesives",
+     "stem": "Acrylate-based polymers are mainly used as which kind of adhesive?",
+     "options": [
+      "Drying adhesives",
+      "Pressure-sensitive adhesives",
+      "Contact adhesives",
+      "Hot-melt adhesives"
+     ],
+     "answer": 1,
+     "why": "Pressure-sensitive adhesives stick when light pressure is applied and stay permanently tacky; they are used on sticky tapes, labels and sticky notes. Acrylic (acrylate) polymers are widely used for this because they are clear, resist ageing and stick to many surfaces. Drying adhesives harden as a solvent evaporates, contact adhesives are applied to both surfaces first, and hot-melts are applied molten.",
+     "wrong": {
+      "0": "Drying adhesives (such as white glue) set when the solvent evaporates.",
+      "2": "Contact adhesives are put on both surfaces and allowed to dry before joining.",
+      "3": "Hot-melt adhesives are applied molten from a glue gun."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11018",
+     "topic": "Chemical equations",
+     "stem": "In a chemical equation, what does the symbol Δ written over the arrow mean?",
+     "options": [
+      "Density",
+      "Direction",
+      "Heat is applied",
+      "Pressure"
+     ],
+     "answer": 2,
+     "why": "Symbols over the arrow show the conditions needed. Δ (the Greek letter delta) over the arrow means the reactants are heated. For example, CaCO3 --Δ--> CaO + CO2 shows calcium carbonate decomposing on heating. Other symbols include the catalyst's name or 'hv' for light. (In Delta H, the same letter means 'change in'.)",
+     "wrong": {
+      "0": "Density is written as rho or d, not Δ.",
+      "1": "Direction is shown by the arrow itself.",
+      "3": "Pressure is written as P or with the value, such as 200 atm."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11019",
+     "topic": "Mole and Avogadro's number",
+     "stem": "How many molecules are there in 244 g of benzoic acid, C6H5COOH (C7H6O2)?",
+     "options": [
+      "1.2 x 10^23",
+      "1.2 x 10^24",
+      "1.2 x 10^20",
+      "1.2 x 10^25"
+     ],
+     "answer": 1,
+     "why": "Molar mass of C7H6O2 = 7(12) + 6(1) + 2(16) = 84 + 6 + 32 = 122 g/mol. Moles = 244 / 122 = 2 mol. Molecules = 2 x 6.02 x 10^23 = 1.204 x 10^24. Always find the moles first, then multiply by Avogadro's number.",
+     "wrong": {
+      "0": "This is a fifth of a mole's worth; it forgets that 244 g is 2 mol.",
+      "2": "This is far too small for 2 mol.",
+      "3": "This is ten times too large."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11020",
+     "topic": "Electron spin",
+     "stem": "What is the probability of an electron having clockwise or anticlockwise spin?",
+     "options": [
+      "30% clockwise and 70% anticlockwise",
+      "70% clockwise and 30% anticlockwise",
+      "50% clockwise and 50% anticlockwise",
+      "90% clockwise and 10% anticlockwise"
+     ],
+     "answer": 2,
+     "why": "An electron can have only two spin states, described as clockwise and anticlockwise, with spin quantum numbers +1/2 and -1/2. For a free electron, neither is preferred, so each is equally likely: 50% each. In an orbital holding two electrons, the Pauli principle requires them to have opposite spins.",
+     "wrong": {
+      "0": "Neither spin is preferred, so the chances are equal.",
+      "1": "Neither spin is preferred, so the chances are equal.",
+      "3": "Neither spin is preferred, so the chances are equal."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11021",
+     "topic": "Le Chatelier's principle",
+     "stem": "Methanol is made by CO2(g) + 3H2(g) <=> CH3OH(g) + H2O(g), Delta H = -49 kJ/mol. Which change increases the equilibrium yield of methanol?",
+     "options": [
+      "Adding more methanol",
+      "Adding excess steam",
+      "Lowering the pressure",
+      "Lowering the temperature"
+     ],
+     "answer": 3,
+     "why": "The forward reaction is exothermic, so by Le Chatelier's principle lowering the temperature shifts the equilibrium to the right to release heat, giving more methanol. Adding methanol or steam (products) would push it to the left. Four moles of gas become two, so lowering the pressure favours the left side too; raising the pressure would help instead.",
+     "wrong": {
+      "0": "Adding a product shifts the equilibrium to the left.",
+      "1": "Steam is a product, so adding it shifts the equilibrium to the left.",
+      "2": "Lower pressure favours the side with more gas moles, the reactants."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11022",
+     "topic": "Order and molecularity",
+     "stem": "For an elementary (single-step) reaction, the order of reaction is:",
+     "options": [
+      "Equal to its molecularity",
+      "Dependent on temperature",
+      "Impossible to predict",
+      "Dependent on concentration"
+     ],
+     "answer": 0,
+     "why": "Molecularity is the number of particles that collide in a single step. For an elementary reaction, the rate law follows directly from that step, so the order equals the molecularity: a step where two molecules collide is second order. For a reaction with several steps, the order is set by the slowest step and must be found by experiment, so it may differ from the coefficients.",
+     "wrong": {
+      "1": "Order does not change with temperature; k does.",
+      "2": "For a single step the order can be read from the step itself.",
+      "3": "Order is a fixed property, not dependent on concentration."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11023",
+     "topic": "Rate constant",
+     "stem": "The rate of a reaction when every reactant concentration is 1 mol/dm^3 is called the:",
+     "options": [
+      "Average rate",
+      "Instantaneous rate",
+      "Rate constant",
+      "Initial rate"
+     ],
+     "answer": 2,
+     "why": "In the rate law, rate = k[A]^m[B]^n. If every concentration is 1 mol/dm^3, each term equals 1 and the rate equals k. So the rate constant is the rate at unit concentrations, which is why it is also called the specific rate constant. Its value depends on temperature but not on concentration.",
+     "wrong": {
+      "0": "Average rate is the change over a time interval.",
+      "1": "Instantaneous rate is the rate at a single moment.",
+      "3": "Initial rate is the rate at the start, at whatever concentrations are used."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11024",
+     "topic": "Le Chatelier's principle",
+     "stem": "If Delta H for a reaction is negative, which way will the equilibrium shift when the temperature is raised?",
+     "options": [
+      "Forward",
+      "Backward (reverse)",
+      "It will not shift",
+      "First backward, then forward"
+     ],
+     "answer": 1,
+     "why": "A negative Delta H means the forward reaction is exothermic. Raising the temperature adds heat, and by Le Chatelier's principle the system shifts to absorb it, which favours the endothermic reverse reaction. So the equilibrium moves backward, less product forms, and Kc becomes smaller.",
+     "wrong": {
+      "0": "The forward reaction gives out heat, so heating disfavours it.",
+      "2": "A temperature change always shifts an equilibrium that involves a heat change.",
+      "3": "The shift is in one direction only."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11025",
+     "topic": "Electrode potentials",
+     "stem": "Which element is most easily oxidised?",
+     "options": [
+      "One with a low (very negative) reduction potential",
+      "One with a high (positive) reduction potential",
+      "One with a low oxidation potential",
+      "It cannot be predicted"
+     ],
+     "answer": 0,
+     "why": "Standard reduction potentials measure how readily a species gains electrons. A very negative reduction potential means the reduced form (the metal) holds its electrons weakly and gives them up easily, so it is readily oxidised. Metals such as lithium and potassium are at the top of the electrochemical series and are strong reducing agents. A high reduction potential, like that of fluorine, means the species is easily reduced instead.",
+     "wrong": {
+      "1": "A high reduction potential means the species is easily reduced.",
+      "2": "A low oxidation potential means the species resists oxidation.",
+      "3": "Electrode potentials allow it to be predicted."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11026",
+     "topic": "Redox reactions",
+     "stem": "In a redox reaction, the reducing agent is the species that:",
+     "options": [
+      "Gains electrons",
+      "Loses electrons",
+      "Stays unchanged",
+      "Is reduced (oxidation state falls)"
+     ],
+     "answer": 1,
+     "why": "A reducing agent causes another substance to be reduced by giving it electrons. In doing so, the reducing agent loses electrons itself, so it is oxidised and its oxidation number rises. For example, in Zn + Cu2+ -> Zn2+ + Cu, zinc is the reducing agent: it loses two electrons. The oxidising agent gains electrons and is reduced.",
+     "wrong": {
+      "0": "Gaining electrons describes the oxidising agent.",
+      "2": "A reducing agent is itself oxidised, so it changes.",
+      "3": "A falling oxidation number describes the species that is reduced."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11027",
+     "topic": "Intermolecular forces",
+     "stem": "The surface of Triton, a moon of Neptune, has liquid methane that flows easily. Why does condensed methane flow so readily?",
+     "options": [
+      "It has a metallic structure",
+      "Methane has strong covalent bonds",
+      "The forces between methane molecules are weak",
+      "Methane molecules are tetrahedral"
+     ],
+     "answer": 2,
+     "why": "Methane is a small, non-polar molecule, so the only forces between its molecules are weak London dispersion forces. The molecules slide past each other easily, giving a liquid of very low viscosity (and a very low boiling point, -162 C). The covalent bonds inside each molecule are strong, but they do not affect how the liquid flows.",
+     "wrong": {
+      "0": "Methane is a molecular substance, not a metal.",
+      "1": "Covalent bonds hold atoms within each molecule; flow depends on forces between molecules.",
+      "3": "The shape is tetrahedral, but that alone does not explain the easy flow."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11028",
+     "topic": "Anomalous behaviour of water",
+     "stem": "What happens to water as it is cooled from 4 C to 0 C?",
+     "options": [
+      "Its volume decreases",
+      "Its density increases",
+      "Its density decreases",
+      "Its mass decreases"
+     ],
+     "answer": 2,
+     "why": "Water is densest at 4 C. Below this temperature, hydrogen bonds begin to arrange molecules into the open, ice-like pattern, so the water expands as it cools and its density falls. This is why, in winter, the coldest water (near 0 C) rises to the top and freezes first, while denser water at 4 C stays at the bottom of lakes, letting fish survive. Mass does not change with cooling.",
+     "wrong": {
+      "0": "Between 4 C and 0 C water expands, so its volume increases.",
+      "1": "Density decreases below 4 C.",
+      "3": "Cooling does not change mass."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11029",
+     "topic": "Sigma and pi bonds",
+     "stem": "How many sigma and pi bonds are there in acetylene (ethyne, HC≡CH)?",
+     "options": [
+      "3 sigma and 1 pi",
+      "1 sigma and 3 pi",
+      "5 sigma and 2 pi",
+      "3 sigma and 2 pi"
+     ],
+     "answer": 3,
+     "why": "Ethyne has two C-H single bonds (2 sigma) and a C≡C triple bond. A triple bond is one sigma bond plus two pi bonds. So in total there are 3 sigma bonds and 2 pi bonds. Each carbon is sp hybridised, and the two pi bonds form from the side-on overlap of two pairs of unhybridised p orbitals, at right angles to each other.",
+     "wrong": {
+      "0": "A triple bond has two pi bonds, not one.",
+      "1": "Every single bond is sigma, so there are 3 sigma, not 1.",
+      "2": "Ethyne has only four atoms and three bonds in total."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11030",
+     "topic": "Dipole moment",
+     "stem": "Which compound has the largest dipole moment?",
+     "options": [
+      "CH4",
+      "CCl4",
+      "CH3Cl",
+      "C2H4"
+     ],
+     "answer": 2,
+     "why": "CH4 and CCl4 are symmetrical tetrahedra, so their bond dipoles cancel and their dipole moment is zero. C2H4 is a flat, symmetrical molecule, also with zero dipole moment. In CH3Cl, one C-Cl bond is much more polar than the C-H bonds, so the dipoles do not cancel, giving a dipole moment of about 1.9 D.",
+     "wrong": {
+      "0": "Methane is symmetrical, so its dipole moment is zero.",
+      "1": "CCl4 is symmetrical, so its bond dipoles cancel.",
+      "3": "Ethene is symmetrical and non-polar."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11031",
+     "topic": "Electronic configuration and position",
+     "stem": "An ion with a 3- charge has the configuration 1s2 2s2 2p6 3s2 3p6. In which period and group is the element?",
+     "options": [
+      "Period 3, Group IIIA",
+      "Period 3, Group VA",
+      "Period 5, Group IIIA",
+      "Period 5, Group VA"
+     ],
+     "answer": 1,
+     "why": "The ion has 18 electrons. Since it has gained 3 electrons, the neutral atom has 15: phosphorus, 1s2 2s2 2p6 3s2 3p3. Its outermost shell is n = 3, so it is in Period 3, and it has 5 valence electrons (3s2 3p3), so it is in Group VA (15). The P3- ion has the same configuration as argon.",
+     "wrong": {
+      "0": "Group IIIA elements form 3+ ions, not 3- ions.",
+      "2": "The outermost shell is n = 3, so the element is in Period 3.",
+      "3": "The outermost shell is n = 3, not n = 5."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11032",
+     "topic": "Charles's law",
+     "stem": "If the absolute temperature of a gas is doubled at constant pressure, its volume will:",
+     "options": [
+      "Halve",
+      "Double",
+      "Stay the same",
+      "Become four times as large"
+     ],
+     "answer": 1,
+     "why": "Charles's law: at constant pressure, the volume of a fixed mass of gas is directly proportional to its absolute temperature (V / T = constant). Doubling T in kelvin doubles V. This works only on the kelvin scale; doubling a Celsius temperature does not double the volume.",
+     "wrong": {
+      "0": "Halving would be Boyle's law for doubling the pressure.",
+      "2": "Volume changes with temperature at constant pressure.",
+      "3": "Volume is proportional to T, not T squared."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11033",
+     "topic": "Hydrogen bonding",
+     "stem": "Which pair of molecules can form hydrogen bonds with each other?",
+     "options": [
+      "Methane and ethane",
+      "Formic acid and acetic acid",
+      "Benzene and hexane",
+      "Ethane and diethyl ether"
+     ],
+     "answer": 1,
+     "why": "A hydrogen bond needs a hydrogen attached to a very electronegative atom (O, N or F) on one molecule, and a lone pair on O, N or F on the other. Formic acid and acetic acid both have O-H groups and C=O oxygens, so they hydrogen bond strongly with each other (carboxylic acids even form hydrogen-bonded dimers). Methane, ethane, benzene and hexane have only C-H bonds, and although diethyl ether has an oxygen, ethane has no O-H to bond to it.",
+     "wrong": {
+      "0": "Neither has an H on O, N or F, so only weak dispersion forces act.",
+      "2": "Both are hydrocarbons with no H-bond donor or acceptor.",
+      "3": "Ether's oxygen could accept, but ethane has no O-H, N-H or F-H to donate."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11034",
+     "topic": "Quantum numbers",
+     "stem": "For an electron with principal quantum number n = 4, what is the largest possible value of the magnetic quantum number m?",
+     "options": [
+      "+1",
+      "+2",
+      "+3",
+      "+4"
+     ],
+     "answer": 2,
+     "why": "For a given n, l can be 0 to n - 1, so for n = 4, l can be 0, 1, 2 or 3 (s, p, d, f). For each l, m runs from -l to +l. The largest l is 3 (an f orbital), so the largest m is +3. There are seven f orbitals, with m = -3, -2, -1, 0, +1, +2, +3.",
+     "wrong": {
+      "0": "+1 is the largest m for a p orbital, but n = 4 also has d and f.",
+      "1": "+2 is the largest m for a d orbital, but n = 4 also has f.",
+      "3": "m cannot be larger than l, which is at most 3."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11035",
+     "topic": "Wave number and frequency",
+     "stem": "A photon has a wave number of 1.5 x 10^10 m^-1. What is its frequency? (c = 3 x 10^8 m/s)",
+     "options": [
+      "4.5 x 10^18 Hz",
+      "3.0 x 10^18 Hz",
+      "4.5 x 10^-18 Hz",
+      "3.0 x 10^-18 Hz"
+     ],
+     "answer": 0,
+     "why": "Wave number is the number of waves per metre, 1 / wavelength. Frequency f = c / wavelength = c x wave number = 3 x 10^8 x 1.5 x 10^10 = 4.5 x 10^18 Hz. This is in the X-ray region of the spectrum. A negative power of ten would give an impossibly small frequency.",
+     "wrong": {
+      "1": "This would need a wave number of 1.0 x 10^10 m^-1.",
+      "2": "Multiplying positive powers of ten gives a positive power.",
+      "3": "Multiplying positive powers of ten gives a positive power."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11036",
+     "topic": "Ideal gas equation",
+     "stem": "Which form of the ideal gas equation applies to one mole of hydrogen?",
+     "options": [
+      "PV = nRT with n not fixed",
+      "P1V2 / T1 = P2V1 / T2",
+      "PV / RT = 1",
+      "P1V2T2 = P2V1T2"
+     ],
+     "answer": 2,
+     "why": "The ideal gas equation is PV = nRT. For exactly one mole, n = 1, so PV = RT, which rearranges to PV / RT = 1. This is the form for one mole of any ideal gas, hydrogen included. The general combined gas law is P1V1 / T1 = P2V2 / T2; the subscripts in the other options are mixed up.",
+     "wrong": {
+      "0": "The general equation is correct, but for one mole n = 1, giving PV / RT = 1.",
+      "1": "The subscripts are mixed up; it should be P1V1 / T1 = P2V2 / T2.",
+      "3": "This is not a correct gas law."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11037",
+     "topic": "Molar volume",
+     "stem": "What is the concentration of an ideal gas at STP, in mol/dm^3?",
+     "options": [
+      "About 0.045",
+      "About 0.45",
+      "About 4.5",
+      "About 45"
+     ],
+     "answer": 0,
+     "why": "At STP (0 C and 1 atm) one mole of an ideal gas occupies 22.4 dm^3. Concentration = moles / volume = 1 / 22.4 = 0.0446 mol/dm^3, about 0.045. This is the same for every ideal gas, because equal volumes hold equal numbers of molecules (Avogadro's law).",
+     "wrong": {
+      "1": "This is ten times too large.",
+      "2": "This is a hundred times too large.",
+      "3": "This is a thousand times too large."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11038",
+     "topic": "Ideal gas equation",
+     "stem": "The ideal gas equation is a combination of which gas laws?",
+     "options": [
+      "Charles's and Boyle's",
+      "Charles's and Avogadro's",
+      "Boyle's and Avogadro's",
+      "Charles's, Boyle's and Avogadro's"
+     ],
+     "answer": 3,
+     "why": "Boyle's law: V is proportional to 1/P (at constant T and n). Charles's law: V is proportional to T (at constant P and n). Avogadro's law: V is proportional to n (at constant P and T). Combining all three gives V proportional to nT / P, so PV = nRT, where R is the constant of proportionality.",
+     "wrong": {
+      "0": "Without Avogadro's law, the amount of gas, n, would be missing.",
+      "1": "Without Boyle's law, pressure would be missing.",
+      "2": "Without Charles's law, temperature would be missing."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11039",
+     "topic": "Unit cell",
+     "stem": "In a body-centred cubic unit cell, the particle at the centre belongs to how many unit cells?",
+     "options": [
+      "1",
+      "4",
+      "6",
+      "10"
+     ],
+     "answer": 0,
+     "why": "Particles shared between unit cells count only partly: a corner particle is shared by 8 cells (1/8 each), a face-centred one by 2 (1/2 each). The particle at the body centre lies wholly inside the cell, so it belongs to that one unit cell only. A body-centred cubic cell therefore contains 8 x 1/8 + 1 = 2 particles.",
+     "wrong": {
+      "1": "Four cells share an edge particle, not a body-centred one.",
+      "2": "No particle in a cubic lattice is shared by six cells.",
+      "3": "No particle in a cubic lattice is shared by ten cells."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11040",
+     "topic": "Le Chatelier's principle",
+     "stem": "For a reversible reaction whose forward direction is endothermic, the equilibrium yield increases if:",
+     "options": [
+      "The temperature is raised",
+      "The temperature is lowered",
+      "A catalyst is added",
+      "Reactants are removed"
+     ],
+     "answer": 0,
+     "why": "An endothermic forward reaction absorbs heat. Raising the temperature supplies heat, and by Le Chatelier's principle the system shifts forward to use it up, so more product forms and Kc increases. A catalyst only helps equilibrium be reached faster; it does not change the yield. Removing reactants shifts the equilibrium backward.",
+     "wrong": {
+      "1": "Lowering the temperature favours the exothermic reverse reaction.",
+      "2": "A catalyst speeds both directions equally and does not change the yield.",
+      "3": "Removing reactants pulls the equilibrium backward."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11041",
+     "topic": "Electronegativity",
+     "stem": "Which element has the lowest electronegativity?",
+     "options": [
+      "Fluorine",
+      "Iodine",
+      "Lithium",
+      "Caesium"
+     ],
+     "answer": 3,
+     "why": "Electronegativity decreases down a group, as atoms get larger and the shared electrons are further from the nucleus, and decreases from right to left across a period. Caesium is a large Group 1 metal near the bottom of the group, so it has the lowest electronegativity of these (about 0.7). Fluorine has the highest (4.0). Lithium (1.0) is at the top of Group 1.",
+     "wrong": {
+      "0": "Fluorine is the most electronegative element.",
+      "1": "Iodine (2.5) is a halogen, still fairly electronegative.",
+      "2": "Lithium (1.0) is higher than caesium, being at the top of Group 1."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11042",
+     "topic": "Reaction with water",
+     "stem": "What does sodium form when it reacts with cold water?",
+     "options": [
+      "Sodium hydroxide (and hydrogen)",
+      "Sodium oxide",
+      "Sodium peroxide",
+      "Sodium chloride"
+     ],
+     "answer": 0,
+     "why": "Sodium reacts vigorously with cold water, darting about on the surface: 2Na + 2H2O -> 2NaOH + H2. The solution becomes strongly alkaline from the sodium hydroxide, and hydrogen gas is given off. Sodium oxide and peroxide form when sodium burns in oxygen, not in water, and sodium chloride needs chlorine.",
+     "wrong": {
+      "1": "Na2O forms when sodium reacts with oxygen; in water any oxide would become NaOH.",
+      "2": "Na2O2 forms when sodium burns in excess oxygen.",
+      "3": "Sodium chloride needs chlorine; water contains none."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11043",
+     "topic": "Classification",
+     "stem": "Outer transition elements are also called:",
+     "options": [
+      "s-block elements",
+      "p-block elements",
+      "d-block elements",
+      "f-block elements"
+     ],
+     "answer": 2,
+     "why": "Transition elements are of two kinds. Outer transition elements are the d-block elements, from scandium to zinc and their families, in which the d subshell is being filled. Inner transition elements are the f-block elements, the lanthanides and actinides, in which an inner f subshell is being filled.",
+     "wrong": {
+      "0": "s-block elements are Groups 1 and 2, not transition elements.",
+      "1": "p-block elements are Groups 13 to 18.",
+      "3": "f-block elements are the inner transition elements."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11044",
+     "topic": "Stereoisomerism",
+     "stem": "Stereoisomers that have chiral centres but are NOT mirror images of each other are called:",
+     "options": [
+      "Epimers",
+      "Enantiomers",
+      "Diastereomers",
+      "Anomers"
+     ],
+     "answer": 2,
+     "why": "Stereoisomers have the same atoms joined in the same order but arranged differently in space. Those that are non-superimposable mirror images are enantiomers. Those that are not mirror images are diastereomers; with two or more chiral centres, changing the arrangement at only some of them gives diastereomers. Epimers and anomers are special kinds of diastereomer in sugars, differing at one particular carbon.",
+     "wrong": {
+      "0": "Epimers are a special case, differing at only one chiral carbon in sugars.",
+      "1": "Enantiomers are mirror images.",
+      "3": "Anomers are a special case, differing at the ring carbon formed on cyclisation of a sugar."
+     }
+    },
+    {
+     "subject": "Chemistry",
+     "id": "CHE-11045",
+     "topic": "Free radical substitution",
+     "stem": "Which free radical is formed in the initiation step of the chlorination of methane?",
+     "options": [
+      "Cl·",
+      "CH3·",
+      "CH4",
+      "CH3Cl"
+     ],
+     "answer": 0,
+     "why": "In the initiation step, ultraviolet light splits chlorine molecules by homolytic fission: Cl2 -> 2Cl·. These chlorine radicals start the chain. In propagation, Cl· takes a hydrogen from methane, forming HCl and a methyl radical, CH3·, which then reacts with Cl2. CH4 and CH3Cl are molecules, not radicals.",
+     "wrong": {
+      "1": "The methyl radical forms later, in propagation.",
+      "2": "CH4 is a stable molecule, not a radical.",
+      "3": "CH3Cl is the product, a stable molecule."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11001",
+     "topic": "Time constant",
+     "stem": "What is the value of 1 megaohm x 1 picofarad?",
+     "options": [
+      "One second",
+      "One millisecond",
+      "One microsecond",
+      "One megasecond"
+     ],
+     "answer": 2,
+     "why": "1 megaohm = 10^6 ohm and 1 picofarad = 10^-12 F. Their product is 10^6 x 10^-12 = 10^-6 ohm farad. Since the ohm times the farad is a second (this product is the time constant, RC), the answer is 10^-6 s, one microsecond.",
+     "wrong": {
+      "0": "That would need RC = 1, but here it is 10^-6.",
+      "1": "A millisecond is 10^-3 s.",
+      "3": "Mega is 10^6, but pico (10^-12) cancels it and more."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11002",
+     "topic": "Dielectric constant",
+     "stem": "The force between two point charges in a medium of dielectric constant M is F. If the medium is removed (vacuum), the force becomes:",
+     "options": [
+      "F times the square root of M",
+      "FM",
+      "F / M",
+      "M / F"
+     ],
+     "answer": 1,
+     "why": "A medium reduces the force between charges by the factor of its dielectric constant: F(medium) = F(vacuum) / M. So F(vacuum) = M x F(medium) = FM. Removing the medium makes the force M times larger. For water, M is about 80, so charges in water attract each other 80 times more weakly than in a vacuum.",
+     "wrong": {
+      "0": "The force changes by M itself, not its square root.",
+      "2": "F / M would be the force if the medium were added, not removed.",
+      "3": "M / F does not even have the units of force."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11003",
+     "topic": "Resistivity",
+     "stem": "What is the SI unit of resistivity (specific resistance)?",
+     "options": [
+      "Ohm metre",
+      "Ohm",
+      "Per ohm per metre",
+      "Ohm square metre"
+     ],
+     "answer": 0,
+     "why": "From R = rho L / A, rho = R A / L. The units are ohm x m^2 / m = ohm metre. Resistivity is a property of the material, such as copper or nichrome, at a given temperature, not of a particular wire. Conductivity, its inverse, has units of per ohm per metre (siemens per metre).",
+     "wrong": {
+      "1": "The ohm is the unit of resistance, not resistivity.",
+      "2": "Per ohm per metre is the unit of conductivity.",
+      "3": "The area is divided by the length, leaving ohm metre."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11004",
+     "topic": "Resistivity",
+     "stem": "If the diameter of a wire is doubled, what happens to its resistivity?",
+     "options": [
+      "It halves",
+      "It falls to a quarter",
+      "It rises four times",
+      "It stays the same"
+     ],
+     "answer": 3,
+     "why": "Resistivity depends only on the material and its temperature, not on the wire's size or shape. Doubling the diameter quadruples the cross-sectional area, so the resistance of the wire falls to a quarter (R = rho L / A), but the resistivity of the copper or nichrome stays exactly the same.",
+     "wrong": {
+      "0": "Resistivity is a property of the material, not the wire's dimensions.",
+      "1": "It is the resistance, not the resistivity, that falls to a quarter.",
+      "2": "Resistivity does not depend on the diameter."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11005",
+     "topic": "Charges in magnetic fields",
+     "stem": "Two particles with the same charge but different masses enter a uniform magnetic field at right angles, with the same speed. What path does the lighter one follow?",
+     "options": [
+      "A straight line",
+      "A spiral",
+      "A larger circle",
+      "A smaller circle"
+     ],
+     "answer": 3,
+     "why": "The magnetic force qvB acts at right angles to the motion, so it provides the centripetal force: qvB = mv^2 / r, giving r = mv / qB. With the same q, v and B, the radius is proportional to the mass. The lighter particle therefore moves in a smaller circle. This principle is used in a mass spectrometer to separate isotopes.",
+     "wrong": {
+      "0": "A force at right angles to the motion bends the path into a circle.",
+      "1": "Entering at exactly right angles gives a circle, not a spiral.",
+      "2": "A smaller mass gives a smaller radius."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11006",
+     "topic": "Scalars and vectors",
+     "stem": "Which of these quantities is a vector?",
+     "options": [
+      "Pressure",
+      "Temperature",
+      "Weight",
+      "Work"
+     ],
+     "answer": 2,
+     "why": "A vector has both magnitude and direction. Weight is the force of gravity on a body, mg, acting vertically downward, so it is a vector. Temperature and work are scalars (work is the dot product of force and displacement). Pressure is also treated as a scalar: it acts equally in all directions at a point in a fluid.",
+     "wrong": {
+      "0": "Pressure acts equally in all directions at a point, so it is a scalar.",
+      "1": "Temperature has only a size.",
+      "3": "Work is a scalar, the dot product of force and displacement."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11007",
+     "topic": "Angular and linear velocity",
+     "stem": "In uniform circular motion, with v the linear velocity, omega the angular velocity and r the position vector from the centre, which vector equation is correct?",
+     "options": [
+      "omega = v x r",
+      "r = omega x v",
+      "v = r x omega",
+      "v = omega x r"
+     ],
+     "answer": 3,
+     "why": "The linear velocity is the cross product of angular velocity and position: v = omega x r, with magnitude v = omega r. Omega points along the axis of rotation, r points outward from the centre, and their cross product points along the tangent, the direction of motion. Swapping the order (r x omega) gives a vector of the same size pointing the opposite way.",
+     "wrong": {
+      "0": "This is not the correct relation.",
+      "1": "This is not the correct relation.",
+      "2": "Reversing the order of a cross product reverses its direction."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11008",
+     "topic": "Cross product",
+     "stem": "What is the magnitude of the cross product of two parallel vectors?",
+     "options": [
+      "A",
+      "A cos theta",
+      "Zero",
+      "It equals the dot product"
+     ],
+     "answer": 2,
+     "why": "The magnitude of A x B is AB sin theta, where theta is the angle between the vectors. For parallel vectors theta = 0, and sin 0 = 0, so the magnitude is zero: the result is a null vector. The cross product is largest when the vectors are at right angles. (The dot product AB cos theta is largest for parallel vectors.)",
+     "wrong": {
+      "0": "The magnitude is AB sin theta, which is zero here.",
+      "1": "A cos theta relates to the dot product, not the cross product.",
+      "3": "For parallel vectors the dot product is AB, while the cross product is zero."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11009",
+     "topic": "Projectile motion",
+     "stem": "Projectile motion (ignoring air resistance) is best described as motion:",
+     "options": [
+      "In one dimension",
+      "With variable acceleration",
+      "With constant acceleration due to gravity",
+      "In which the velocity is zero at the highest point"
+     ],
+     "answer": 2,
+     "why": "A projectile moves in two dimensions, horizontally and vertically. The only force on it is gravity, so its acceleration is g, downward and constant throughout the flight. At the highest point only the vertical velocity is zero; the horizontal velocity carries on unchanged, so the overall velocity is not zero there.",
+     "wrong": {
+      "0": "A projectile moves in two dimensions.",
+      "1": "The acceleration is g throughout, which is constant.",
+      "3": "Only the vertical velocity is zero at the top; the horizontal part remains."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11010",
+     "topic": "Impulse and momentum",
+     "stem": "A 5 kg body is moving at 10 m/s. A constant force acts on it for 5 s and slows it to 5 m/s. What is the size of the force?",
+     "options": [
+      "3 N",
+      "5 N",
+      "15 N",
+      "30 N"
+     ],
+     "answer": 1,
+     "why": "Force equals rate of change of momentum: F = m (v - u) / t = 5 x (5 - 10) / 5 = -5 N. The minus sign shows the force acts against the motion; its size is 5 N. Using acceleration gives the same result: a = (5 - 10) / 5 = -1 m/s^2, and F = ma = 5 x 1 = 5 N.",
+     "wrong": {
+      "0": "3 N does not fit the change in momentum.",
+      "2": "15 N would change the momentum by 75 kg m/s in 5 s.",
+      "3": "30 N would change the momentum by 150 kg m/s in 5 s."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11011",
+     "topic": "Newton's first law",
+     "stem": "A passenger standing in a bus falls forward when the bus stops suddenly. This is explained by:",
+     "options": [
+      "Newton's first law (inertia)",
+      "Newton's second law",
+      "Newton's third law",
+      "The law of gravitation"
+     ],
+     "answer": 0,
+     "why": "Newton's first law says a moving body keeps moving at the same speed in the same direction unless a force acts on it; this tendency is inertia. When the bus brakes, friction stops the passenger's feet with the floor, but the upper body keeps moving forward, so the passenger lurches forward. Seat belts provide the force needed to stop the body safely.",
+     "wrong": {
+      "1": "The second law relates force to acceleration; the effect here is inertia.",
+      "2": "The third law is about action and reaction pairs.",
+      "3": "Gravity acts downward; it does not cause forward falling."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11012",
+     "topic": "Projectile motion",
+     "stem": "A stone is thrown horizontally at 12 m/s from the top of a cliff 45 m high. How long does it take to reach the ground? (g = 10 m/s^2)",
+     "options": [
+      "2 s",
+      "3 s",
+      "4 s",
+      "5 s"
+     ],
+     "answer": 1,
+     "why": "The horizontal and vertical motions are independent. Vertically the stone starts with zero velocity and falls 45 m with acceleration g: h = (1/2) g t^2, so 45 = 5 t^2, t^2 = 9 and t = 3 s. The horizontal speed of 12 m/s does not affect the time; it only decides how far from the cliff the stone lands (12 x 3 = 36 m).",
+     "wrong": {
+      "0": "In 2 s the stone would fall only 20 m.",
+      "2": "In 4 s the stone would fall 80 m.",
+      "3": "In 5 s the stone would fall 125 m."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11013",
+     "topic": "Power",
+     "stem": "If the force on an object and its velocity are in the same direction, the power delivered to it is:",
+     "options": [
+      "Zero",
+      "Positive",
+      "Negative",
+      "Infinite"
+     ],
+     "answer": 1,
+     "why": "Instantaneous power is P = F . v = F v cos theta. When force and velocity point the same way, theta = 0 and cos 0 = 1, so the power is positive: the force is doing work on the object and increasing its kinetic energy. If they were opposite, the power would be negative (the force takes energy away), and at right angles it would be zero.",
+     "wrong": {
+      "0": "Power is zero only when force and velocity are at right angles.",
+      "2": "Negative power occurs when force opposes the motion.",
+      "3": "Power is finite for finite force and velocity."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11014",
+     "topic": "Kinetic energy",
+     "stem": "If the velocity of a body is doubled, its kinetic energy becomes:",
+     "options": [
+      "Double",
+      "Three times as large",
+      "Four times as large",
+      "Unchanged"
+     ],
+     "answer": 2,
+     "why": "Kinetic energy is KE = (1/2) m v^2, which depends on the square of the velocity. Doubling v makes v^2 four times larger, so the kinetic energy becomes four times as large. This is why a car at 100 km/h needs about four times the braking distance of one at 50 km/h.",
+     "wrong": {
+      "0": "KE depends on v squared, not v.",
+      "1": "Doubling v multiplies v squared by 4, not 3.",
+      "3": "KE depends on velocity, so it changes."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11015",
+     "topic": "Work done",
+     "stem": "When a force acts parallel to the direction of motion, the work done is:",
+     "options": [
+      "Zero",
+      "Minimum",
+      "Maximum",
+      "Infinite"
+     ],
+     "answer": 2,
+     "why": "Work done is W = F d cos theta, where theta is the angle between force and displacement. When the force is along the direction of motion, theta = 0 and cos 0 = 1, so the work done has its largest possible value, F d. At 90 degrees, cos 90 = 0 and no work is done, as with the force of gravity on a body moving horizontally.",
+     "wrong": {
+      "0": "Work is zero when the force is at right angles to the motion.",
+      "1": "Work is smallest (most negative) when the force opposes the motion.",
+      "3": "Work is finite for finite force and distance."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11016",
+     "topic": "Angular velocity",
+     "stem": "A wheel spins anticlockwise at a constant rate. What is the direction of its angular velocity?",
+     "options": [
+      "Clockwise",
+      "Anticlockwise",
+      "Perpendicular to the plane of rotation, along the axis",
+      "Along the plane of rotation"
+     ],
+     "answer": 2,
+     "why": "Angular velocity is a vector along the axis of rotation, given by the right-hand rule: curl the fingers of the right hand in the direction of rotation, and the thumb points along the angular velocity. For a wheel turning anticlockwise as seen from the front, it points out of the wheel towards the viewer, perpendicular to the plane of rotation.",
+     "wrong": {
+      "0": "Clockwise describes the turning, not the vector's direction.",
+      "1": "Anticlockwise describes the turning, not the vector's direction.",
+      "3": "The vector lies along the axis, not in the plane."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11017",
+     "topic": "Linear and angular velocity",
+     "stem": "A point P is on a disc spinning at constant angular velocity. If P is moved to three times its distance from the centre, what happens to v / omega?",
+     "options": [
+      "It stays the same",
+      "It triples",
+      "It falls to one third",
+      "It increases nine times"
+     ],
+     "answer": 1,
+     "why": "Linear and angular velocity are related by v = r omega, so v / omega = r. All points on the disc share the same omega, so if the distance r is tripled, v triples too, and the ratio v / omega (equal to r) also triples.",
+     "wrong": {
+      "0": "v / omega equals r, which has changed.",
+      "2": "Moving outward increases r, so the ratio grows.",
+      "3": "The ratio is proportional to r, not r squared."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11018",
+     "topic": "Bernoulli's equation",
+     "stem": "In deriving Bernoulli's equation, what does the quantity pressure x volume represent?",
+     "options": [
+      "Density",
+      "Kinetic energy",
+      "Potential energy",
+      "Work done"
+     ],
+     "answer": 3,
+     "why": "Bernoulli's equation comes from the work-energy principle. The fluid behind a section pushes it forward with force P A through a distance d, doing work P A d = P V. The difference in this work at the two ends of the pipe changes the fluid's kinetic and potential energy. So P V is the work done by the pressure (pressure energy), giving P + (1/2) rho v^2 + rho g h = constant.",
+     "wrong": {
+      "0": "Density is mass per volume.",
+      "1": "Kinetic energy is (1/2) m v^2.",
+      "2": "Potential energy is m g h."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11019",
+     "topic": "Viscous drag",
+     "stem": "The drag force on a sphere moving through a fluid depends on:",
+     "options": [
+      "The speed of the object",
+      "The viscosity of the fluid",
+      "The size and shape of the object",
+      "All of these"
+     ],
+     "answer": 3,
+     "why": "For a small sphere moving slowly through a fluid, Stokes' law gives the drag F = 6 pi eta r v. This depends on the viscosity of the fluid (eta), the size of the sphere (radius r) and its speed (v). The shape also matters, which is why streamlined objects meet less drag. So all of these factors affect the drag.",
+     "wrong": {
+      "0": "Speed matters, but so do viscosity and size.",
+      "1": "Viscosity matters, but so do speed and size.",
+      "2": "Size and shape matter, but so do speed and viscosity."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11020",
+     "topic": "Ideal fluid",
+     "stem": "Which is NOT an assumption about a fluid obeying the equation of continuity (an ideal fluid)?",
+     "options": [
+      "It is non-viscous",
+      "Its flow is steady",
+      "Its flow is turbulent",
+      "It is incompressible"
+     ],
+     "answer": 2,
+     "why": "The equation of continuity, A1 v1 = A2 v2, and Bernoulli's equation are derived for an ideal fluid: incompressible (constant density), non-viscous, and in steady (streamline) flow, so that each particle follows a smooth path. Turbulent flow, with eddies and irregular paths, breaks these assumptions.",
+     "wrong": {
+      "0": "A non-viscous fluid is one of the assumptions.",
+      "1": "Steady (streamline) flow is one of the assumptions.",
+      "3": "Incompressibility is one of the assumptions."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11021",
+     "topic": "Wave equation",
+     "stem": "In a ripple tank, waves of wavelength 5 cm travel at 2 m/s. What is their frequency?",
+     "options": [
+      "5 Hz",
+      "10 Hz",
+      "40 Hz",
+      "50 Hz"
+     ],
+     "answer": 2,
+     "why": "Use v = f x wavelength, with the wavelength in metres: 5 cm = 0.05 m. Then f = v / wavelength = 2 / 0.05 = 40 Hz. Forgetting to convert centimetres to metres gives a wrong answer, so always check units first.",
+     "wrong": {
+      "0": "5 Hz would give a wavelength of 40 cm at this speed.",
+      "1": "10 Hz would give a wavelength of 20 cm at this speed.",
+      "3": "50 Hz would give a wavelength of 4 cm at this speed."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11022",
+     "topic": "Simple harmonic motion",
+     "stem": "A body performs SHM with amplitude A. What total distance does it cover in one complete oscillation?",
+     "options": [
+      "2A",
+      "4A",
+      "6A",
+      "8A"
+     ],
+     "answer": 1,
+     "why": "In one complete oscillation the body goes from the mean position to one extreme (A), back to the mean position (A), to the other extreme (A), and back to the mean position (A). That is 4A in total. Its displacement after a full cycle, however, is zero, since it ends where it started.",
+     "wrong": {
+      "0": "2A covers only half an oscillation.",
+      "2": "6A is one and a half oscillations.",
+      "3": "8A is two complete oscillations."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11023",
+     "topic": "Mechanical waves",
+     "stem": "Unlike electromagnetic waves, mechanical waves need:",
+     "options": [
+      "A source of energy",
+      "A material medium to travel through",
+      "A source of disturbance",
+      "Periodic motion"
+     ],
+     "answer": 1,
+     "why": "Both kinds of wave need a source and carry energy. Mechanical waves, such as sound and water waves, travel by making the particles of a medium vibrate, so they cannot cross a vacuum. Electromagnetic waves are oscillating electric and magnetic fields and can travel through empty space, which is how light reaches us from the Sun.",
+     "wrong": {
+      "0": "All waves need a source of energy.",
+      "2": "All waves start from a disturbance.",
+      "3": "Both kinds of wave involve periodic motion."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11024",
+     "topic": "Resonance in pipes",
+     "stem": "A sound wave is set up in a long tube closed at one end, and the length is adjusted until the sound is loudest (resonance). What kind of wave is in the tube?",
+     "options": [
+      "Longitudinal and progressive",
+      "Longitudinal and stationary",
+      "Transverse and progressive",
+      "Transverse and stationary"
+     ],
+     "answer": 1,
+     "why": "Sound in air is longitudinal: the air particles vibrate along the direction of travel. In the tube, the wave reflects from the closed end and the reflected wave meets the incoming wave. At resonance they combine to form a stationary (standing) wave, with a node at the closed end and an antinode near the open end. The shortest resonating length is a quarter of the wavelength.",
+     "wrong": {
+      "0": "The reflected and incident waves combine into a stationary wave.",
+      "2": "Sound in air is longitudinal, not transverse.",
+      "3": "Sound in air is longitudinal, not transverse."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11025",
+     "topic": "First law at constant volume",
+     "stem": "A gas in a rigid, sealed container is given 200 J of heat. How much work does the gas do?",
+     "options": [
+      "200 J",
+      "Zero",
+      "100 J",
+      "400 J"
+     ],
+     "answer": 1,
+     "why": "Work done by a gas is W = P x change in volume. In a rigid container the volume cannot change, so the change in volume is zero and the gas does no work. By the first law, Q = change in internal energy + W, so all 200 J goes into raising the internal energy, and the temperature of the gas rises.",
+     "wrong": {
+      "0": "200 J is the rise in internal energy, not the work done.",
+      "2": "There is no volume change, so no part of the heat is used as work.",
+      "3": "The gas cannot do more work than the heat supplied, and here it does none."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11026",
+     "topic": "Isothermal process",
+     "stem": "In which process does all the heat supplied to an ideal gas turn into work done by the gas (Q = W)?",
+     "options": [
+      "Isothermal",
+      "Adiabatic",
+      "Isochoric",
+      "Isobaric"
+     ],
+     "answer": 0,
+     "why": "The internal energy of an ideal gas depends only on its temperature. In an isothermal process the temperature stays constant, so the change in internal energy is zero, and the first law Q = change in U + W becomes Q = W. In an adiabatic process Q is zero, at constant volume W is zero, and at constant pressure part of the heat raises the internal energy.",
+     "wrong": {
+      "1": "In an adiabatic process no heat enters (Q = 0); work comes from the internal energy.",
+      "2": "At constant volume no work is done, so the heat only raises the internal energy.",
+      "3": "At constant pressure the temperature changes, so some heat raises the internal energy."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11027",
+     "topic": "Magnetic flux",
+     "stem": "Magnetic flux has magnitude but no direction because it is defined as:",
+     "options": [
+      "The scalar (dot) product of B and A",
+      "The vector (cross) product of B and A",
+      "The ratio of B to A",
+      "The sum of B and A"
+     ],
+     "answer": 0,
+     "why": "Magnetic flux is defined as the dot product of the magnetic field vector and the vector area: flux = B . A = BA cos theta, where theta is the angle between the field and the normal to the surface. A dot product of two vectors is a scalar, so flux has only magnitude (measured in weber), though it can be positive or negative.",
+     "wrong": {
+      "1": "A cross product gives a vector; flux uses the dot product.",
+      "2": "Flux is a product of B and A, not a ratio.",
+      "3": "B and A are different quantities and cannot be added."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11028",
+     "topic": "Faraday's law",
+     "stem": "According to Faraday's law, the size of the emf induced in a coil depends on:",
+     "options": [
+      "The total flux through the coil",
+      "The resistance of the coil",
+      "The direction of the field",
+      "The rate of change of flux linkage"
+     ],
+     "answer": 3,
+     "why": "Faraday's law states that the induced emf equals the rate of change of flux linkage: emf = -N (change in flux / time). A large steady flux induces nothing; what matters is how fast the flux changes and how many turns the coil has. The minus sign is Lenz's law, which gives the direction, not the size.",
+     "wrong": {
+      "0": "A large but steady flux induces no emf at all.",
+      "1": "Resistance affects the induced current, not the emf.",
+      "2": "Direction of the field decides the sign of the emf, not its size."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11029",
+     "topic": "Lenz's law",
+     "stem": "Lenz's law is used to find the direction of the:",
+     "options": [
+      "Magnetic field of a bar magnet",
+      "Induced current",
+      "Force on a moving charge",
+      "Electric field between plates"
+     ],
+     "answer": 1,
+     "why": "Lenz's law says that the induced current flows in a direction that opposes the change in flux that produced it. For example, pushing the north pole of a magnet into a coil makes the near end of the coil become a north pole, which repels the magnet. This is a form of conservation of energy: work must be done to produce the induced current.",
+     "wrong": {
+      "0": "The field of a bar magnet runs from north to south outside it; Lenz's law is not needed.",
+      "2": "The force on a moving charge is found with the right-hand (Fleming's left-hand) rule.",
+      "3": "The field between plates points from positive to negative plate."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11030",
+     "topic": "Capacitor in an AC circuit",
+     "stem": "In a purely capacitive AC circuit, how is the voltage related to the current?",
+     "options": [
+      "Voltage leads current by 90 degrees",
+      "Voltage lags current by 90 degrees",
+      "They are in phase",
+      "Voltage lags current by 180 degrees"
+     ],
+     "answer": 1,
+     "why": "Charge must flow onto a capacitor before a voltage builds up across it. The current is largest when the voltage is zero and changing fastest, and zero when the voltage is at its peak. So the current reaches its maximum a quarter-cycle earlier: the current leads the voltage by 90 degrees, which is the same as the voltage lagging the current by 90 degrees.",
+     "wrong": {
+      "0": "Voltage leads current by 90 degrees in a pure inductor, not a capacitor.",
+      "2": "Voltage and current are in phase only in a pure resistor.",
+      "3": "A 180 degree difference does not occur in a single pure component."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11031",
+     "topic": "Inductive reactance",
+     "stem": "If the frequency of the AC supply to a pure inductor is lowered, its reactance:",
+     "options": [
+      "Increases",
+      "Stays the same",
+      "Decreases",
+      "Becomes infinite"
+     ],
+     "answer": 2,
+     "why": "Inductive reactance is XL = 2 pi f L, so it is directly proportional to frequency. At a lower frequency the current changes more slowly, so the back emf that opposes it is smaller and the inductor resists the current less. In the limit of steady DC (f = 0) the reactance is zero.",
+     "wrong": {
+      "0": "Reactance rises with frequency, so lowering the frequency lowers it.",
+      "1": "XL depends directly on frequency, so it must change.",
+      "3": "XL becomes very large at very high frequency, not low frequency."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11032",
+     "topic": "PN junction bias",
+     "stem": "A PN junction diode offers a very high resistance when it is:",
+     "options": [
+      "Forward biased",
+      "Reverse biased",
+      "Not connected to any supply",
+      "Connected to AC of low voltage only"
+     ],
+     "answer": 1,
+     "why": "In reverse bias the P side is connected to the negative terminal and the N side to the positive terminal. The holes and electrons are pulled away from the junction, the depletion region widens and the potential barrier rises, so almost no current flows: the diode has a very high resistance. In forward bias the barrier is lowered and the resistance is low.",
+     "wrong": {
+      "0": "Forward bias narrows the depletion layer and gives a low resistance.",
+      "2": "With no supply there is no current to define a working resistance; the question is about bias.",
+      "3": "On AC the diode conducts in one half-cycle, so it is not always very high resistance."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11033",
+     "topic": "Planck's constant",
+     "stem": "The energy of a photon divided by its frequency gives:",
+     "options": [
+      "The speed of light",
+      "The wavelength",
+      "Planck's constant",
+      "The work function"
+     ],
+     "answer": 2,
+     "why": "The energy of a photon is E = hf, where h is Planck's constant. Rearranging, h = E / f, so energy per unit frequency is Planck's constant, 6.63 x 10^-34 J s. The same value holds for photons of every frequency, which is what makes it a fundamental constant.",
+     "wrong": {
+      "0": "The speed of light is wavelength times frequency.",
+      "1": "Wavelength is c / f, not E / f.",
+      "3": "The work function is the minimum energy needed to free an electron from a metal."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11034",
+     "topic": "Line spectra",
+     "stem": "The bright lines in the emission spectrum of a gas are produced when electrons:",
+     "options": [
+      "Leave the atom completely",
+      "Move from lower to higher energy levels",
+      "Move from higher to lower energy levels",
+      "Collide with the nucleus"
+     ],
+     "answer": 2,
+     "why": "Electrons in an atom can only have certain energy levels. When an excited electron falls from a higher level to a lower one, it gives out a photon whose energy equals the difference between the levels, hf = E2 - E1. Because only certain differences are possible, only certain frequencies are emitted, giving separate bright lines.",
+     "wrong": {
+      "0": "Removing an electron completely is ionisation, which does not give a line.",
+      "1": "Moving up absorbs energy, which gives dark absorption lines, not bright ones.",
+      "3": "Electrons do not collide with the nucleus to produce spectra."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11035",
+     "topic": "Radioactive decay",
+     "stem": "A sample of cobalt-60 is placed under very high pressure and heated. Its rate of radioactive decay:",
+     "options": [
+      "Increases",
+      "Decreases",
+      "Stays the same",
+      "Stops completely"
+     ],
+     "answer": 2,
+     "why": "Radioactive decay is a nuclear process. It depends only on the nucleus and how many unstable nuclei are present, and is not affected by outside physical conditions such as pressure, temperature or chemical combination, which only affect the electrons around the atom. So the half-life of cobalt-60 (about 5.3 years) and its decay rate stay the same.",
+     "wrong": {
+      "0": "Pressure and heat act on electrons, not the nucleus, so the rate does not rise.",
+      "1": "External conditions do not slow nuclear decay.",
+      "3": "Decay cannot be stopped by physical conditions."
+     }
+    },
+    {
+     "subject": "Physics",
+     "id": "PHY-11036",
+     "topic": "Half-life",
+     "stem": "A radioactive isotope has a half-life of 2 minutes. How long does it take until only one-eighth of the original sample remains?",
+     "options": [
+      "2 minutes",
+      "4 minutes",
+      "6 minutes",
+      "8 minutes"
+     ],
+     "answer": 2,
+     "why": "Each half-life halves the amount left. After one half-life, 1/2 remains; after two, 1/4; after three, 1/8. One-eighth is (1/2)^3, so three half-lives are needed: 3 x 2 minutes = 6 minutes. In that time seven-eighths of the sample has decayed.",
+     "wrong": {
+      "0": "After 2 minutes (one half-life) half of the sample remains.",
+      "1": "After 4 minutes (two half-lives) one-quarter remains.",
+      "3": "After 8 minutes (four half-lives) only one-sixteenth remains."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11001",
+     "topic": "Spelling",
+     "stem": "Choose the correctly spelled word.",
+     "options": [
+      "Nusiance",
+      "Nuisence",
+      "Nuisance",
+      "Nuissance"
+     ],
+     "answer": 2,
+     "why": "The correct spelling is nuisance, meaning a person or thing that causes annoyance. It is spelled n-u-i-s-a-n-c-e: 'nui' at the start and '-ance' at the end, with a single s. A useful way to remember it is that the 'u' comes before the 'i'.",
+     "wrong": {
+      "0": "The 'u' comes before the 'i': nui-, not nusi-.",
+      "1": "The ending is -ance, not -ence.",
+      "3": "There is only one s."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11002",
+     "topic": "Third conditional",
+     "stem": "Choose the correct sentence.",
+     "options": [
+      "If he went on time, he would have caught the bus.",
+      "If he had gone on time, he would have caught the bus.",
+      "If he has gone on time, he would catch the bus.",
+      "If he had went on time, he would caught the bus."
+     ],
+     "answer": 1,
+     "why": "This sentence imagines a different past, so it needs the third conditional: if + past perfect (had gone), followed by would have + past participle (would have caught). The other choices mix tenses: 'went' is simple past, 'has gone' is present perfect, and 'had went' and 'would caught' are not correct verb forms.",
+     "wrong": {
+      "0": "The if-clause about an unreal past needs the past perfect 'had gone'.",
+      "2": "'Has gone' with 'would catch' mixes present perfect and second conditional.",
+      "3": "'Had went' and 'would caught' are wrong verb forms."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11003",
+     "topic": "Along with",
+     "stem": "The students, along with their teacher, ____ leaving for the trip.",
+     "options": [
+      "is",
+      "are",
+      "was",
+      "has"
+     ],
+     "answer": 1,
+     "why": "The subject of the sentence is 'the students', which is plural. A phrase such as 'along with their teacher', 'as well as' or 'together with' is extra information and does not change the number of the subject. So the verb must be plural: 'are leaving'.",
+     "wrong": {
+      "0": "'Is' would agree with 'teacher', but the subject is 'students'.",
+      "2": "'Was' is singular and also past tense.",
+      "3": "'Has leaving' is not a correct verb form."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11004",
+     "topic": "Synonym",
+     "stem": "Choose the word closest in meaning to RELUCTANCE.",
+     "options": [
+      "Eagerness",
+      "Hesitation",
+      "Courage",
+      "Anger"
+     ],
+     "answer": 1,
+     "why": "Reluctance means unwillingness to do something, so that a person holds back or delays. Hesitation, pausing because one is unsure or unwilling, is the closest meaning. Eagerness is its opposite, while courage and anger are unrelated feelings.",
+     "wrong": {
+      "0": "Eagerness is the opposite of reluctance.",
+      "2": "Courage is bravery, not unwillingness.",
+      "3": "Anger is a different feeling altogether."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11005",
+     "topic": "Simile",
+     "stem": "'The silence tasted like stale bread.' Which figure of speech is used?",
+     "options": [
+      "Metaphor",
+      "Personification",
+      "Simile",
+      "Alliteration"
+     ],
+     "answer": 2,
+     "why": "A simile compares two different things directly using 'like' or 'as'. Here the silence is compared to stale bread with the word 'like', so it is a simile. A metaphor makes the comparison without 'like' or 'as' (the silence was stale bread). Describing silence as having a taste also mixes the senses, but the figure named here is the simile.",
+     "wrong": {
+      "0": "A metaphor would drop 'like': 'the silence was stale bread'.",
+      "1": "Personification gives human qualities to a thing; none is given here.",
+      "3": "Alliteration is repeated starting sounds, which is not the point here."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11006",
+     "topic": "Direct speech",
+     "stem": "Choose the correctly punctuated sentence.",
+     "options": [
+      "\"It was a nice movie,\" said Kaleem.",
+      "\"It was a nice movie\" said Kaleem.",
+      "\"It was a nice movie.\" said Kaleem.",
+      "It was a nice movie, \"said Kaleem.\""
+     ],
+     "answer": 0,
+     "why": "When the spoken words come before the reporting clause, they end with a comma inside the closing quotation mark, and the sentence ends with a full stop after the reporting words: \"It was a nice movie,\" said Kaleem. A full stop inside the quotation would end the sentence too early, and the quotation marks must go around the spoken words only.",
+     "wrong": {
+      "1": "A comma is needed before the closing quotation mark.",
+      "2": "A full stop inside the quotation ends the sentence too early.",
+      "3": "The quotation marks must enclose the spoken words, not 'said Kaleem'."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11007",
+     "topic": "Movement",
+     "stem": "He walked ____ the park to reach the other side.",
+     "options": [
+      "across",
+      "among",
+      "between",
+      "beside"
+     ],
+     "answer": 0,
+     "why": "'Across' means from one side of a place to the other, which fits walking through a park to reach its far side. 'Among' is used for being surrounded by many things, 'between' for two things, and 'beside' means next to something, none of which describe crossing from one side to the other.",
+     "wrong": {
+      "1": "'Among' means surrounded by many things.",
+      "2": "'Between' is used for a position with two things on either side.",
+      "3": "'Beside' means next to, not from one side to the other."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11008",
+     "topic": "Wh-questions",
+     "stem": "She said to him, \"Where do you live?\" Choose the correct indirect form: She asked him ____.",
+     "options": [
+      "where did he live",
+      "where do you live",
+      "where he lived",
+      "where he lives?"
+     ],
+     "answer": 2,
+     "why": "In indirect speech a question becomes a statement: the word order changes to subject before verb, the helping verb 'do' is dropped, and no question mark is used. The reporting verb 'asked' is in the past, so the present 'live' moves back to 'lived', and 'you' becomes 'he'. So: She asked him where he lived.",
+     "wrong": {
+      "0": "Indirect questions use statement order, without 'did'.",
+      "1": "The pronoun and tense must change, and question order is dropped.",
+      "3": "The tense should move back to the past, and there is no question mark."
+     }
+    },
+    {
+     "subject": "English",
+     "id": "ENG-11009",
+     "topic": "Bare infinitive",
+     "stem": "He bade them ____ the house at once.",
+     "options": [
+      "to leave",
+      "leave",
+      "leaving",
+      "left"
+     ],
+     "answer": 1,
+     "why": "A few verbs, such as bid, make, let, see and hear, are followed by the bare infinitive (without 'to') when they take an object: 'He bade them leave', just as we say 'He made them leave'. So the base form 'leave' is correct. 'Leaving' and 'left' are not infinitives at all.",
+     "wrong": {
+      "0": "After 'bid' with an object, the infinitive is used without 'to'.",
+      "2": "'Bid' is not followed by an -ing form.",
+      "3": "'Left' is a past form; an infinitive is needed."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11001",
+     "topic": "Arithmetic",
+     "stem": "What is the value of the square root of (30 - 5)?",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "25"
+     ],
+     "answer": 2,
+     "why": "Work out the bracket first: 30 - 5 = 25. Then take the square root: the square root of 25 is 5, because 5 x 5 = 25. Choosing 25 forgets the square root, and 3 or 4 do not square to 25 (9 and 16). Always simplify inside the root before taking it.",
+     "wrong": {
+      "0": "3 x 3 = 9, not 25.",
+      "1": "4 x 4 = 16, not 25.",
+      "3": "25 is the value inside the square root, not its root."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11002",
+     "topic": "Staff shortage",
+     "stem": "Statement: A city hospital is facing a serious shortage of nurses. Courses of action: I. The hospital should hire temporary nursing staff. II. The hospital should be closed. Which course of action follows?",
+     "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+     ],
+     "answer": 0,
+     "why": "A suitable course of action solves or reduces the problem in a practical way. Hiring temporary nurses directly fills the gap while permanent staff are recruited, so I follows. Closing the hospital would leave patients without care and does not solve the shortage; it is an extreme step, so II does not follow.",
+     "wrong": {
+      "1": "Closing the hospital is extreme and harms patients; it does not solve the shortage.",
+      "2": "Only the first action is practical.",
+      "3": "Hiring temporary staff is a sensible, direct remedy."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11003",
+     "topic": "Planning",
+     "stem": "A student wants to improve their MDCAT score. Which plan is the most realistic course of action?",
+     "options": [
+      "Aim for full marks in one week without a timetable",
+      "Set attainable targets, list detailed steps and gather the resources needed",
+      "Study only the subject they already enjoy",
+      "Wait for motivation before starting"
+     ],
+     "answer": 1,
+     "why": "A realistic plan has goals that can actually be reached, clear step-by-step actions, and the books, tests and time needed to carry them out. That makes progress measurable and steady. Unrealistic targets, ignoring weak subjects or waiting for motivation all leave the problem unsolved.",
+     "wrong": {
+      "0": "An unrealistic target with no timetable is likely to fail.",
+      "2": "Ignoring weaker subjects leaves gaps in the score.",
+      "3": "Waiting for motivation delays action instead of planning it."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11004",
+     "topic": "Positive attitude",
+     "stem": "Two classmates disagree about how to divide work on a group project. Which attitude shows positive thinking that helps them work together?",
+     "options": [
+      "Blaming each other for the delay",
+      "Mutual respect for each other's views",
+      "Avoiding the discussion",
+      "Insisting on one's own plan"
+     ],
+     "answer": 1,
+     "why": "Positive thinking in a group means looking for solutions rather than faults. Respecting each other's views keeps the discussion calm, lets each person explain their idea, and makes a fair agreement possible. Blaming, avoiding the issue or insisting on one's own way all make the conflict worse.",
+     "wrong": {
+      "0": "Blaming increases conflict instead of solving it.",
+      "2": "Avoiding the discussion leaves the problem unsolved.",
+      "3": "Insisting on one plan ignores the other person's ideas."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11005",
+     "topic": "Arrangements",
+     "stem": "A, B, C and D stand in a line. B is first and D is third. In how many different ways can the four stand?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": 1,
+     "why": "With B fixed in position 1 and D fixed in position 3, only positions 2 and 4 are left for A and C. A can be second and C fourth, or C second and A fourth. That gives 2 possible arrangements: B A D C and B C D A.",
+     "wrong": {
+      "0": "A and C can swap places, so there is more than one way.",
+      "2": "Only two people are free to move between two places, giving 2 ways.",
+      "3": "Four would need more free positions than the two left."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11006",
+     "topic": "Multiples",
+     "stem": "Eman's age is 4 times Ayesha's age and 5 times Khadijah's age. Khadijah is older than 40. What is the least possible age of Eman, if all ages are whole numbers?",
+     "options": [
+      "160",
+      "200",
+      "210",
+      "220"
+     ],
+     "answer": 3,
+     "why": "Eman's age must be divisible by both 4 and 5, so it is a multiple of 20. Khadijah's age is Eman's age divided by 5, and it must be more than 40, so Eman must be more than 200. The smallest multiple of 20 above 200 is 220: then Ayesha is 55 and Khadijah is 44, which is over 40.",
+     "wrong": {
+      "0": "160 / 5 = 32, so Khadijah would be under 40.",
+      "1": "200 / 5 = 40, but Khadijah must be older than 40.",
+      "2": "210 is not divisible by 4, so Ayesha's age would not be a whole number."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11007",
+     "topic": "Halving",
+     "stem": "A tank holds 160 ml of liquid, and the amount halves every hour. How much is left after 2 hours?",
+     "options": [
+      "80 ml",
+      "40 ml",
+      "20 ml",
+      "60 ml"
+     ],
+     "answer": 1,
+     "why": "Halve once for each hour. After the first hour 160 / 2 = 80 ml remain. After the second hour 80 / 2 = 40 ml remain. So 40 ml is left. The amount left after n hours is 160 x (1/2)^n, so after 2 hours it is 160 x 1/4 = 40 ml, a quarter of the start.",
+     "wrong": {
+      "0": "80 ml is what remains after only one hour.",
+      "2": "20 ml is what remains after three hours.",
+      "3": "The amount halves; it does not drop by 50 ml each time."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11008",
+     "topic": "Percentage increase",
+     "stem": "A price of Rs 2,500 is increased by 10%. What is the new price?",
+     "options": [
+      "Rs 2,510",
+      "Rs 2,600",
+      "Rs 2,750",
+      "Rs 3,500"
+     ],
+     "answer": 2,
+     "why": "10% of 2,500 is 2,500 x 10/100 = 250. Adding the increase to the old price gives 2,500 + 250 = Rs 2,750. Another way is to multiply by 1.10: 2,500 x 1.1 = 2,750. A quick check: 10% of a number just moves the decimal point one place to the left.",
+     "wrong": {
+      "0": "Rs 2,510 adds only Rs 10, not 10%.",
+      "1": "Rs 2,600 adds Rs 100, which is 4%.",
+      "3": "Rs 3,500 adds Rs 1,000, which is 40%."
+     }
+    },
+    {
+     "subject": "Logical Reasoning",
+     "id": "LR-11009",
+     "topic": "Conditional statements",
+     "stem": "Statement: If a student works hard, they pass. Conclusions: I. If a student does not work hard, they do not pass. II. If a student does not pass, they did not work hard. Which conclusion follows?",
+     "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+     ],
+     "answer": 1,
+     "why": "The statement has the form 'if P then Q'. Its contrapositive, 'if not Q then not P', is always true when the statement is true, so II follows: a student who failed cannot have worked hard. Conclusion I is the inverse, 'if not P then not Q', which does not follow, because a student might pass for some other reason without working hard.",
+     "wrong": {
+      "0": "I is the inverse, which does not follow from an if-then statement.",
+      "2": "Only the contrapositive (II) is guaranteed.",
+      "3": "The contrapositive (II) always follows from the statement."
      }
     }
    ]
