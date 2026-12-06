@@ -50,7 +50,7 @@ export default function MeritLists() {
           <tr><td>NUMS colleges<small>No college-wise closing merit published</small></td><td className="n"></td><td className="n"></td></tr>
         </tbody>
       </table>
-      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> or the <a href="/mdcat/merit-list/kmu">KMU merit list</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. Work out your own aggregate with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> or the <a href="/mdcat/merit-list/kmu">KMU merit list</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. See the <a href="/mdcat/marks-needed">MDCAT marks needed</a> with your own FSc and matric, or read how the test works in <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">
