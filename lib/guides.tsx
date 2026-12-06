@@ -20,13 +20,25 @@ const passMarks = Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100);
 
 const split = subjects.map((s) => `${s.name} ${s.count}`).join(", ");
 
+/* Numbers for the aggregate and marks guides, worked out from lib/public.ts so they follow any change there. The
+   example student: MDCAT 162, FSc 1,080 and matric 1,100 out of 1,200 (the same as the calculator page). */
+const egParts = [(162 / mdcat.mcqs) * mdcat.weights.mdcat, (1080 / 1200) * mdcat.weights.hssc, (1100 / 1200) * mdcat.weights.ssc];
+const egAgg = egParts.reduce((a, b) => a + b, 0);
+const lowest = merit.colleges.at(-1)![2];
+const highest = merit.colleges[0]![2];
+const bdsMarks = Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100);
+/* MDCAT marks that reach an aggregate when FSc and matric are both `pct` percent; above the paper's total = out of reach. */
+const needFor = (agg: number, pct: number) => Math.ceil(((agg - (pct / 100) * (mdcat.weights.hssc + mdcat.weights.ssc)) / mdcat.weights.mdcat) * mdcat.mcqs);
+const needAt90 = needFor(lowest, 90);
+const reach = (n: number) => (n > mdcat.mcqs ? "mumkin nahin" : `${Math.max(n, 0)} / ${mdcat.mcqs}`);
+
 export const guides: Guide[] = [
   {
     slug: "how-to-prepare-for-mdcat",
     title: `How to prepare for MDCAT ${site.season} at home: the best study plan`,
     description: `The best way to prepare for MDCAT ${site.season}, at home or alongside an academy: what to study first, how many hours and MCQs a day, and when to start full mocks.`,
     answer: `The best way to prepare is to finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
-    updated: "2026-11-30",
+    updated: "2026-12-05",
     facts: [
       { b: String(mdcat.mcqs), s: "MCQs in the paper" },
       { b: `${mdcat.hours} hours`, s: "one minute a question" },
@@ -55,6 +67,7 @@ export const guides: Guide[] = [
 
         <h2>Phase 2: fix weak chapters</h2>
         <p>Once every chapter has been covered, your results by chapter show where the marks are. A chapter at 55% gives more marks per hour than a chapter at 85%. Redo your wrong questions first, then practice fresh questions on the same chapter until it reaches 75% or more.</p>
+        <p>Past papers help here too. The <a href="/mdcat/biology/past-papers">Biology</a>, <a href="/mdcat/chemistry/past-papers">Chemistry</a> and <a href="/mdcat/physics/past-papers">Physics</a> past paper pages list every UHS question since 2008 by chapter, so you can see which chapters come up year after year.</p>
 
         <h2>Phase 3: full mocks in the last six weeks</h2>
         <ul>
@@ -605,6 +618,84 @@ export const guides: Guide[] = [
           <li>Agar merit thora kam hai to MDCAT dobara dena bhi aik raasta hai. Result {entry.validYears} saal tak valid rehta hai.</li>
         </ol>
         <p>Mazeed: <a href="/fsc-pre-medical">FSc pre-medical ke subjects aur marks</a> aur <a href="/guides/medical-colleges-in-pakistan">medical colleges ki list</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-aggregate-kaise-nikalein",
+    title: "MDCAT aggregate kaise nikalein: formula aur misal",
+    description: `MDCAT aggregate ka formula Roman Urdu mein: MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}% aur matric ${mdcat.weights.ssc}%, aik misal ke saath, aur government college ka closing merit.`,
+    answer: `Aggregate = (MDCAT marks ÷ ${mdcat.mcqs} × ${mdcat.weights.mdcat}) + (FSc marks ÷ FSc total × ${mdcat.weights.hssc}) + (matric marks ÷ matric total × ${mdcat.weights.ssc}). Misal: MDCAT 162, FSc 1,080 aur matric 1,100 (dono 1,200 mein se) ka aggregate ${egAgg.toFixed(2)}% banta hai.`,
+    updated: "2026-12-05",
+    facts: [
+      { b: `${mdcat.weights.mdcat}%`, s: "MDCAT ka hissa" },
+      { b: `${mdcat.weights.hssc}%`, s: "FSc ka hissa" },
+      { b: `${mdcat.weights.ssc}%`, s: "matric ka hissa" },
+      { b: `${lowest.toFixed(2)}%`, s: `Punjab ka sab se kam closing merit ${merit.listed.now.slice(-4)}` },
+    ],
+    body: (
+      <>
+        <h2>Formula</h2>
+        <p>Har result ko us ke total se divide karein, us ke weight se multiply karein, aur teenon ko jama kar dein:</p>
+        <ul>
+          <li><b>MDCAT:</b> marks ÷ {mdcat.mcqs} × {mdcat.weights.mdcat}</li>
+          <li><b>FSc:</b> marks ÷ total × {mdcat.weights.hssc}</li>
+          <li><b>Matric:</b> marks ÷ total × {mdcat.weights.ssc}</li>
+        </ul>
+        <p>Yeh weights PMDC ke 2026-27 ke admission rules ke mutabiq hain, aur government aur private dono colleges par lagte hain.</p>
+
+        <h2>Aik misal</h2>
+        <ol>
+          <li>MDCAT 162 / {mdcat.mcqs}: 162 ÷ {mdcat.mcqs} × {mdcat.weights.mdcat} = {egParts[0]!.toFixed(2)}</li>
+          <li>FSc 1,080 / 1,200: 1,080 ÷ 1,200 × {mdcat.weights.hssc} = {egParts[1]!.toFixed(2)}</li>
+          <li>Matric 1,100 / 1,200: 1,100 ÷ 1,200 × {mdcat.weights.ssc} = {egParts[2]!.toFixed(2)}</li>
+        </ol>
+        <p>Jama karein to aggregate <b>{egAgg.toFixed(2)}%</b> banta hai. Apne marks se seedha hisaab <a href="/mdcat/aggregate-calculator">aggregate calculator</a> par karein.</p>
+
+        <h2>MDCAT ka har sawal kitna qeemti hai</h2>
+        <p>MDCAT ka aik sahi jawab aggregate mein taqreeban {(mdcat.weights.mdcat / mdcat.mcqs).toFixed(2)} ka izafa karta hai. FSc ke marks ab badal nahin sakte, is liye merit barhane ka asal raasta MDCAT ke marks hain.</p>
+
+        <h2>Kitna aggregate kaafi hai</h2>
+        <p>UHS ki {merit.listed.now} ki pehli list mein Punjab ke government colleges mein MBBS open merit {lowest.toFixed(2)}% se {highest.toFixed(2)}% par band hua. Private colleges ka merit kam hota hai. Har college ka closing merit <a href="/mdcat/aggregate-calculator#closing-merit">calculator ke page</a> par dekhein.</p>
+        <p>KPK aur NUMS ke liye: <a href="/mdcat/aggregate-calculator/kmu">KMU calculator</a> aur <a href="/mdcat/aggregate-calculator/nums">NUMS calculator</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-mein-kitne-marks-chahiye",
+    title: "MDCAT mein kitne marks chahiye: pass marks aur MBBS ka merit",
+    description: `MDCAT mein MBBS ke liye ${passMarks} aur BDS ke liye ${bdsMarks} marks pass hain. Government college ke liye kitne marks chahiye, Roman Urdu mein hisaab ke saath.`,
+    answer: `MDCAT pass karne ke liye MBBS mein ${mdcat.pass.mbbs}% (${passMarks} / ${mdcat.mcqs}) aur BDS mein ${mdcat.pass.bds}% (${bdsMarks} / ${mdcat.mcqs}) chahiye. Lekin government college ke liye pass hona kaafi nahin: agar FSc aur matric mein 90% hon to Punjab ke sab se kam closing merit tak pohanchne ke liye MDCAT mein taqreeban ${needAt90} marks chahiye.`,
+    updated: "2026-12-05",
+    facts: [
+      { b: String(passMarks), s: "MBBS ke pass marks" },
+      { b: String(bdsMarks), s: "BDS ke pass marks" },
+      { b: String(needAt90), s: "government college ke liye (FSc, matric 90%)" },
+      { b: "Nahin", s: "negative marking" },
+    ],
+    body: (
+      <>
+        <h2>Pass marks</h2>
+        <p>PMDC ke rules ke mutabiq MBBS ke liye MDCAT mein kam az kam {mdcat.pass.mbbs}% aur BDS ke liye {mdcat.pass.bds}% chahiye. {mdcat.mcqs} marks ke paper mein yeh {passMarks} aur {bdsMarks} marks bante hain. Pass hone se aap sirf eligible hote hain; seat aggregate par milti hai.</p>
+
+        <h2>Government college ke liye kitne marks</h2>
+        <p>UHS ki {merit.listed.now} ki pehli list mein Punjab ke government colleges mein MBBS open merit {lowest.toFixed(2)}% se {highest.toFixed(2)}% par band hua. FSc aur matric ke marks ke hisaab se MDCAT mein itne marks chahiye:</p>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>FSc aur matric</th><th>Sab se kam merit ({lowest.toFixed(2)}%)</th><th>Sab se ooncha merit ({highest.toFixed(2)}%)</th></tr></thead>
+          <tbody>{[85, 90, 95].map((p) => <tr key={p}><td>{p}%</td><td>{reach(needFor(lowest, p))}</td><td>{reach(needFor(highest, p))}</td></tr>)}</tbody>
+        </table></div>
+        <p>Har saal merit badalta hai, is liye yeh andaza hai, guarantee nahin. Apne asal marks <a href="/mdcat/aggregate-calculator">aggregate calculator</a> mein daal kar dekhein.</p>
+
+        <h2>Private college aur BDS</h2>
+        <p>Private colleges aur BDS ka merit government MBBS se kam hota hai, lekin fees zyada hain. Fees ka farq <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> mein dekhein.</p>
+
+        <h2>Marks kaise barhayein</h2>
+        <ul>
+          <li>Negative marking nahin hai, koi sawal khali na chhorein.</li>
+          <li>Biology {subjects[0]!.count} MCQs ka hai, sab se zyada waqt usay dein.</li>
+          <li>Har hafte poora timed <a href="/mdcat/mock-test">mock test</a> dein aur ghaltiyon ko chapter ke hisaab se theek karein.</li>
+        </ul>
+        <p>Tayari ka poora tareeqa: <a href="/guides/mdcat-ki-tayari-kaise-karein">MDCAT ki tayari kaise karein</a>. Paper ka pattern: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>.</p>
       </>
     ),
   },
