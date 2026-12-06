@@ -165,6 +165,33 @@ export const meritKmu = {
 export const mdcatNeeded = (agg: number, fsc: number, matric: number) =>
   Math.max(0, Math.ceil(((agg - (fsc * mdcat.weights.hssc) / 100 - (matric * mdcat.weights.ssc) / 100) / (mdcat.weights.mdcat / 100)) * 180 / 100 - 1e-9));
 
+/* Who held the MDCAT in each province on 20 September 2026 and how it went, for the province pages. Figures agree in
+   two reports each: UHS (ProPakistani 25 September 2026, Dental News 25 September 2026); KMU appeared (ilmkidunya, Dental
+   News); Sindh, held by SIBA Testing Services with results on 28 September (ARY News, Dental News); Balochistan, BUMHS
+   (ProPakistani 26 September, Dental News). Islamabad, AJK and Gilgit-Baltistan sat SZABMU's test. */
+export const provinces = [
+  { slug: "punjab", name: "Punjab", short: "Punjab", body: "UHS", bodyFull: "University of Health Sciences, Lahore", uni: "uhs",
+    held: "UHS held the 2026 test across Punjab on 20 September and announced the result on 24 September.",
+    stats: [["47,475", "sat the test"], ["79.43%", "qualified for MBBS"], ["37,708", "reached 55%"]] as [string, string][],
+    admits: "UHS admits to Punjab's public medical and dental colleges and runs a separate list for private colleges.",
+    merit: "/mdcat/merit-list/uhs", place: "/medical-colleges/lahore", placeName: "Lahore", region: "Punjab" },
+  { slug: "kpk", name: "Khyber Pakhtunkhwa", short: "KPK", body: "KMU", bodyFull: "Khyber Medical University, Peshawar", uni: "kmu",
+    held: "KMU held the 2026 test across Khyber Pakhtunkhwa on 20 September.",
+    stats: [["37,747", "sat the test"], ["38,845", "registered"], ["20 Sep", "test day 2026"]] as [string, string][],
+    admits: "KMU admits to the province's public and private medical and dental colleges through its central admission system, in rounds of placement interviews.",
+    merit: "/mdcat/merit-list/kmu", place: "/medical-colleges/peshawar", placeName: "Peshawar", region: "Khyber Pakhtunkhwa" },
+  { slug: "sindh", name: "Sindh", short: "Sindh", body: "SIBA Testing Services", bodyFull: "SIBA Testing Services (Sukkur IBA University)", uni: "sindh",
+    held: "SIBA Testing Services held the 2026 test across Sindh on 20 September and announced the final result on 28 September.",
+    stats: [["20 Sep", "test day 2026"], ["28 Sep", "final result"], ["180", "MCQs in 3 hours"]] as [string, string][],
+    admits: "Admission is by the province's medical universities (DUHS for Karachi, JSMU, LUMHS and others), which publish merit lists by candidate and allot colleges at counselling.",
+    merit: null, place: "/medical-colleges/karachi", placeName: "Karachi", region: "Sindh" },
+  { slug: "balochistan", name: "Balochistan", short: "Balochistan", body: "BUMHS", bodyFull: "Bolan University of Medical and Health Sciences, Quetta", uni: null,
+    held: "BUMHS held the 2026 test on 20 September in Quetta and Islamabad and announced the result on 26 September.",
+    stats: [["9,596", "in the result"], ["99 / 180", "to qualify for MBBS"], ["90 / 180", "for BDS"]] as [string, string][],
+    admits: "BUMHS admits to Balochistan's public medical and dental colleges. Some seats in other provinces are reserved for Balochistan's students.",
+    merit: null, place: "/medical-colleges/balochistan", placeName: "Balochistan", region: "Balochistan" },
+];
+
 /* What is known about MDCAT 2027 as of `checked`. PMDC has announced no date, registration or new syllabus yet. The
    federal health minister has said the test should move closer to the FSc exams from 2027; PMDC has not confirmed it.
    Change these lines the day PMDC issues a notice. */
