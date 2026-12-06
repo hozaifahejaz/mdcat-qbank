@@ -35,7 +35,7 @@ const reach = (n: number) => (n > mdcat.mcqs ? "mumkin nahin" : `${Math.max(n, 0
 export const guides: Guide[] = [
   {
     slug: "how-to-prepare-for-mdcat",
-    title: `How to prepare for MDCAT ${site.season} at home: the best study plan`,
+    title: `MDCAT preparation ${site.season}: how to prepare at home, a study plan`,
     description: `The best way to prepare for MDCAT ${site.season}, at home or alongside an academy: what to study first, how many hours and MCQs a day, and when to start full mocks.`,
     answer: `The best way to prepare is to finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
     updated: "2026-12-05",
@@ -282,7 +282,7 @@ export const guides: Guide[] = [
   {
     slug: "mbbs-fee-in-pakistan",
     title: "MBBS fee in Pakistan 2026: government and private medical colleges",
-    description: "What MBBS and BDS cost in Pakistan: government college fee, PMDC's fee cap for private medical colleges, what the cap leaves out and the cost of all five years.",
+    description: "Government medical colleges in Punjab charge about Rs 18,000 a year, private ones up to PMDC's cap of Rs 1.89 million. What the cap leaves out, and 5-year costs.",
     answer: "A government medical college in Punjab charges about Rs 18,000 a year. Private colleges are capped by PMDC at Rs 1.8 million a year in tuition, Rs 1.89 million for 2025-26 after the allowed 5% rise, and some may charge more with PMDC's approval.",
     updated: "2026-12-01",
     facts: [
@@ -696,6 +696,37 @@ export const guides: Guide[] = [
           <li>Har hafte poora timed <a href="/mdcat/mock-test">mock test</a> dein aur ghaltiyon ko chapter ke hisaab se theek karein.</li>
         </ul>
         <p>Tayari ka poora tareeqa: <a href="/guides/mdcat-ki-tayari-kaise-karein">MDCAT ki tayari kaise karein</a>. Paper ka pattern: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mbbs-ki-fees-kitni-hai",
+    title: "MBBS ki fees kitni hai: government aur private college",
+    description: "MBBS ki fees Roman Urdu mein: Punjab ke government college mein taqreeban Rs 18,000 saal, private college mein PMDC ki had Rs 1.89 million saal tak.",
+    answer: "Punjab ke government medical college mein MBBS ki fees taqreeban Rs 18,000 saal hai. Private college mein PMDC ne tuition fees ki had Rs 1.8 million saal rakhi hai, jo 2025-26 mein 5% izafe ke baad Rs 1.89 million hai.",
+    updated: "2026-12-06",
+    facts: [
+      { b: "Rs 18,000", s: "saal, government (Punjab)" },
+      { b: "Rs 1.89m", s: "private ki had, 2025-26" },
+      { b: "Rs 2.5m", s: "PMDC ki ijazat se zyada se zyada" },
+      { b: "5 saal", s: "MBBS, BDS 4 saal" },
+    ],
+    body: (
+      <>
+        <h2>Government medical college</h2>
+        <p>Punjab ke government medical college ki saalana fees taqreeban Rs 18,000 hai. Hostel aur mess ka kharcha alag hai. Doosre subon ki fees apni apni hai.</p>
+        <p>Isi liye government seats sab se pehle bharti hain aur un ka merit sab se ooncha hota hai. UHS ki {merit.listed.now} ki pehli list mein yeh {lowest.toFixed(2)}% se {highest.toFixed(2)}% par band hua.</p>
+
+        <h2>Private medical college</h2>
+        <p>PMDC ne private colleges ki tuition fees ki had Rs 1.8 million saal rakhi hai. 2025-26 ke liye 5% izafe ke baad yeh Rs 1.89 million hai. PMDC ki ijazat se koi college zyada se zyada Rs 2.5 million tak le sakta hai.</p>
+        <p>Is had mein hostel, transport aur kitabein shamil nahin. Dakhle se pehle college se poori fees ka likha hua hisaab zaroor lein.</p>
+
+        <h2>Paanch saal ka kharcha</h2>
+        <ul>
+          <li><b>Government:</b> tuition taqreeban Rs 90,000 (paanch saal), hostel aur kitabein alag.</li>
+          <li><b>Private:</b> sirf tuition Rs 9 million ya us se zyada (paanch saal, Rs 1.8 million se 1.89 million saal ke hisaab se).</li>
+        </ul>
+        <p>Tafseel English mein: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>. Colleges ki list aur merit: <a href="/guides/medical-colleges-in-pakistan">medical colleges in Pakistan</a>. Government seat ke liye MDCAT mein kitne marks chahiye: <a href="/guides/mdcat-mein-kitne-marks-chahiye">yahan dekhein</a>.</p>
       </>
     ),
   },

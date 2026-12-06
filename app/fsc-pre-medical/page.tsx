@@ -20,7 +20,7 @@ const w = mdcat.weights;
 
 export const metadata = pageMeta({
   title: "FSc Pre-Medical: Total Marks, Subjects and Fields After",
-  description: `FSc pre-medical explained: subjects in 1st and 2nd year, total marks, the marks you need for MBBS, fields after FSc with and without MDCAT, and ${size} chapter-wise MCQs from both books.`,
+  description: `FSc pre-medical has 1,100 total marks, 550 a year: Biology, Chemistry, Physics, English and Urdu in both years. Marks for MBBS and fields after FSc.`,
   path: "/fsc-pre-medical",
   updated,
 });
