@@ -3,7 +3,7 @@ import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
 import Notes from "@/components/public/Notes";
-import { data, faqData, ld, abs, subjectBySlug, subjects } from "@/lib/public";
+import { data, faqData, ld, abs, papers, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { noteFor } from "@/lib/notes";
 import { topicPath, topicsOf } from "@/lib/topics";
@@ -52,11 +52,18 @@ export default async function Chapter({ params }: { params: Params }) {
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
   const note = noteFor(s.name, c.slug);
   const parts = topicsOf(s.slug, c.slug);
+  /* This chapter in every solved UHS paper, newest first: how often it is tested over the years, not just last year. */
+  const years = papers.map((p) => ({ year: p.year, n: p.chapters[s.name]?.find((x) => x.chapter === c.name)?.n ?? 0 })).filter((x) => x.n > 0);
+  const allPapers = years.reduce((t, x) => t + x.n, 0);
+  const sat = papers.filter((p) => p.chapters[s.name]?.length).length;
   const faqs = [
     { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
       ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
       : `None of the UHS MDCAT ${data.paper.year} questions came from this chapter, but it is on the PMDC syllabus and can be tested in any year. The ${s.name} section has ${s.count} MCQs in all.` },
     { q: `Where can I practice ${c.name} MCQs with answers?`, a: `This page has ${c.samples.length} free MCQs with answers and explanations. The full bank has ${c.total} questions on ${c.name}, and a free account opens 100 questions across the syllabus.` },
+    { q: `How often does ${c.name} come in MDCAT past papers?`, a: years.length
+      ? `${allPapers} ${allPapers === 1 ? "question" : "questions"} in ${years.length === sat ? `all ${sat}` : `${years.length} of the ${sat}`} UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year}: ${years.map((x) => `${x.year} (${x.n})`).join(", ")}.`
+      : `No question in the UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year} came from this chapter, but it is on the current syllabus and can be tested.` },
     ...(c.aka.length ? [{ q: `Are ${list(c.aka)} MCQs part of ${c.name}?`, a: `Yes. The MDCAT syllabus files ${list(c.aka)} under ${c.name}, so MCQs on ${c.aka.length > 1 ? "these topics" : "this topic"} are in this chapter of the bank. Older FSc books and academy notes list ${c.aka.length > 1 ? "them" : "it"} under ${c.aka.length > 1 ? "their" : "its"} own name.` }] : []),
     ...(heavy.length ? [{ q: `Which ${s.name} chapters carry the most marks?`, a: `In the UHS MDCAT ${data.paper.year} paper the most tested ${s.name} chapters were ${heavy.map((h) => `${h.chapter} (${h.n})`).join(", ")}.` }] : []),
   ];
@@ -75,7 +82,7 @@ export default async function Chapter({ params }: { params: Params }) {
         {inPaper > 0
           ? <a href="/mdcat/past-paper-2026"><b>{inPaper}</b><span>in the {data.paper.year} paper, see the analysis</span></a>
           : <div><b>0</b><span>in the {data.paper.year} paper</span></div>}
-        <div><b>{s.count}</b><span>{s.name} MCQs in the paper</span></div>
+        <a href={`/mdcat/${s.slug}/past-papers`}><b>{allPapers}</b><span>in {years.length} past {years.length === 1 ? "paper" : "papers"}, {papers.at(-1)!.year} to {papers[0]!.year}</span></a>
       </div>
 
       <h2>Try {c.samples.length} questions</h2>
@@ -99,7 +106,7 @@ export default async function Chapter({ params }: { params: Params }) {
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, see the <a href="/mdcat/past-papers">past papers with answers</a> check the <a href="/mdcat/syllabus">MDCAT syllabus</a> or work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, see the <a href={`/mdcat/${s.slug}/past-papers`}>{s.name} past papers chapter-wise</a>, check the <a href="/mdcat/syllabus">MDCAT syllabus</a> or work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
 
       <h2>More {s.name} chapters</h2>
       <div className="pub-grid">
