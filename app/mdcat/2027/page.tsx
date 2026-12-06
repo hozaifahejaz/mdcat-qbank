@@ -26,6 +26,7 @@ const faqs = [
   { q: `Will the MDCAT syllabus change in ${next.year}?`, a: "PMDC has announced no change. The current syllabus, issued in June 2025, is the one to prepare on." },
   { q: `How to prepare for MDCAT ${next.year}?`, a: `Start with Biology and Chemistry, which are ${subjects[0]!.count + subjects[1]!.count} of the ${mdcat.mcqs} MCQs. Practice MCQs on every chapter as you finish it, fix your weakest chapters next, and sit a full timed mock every week in the last two months.` },
   { q: "Can I clear MDCAT in one month?", a: `You can pass it, since passing needs ${mdcat.pass.mbbs}% for MBBS. A public medical college seat usually needs far more. With one month, do MCQs from the highest-weight Biology and Chemistry chapters and two or three full mocks.` },
+  { q: `Has PMDC announced MDCAT ${next.year} registration?`, a: `Not yet. As of ${checkedText}, PMDC has issued no notice for MDCAT ${next.year}: no registration dates, fee or test date. Reports that the test will be held days after the FSc exams come from a minister's remarks, not a PMDC notice.` },
   { q: `When does MDCAT ${next.year} registration open?`, a: "PMDC opens online registration a few weeks before the test, on pmdc.pk. The 2027 dates are not out yet." },
 ];
 
@@ -45,6 +46,11 @@ export default function Mdcat2027() {
           <div className="tl-fact x3-card"><span className="tl-pill ok">As in 2026</span><small>Paper</small><b>{mdcat.mcqs} MCQs</b><span>{mdcat.hours} hours, no negative marking.</span></div>
           <div className="tl-fact x3-card"><span className="tl-pill ok">PMDC rule</span><small>Passing marks</small><b>{mdcat.pass.mbbs}% · {mdcat.pass.bds}%</b><span>MBBS · BDS</span></div>
         </div>
+
+        <section className="tl-sec">
+          <ToolHead title={`MDCAT ${next.year} registration`} sub={`Not open yet. Checked ${checkedText}.`} />
+          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test, and this page will show the dates and fee the day the notice is out. Have these ready so you can apply on the first day: your CNIC or B-form, a recent passport-size photo, your matric result, your FSc result or roll number, and your province of domicile, since you sit the paper of that province.</p>
+        </section>
 
         <section className="tl-sec">
           <ToolHead title="Your plan" sub="Four steps from now to the test." />

@@ -19,6 +19,7 @@ export const metadata = pageMeta({
 });
 
 const faqs = [
+  { q: "What is NUMS MDCAT?", a: `It is the admission test of the National University of Medical Sciences (NUMS), Rawalpindi, for MBBS and BDS at Army Medical College, the CMH medical colleges and its other affiliated colleges. It is ${nums.mcqs} MCQs in ${nums.time} on the NUMS syllabus, held on its own date apart from the provincial MDCAT.` },
   { q: "Is the NUMS MDCAT different from the MDCAT?", a: `Yes. NUMS holds its own test for the army medical colleges and its affiliated colleges. Its subject paper has ${nums.mcqs} MCQs against ${mdcat.mcqs} in the MDCAT, it has no Logical Reasoning section, and it adds a short psychological test.` },
   { q: "How many MCQs are in the NUMS MDCAT?", a: `The subject paper has ${nums.mcqs} MCQs in ${nums.time}: ${nums.split.map(([s, n]) => `${s} ${n}`).join(", ")}. A separate psychological test of 50 items follows it. There is no negative marking.` },
   { q: "What is the NUMS syllabus?", a: "The NUMS syllabus covers Biology, Chemistry, Physics and English at FSc level, listed unit by unit on this page. NUMS publishes it with each year's admission notice; the 2027 notice is not out yet." },
