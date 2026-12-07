@@ -107,8 +107,8 @@ function readFields(b: Record<string, unknown>): QuestionFields {
   const answer = typeof b.answer === "number" && Number.isInteger(b.answer) && b.answer >= 0 && b.answer < n ? b.answer : 0;
   const w = b.wrong && typeof b.wrong === "object" ? (b.wrong as Record<string, unknown>) : {};
   const wrong: Record<number, string> = {};
-  for (let i = 0; i < n; i++) if (i !== answer && str(w[i], 3000)) wrong[i] = str(w[i], 3000);
-  return { subject, chapter, topic: str(b.topic, 120), difficulty, source: str(b.source, 300), stem: str(b.stem, 4000), options, answer, why: str(b.why, 4000), wrong };
+  for (let i = 0; i < n; i++) if (i !== answer && str(w[i], 8000)) wrong[i] = str(w[i], 8000);
+  return { subject, chapter, topic: str(b.topic, 120), difficulty, source: str(b.source, 300), stem: str(b.stem, 4000), options, answer, why: str(b.why, 16000), wrong };
 }
 
 const sameContent = (a: QuestionFields, b: QuestionFields) => JSON.stringify(a) === JSON.stringify(b);
