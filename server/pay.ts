@@ -2,7 +2,8 @@ import { prices, site } from "../lib/site";
 import { timingSafeEqual } from "./crypto";
 import type { Env } from "./env";
 import { requireRole } from "./admin";
-import { body, fail, json, str } from "./http";
+import { body, clientIp, fail, json, str } from "./http";
+import { rateLimit } from "./ratelimit";
 import { mailConfigured, messageEmail, sendMail } from "./mail";
 import { forgetReusedSessions, requireSession } from "./session";
 import { effectivePlan, userById } from "./users";
@@ -58,10 +59,25 @@ export const priceFor = (planId: PlanId, currentPlan: string) =>
     ? Math.floor(plans[planId].price * (100 - prices.renewOff) / 100)
     : plans[planId].price;
 
+type Money = { amount?: string | number | null; currency?: string | null } | null;
 type WhopPayment = {
   id: string; status?: string; product_id?: string | null; metadata?: Record<string, unknown> | null;
   refunded_at?: string | null; created_at?: string; paid_at?: string | null;
+  /* What was actually charged, and whether the card's bank has opened a dispute (a chargeback). */
+  currency?: string | null; subtotal?: Money; total?: Money; dispute_created_at?: string | null;
 };
+
+/* Whether what Whop charged covers the plan. The plan and price a payment is for ride on it as a note we attach at
+   checkout; this is the second lock: the money Whop reports must be rupees, and no less than that plan can cost
+   (its price with the renewal discount). A payment Whop reports no amount for is judged on the note alone. */
+export function covers(p: Pick<WhopPayment, "currency" | "subtotal" | "total">, planId: PlanId, noted: number): boolean {
+  const currency = (p.currency ?? p.total?.currency ?? p.subtotal?.currency ?? "").toLowerCase();
+  if (currency && currency !== "pkr") return false;
+  const least = Math.floor(plans[planId].price * (100 - prices.renewOff) / 100);
+  if (noted < least) return false;
+  const charged = [p.total?.amount, p.subtotal?.amount].map((v) => (v === null || v === undefined || v === "" ? NaN : Number(v))).filter(Number.isFinite);
+  return !charged.length || Math.max(...charged) >= least - 1;
+}
 
 /* Opens the plan for a payment Whop says is paid, once. Returns true when this call is the one that opened it. */
 async function settle(env: Env, db: D1Database, paymentId: string, forUser?: string): Promise<boolean> {
@@ -76,8 +92,9 @@ async function settle(env: Env, db: D1Database, paymentId: string, forUser?: str
   if (forUser && forUser !== userId) throw fail(403, "not_yours", "That payment belongs to another account.");
 
   const now = Date.now();
-  if (p.refunded_at) {
-    // A refund takes back the days that payment added (once), then marks the payment refunded.
+  if (p.refunded_at || p.dispute_created_at) {
+    // A refund, or a dispute opened with the card's bank, takes back the days that payment added (once), then marks
+    // the payment refunded.
     await db.batch([
       db.prepare(
         `UPDATE users SET plan_expires_at = max(?1, plan_expires_at - ?2)
@@ -90,6 +107,10 @@ async function settle(env: Env, db: D1Database, paymentId: string, forUser?: str
     return false;
   }
   if (p.status !== "paid") return false;
+  if (!covers(p, planId, amount)) {
+    console.error("whop payment does not cover its plan", p.id, planId, amount, p.currency, p.total?.amount, p.subtotal?.amount);
+    return false;
+  }
 
   const days = plans[planId].days;
   // One transaction: record the payment, then extend the plan only if this payment hasn't opened it before. A running
@@ -152,7 +173,7 @@ export async function whopWebhook(env: Env, request: Request, db: D1Database): P
   let event: { type?: string; data?: { id?: string; payment_id?: string; payment?: { id?: string } } } = {};
   try { event = JSON.parse(raw); } catch { return json({ ok: false }, { status: 400 }); }
   const type = event.type ?? "";
-  const paymentId = type.startsWith("payment.") ? event.data?.id : type.startsWith("refund.") ? (event.data?.payment?.id ?? event.data?.payment_id) : undefined;
+  const paymentId = type.startsWith("payment.") ? event.data?.id : type.startsWith("refund.") || type.startsWith("dispute.") ? (event.data?.payment?.id ?? event.data?.payment_id) : undefined;
   if (paymentId) await settle(env, db, paymentId);
   return json({ ok: true });
 }
@@ -251,6 +272,8 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const proof = typeof b.proof === "string" ? b.proof : "";
     if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(proof)) throw fail(400, "bad_proof", "Please add a screenshot of your payment.");
     if (proof.length > PROOF_MAX) throw fail(413, "big_proof", "That picture is too large. Please try a smaller screenshot.");
+    // Screenshots are kept in the database, so uploads are also bounded per network address, whatever the account.
+    await rateLimit(db, `transfer:ip:${clientIp(request)}`, 8, DAY);
     const u = await userById(db, s.user_id);
     if (!u) throw fail(401, "signed_out", "Please sign in.");
     if (u.plan !== "free" && u.plan_expires_at === null) throw fail(409, "lifetime", "Your account already has lifetime access.");
