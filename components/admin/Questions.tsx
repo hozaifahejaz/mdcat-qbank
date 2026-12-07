@@ -13,6 +13,8 @@ import {
 } from "@/lib/admin";
 import { subjects, syllabus } from "@/lib/bank";
 import { everyBank } from "@/lib/banks";
+import { isBlocks } from "@/lib/blocks";
+import Explanation from "@/components/test/Explanation";
 import type { Subject } from "@/lib/dashboard-data";
 import { day, letters } from "@/lib/format";
 import { DUPLICATE_LIMIT, type QuestionFields, type StageId, checklist, missingFields, optionCount, stageLabel, stages } from "@/lib/qc";
@@ -373,9 +375,9 @@ function Editor({ user, q, spread, onChanged }: {
                     </label>
                     <input dir="auto" value={o} aria-label={`Option ${letters[k]}`} onChange={(e) => set("options", f.options.map((x, j) => (j === k ? e.target.value : x)))} />
                     {k === f.answer ? (
-                      <textarea rows={3} dir="auto" aria-label="Why the key is right" placeholder="Why this is right" value={f.why} onChange={(e) => set("why", e.target.value)} />
+                      <textarea rows={isBlocks(f.why) ? 12 : 3} dir="auto" aria-label="Why the key is right" placeholder="Why this is right" value={f.why} onChange={(e) => set("why", e.target.value)} />
                     ) : (
-                      <textarea rows={2} dir="auto" aria-label={`Why ${letters[k]} is wrong`} placeholder={`Why ${letters[k]} is wrong`} value={f.wrong[k] ?? ""} onChange={(e) => set("wrong", { ...f.wrong, [k]: e.target.value })} />
+                      <textarea rows={isBlocks(f.wrong[k]) ? 8 : 2} dir="auto" aria-label={`Why ${letters[k]} is wrong`} placeholder={`Why ${letters[k]} is wrong`} value={f.wrong[k] ?? ""} onChange={(e) => set("wrong", { ...f.wrong, [k]: e.target.value })} />
                     )}
                   </div>
                 ))}
@@ -384,6 +386,12 @@ function Editor({ user, q, spread, onChanged }: {
           </div>
 
           <div className="side-checks">
+            {(isBlocks(f.why) || Object.values(f.wrong).some(isBlocks)) && (
+              <details className="dcard panel" open>
+                <summary className="panel-title">Explanation preview</summary>
+                <Explanation q={{ id: q?.id ?? "new", subject: f.subject as Subject, chapter: f.chapter, topic: f.topic, difficulty: f.difficulty, source: f.source, stem: f.stem, options: f.options, answer: f.answer, why: f.why, wrong: f.wrong }} />
+              </details>
+            )}
             <div className="dcard panel">
               <h3 className="panel-title">Automatic checks</h3>
               <ul className="checks">

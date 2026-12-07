@@ -1,6 +1,7 @@
 import type { Question } from "@/lib/bank";
 import { letters, script } from "@/lib/format";
 import type { Stats } from "@/lib/study";
+import { Blocks, isBlocks } from "@/lib/blocks";
 import { rich } from "@/lib/rich";
 
 const share = (stats: Stats | null | undefined, k: number) => (stats && stats.n ? Math.round(((stats.picks[k] ?? 0) / stats.n) * 100) : null);
@@ -73,10 +74,12 @@ export default function Explanation({ q, chosen, onReport }: { q: Question; chos
   return (
     <section className="expl" aria-label="Explanation">
       <h2 className="expl-tab">Explanation</h2>
-      <p {...script(q.why)}><b>{letters[q.answer]} is correct.</b> {rich(q.why)}</p>
-      {others.map((i) => (
-        <p key={i} className={i === chosen ? "mine" : undefined} {...script(q.wrong[i])}><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b> {rich(q.wrong[i])}</p>
-      ))}
+      {isBlocks(q.why)
+        ? <div className="xpart"><p><b>{letters[q.answer]} is correct.</b></p><Blocks text={q.why} /></div>
+        : <p {...script(q.why)}><b>{letters[q.answer]} is correct.</b> {rich(q.why)}</p>}
+      {others.map((i) => isBlocks(q.wrong[i])
+        ? <div key={i} className={`xpart${i === chosen ? " mine" : ""}`}><p><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b></p><Blocks text={q.wrong[i]!} /></div>
+        : <p key={i} className={i === chosen ? "mine" : undefined} {...script(q.wrong[i])}><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b> {rich(q.wrong[i])}</p>)}
       <div className="expl-ref">
         <b>Reference</b>
         <p>{q.source}</p>
