@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Track } from "@/lib/catalogue";
 
-const letters = ["A", "B", "C", "D"];
+const letters = ["A", "B", "C", "D", "E"];
 
 /* One question from the area's bank, answered right on its page: pick an option and it is marked, with the reason it's
    right and, for a wrong pick, why that option isn't. The whole text is in the page either way. */

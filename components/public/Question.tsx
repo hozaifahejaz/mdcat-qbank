@@ -3,7 +3,7 @@ import { script } from "@/lib/format";
 import type { PublicQuestion } from "@/lib/public";
 import { rich } from "@/lib/rich";
 
-const letters = ["A", "B", "C", "D"];
+const letters = ["A", "B", "C", "D", "E"];
 
 /* One sample question, readable without any script: the options, then the answer and its explanation behind a
    plain disclosure so a student can try it first. The whole text is in the page for search engines either way. */

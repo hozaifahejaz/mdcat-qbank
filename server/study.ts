@@ -248,8 +248,8 @@ const statsSql = (which: string) => `SELECT question_id, answer, count(*) AS n F
 function readStats(results: unknown[]): Map<string, Stats> {
   const out = new Map<string, Stats>();
   for (const r of results as { question_id: string; answer: number; n: number }[]) {
-    const s = out.get(r.question_id) ?? { n: 0, picks: [0, 0, 0, 0] };
-    if (r.answer >= 0 && r.answer <= 3) { s.picks[r.answer]! += r.n; s.n += r.n; }
+    const s = out.get(r.question_id) ?? { n: 0, picks: [0, 0, 0, 0, 0] };
+    if (r.answer >= 0 && r.answer <= 4) { s.picks[r.answer]! += r.n; s.n += r.n; }
     out.set(r.question_id, s);
   }
   for (const [id, s] of out) if (s.n < MIN_STATS) out.delete(id);
@@ -259,6 +259,8 @@ function readStats(results: unknown[]): Map<string, Stats> {
 function sitting(a: AttemptRow, rows: AnswerRow[], qs: Map<string, Served>, saved: Set<string>, stats: Map<string, Stats>) {
   return {
     id: a.id, kind: a.kind, mode: a.mode, title: a.title, startedAt: a.started_at, deadlineAt: a.deadline_at, now: Date.now(),
+    // An FCPS Part 1 mock plays like the CPSP test: no going back (lib/site.ts noBack). Its title names its format.
+    noBack: a.kind === "mock" && Object.values(mockFormats).some((f) => "noBack" in f && f.noBack && a.title.startsWith(`${f.name} `)),
     items: rows.filter((r) => qs.has(r.question_id)).map((r) => {
       const q = qs.get(r.question_id)!;
       return { idx: r.idx, q: ask(q), answer: r.answer, flagged: !!r.flagged, checked: !!r.checked, bookmarked: saved.has(q.id), seconds: r.seconds, reveal: a.mode === "tutor" && r.checked ? full(q) : null, stats: (a.mode === "tutor" && r.checked && stats.get(q.id)) || null };
@@ -340,8 +342,8 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       papers: mayUse(me.banks, "mdcat") ? counts.papers.map((p) => ({ year: p.year, count: p.n })) : [],
       mocks: MOCKS,
       // The NUMS mock draws on the NUMS bank's own chapters; every other bank shows the MDCAT mocks.
-      mockReady: bank === "nums" || bank === "aku"
-        ? mockFormats[bank].split.every((p) => rows.filter((r) => r.subject === p.subject).reduce((n, r) => n + r.total, 0) >= p.count)
+      mockReady: bank !== "mdcat" && bank in mockFormats
+        ? mockFormat(bank).split.every((p) => rows.filter((r) => r.subject === p.subject).reduce((n, r) => n + r.total, 0) >= p.count)
         : paper.every((p) => bySubject(p.subject, "total") >= p.count),
       miniReady: subjects.reduce((n, s) => n + bySubject(s, "open"), 0) >= 10,
       miniUsed: !!lastMini,
@@ -532,7 +534,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
         ids = parse<string[]>(kept, []).filter((x) => live.has(x));
       } else {
         const of = (s: string) => pool.filter((r) => r.subject === s).map((r) => r.id);
-        const salt = format.id === "mdcat" ? 0 : format.id === "nums" ? 5000 : 9000;
+        const salt = format.id === "mdcat" ? 0 : format.id === "nums" ? 5000 : format.id === "aku" ? 9000 : 13000 + Object.keys(mockFormats).indexOf(format.id) * 1000;
         const drawn = format.split.map((p, k) => shuffle(of(p.subject), seeded(mockNo! * 101 + k + salt)).slice(0, p.count));
         if (drawn.some((d, k) => d.length < format.split[k]!.count)) throw fail(409, "not_ready", "Full mocks open once the bank has enough questions in every subject.");
         // A paper with a marked-down first part (AKU) opens with each subject's share of it, then the rest.
@@ -641,7 +643,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const b = await body(c.request);
     const id = str(b.id, 64);
     const idx = Number(b.idx);
-    const answer = b.answer === null ? null : Number.isInteger(b.answer) && (b.answer as number) >= 0 && (b.answer as number) <= 3 ? (b.answer as number) : undefined;
+    const answer = b.answer === null ? null : Number.isInteger(b.answer) && (b.answer as number) >= 0 && (b.answer as number) <= 4 ? (b.answer as number) : undefined;
     // The save only lands on this student's own open test that is still inside its clock; the same trip reads the test.
     const [own, saved] = await c.db.batch([
       c.db.prepare("SELECT * FROM attempts WHERE id = ?1 AND user_id = ?2").bind(id, me.id),
@@ -662,7 +664,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const id = str(b.id, 64);
     const idx = Number(b.idx);
     const answer = Number(b.answer);
-    const ok = Number.isInteger(idx) && Number.isInteger(answer) && answer >= 0 && answer <= 3;
+    const ok = Number.isInteger(idx) && Number.isInteger(answer) && answer >= 0 && answer <= 4;
     // The website has usually fetched the explanation already (peek, below) and only needs the answer locked in.
     const quiet = b.quiet === true;
     // One trip: the answer is locked in only on this student's own open practice set, then the question is read back.

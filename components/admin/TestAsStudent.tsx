@@ -13,7 +13,8 @@ import type { AccountUser } from "@/lib/user";
    like a student on the chosen plan with the chosen exams (server/users.ts testing) until the test is stopped:
    a new sign-up starts on all of pre-medical, a free student gets the free set and the upgrade prompts, and so on.
    Only what students see changes; the admin panel stays open throughout. */
-const area: AreaId = areas.find((a) => a.open)!.id;
+/* Pre-medical, and the doctors area while it is still off the site, so its exams can be tried before it opens. */
+const testAreas = areas.filter((a) => a.open || a.id === "doctors");
 type Who = "new" | "chosen";
 
 export default function TestAsStudent({ user }: { user: AccountUser }) {
@@ -21,6 +22,7 @@ export default function TestAsStudent({ user }: { user: AccountUser }) {
   const [who, setWho] = useState<Who>(on && user.exams?.length ? "chosen" : "new");
   const [plan, setPlan] = useState<"free" | "paid">(on && user.plan !== "free" ? "paid" : "free");
   const [picked, setPicked] = useState<Picked>(() => (on && user.exams?.length ? fromSaved(user.exams) : nothingPicked));
+  const [area, setArea] = useState<AreaId>(() => (on && user.area && testAreas.some((a) => a.id === user.area) ? user.area as AreaId : testAreas[0]!.id));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const ready = who === "new" || picked.exams.length > 0;
@@ -60,7 +62,15 @@ export default function TestAsStudent({ user }: { user: AccountUser }) {
             <b>Already chose exams</b><span>Opens the dashboard for the exams you tick</span>
           </button>
         </div>
-        {who === "chosen" && <ExamOptions area={area} value={picked} onChange={setPicked} labelledBy="tst-who" unsure={false} />}
+        {who === "chosen" && testAreas.length > 1 && (
+          <div className="wel-more">
+            <span className="wel-q">Area</span>
+            <div className="chips" role="radiogroup" aria-label="Area">
+              {testAreas.map((a) => <button key={a.id} type="button" role="radio" aria-checked={area === a.id} aria-pressed={area === a.id} className="chip" onClick={() => { setArea(a.id); setPicked(nothingPicked); }}>{a.name}</button>)}
+            </div>
+          </div>
+        )}
+        {who === "chosen" && <ExamOptions area={area} value={picked} onChange={setPicked} labelledBy="tst-who" unsure={false} staff />}
         <div className="wel-more">
           <span className="wel-q">Plan</span>
           <div className="chips" role="radiogroup" aria-label="Plan">
@@ -71,7 +81,7 @@ export default function TestAsStudent({ user }: { user: AccountUser }) {
         {error && <p className="note-bad" role="alert">{error}</p>}
         <div className="wel-go">
           <button type="button" className="dpill dark small" disabled={busy || !ready}
-            onClick={() => run({ plan, area, exams: who === "chosen" ? picked.exams : [] }, "/dashboard")}>{busy ? "One moment…" : on ? "Restart the test" : "Start the test"}</button>
+            onClick={() => run({ plan, area: who === "chosen" ? area : "medical", exams: who === "chosen" ? picked.exams : [] }, "/dashboard")}>{busy ? "One moment…" : on ? "Restart the test" : "Start the test"}</button>
         </div>
       </section>
 

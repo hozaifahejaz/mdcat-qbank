@@ -5,7 +5,7 @@ import { Figure } from "@/components/test/Figure";
 import type { PublicQuestion } from "@/lib/public";
 import { rich } from "@/lib/rich";
 
-const letters = ["A", "B", "C", "D"];
+const letters = ["A", "B", "C", "D", "E"];
 type Pool = { subject: string; count: number; colour: string; questions: PublicQuestion[] }[];
 
 /* Pick n questions from a list at random, without repeats. */

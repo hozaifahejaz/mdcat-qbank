@@ -6,7 +6,8 @@ import { body, clientIp, fail, json, str } from "./http";
 import { rateLimit } from "./ratelimit";
 import { mailConfigured, messageEmail, sendMail } from "./mail";
 import { forgetReusedSessions, requireSession } from "./session";
-import { effectivePlan, userById } from "./users";
+import { chosen, effectivePlan, userById } from "./users";
+import { type PlanPrices, planPrices } from "../lib/prices";
 
 /* Card payments through Whop. The checkout page asks /api/pay/start for a payment page made for this account and plan,
    the student pays there, and Whop sends them back to /account/billing?payment=pay_... . The plan opens when either
@@ -53,11 +54,14 @@ async function whop<T>(env: Env, path: string, init: { method?: string; body?: u
   return res.json() as Promise<T>;
 }
 
-/* What this account pays for a plan right now: the plan's price, less the renewal discount while a paid plan runs. */
-export const priceFor = (planId: PlanId, currentPlan: string) =>
-  currentPlan === "season" || currentPlan === "monthly"
-    ? Math.floor(plans[planId].price * (100 - prices.renewOff) / 100)
-    : plans[planId].price;
+/* What this account pays for a plan right now: the plan's price for what it is preparing for (lib/prices.ts), less
+   the renewal discount while a paid plan runs. `table` defaults to the pre-medical prices. */
+export const priceFor = (planId: PlanId, currentPlan: string, table?: PlanPrices) => {
+  const price = table ? table[planId] : plans[planId].price;
+  return currentPlan === "season" || currentPlan === "monthly" ? Math.floor(price * (100 - prices.renewOff) / 100) : price;
+};
+/* The price table of an account as it is saved (never the admin's test). */
+const tableOf = (u: { area?: string | null; exams?: string | null; role?: string }) => { const c = chosen({ area: u.area, exams: u.exams }); return planPrices(c.area, c.exams); };
 
 type Money = { amount?: string | number | null; currency?: string | null } | null;
 type WhopPayment = {
@@ -191,7 +195,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const u = await userById(db, s.user_id);
     if (!u) throw fail(401, "signed_out", "Please sign in.");
     if (u.plan !== "free" && u.plan_expires_at === null) throw fail(409, "lifetime", "Your account already has lifetime access.");
-    const amount = priceFor(planId, effectivePlan({ ...u, test: null }));
+    const amount = priceFor(planId, effectivePlan({ ...u, test: null }), tableOf(u));
     const plan = plans[planId];
     const made = await whop<{ id: string; purchase_url?: string | null }>(env, "/checkout_configurations", {
       method: "POST",
@@ -255,7 +259,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const waiting = await db.prepare("SELECT count(*) AS n FROM transfers WHERE user_id = ? AND status = 'pending'").bind(u.id).first<{ n: number }>();
     return json({
       account: { bank: env.BANK_NAME ?? "", title: env.BANK_TITLE ?? "", number: env.BANK_ACCOUNT ?? "", iban: env.BANK_IBAN ?? "" },
-      amounts: { season: priceFor("season", current), monthly: priceFor("monthly", current) },
+      amounts: { season: priceFor("season", current, tableOf(u)), monthly: priceFor("monthly", current, tableOf(u)) },
       waiting: waiting?.n ?? 0,
     });
   },
@@ -281,7 +285,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const recent = await db.prepare("SELECT sum(status = 'pending') AS waiting, count(*) AS today FROM transfers WHERE user_id = ? AND created_at > ?").bind(u.id, now - DAY).first<{ waiting: number | null; today: number }>();
     if ((recent?.waiting ?? 0) >= 2) throw fail(429, "waiting", "We are already checking a payment from you. Your plan opens as soon as it is approved.");
     if ((recent?.today ?? 0) >= 5) throw fail(429, "too_many", "That's a lot of uploads for one day. Please message support.");
-    const amount = priceFor(planId, effectivePlan({ ...u, test: null }));
+    const amount = priceFor(planId, effectivePlan({ ...u, test: null }), tableOf(u));
     const id = `tr_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
     await db.prepare("INSERT INTO transfers (id, user_id, plan, amount, via, reference, proof, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
       .bind(id, u.id, planId, amount, via, str(b.reference, 80), proof, now).run();

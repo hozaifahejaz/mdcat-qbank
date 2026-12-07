@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import AppShell from "@/components/app/AppShell";
 import PayLogo, { type Brand } from "@/components/app/PayLogo";
 import { formatPhone } from "@/lib/auth";
-import { getTransferInfo, isRenewal, type Method, methodNames, money, paidItems, payConfig, type PlanId, plans, renewOff, renewPrice, sendTransfer, shrinkPicture, startCardPayment, type TransferInfo, type Via, vias } from "@/lib/billing";
+import { getTransferInfo, isRenewal, type Method, methodNames, money, paidItemsFor, payConfig, type PlanId, plansFor, renewOff, renewPrice, sendTransfer, shrinkPicture, startCardPayment, type TransferInfo, type Via, vias } from "@/lib/billing";
 import { friendlyError } from "@/lib/auth";
 import { site, supportHref } from "@/lib/site";
 import type { AccountUser } from "@/lib/user";
@@ -18,7 +18,6 @@ const methods: { id: Method; hint: string; brands: Brand[] }[] = [
   { id: "transfer", hint: "Send from any bank app or wallet, then upload the screenshot", brands: ["raast", "jazzcash", "easypaisa"] },
 ];
 
-const included = paidItems.slice(0, 4);
 
 const icon = {
   tick: <path d="m5 12.5 4.5 4.5L19 7.5" />,
@@ -50,6 +49,9 @@ function CopyRow({ label, value }: { label: string; value: string }) {
    Raast, JazzCash or Easypaisa: the student uploads the screenshot here and the plan opens when an admin approves it
    on /admin/payments. Each way shows only when it is switched on. */
 function Checkout({ user }: { user: AccountUser }) {
+  // Doctors pay per exam (lib/prices.ts); everyone else the pre-medical prices.
+  const plans = plansFor(user);
+  const included = paidItemsFor(user).slice(0, 4);
   const [planId, setPlanId] = useState<PlanId>("season");
   const [ways, setWays] = useState<{ card: boolean; transfer: boolean } | null>(null);
   const [method, setMethod] = useState<Method>("card");

@@ -1,6 +1,7 @@
-import { banks } from "../lib/banks";
 import { paper, site } from "../lib/site";
 import type { Env } from "./env";
+import { banks, fiveOptionBanks } from "../lib/banks";
+import { allowedBanks } from "./exams";
 import { json } from "./http";
 import { requireSession } from "./session";
 
@@ -36,7 +37,9 @@ export const appRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
   },
 
   "GET /api/study/banks": async ({ db, request }) => {
-    await requireSession(db, request);
-    return json(banks.map((b) => ({ id: b.id, name: b.name, short: b.short, blurb: b.blurb, subjects: b.subjects.map((s) => ({ name: s.name, chapters: s.chapters })) })));
+    // Every pre-medical bank, as before; a doctor bank only to an account that has it (staff have all).
+    const s = await requireSession(db, request);
+    const mine = new Set(allowedBanks(s).map((b) => b.id));
+    return json(banks.filter((b) => !fiveOptionBanks.has(b.id) || mine.has(b.id)).map((b) => ({ id: b.id, name: b.name, short: b.short, blurb: b.blurb, subjects: b.subjects.map((s) => ({ name: s.name, chapters: s.chapters })) })));
   },
 };

@@ -1,3 +1,7 @@
 # While pre-medical is the only area on the site, its own page only repeats the home page.
 # Remove this line when a second area opens (lib/on-site.ts).
 /pre-medical / 301
+
+# The doctors' exam pages, while the doctors area is off (lib/on-site.ts). Remove both lines when it opens.
+/pget / 302
+/fcps-part-1 / 302

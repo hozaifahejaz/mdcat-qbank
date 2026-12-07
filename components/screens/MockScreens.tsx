@@ -6,7 +6,7 @@ import Empty from "@/components/app/Empty";
 import type { TestResult } from "@/lib/dashboard-data";
 import { band, day, kindNames, pct } from "@/lib/format";
 import { useMyBanks } from "@/lib/my-banks";
-import { hoursText, type MockFormatId, mockFormat, mockFormats, NEG_MARK } from "@/lib/site";
+import { hoursText, type MockFormat, type MockFormatId, mockFormat, mockFormats, NEG_MARK } from "@/lib/site";
 import { type Catalog, testHref, watchCatalog, watchHistory } from "@/lib/study";
 import type { AccountUser } from "@/lib/user";
 
@@ -27,7 +27,7 @@ function useCatalog(bank: MockFormatId = "mdcat") {
   return catalog;
 }
 
-type Format = ReturnType<typeof mockFormat>;
+type Format = MockFormat;
 const countOf = (f: Format) => f.split.reduce((n, p) => n + p.count, 0);
 const BANK_KEY = "practice-bank";
 
@@ -64,9 +64,11 @@ function Mocks({ user }: { user: AccountUser }) {
   const mine = useMyBanks();
   const formats = Object.values(mockFormats).filter((f) => mine.some((b) => b.id === f.id));
   const [asked, setBank] = useState<MockFormatId>("mdcat");
-  useEffect(() => { try { const last = localStorage.getItem(BANK_KEY); if (last === "nums" || last === "aku") setBank(last); } catch {} }, []);
+  useEffect(() => { try { const last = localStorage.getItem(BANK_KEY); if (last && last in mockFormats) setBank(last as MockFormatId); } catch {} }, []);
   const bank = formats.some((f) => f.id === asked) ? asked : formats[0]?.id ?? "mdcat";
-  const format = mockFormats[bank];
+  const format: Format = mockFormats[bank];
+  // The free mini mock is a pre-medical one (the MDCAT paper in small); doctors start with their free questions.
+  const premed = bank === "mdcat" || bank === "nums" || bank === "aku";
   const facts = `${countOf(format)} MCQs · ${hoursText(format.minutes)}`;
   const catalog = useCatalog(bank);
   const taken = (recent ?? []).filter((t) => t.kind === "mock");
@@ -104,7 +106,7 @@ function Mocks({ user }: { user: AccountUser }) {
         <Split format={format} />
         <SplitLegend format={format} />
       </section>
-      {catalog && !paid && (
+      {catalog && !paid && premed && (
         <section className="dcard panel">
           <div className="panel-h">
             <h2>Your free mini mock</h2>
@@ -193,7 +195,7 @@ function MockIntro() {
   const [n, setN] = useState(1);
   const [mini, setMini] = useState(false);
   const [bank, setBank] = useState<MockFormatId>("mdcat");
-  const format = mockFormats[mini ? "mdcat" : bank];
+  const format: Format = mockFormats[mini ? "mdcat" : bank];
   const catalog = useCatalog(mini ? "mdcat" : bank);
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
@@ -222,7 +224,9 @@ function MockIntro() {
         <h2 className="panel-title">Before you start</h2>
         <ul className="rules">
           <li>The clock runs once you start, and keeps running if you leave. At zero the test submits itself.</li>
-          <li>Move freely between questions and flag any to come back to.</li>
+          {!mini && format.noBack
+            ? <li>As in the CPSP computer-based test: once you press Next you can&apos;t go back. A question you skip comes back once, after the last one.</li>
+            : <li>Move freely between questions and flag any to come back to.</li>}
           <li>Answers and explanations open when you submit.</li>
           <li>If you switch devices, the test picks up where you left off.</li>
           {mini && <li>Free accounts get one mini mock.</li>}

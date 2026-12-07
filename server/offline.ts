@@ -178,7 +178,7 @@ export const offlineRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
         .map((a) => a as Record<string, unknown>)
         .filter((a) => {
           const q = str(a.questionId, 20);
-          const ok = inPack.has(q) && !seen.has(q) && Number.isInteger(a.answer) && (a.answer as number) >= 0 && (a.answer as number) <= 3;
+          const ok = inPack.has(q) && !seen.has(q) && Number.isInteger(a.answer) && (a.answer as number) >= 0 && (a.answer as number) <= 4;
           if (ok) seen.add(q);
           return ok;
         })

@@ -3,7 +3,9 @@ import { api } from "@/lib/api";
 import { seen } from "@/lib/cache";
 import type { StudentUser } from "@/lib/user";
 
-export type Subject = "Biology" | "Chemistry" | "Physics" | "English" | "Logical Reasoning" | "Mathematics" | "General Knowledge" | "Pakistan Studies" | "Islamiat" | "Urdu";
+export type Subject = "Biology" | "Chemistry" | "Physics" | "English" | "Logical Reasoning" | "Mathematics" | "General Knowledge" | "Pakistan Studies" | "Islamiat" | "Urdu"
+  | "Anatomy" | "Physiology" | "Pathology" | "Pharmacology" | "Community Medicine" | "Biochemistry" | "Microbiology" | "Behavioural Sciences"
+  | "Medicine" | "Surgery" | "Obstetrics" | "Gynaecology";
 
 
 export type ChapterStat = { chapter: string; answered: number; available: number; correct: number };

@@ -47,7 +47,7 @@ export function testing(u: Tested): Test | null {
   if (u.role !== "admin" || !u.test) return null;
   try {
     const t = JSON.parse(u.test) as Partial<Test>;
-    const exams = cleanExams(t.area, t.exams);
+    const exams = cleanExams(t.area, t.exams, true);
     return { plan: t.plan === "free" ? "free" : "paid", area: exams.length ? t.area! : null, exams };
   } catch {
     return null;

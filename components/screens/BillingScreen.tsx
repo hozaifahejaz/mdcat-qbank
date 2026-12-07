@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AppShell, { AccountTabs, PageHead } from "@/components/app/AppShell";
-import { confirmPayment, getReceipts, isRenewal, money, paidWith, payConfig, plans, type Receipt, renewOff, renewPrice } from "@/lib/billing";
+import { confirmPayment, getReceipts, isRenewal, money, paidWith, payConfig, plansFor, type Receipt, renewOff, renewPrice } from "@/lib/billing";
 import { day, fullDay, planNames } from "@/lib/format";
 import { site, supportHref } from "@/lib/site";
 import { type AccountUser, forgetUser } from "@/lib/user";
@@ -30,6 +30,7 @@ const backWords: Record<Back, string> = {
 
 /* /account/billing — the plan and every payment. */
 function Billing({ user }: { user: AccountUser }) {
+  const plans = plansFor(user);
   const [receipts, setReceipts] = useState<Receipt[] | null>(null);
   const [card, setCard] = useState(false);
   const [back, setBack] = useState<Back | null>(null);

@@ -42,7 +42,8 @@ export type StartOptions = {
 };
 
 export type Item = { idx: number; q: Asked; answer: number | null; flagged: boolean; checked: boolean; bookmarked: boolean; seconds: number | null; reveal: Question | null; stats: Stats | null };
-export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[] };
+/* noBack: an FCPS Part 1 mock, where Next can't be undone and a skipped question comes back once (lib/site.ts). */
+export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[]; noBack?: boolean };
 
 export type Scored = { q: Question; chosen: number | null; flagged: boolean; bookmarked: boolean; seconds: number | null; stats: Stats | null };
 export type Review = { attempt: TestResult & { mode: Mode; seconds: number }; withdrawn: number; items: Scored[] };

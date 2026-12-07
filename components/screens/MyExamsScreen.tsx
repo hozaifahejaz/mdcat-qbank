@@ -60,7 +60,7 @@ function MyExams({ user }: { user: AccountUser }) {
           <h2 className="panel-title" id="mx-h">{areaById(area)?.name}</h2>
           <p className="muted">Tick the tests you are preparing for. Your question banks, mocks and home screen follow them, and your answers so far stay with you.</p>
         </div>
-        <ExamOptions area={area} value={picked} onChange={change} labelledBy="mx-h" unsure={false} />
+        <ExamOptions area={area} value={picked} onChange={change} labelledBy="mx-h" unsure={false} staff={!!user.testing} />
         {asksWhen && (
           <div className="wel-more">
             <span className="wel-q">When do you sit {choice!.exams.length > 1 ? "them" : "it"}?</span>
