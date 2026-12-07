@@ -1,4 +1,5 @@
 import Shell from "@/components/public/Shell";
+import { collegeHref } from "@/lib/college-pages";
 import { boardPath, boards, faqData, ld, mdcat, merit, meritKmu, next, paperPath, papers, provinces } from "@/lib/public";
 import { publicColleges } from "@/lib/colleges";
 import { pageMeta } from "@/lib/public-meta";
@@ -62,7 +63,7 @@ export default function ProvincePage({ slug }: { slug: string }) {
         <tbody>
           {list.map(([name, city]) => {
             const m = closing(name);
-            return <tr key={name}><td>{name}<small>{city}</small></td>{p.merit && <td className="n">{m ? `${m.toFixed(2)}%` : ""}</td>}</tr>;
+            return <tr key={name}><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}<small>{city}</small></td>{p.merit && <td className="n">{m ? `${m.toFixed(2)}%` : ""}</td>}</tr>;
           })}
         </tbody>
       </table>

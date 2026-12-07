@@ -110,3 +110,11 @@
   .hm-stats li:nth-child(3) { border-left: 0; }
   .hm-waves { height: 80px; }
 }
+
+/* Free study pages: six plain links, three to a row (two on a phone). */
+.hm-free { max-width: 880px; margin: 0 auto !important; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.hm-free a { display: grid; gap: 2px; height: 100%; padding: 18px 20px; border-radius: 16px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); transition: background .15s; }
+@media (hover: hover) { .hm-free a:hover { background: var(--x-bg); } }
+.hm-free b { font-size: 1rem; letter-spacing: -0.015em; }
+.hm-free span { font-size: .8125rem; color: var(--x-mute); }
+@media (max-width: 600px) { .hm-free { grid-template-columns: 1fr 1fr; gap: 10px; } .hm-free a { padding: 14px 16px; } }

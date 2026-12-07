@@ -73,6 +73,7 @@ export default function Nums() {
             <p className="xe-after">
               <a className="hm-link" href="/nums-mdcat/syllabus">NUMS syllabus<Arrow /></a>
               <a className="hm-link" href="/nums-mdcat/paper-pattern">Paper pattern and passing marks<Arrow /></a>
+              <a className="hm-link" href="/nums-mdcat/colleges">NUMS colleges, admission and fee<Arrow /></a>
               <a className="hm-link" href="/mdcat/aggregate-calculator/nums">NUMS aggregate<Arrow /></a>
             </p>
           </div>

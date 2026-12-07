@@ -3,13 +3,15 @@ import Shell from "@/components/public/Shell";
 import { collegesIn, places } from "@/lib/colleges";
 import { faqData, ld, mdcat, merit } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
+import CollegeView, { collegeMeta } from "@/components/public/CollegeView";
+import { collegeHref, collegePage, collegePages } from "@/lib/college-pages";
 import "../../landing-new.css";
 import "../../public.css";
 
 /* Medical colleges of one city or region: its government colleges (with the UHS closing merit where the college is
    on that list), its private colleges with MBBS seats, and the same questions answered for that place. */
 export const dynamicParams = false;
-export const generateStaticParams = () => places.map((p) => ({ place: p.slug }));
+export const generateStaticParams = () => [...places.map((p) => ({ place: p.slug })), ...collegePages.map((c) => ({ place: c.slug }))];
 const updated = "2026-12-01";
 
 type Params = Promise<{ place: string }>;
@@ -21,11 +23,13 @@ const find = async (params: Params) => {
 const closing = (name: string) => merit.colleges.find(([n]) => name.startsWith(n) || n.startsWith(name))?.[2];
 
 export async function generateMetadata({ params }: { params: Params }) {
+  const college = collegePage((await params).place);
+  if (college) return collegeMeta(college);
   const f = await find(params);
   if (!f) return {};
   const n = f.government.length + f.privates.length;
   return pageMeta({
-    title: `Medical Colleges in ${f.place.name}: Government and Private List`,
+    title: [`Medical Colleges in ${f.place.name}: Government and Private List`, `Medical Colleges in ${f.place.name}: Full List`].find((t) => t.length <= 60) ?? `Medical Colleges in ${f.place.name}`,
     description: `All ${n} medical colleges in ${f.place.name} on PMDC's lists: ${f.government.length} government and ${f.privates.length} private, with MBBS seats, closing merit where published and how admission works.`,
     path: `/medical-colleges/${f.place.slug}`,
     updated,
@@ -33,6 +37,8 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 
 export default async function Place({ params }: { params: Params }) {
+  const college = collegePage((await params).place);
+  if (college) return <CollegeView c={college} />;
   const f = await find(params);
   if (!f) notFound();
   const { place, government, privates } = f;
@@ -71,7 +77,7 @@ export default async function Place({ params }: { params: Params }) {
             <thead><tr><th>College</th>{many && <th>City</th>}{withMerit.length > 0 && <th className="n">Closing merit 2026</th>}</tr></thead>
             <tbody>
               {government.map(([name, city]) => (
-                <tr key={name}><td>{name}</td>{many && <td>{city}</td>}{withMerit.length > 0 && <td className="n">{closing(name) ? `${closing(name)!.toFixed(2)}%` : ""}</td>}</tr>
+                <tr key={name}><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td>{many && <td>{city}</td>}{withMerit.length > 0 && <td className="n">{closing(name) ? `${closing(name)!.toFixed(2)}%` : ""}</td>}</tr>
               ))}
             </tbody>
           </table>

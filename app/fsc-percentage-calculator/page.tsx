@@ -33,7 +33,7 @@ export default function FscPercentage() {
           sub={<>Enter your marks and the total on your result card. <b>{entry.hssc}%</b> is the least for MBBS and BDS.</>} />
 
         <Percent label="FSc or HSSC" total={1100} eg="e.g. 990" lines={[{ name: "Eligible for MBBS and BDS", pct: entry.hssc }]} />
-        <p className="tl-note">Then add your MDCAT and matric in the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>, or read about <a href="/fsc-pre-medical">FSc pre-medical</a>.</p>
+        <p className="tl-note">Then add your MDCAT and matric in the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>, or read about <a href="/fsc-pre-medical">FSc pre-medical</a>. O and A level students: <a href="/ibcc-equivalence-calculator">IBCC equivalence calculator</a>.</p>
 
         <section className="tl-sec">
           <ToolHead title="What FSc adds to your aggregate" sub={`FSc counts for ${w.hssc}%.`} />

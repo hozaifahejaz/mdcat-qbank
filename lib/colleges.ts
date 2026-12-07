@@ -120,3 +120,23 @@ export function collegesIn(place: (typeof places)[number]) {
     .filter((c) => place.cities.some((x) => c.city === x || (!c.city.includes(" ") && c.city === x) || (c.group === x))));
   return { government, privates };
 }
+
+/* Colleges that admit through NUMS on its own test, as named in NUMS's 2026-27 MBBS selection lists and its central
+   admission policy for affiliated colleges (2025-26). Seats: PMDC's private college list above, where it has the
+   college. Army Medical College is NUMS's own college. The Navy and Air Force colleges fill their designated seats
+   through NUMS too. */
+export const numsColleges: { name: string; city: string; seats?: number }[] = [
+  { name: "Army Medical College", city: "Rawalpindi" },
+  { name: "CMH Lahore Medical College", city: "Lahore", seats: 150 },
+  { name: "CMH Multan Institute of Medical Sciences", city: "Multan", seats: 150 },
+  { name: "CMH Kharian Medical College", city: "Kharian", seats: 150 },
+  { name: "CMH Institute of Medical Sciences", city: "Bahawalpur", seats: 100 },
+  { name: "HITEC Institute of Medical Sciences", city: "Taxila", seats: 150 },
+  { name: "Wah Medical College", city: "Wah Cantt", seats: 150 },
+  { name: "Karachi Institute of Medical Sciences", city: "Karachi", seats: 100 },
+  { name: "Quetta Institute of Medical Sciences", city: "Quetta", seats: 150 },
+];
+export const numsDesignated = ["Bahria University Medical and Dental College, Karachi", "Fazaia Medical College, Islamabad", "Fazaia Ruth Pfau Medical College, Karachi"];
+/* NUMS admission confirmation fee for 2026-27, paid to NUMS within two days of selection; the rest is paid to the
+   college (NUMS fee notice 2026-27; the 2025-26 central admission policy gives the same amounts). */
+export const numsFee = { open: 250000, foreign: 400000 };
