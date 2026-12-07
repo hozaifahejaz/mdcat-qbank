@@ -5,7 +5,10 @@ import type { PublicQuestion } from "@/lib/public";
    subjects. not 4 players. and an option to do the whole paper mixed"). Every question is in the page once, in
    paper order; the tabs above the number strip pick a subject, or the whole paper with the subjects shuffled
    together. Answers carry over between tabs. Without script the questions simply show one under another. */
-export default function PaperDeck({ groups, title, more, all: allName = "Whole paper" }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string }; all?: string }) {
+/* `exam` (minutes) adds a timed mode: the questions in paper order against the clock, answers hidden until the end
+   or until time runs out, then scored like the real thing. `print` adds a print button and an answer key that only
+   appears on paper. */
+export default function PaperDeck({ groups, title, more, all: allName = "Whole paper", exam, print }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string }; all?: string; exam?: number; print?: boolean }) {
   const all = groups.flatMap((g) => g.qs.map((q) => ({ q, sub: g.name })));
   const n = all.length;
   return (
@@ -15,6 +18,13 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
           <button type="button" role="tab" data-pd-tab="" aria-selected="true">{allName}<span>{n}</span></button>
           {groups.map((g) => <button key={g.name} type="button" role="tab" data-pd-tab={g.name} aria-selected="false">{g.name}<span>{g.qs.length}</span></button>)}
         </div>
+        {(exam || print) && (
+          <div className="pd-tools">
+            {exam && <button type="button" className="x3-btn hm-ghost" data-pd-exam={exam}>Timed paper, {exam} min</button>}
+            <span className="pd-clock" data-pd-clock hidden></span>
+            {print && <button type="button" className="x3-btn hm-ghost" data-pd-print>Print</button>}
+          </div>
+        )}
         <p><b data-pd-title>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
         <ol className="qz-nav" aria-label="Questions">
           {all.map((x, i) => <li key={x.q.id}><button type="button" data-qz-go={i} aria-label={`Question ${i + 1}`}>{i + 1}</button></li>)}
@@ -36,6 +46,12 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
           <button type="button" className="x3-btn hm-ghost x3-big" data-qz-again>Try again</button>
         </div>
       </div>
+      {print && (
+        <div className="pd-key">
+          <h3>Answer key</h3>
+          <ol>{all.map((x) => <li key={x.q.id}>{"ABCD"[x.q.answer]}</li>)}</ol>
+        </div>
+      )}
       <script dangerouslySetInnerHTML={{ __html: DECK }} />
     </section>
   );
@@ -44,31 +60,44 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
 const DECK = `(function(){var s=document.currentScript,r=s&&s.closest("[data-pd]");if(!r||r.dataset.on)return;r.dataset.on=1;r.classList.add("js");
 var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),subs=cards.map(function(c){return c.parentNode.dataset.sub}),nav=r.querySelector(".qz-nav"),tabs=[].slice.call(r.querySelectorAll("[data-pd-tab]"));
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),of=r.querySelector("[data-pd-of]"),ttl=r.querySelector("[data-pd-title]"),base=ttl.textContent;
-var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="";
+var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]");
 function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function btns(c){return [].slice.call(cards[c].querySelectorAll("ol.pick button"))}
-function mark(i){var c=L[i];go[i].className=done[c]?(ok[c]?"right":"wrong"):""}
+function mark(i){var c=L[i];go[i].className=done[c]?(ok[c]?"right":"wrong"):(ex&&sel[c]!=null?"ans":"")}
 function build(){nav.innerHTML="";go=L.map(function(c,i){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.dataset.qzGo=i;b.setAttribute("aria-label","Question "+(i+1));b.textContent=i+1;li.appendChild(b);nav.appendChild(li);return b});L.forEach(function(c,i){mark(i)})}
 function set(m){mode=m;tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.pdTab===m?"true":"false")});
 L=cards.map(function(c,k){return k}).filter(function(k){return !m||subs[k]===m});if(!m)mix(L);
 ttl.textContent=m?m+" \\u00b7 "+base:base+", mixed";of.textContent="of "+L.length+" right";r.classList.remove("over");fin.hidden=true;build();show(0)}
 function show(i){cur=i;var c=L[i];cards.forEach(function(x,k){x.classList.toggle("on",k===c)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
 count.textContent="Question "+(i+1)+" of "+L.length;prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
-if(done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score";hint.textContent=ok[c]?"Right.":"Not quite. Read why below."}
+if(ex){main.disabled=false;main.textContent=i<L.length-1?"Next question":"Finish the paper";hint.textContent=sel[c]!=null?"Answer saved.":"Pick an answer, or move on."}
+else if(done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score";hint.textContent=ok[c]?"Right.":"Not quite. Read why below."}
 else{main.textContent="Check answer";main.disabled=sel[c]==null;hint.textContent="Pick an answer, then check it."}}
-function pick(c,k){if(done[c])return;sel[c]=k;btns(c).forEach(function(b,j){b.classList.toggle("on",j===k)});show(cur)}
-function check(c){var a=+cards[c].querySelector("ol.pick").dataset.a,bs=btns(c);done[c]=1;ok[c]=sel[c]===a;
+function pick(c,k){if(done[c])return;sel[c]=k;btns(c).forEach(function(b,j){b.classList.toggle("on",j===k)});if(ex)mark(cur);show(cur)}
+function grade(c){var a=+cards[c].querySelector("ol.pick").dataset.a,bs=btns(c);done[c]=1;ok[c]=sel[c]===a;
 bs.forEach(function(b,j){b.classList.remove("on");if(j===a)b.classList.add("right");else if(j===sel[c])b.classList.add("wrong");b.disabled=true});
-cards[c].classList.add("checked");var d=cards[c].querySelector("details");if(d)d.open=true;mark(cur);show(cur)}
+cards[c].classList.add("checked");var d=cards[c].querySelector("details");if(d)d.open=true}
+function check(c){grade(c);mark(cur);show(cur)}
 function finish(){var n=L.filter(function(c){return ok[c]}).length,N=L.length;count.textContent="Your score";go.forEach(function(g){g.removeAttribute("aria-current")});r.classList.add("over");fin.hidden=false;r.querySelector("[data-qz-score]").textContent=n;
 r.querySelector("[data-qz-line]").textContent=n===N?"Every one right. The full bank has many more like these.":n>=N/2?"A good start. Keep practicing to lock it in.":"Read the explanations again, then keep practicing."}
+function fmt(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+function stop(){clearInterval(tick);tick=0;clock.hidden=true;if(exB)exB.hidden=false;r.classList.remove("exam")}
+function end(){if(!ex)return;ex=0;stop();L.forEach(function(c){if(!done[c])grade(c)});L.forEach(function(c,i){mark(i)});finish();top()}
+function clear(){cards.forEach(function(x,c){sel[c]=ok[c]=done[c]=undefined;x.classList.remove("checked");var d=x.querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})})}
+function startExam(){clear();ex=1;mode="";tabs.forEach(function(t){t.setAttribute("aria-selected","false")});L=cards.map(function(c,k){return k});
+ttl.textContent=base+", timed";of.textContent="of "+L.length+" right";r.classList.remove("over");r.classList.add("exam");fin.hidden=true;build();show(0);
+left=+exB.dataset.pdExam*60;exB.hidden=true;clock.hidden=false;clock.textContent=fmt(left);clearInterval(tick);tick=setInterval(function(){left--;clock.textContent=fmt(Math.max(left,0));if(left<=0)end()},1000);top()}
 function top(){if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:"start"})}
-function reset(){L.forEach(function(c){sel[c]=ok[c]=done[c]=undefined;cards[c].classList.remove("checked");var d=cards[c].querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})});set(mode)}
+function reset(){if(ex){ex=0;stop()}L.forEach(function(c){sel[c]=ok[c]=done[c]=undefined;cards[c].classList.remove("checked");var d=cards[c].querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})});set(mode)}
 r.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!r.contains(t))return;
+if(t===exB){startExam();return}
+if(t===prB){window.print();return}
+if(t.hasAttribute("data-pd-tab")&&ex)return;
 if(t.hasAttribute("data-pd-tab")){if(t.dataset.pdTab!==mode||!mode)set(t.dataset.pdTab);return}
 if(t.closest("ol.pick")){var c=cards.indexOf(t.closest(".pq"));pick(c,btns(c).indexOf(t));return}
 if(t.hasAttribute("data-qz-go")){r.classList.remove("over");fin.hidden=true;show(+t.dataset.qzGo);return}
 if(t===prev){if(cur>0)show(cur-1);return}
+if(t===main&&ex){if(cur<L.length-1){show(cur+1);top()}else end();return}
 if(t===main){var c2=L[cur];if(!done[c2]){if(sel[c2]!=null)check(c2)}else if(cur<L.length-1){show(cur+1);top()}else{finish();top()}return}
 if(t.hasAttribute("data-qz-again"))reset()});
 r.addEventListener("keydown",function(e){if(e.target.closest("input,textarea,summary,[role=tab]"))return;var k=e.key.toUpperCase(),m="ABCD".indexOf(k),c=L[cur];if(m<0&&/^[1-4]$/.test(k))m=+k-1;

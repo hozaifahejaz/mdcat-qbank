@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { collegeHref } from "@/lib/college-pages";
 import Shell from "@/components/public/Shell";
 import { faqData, ld, mdcat, mdcatNeeded, merit, meritKmu } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -102,7 +103,7 @@ export default async function MeritList({ params }: { params: Promise<{ body: st
         <thead><tr><th>College</th><th className="n">{b.nowLabel}</th><th className="n">{b.beforeLabel}</th></tr></thead>
         <tbody>
           {b.rows.map((r) => (
-            <tr key={r.name}><td>{r.name}<small>{r.city}</small></td><td className="n">{fmt(r.now)}{r.before !== null && <small>{change(r)}</small>}</td><td className="n">{r.before === null ? "" : fmt(r.before)}</td></tr>
+            <tr key={r.name}><td>{collegeHref(r.name) ? <a href={collegeHref(r.name)}>{r.name}</a> : r.name}<small>{r.city}</small></td><td className="n">{fmt(r.now)}{r.before !== null && <small>{change(r)}</small>}</td><td className="n">{r.before === null ? "" : fmt(r.before)}</td></tr>
           ))}
         </tbody>
       </table>
@@ -115,7 +116,7 @@ export default async function MeritList({ params }: { params: Promise<{ body: st
       <table className="pub-table tight">
         <thead><tr><th>College</th>{profiles.map(([f, m]) => <th key={f} className="n">FSc {f}%<small>matric {m}%</small></th>)}</tr></thead>
         <tbody>
-          {b.rows.map((r) => <tr key={r.name}><td>{r.name}</td>{profiles.map(([f, m]) => <td key={f} className="n">{need(r.now, f, m)}</td>)}</tr>)}
+          {b.rows.map((r) => <tr key={r.name}><td>{collegeHref(r.name) ? <a href={collegeHref(r.name)}>{r.name}</a> : r.name}</td>{profiles.map(([f, m]) => <td key={f} className="n">{need(r.now, f, m)}</td>)}</tr>)}
         </tbody>
       </table>
       <p className="note">Put in your own marks in the <a href={b.calc}>{b.name} aggregate calculator</a>. Next year&apos;s merit will differ, so aim a little above these.</p>

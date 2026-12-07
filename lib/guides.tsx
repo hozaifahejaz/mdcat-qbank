@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
 import { data, entry, mdcat, merit, meritKmu, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
+import { collegeHref } from "@/lib/college-pages";
 
 /* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
    from 1) that explains it. question: one question from the free set (lib/public-data.json) to try halfway through. */
@@ -167,7 +168,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "mdcat-vs-nums-vs-aku",
-    title: "MDCAT vs NUMS vs AKU test: what is different and how to prepare for all three",
+    title: "MDCAT vs NUMS vs AKU test: differences and how to prepare",
     description: `The MDCAT, NUMS MDCAT and AKU test compared: number of MCQs, time, subjects and negative marking, and how to prepare for more than one.`,
     answer: `The MDCAT is ${mdcat.mcqs} MCQs in ${mdcat.hours} hours with five subjects. The NUMS MDCAT is ${nums.mcqs} subject MCQs in ${nums.time} plus a psychological test. The AKU test is 100 MCQs in 2 hours with a reasoning section and some negative marking.`,
     updated: "2026-12-02",
@@ -237,7 +238,7 @@ export const guides: Guide[] = [
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
           <tbody>
-            {merit.colleges.slice(0, 10).map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
+            {merit.colleges.slice(0, 10).map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
           </tbody>
         </table></div>
         <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/merit-list/uhs">UHS merit list page</a>.</p>
@@ -737,6 +738,117 @@ export const guides: Guide[] = [
           <li><b>Private:</b> sirf tuition Rs 9 million ya us se zyada (paanch saal, Rs 1.8 million se 1.89 million saal ke hisaab se).</li>
         </ul>
         <p>Tafseel English mein: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>. Colleges ki list aur merit: <a href="/guides/medical-colleges-in-pakistan">medical colleges in Pakistan</a>. Government seat ke liye MDCAT mein kitne marks chahiye: <a href="/guides/mdcat-mein-kitne-marks-chahiye">yahan dekhein</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "careers-after-fsc-pre-medical",
+    title: "Careers after FSc pre-medical: MBBS, BDS and fields without MDCAT",
+    description: `What to do after FSc pre-medical: MBBS and BDS through the MDCAT, and degrees that need no MDCAT, such as Pharm-D, DPT, DVM, nursing, allied health and BS sciences.`,
+    answer: `MBBS and BDS need the MDCAT and at least ${entry.hssc}% in FSc pre-medical. Without the MDCAT you can study Pharm-D, DPT, DVM, BS Nursing, allied health sciences or a BS in a life science, each on that university's own merit or test.`,
+    updated: "2026-12-07",
+    facts: [
+      { b: "2", s: "degrees that need the MDCAT" },
+      { b: `${entry.hssc}%`, s: "least FSc for MBBS and BDS" },
+      { b: "5 years", s: "MBBS, Pharm-D, DPT, DVM" },
+      { b: "4 years", s: "BDS, nursing, BS degrees" },
+    ],
+    steps: [
+      { t: "Know your aggregate", s: "Then compare with last year", to: 1 },
+      { t: "Pick a second field", s: "Apply in parallel", to: 2 },
+      { t: "Decide on a repeat", s: "Your result lasts three years", to: 4 },
+    ],
+    body: (
+      <>
+        <h2>MBBS and BDS: the MDCAT route</h2>
+        <p>To become a doctor (MBBS, five years) or a dentist (BDS, four years) you sit the MDCAT and pass it with at least {mdcat.pass.mbbs}% for MBBS or {mdcat.pass.bds}% for BDS. Seats then go by aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%.</p>
+        <p>Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and compare it with the <a href="/mdcat/merit-list">closing merit of each college</a>.</p>
+
+        <h2>Degrees without the MDCAT</h2>
+        <ul>
+          <li><b>Pharm-D (five years):</b> pharmacist, in hospitals, the drug industry or a pharmacy.</li>
+          <li><b>DPT, Doctor of Physical Therapy (five years):</b> rehabilitation after injury, stroke and surgery.</li>
+          <li><b>DVM, Doctor of Veterinary Medicine (five years):</b> animal health, livestock and food safety.</li>
+          <li><b>BS Nursing (four years):</b> in steady demand at home and abroad.</li>
+          <li><b>Allied health sciences (four years):</b> medical lab technology, radiology and imaging, operation theatre, anaesthesia, optometry, dental technology.</li>
+          <li><b>BS sciences (four years):</b> biotechnology, microbiology, biochemistry, human nutrition, psychology, zoology, botany.</li>
+        </ul>
+        <p>Each university sets its own merit or entry test for these, so read its admission notice. Many open before MBBS lists are final, so apply in parallel rather than waiting.</p>
+
+        <h2>Choosing between them</h2>
+        <ol>
+          <li><b>Interest first:</b> five years of a field you dislike is a long time, however good the merit looks.</li>
+          <li><b>Cost:</b> a government seat is far cheaper than a private one. See the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</li>
+          <li><b>Where it leads:</b> MBBS and BDS lead to house job and specialisation; Pharm-D and DPT to licensed practice; BS degrees often to an MPhil.</li>
+        </ol>
+
+        <h2>Should you repeat the MDCAT?</h2>
+        <p>An MDCAT result stays valid for {entry.validYears} years, so a better score next year can lift your aggregate. Repeat if you were close to a college&apos;s closing merit and can study full time. Read the <a href="/guides/mdcat-preparation-for-repeaters">plan for repeaters</a>.</p>
+        <p>In Roman Urdu: <a href="/guides/fsc-pre-medical-ke-baad-kya-karein">FSc pre medical ke baad kya karein</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-eligibility-criteria",
+    title: `MDCAT eligibility criteria ${site.season}: FSc marks, domicile and O level`,
+    description: `Who can sit the MDCAT: at least ${entry.hssc}% in FSc pre-medical or equivalent, the province rule for domicile, O and A level equivalence, and the result's ${entry.validYears} year validity.`,
+    answer: `You need at least ${entry.hssc}% in FSc pre-medical or an equivalent such as A level with an IBCC certificate. You sit the test in the province of your domicile, and the result stays valid for ${entry.validYears} years.`,
+    updated: "2026-12-07",
+    facts: [
+      { b: `${entry.hssc}%`, s: "least FSc pre-medical" },
+      { b: `${entry.validYears} years`, s: "a result stays valid" },
+      { b: `${mdcat.pass.mbbs}%`, s: "to pass for MBBS" },
+      { b: "None", s: "negative marking" },
+    ],
+    body: (
+      <>
+        <h2>FSc marks</h2>
+        <p>PMDC raised the least FSc pre-medical mark from 60% to {entry.hssc}% in June 2025. An equivalent qualification counts the same.</p>
+        <p>Find your percentage with the <a href="/fsc-percentage-calculator">FSc percentage calculator</a>.</p>
+
+        <h2>O and A level students</h2>
+        <p>You need an IBCC equivalence certificate showing at least {entry.hssc}% for FSc pre-medical. A level must include Biology, Chemistry and Physics. Check where you stand with the <a href="/ibcc-equivalence-calculator">IBCC equivalence calculator</a>.</p>
+
+        <h2>Domicile and province</h2>
+        <p>Since 2025 the MDCAT is held by a university in each province, and you sit it in the province of your domicile and education. Each province&apos;s admitting university then fills its colleges: see <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
+
+        <h2>After the test</h2>
+        <ul>
+          <li><b>Passing marks:</b> {mdcat.pass.mbbs}% for MBBS ({Math.ceil(mdcat.mcqs * mdcat.pass.mbbs / 100)} of {mdcat.mcqs}) and {mdcat.pass.bds}% for BDS ({Math.ceil(mdcat.mcqs * mdcat.pass.bds / 100)}).</li>
+          <li><b>Validity:</b> a result counts for {entry.validYears} years, so you can use your best recent score.</li>
+          <li><b>NUMS and AKU</b> run their own tests: see <a href="/guides/mdcat-vs-nums-vs-aku">how the three differ</a>.</li>
+        </ul>
+        <p>More on the paper itself: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a> and <a href="/guides/mdcat-passing-marks">passing marks</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-passing-marks",
+    title: "MDCAT passing marks: MBBS, BDS and negative marking",
+    description: `MDCAT passing marks are ${mdcat.pass.mbbs}% for MBBS and ${mdcat.pass.bds}% for BDS, which is ${Math.ceil(mdcat.mcqs * mdcat.pass.mbbs / 100)} and ${Math.ceil(mdcat.mcqs * mdcat.pass.bds / 100)} out of ${mdcat.mcqs}. No negative marking. What passing means for a government seat.`,
+    answer: `You pass the MDCAT with ${mdcat.pass.mbbs}% for MBBS (${Math.ceil(mdcat.mcqs * mdcat.pass.mbbs / 100)} of ${mdcat.mcqs}) and ${mdcat.pass.bds}% for BDS (${Math.ceil(mdcat.mcqs * mdcat.pass.bds / 100)}). There is no negative marking. Passing only makes you eligible; a government seat needs a far higher aggregate.`,
+    updated: "2026-12-07",
+    facts: [
+      { b: String(Math.ceil(mdcat.mcqs * mdcat.pass.mbbs / 100)), s: `of ${mdcat.mcqs} to pass for MBBS` },
+      { b: String(Math.ceil(mdcat.mcqs * mdcat.pass.bds / 100)), s: `of ${mdcat.mcqs} to pass for BDS` },
+      { b: "None", s: "negative marking" },
+      { b: `${merit.colleges.at(-1)![2].toFixed(1)}%`, s: "lowest Punjab public closing merit" },
+    ],
+    body: (
+      <>
+        <h2>Passing is not the same as a seat</h2>
+        <p>PMDC sets the pass line: {mdcat.pass.mbbs}% for MBBS and {mdcat.pass.bds}% for BDS. In April 2026 PMDC allowed a one-time cut of up to 3% only to fill seats left empty in 2025-26; that ended with that session.</p>
+        <p>Passing lets you apply. Seats go by aggregate, and in the UHS first list of {merit.listed.now} the last Punjab public MBBS seat on open merit went at {merit.colleges.at(-1)![2].toFixed(2)}%. See <a href="/guides/mdcat-mein-kitne-marks-chahiye">how many marks you need for a government seat</a>.</p>
+
+        <h2>No negative marking</h2>
+        <p>A wrong answer costs nothing, so never leave a question blank. If you are unsure, cut the options you know are wrong and pick from the rest.</p>
+
+        <h2>Check your own numbers</h2>
+        <ul>
+          <li><a href="/mdcat/marks-needed">MDCAT marks needed calculator</a>: the score that reaches a college.</li>
+          <li><a href="/mdcat/percentage-calculator">MDCAT percentage calculator</a>: your score as a percentage.</li>
+          <li><a href="/mdcat/aggregate-calculator">Aggregate calculator</a>: your merit for every university.</li>
+        </ul>
       </>
     ),
   },

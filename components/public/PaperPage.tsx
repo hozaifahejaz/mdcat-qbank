@@ -23,12 +23,14 @@ export const paperMeta = (p: PaperData) => {
   });
 };
 
+/* Minutes for the timed mode: one minute a question, as the real papers since 2025 allow (180 in 3 hours). */
+const minutes = (p: PaperData) => p.samples.length;
+
 // `pattern` and `plain` described the old glance box, removed 2026-12-02; kept so the year pages need no change.
 export default function PaperPage({ p, note }: { p: PaperData; note: string; pattern?: string; plain?: boolean }) {
   const w = who(p);
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: `${p.body ? `${p.body} ` : ""}${p.year} paper`, href: w.path }];
   const sets = subjects.map((s) => ({ s, qs: p.samples.filter((q) => (q as { subject?: string }).subject === s.name) })).filter((x) => x.qs.length);
-  const others = allPapers().filter((x) => x.path !== w.path);
   const start = signupHref({ area: "medical", exam: "mdcat" });
   return (
     <Shell trail={trail}>
@@ -43,8 +45,12 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
         </div>
       </header>
 
+      <nav className="pp-jump pp-years" aria-label="Other papers">
+        {allPapers().slice(0, 30).map((x) => x.path === w.path ? <b key={x.path}>{x.body} {x.o.year}</b> : <a key={x.path} href={x.path}>{x.body} {x.o.year}</a>)}
+      </nav>
+
       <h2 id="solve" className="pp-anchor">Solve the paper</h2>
-      <PaperDeck groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
+      <PaperDeck exam={minutes(p)} print groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
 
       <h2>Questions per chapter</h2>
       <div className="pub-cols">
@@ -63,7 +69,7 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
 
       <p className="note">
         {note}
-        {others.length > 0 && <> More solved papers: {others.map((x, i) => <span key={x.path}>{i > 0 && ", "}<a href={x.path}>{x.body} MDCAT {x.o.year}</a></span>)}.</>}
+        {" "}Every question by chapter: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`/mdcat/${s.slug}/past-papers`}>{s.name}</a></span>)}.
       </p>
     </Shell>
   );

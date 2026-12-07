@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { collegeHref } from "@/lib/college-pages";
 import Aggregate from "@/components/public/Aggregate";
 import { ToolHead, ToolHero } from "@/components/public/Drawn";
 import { abs, checkedText, faqData, ld, mdcat, merit, meritKmu, universities } from "@/lib/public";
@@ -65,7 +66,7 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
               <thead><tr><th>College</th><th className="n">2026</th><th className="n">2025</th></tr></thead>
               <tbody>
                 {merit.colleges.map(([name, city, now, before]) => (
-                  <tr key={name}><td>{name}<small>{city}</small></td><td className="n">{now.toFixed(2)}%</td><td className="n">{before === null ? "" : `${before.toFixed(2)}%`}</td></tr>
+                  <tr key={name}><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}<small>{city}</small></td><td className="n">{now.toFixed(2)}%</td><td className="n">{before === null ? "" : `${before.toFixed(2)}%`}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -80,7 +81,7 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
           <table className="pub-table tl-merit">
             <thead><tr><th>College</th><th className="n">{meritKmu.now.session}</th><th className="n">{meritKmu.session}</th></tr></thead>
             <tbody>
-              {meritKmu.colleges.map(([name, city, now, before]) => <tr key={name}><td>{name}<small>{city}</small></td><td className="n">{now.toFixed(2)}%</td><td className="n">{before === null ? "" : `${before.toFixed(2)}%`}</td></tr>)}
+              {meritKmu.colleges.map(([name, city, now, before]) => <tr key={name}><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}<small>{city}</small></td><td className="n">{now.toFixed(2)}%</td><td className="n">{before === null ? "" : `${before.toFixed(2)}%`}</td></tr>)}
             </tbody>
           </table>
           <p className="tl-note">Public colleges in Khyber Pakhtunkhwa. Later rounds close a little lower. <a href="/mdcat/merit-list/kmu">KMU merit list, BDS too</a>.</p>

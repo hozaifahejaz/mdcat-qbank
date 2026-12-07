@@ -44,6 +44,7 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
             <li><a href="/mdcat/aggregate-calculator">Aggregate calculator</a></li>
             <li><a href="/mdcat/marks-needed">Marks needed</a></li>
             <li><a href="/mdcat/percentage-calculator">Percentage calculator</a></li>
+            <li><a href="/ibcc-equivalence-calculator">IBCC equivalence</a></li>
             <li><a href="/guides/medical-colleges-in-pakistan">Medical colleges</a></li>
             <li><a href="/guides/mbbs-fee-in-pakistan">MBBS fee</a></li>
             <li><a href="/guides">Guides</a></li>

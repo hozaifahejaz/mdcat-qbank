@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const f = await find(params);
   if (!f) return {};
   return pageMeta({
-    title: `${f.c.name} MDCAT Past Papers: ${f.n} Solved MCQs`,
+    title: [`${f.c.name} MDCAT Past Papers: ${f.n} Solved MCQs`, `${f.c.name} Past Papers: ${f.n} MDCAT MCQs`, `${f.c.name} MDCAT Past Papers`].find((t) => t.length <= 60) ?? `${f.c.name} Past Papers`,
     description: `Every ${f.c.name.toLowerCase()} question from ${f.list.length} MDCAT past papers (${f.from} to ${f.to}), solved with full explanations, plus the ideas asked again and again. Free, no sign-up.`,
     path: chapterPapersPath(f.s.slug, f.c.slug),
   });

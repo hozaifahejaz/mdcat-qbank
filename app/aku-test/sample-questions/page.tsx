@@ -22,7 +22,7 @@ const format = mockFormats.aku;
 const all = format.split.reduce((n, p) => n + p.count, 0);
 
 export const metadata = pageMeta({
-  title: "AKU Entry Test Sample Questions with Answers (Maths and Science Reasoning)",
+  title: "AKU Entry Test Sample Questions with Answers",
   description: `${count} free sample questions for the Aga Khan University MBBS entry test with answers and explanations: mathematics reasoning by topic and science reasoning.`,
   path: "/aku-test/sample-questions",
   updated: "2026-12-01",

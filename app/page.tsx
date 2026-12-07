@@ -15,7 +15,11 @@ import "./home.css";
 /* The landing page: experiment 8's "I'm preparing for ___" hero (no cards under it), then the tests as one list, pricing
    in one joined block with the ways to pay under it, one section for the coming apps, and the FAQ. Styles for the
    list, pricing and apps are in home.css under .hm (2026-12-01). */
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: { absolute: `MDCAT MCQs, Past Papers and Mocks | ${site.name}` },
+  description: "MDCAT preparation: chapter-wise MCQs with full explanations, solved past papers 2008 to 2026, timed mocks and merit calculators. NUMS and AKU too.",
+  alternates: { canonical: "/" },
+};
 
 const faqs = medicalFaqs();
 
@@ -28,6 +32,16 @@ const exams = [
   { id: "nums", logo: "nums", name: "NUMS MDCAT", by: "Set by NUMS", paper: `${mcqs("nums")} MCQs · ${hoursText(mockFormats.nums.minutes)}`, count: round(data.banks.nums ?? 0), href: "/nums-mdcat" },
   { id: "aku", logo: "aku", name: "AKU test", by: "Aga Khan University", paper: `${mcqs("aku")} MCQs · ${hoursText(mockFormats.aku.minutes)}`, count: round(data.banks.aku ?? 0), href: "/aku-test" },
   { id: "fsc1", logo: "fbise", name: "FSc Pre-Medical", by: "Part 1 and Part 2", paper: "Chapter by chapter", count: round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0)), href: "/mdcat/syllabus" },
+];
+
+/* Free study pages, one tap from the home page: what students come back for most. */
+const free = [
+  { href: "/mdcat/past-papers", b: "Past papers", s: "Solved, 2008 to 2026" },
+  { href: "/mdcat/mock-test", b: "Free mock test", s: "Timed, like the real paper" },
+  { href: "/mdcat/biology", b: "Chapter MCQs", s: "Every chapter, with answers" },
+  { href: "/mdcat/aggregate-calculator", b: "Aggregate calculator", s: "Your merit in a minute" },
+  { href: "/mdcat/merit-list", b: "Merit lists", s: "Closing merit by college" },
+  { href: "/mdcat/syllabus", b: "Syllabus", s: "Every chapter, by weight" },
 ];
 
 const Arrow = () => (
@@ -60,7 +74,7 @@ export default function Home() {
       <header className="hm-hero">
         <div className="x3-wrap hm-herowrap">
           <p className="hm-kicker">Question bank for MDCAT, NUMS and AKU</p>
-          <h1>I&apos;m preparing for<br /><span>medical college</span></h1>
+          <h1>I&apos;m preparing for<br /><span>MDCAT</span></h1>
           <p className="hm-lede">Original MCQs with a full explanation on every one, and timed mocks built like the real paper.</p>
           <div className="hm-ctas">
             <a className="x3-btn x3-blue x3-big" href={startHref("medical")}>Start free</a>
@@ -99,6 +113,17 @@ export default function Home() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="free" className="x3-sec">
+          <div className="x3-wrap">
+            <div className="x3-head">
+              <h2>Free to use.<br /><span className="mute">No sign-up needed.</span></h2>
+            </div>
+            <ul className="hm-free">
+              {free.map((f) => <li key={f.href}><a href={f.href}><b>{f.b}</b><span>{f.s}</span></a></li>)}
             </ul>
           </div>
         </section>

@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!f) return {};
   const aka = f.c.aka;
   return pageMeta({
-    title: aka.length ? `${f.c.name} MCQs: ${aka.slice(0, 2).join(", ")} | MDCAT ${f.s.name}` : `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`,
+    title: [`${f.c.name} MCQs: ${aka.slice(0, 2).join(", ")} | MDCAT ${f.s.name}`, `${f.c.name} MCQs: ${aka[0]} | MDCAT ${f.s.name}`, `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`, `${f.c.name} MCQs | MDCAT ${f.s.name}`, `${f.c.name} MCQs for MDCAT`].filter((t, i) => i > 1 || aka.length > i).find((t) => t.length <= 60) ?? `${f.c.name} MCQs for MDCAT`,
     description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations${noteFor(f.s.name, f.c.slug) ? ", plus short notes" : ""}${aka.length ? `, covering ${list(aka)}` : ""}. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
     path: `/mdcat/${f.s.slug}/${f.c.slug}`,
   });
