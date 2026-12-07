@@ -11,6 +11,7 @@
    topic that no chapter page shows, and how many past paper questions were on it. Everything else stays behind sign-in.
 
    ONLY=boards node scripts/public-samples.mjs  does the same for the `boards` block (other bodies' papers).
+   ONLY=older node scripts/public-samples.mjs  adds UHS papers missing from the `older` block, keeping the rest.
    ONLY=topics node scripts/public-samples.mjs  rewrites just the `topics` block and leaves the rest of the file as it is,
    so a local database that differs a little from the live one cannot change the other pages. */
 import { DatabaseSync } from "node:sqlite";
@@ -67,7 +68,7 @@ function paperOf(year) {
 }
 // `paper` is the latest paper, which the chapter and subject pages count from; `older` holds the papers before it.
 const paper = paperOf(2026);
-const older = [paperOf(2025), paperOf(2024), paperOf(2019), paperOf(2018), paperOf(2017), paperOf(2016), paperOf(2015), paperOf(2014), paperOf(2013), paperOf(2012), paperOf(2011), paperOf(2010), paperOf(2009), paperOf(2008)];
+const older = [paperOf(2025), paperOf(2024), paperOf(2023), paperOf(2022), paperOf(2019), paperOf(2018), paperOf(2017), paperOf(2016), paperOf(2015), paperOf(2014), paperOf(2013), paperOf(2012), paperOf(2011), paperOf(2010), paperOf(2009), paperOf(2008)];
 
 /* Papers of the other testing bodies (KMU, SZABMU, SIBA...), listed in paper_sets by body, year and question number,
    shaped like paperOf and in the paper's own order. */
@@ -84,7 +85,7 @@ function setOf(body, year) {
   p.total = rows.length;
   return p;
 }
-const boards = [setOf("KMU", 2025), setOf("SZABMU", 2025), setOf("SZABMU", 2026), setOf("SIBA", 2025)];
+const boards = [setOf("KMU", 2025), setOf("KMU", 2024), setOf("SZABMU", 2025), setOf("SZABMU", 2026), setOf("SIBA", 2025)];
 
 const aku = {};
 for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {
@@ -130,6 +131,13 @@ const banks = Object.fromEntries(all("SELECT bank, count(*) AS n FROM bank_serve
 if (only === "boards") {
   writeFileSync(out, JSON.stringify({ ...before, boards }, null, 1) + "\n");
   console.log(`public-data.json: boards only, ${boards.map((b) => `${b.body} ${b.year} (${b.samples.length})`).join(", ")}`);
+  process.exit(0);
+}
+if (only === "older") {
+  // Adds papers that the file doesn't have yet; papers already in it stay exactly as they are.
+  const kept = older.map((p) => before.older.find((b) => b.year === p.year) ?? p);
+  writeFileSync(out, JSON.stringify({ ...before, older: kept }, null, 1) + "\n");
+  console.log(`public-data.json: older papers only, ${kept.map((p) => `${p.year} (${p.samples.length})`).join(", ")}`);
   process.exit(0);
 }
 if (only === "topics") {

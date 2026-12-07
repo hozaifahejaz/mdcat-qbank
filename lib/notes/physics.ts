@@ -79,6 +79,20 @@ export const physics: Record<string, Note> = {
         "Range R = u² sin 2θ ÷ g. It is greatest at 45°.",
         "Angles that add up to 90°, such as 30° and 60°, give the same range.",
       ] },
+      { h: "Graphs", points: [
+        "A curve that gets steeper on a displacement-time graph shows increasing velocity; a flattening curve shows the body slowing down.",
+        "The area under a velocity-time graph is the displacement; the area under an acceleration-time graph is the change in velocity.",
+        "For a body falling from rest, distances covered in successive equal seconds go in the ratio 1 : 3 : 5 : 7.",
+        "A horizontal velocity-time line means zero acceleration; a line crossing the time axis means the body reverses direction.",
+        "A body thrown straight up has zero velocity at the top but its acceleration is still g downward.",
+      ] },
+      { h: "Forces in practice", points: [
+        "Friction always acts against the relative motion of surfaces; static friction is greater than kinetic friction.",
+        "In a lift accelerating upward, apparent weight = m(g + a); accelerating downward, m(g − a); in free fall it is zero.",
+        "Action and reaction act on different bodies, so they never cancel each other.",
+        "Impulse = force × time = change in momentum. Airbags and crumple zones lengthen the time, so the force is smaller.",
+        "When a gun fires, the bullet and gun get equal and opposite momenta, so the heavier gun recoils with a much smaller speed.",
+      ] },
     ],
     facts: [
       ["Unit of momentum", "kg m s⁻¹ or N s"],
@@ -270,6 +284,20 @@ export const physics: Record<string, Note> = {
         "A pipe closed at one end gives only odd harmonics: f₁ = v ÷ 4L.",
         "Doppler effect: an approaching source sounds higher, a receding one lower. It is used to measure blood flow.",
       ] },
+      { h: "Formulas that come up", points: [
+        "Sound travels fastest in solids and slowest in gases: about 5000 m/s in steel, 1500 m/s in water and 340 m/s in air.",
+        "Quartering the mass on a spring doubles its frequency; making a pendulum four times longer doubles its period.",
+        "A second's pendulum has a period of 2 s and a length of about 1 m on Earth.",
+        "Speed of sound in a gas: v = √(γP/ρ). It rises about 0.61 m/s for each 1 °C, and does not change with pressure alone.",
+        "Intensity is proportional to amplitude squared; loudness depends on intensity, and pitch on frequency.",
+      ] },
+      { h: "Doppler effect in detail", points: [
+        "Source moving toward a still observer: f' = f v/(v − us). Away: f' = f v/(v + us).",
+        "Observer moving toward a still source: f' = f (v + uo)/v.",
+        "A source at half the speed of sound approaching doubles the heard frequency.",
+        "Light from receding galaxies is red-shifted; approaching stars are blue-shifted.",
+        "Radar speed guns, echocardiography and Doppler ultrasound of blood flow all use the Doppler effect.",
+      ] },
     ],
     facts: [
       ["Wave equation", "v = fλ"],
@@ -370,6 +398,20 @@ export const physics: Record<string, Note> = {
         "A dielectric becomes polarised and raises the capacitance.",
         "Charging and discharging follow e^(−t ÷ RC). The time constant is RC.",
       ] },
+      { h: "Energy and charge", points: [
+        "Energy stored in a capacitor: W = ½QV = ½CV² = Q²/2C. Doubling the charge on a fixed capacitor quadruples the energy.",
+        "Sharing a charge between two equal capacitors halves the total stored energy; the rest is lost as heat in the wires.",
+        "Charging an isolated sphere puts all the charge on its outer surface; the charge density is highest where the surface curves most sharply.",
+        "The work done moving a charge along an equipotential surface is zero, and field lines always cross equipotentials at right angles.",
+        "Midway between equal and opposite charges, the potential is zero but the field is not.",
+      ] },
+      { h: "Conductors and dielectrics", points: [
+        "Charge on a conductor sits on its outer surface, and the field inside a charged hollow conductor is zero (electrostatic shielding).",
+        "A dielectric of relative permittivity εr increases capacitance εr times: C = εrε₀A/d.",
+        "With the battery disconnected, inserting a dielectric lowers the voltage and the field; with the battery connected, it raises the charge.",
+        "Capacitors in parallel add: C = C₁ + C₂. In series, 1/C = 1/C₁ + 1/C₂, so the total is less than the smallest.",
+        "Time constant of an RC circuit is RC: the time for the charge to reach about 63 percent of its final value.",
+      ] },
     ],
     facts: [
       ["k", "9 × 10⁹ N m² C⁻²"],
@@ -421,6 +463,20 @@ export const physics: Record<string, Note> = {
         "Second rule: the voltage changes round a closed loop add up to zero. It expresses conservation of energy.",
         "A Wheatstone bridge is balanced when P ÷ Q = R ÷ S.",
         "A potentiometer draws no current at balance, so it measures the true emf.",
+      ] },
+      { h: "Working circuit problems", points: [
+        "When a battery is short-circuited, the current is E/r, limited only by its internal resistance.",
+        "Power in the load is I²R; total power from the source is EI. The difference, I²r, is lost inside the source.",
+        "Maximum power reaches the load when R = r; it is E²/4r and the efficiency is then 50 percent.",
+        "Equal resistors R: n in series give nR, n in parallel give R/n.",
+        "Household appliances are connected in parallel, so each gets the full mains voltage and can be switched on its own.",
+      ] },
+      { h: "Meters and temperature", points: [
+        "An ammeter is placed in series and has very low resistance; a galvanometer becomes one with a small shunt in parallel.",
+        "A voltmeter is placed in parallel and has very high resistance; a galvanometer becomes one with a large resistance in series.",
+        "A potentiometer measures emf without drawing current from the cell, so it is more accurate than a voltmeter.",
+        "Metals have a positive temperature coefficient; semiconductors and thermistors (NTC) have a negative one.",
+        "Resistivity is a property of the material; cutting a wire changes its resistance but not its resistivity.",
       ] },
     ],
     facts: [
@@ -656,6 +712,20 @@ export const physics: Record<string, Note> = {
       { h: "Uses", points: [
         "Iodine-131 is used for the thyroid gland. Cobalt-60 gamma rays treat cancer.",
         "Fast dividing cells such as cancer cells are damaged most by radiation, but healthy cells are harmed too.",
+      ] },
+      { h: "Matter waves and X-rays", points: [
+        "de Broglie wavelength λ = h/mv: at the same speed, heavier particles have shorter wavelengths.",
+        "Electron diffraction by crystals (Davisson and Germer) confirmed that electrons behave as waves.",
+        "In the Compton effect a scattered X-ray photon has lower energy and longer wavelength; the electron recoils.",
+        "Pair production turns a photon of at least 1.02 MeV into an electron and a positron; annihilation is the reverse.",
+        "X-rays are made when fast electrons hit a heavy metal target; the shortest wavelength depends only on the accelerating voltage.",
+      ] },
+      { h: "Doses and safety", points: [
+        "Absorbed dose is measured in gray (1 Gy = 1 J/kg = 100 rad).",
+        "Equivalent dose = absorbed dose x RBE (quality factor), measured in sievert (1 Sv = 100 rem).",
+        "Alpha particles are most ionising but least penetrating (stopped by paper); gamma rays are least ionising and most penetrating.",
+        "Activity is measured in becquerel (1 Bq = one decay per second); 1 curie = 3.7 x 10¹⁰ Bq.",
+        "Tracers such as technetium-99m are chosen for short half-lives and gamma emission, so they can be detected outside the body.",
       ] },
     ],
     facts: [
