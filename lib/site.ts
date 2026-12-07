@@ -43,6 +43,18 @@ export const paper = [
 /* The full mocks a student can sit, by the paper they copy: how many questions from each subject and how long.
    NUMS is its 150-MCQ subject paper (NUMS notice for 2026): 2 hours 45 minutes, no Logical Reasoning.
    negFirst is how many of the first questions take marks off for a wrong answer. */
+/* An FCPS Part 1 paper: basic sciences applied to the speciality (see mockFormats below). */
+function fcpsSplit(applied: string) {
+  return [
+    { subject: "Anatomy", count: 20, tone: "var(--peach)", solid: "#d9822b" },
+    { subject: "Physiology", count: 20, tone: "var(--sky)", solid: "var(--blue)" },
+    { subject: "Pathology", count: 20, tone: "var(--lilac)", solid: "#8a63ff" },
+    { subject: "Pharmacology", count: 15, tone: "var(--mint)", solid: "var(--good)" },
+    { subject: "Biochemistry", count: 10, tone: "var(--sky)", solid: "#0f9fb5" },
+    { subject: "Microbiology", count: 5, tone: "var(--mint)", solid: "#1f9d6b" },
+    { subject: applied, count: 10, tone: "var(--lemon)", solid: "#b08d00" },
+  ];
+}
 export const mockFormats = {
   mdcat: { id: "mdcat", name: "Full mock", label: "MDCAT", minutes: 180, negFirst: 0, split: paper },
   nums: {
@@ -67,9 +79,39 @@ export const mockFormats = {
       { subject: "Mathematics", count: 30, first: 0, tone: "var(--lemon)", solid: "#c9a400" },
     ],
   },
+  /* Doctors. Each mock is one paper of the real exam: 100 single-best MCQs with five options in 2 hours, no negative
+     marking. PGET Paper I follows the UHS table of specifications (uhs.edu.pk/downloads/TOSPGETNEW.pdf); Paper II
+     draws on the speciality's bank (Obstetrics and Gynaecology split evenly until its TOS numbers are in).
+     FCPS Part 1 (CPSP notice, January 2027): Paper I and Paper II alike, and once you press Next you can't go back
+     (noBack); CPSP publishes no subject split, so this one is ours until the FCPS-I curriculum is in. */
+  bsc: {
+    id: "bsc", name: "PGET Paper I mock", label: "PGET Paper I", minutes: 120, negFirst: 0,
+    split: [
+      { subject: "Anatomy", count: 20, tone: "var(--peach)", solid: "#d9822b" },
+      { subject: "Physiology", count: 19, tone: "var(--sky)", solid: "var(--blue)" },
+      { subject: "Pathology", count: 13, tone: "var(--lilac)", solid: "#8a63ff" },
+      { subject: "Pharmacology", count: 13, tone: "var(--mint)", solid: "var(--good)" },
+      { subject: "Community Medicine", count: 12, tone: "var(--lemon)", solid: "#b08d00" },
+      { subject: "Biochemistry", count: 11, tone: "var(--sky)", solid: "#0f9fb5" },
+      { subject: "Microbiology", count: 7, tone: "var(--mint)", solid: "#1f9d6b" },
+      { subject: "Behavioural Sciences", count: 5, tone: "var(--lilac)", solid: "#a05acb" },
+    ],
+  },
+  pmed: { id: "pmed", name: "PGET Medicine Paper II mock", label: "PGET Paper II", minutes: 120, negFirst: 0, split: [{ subject: "Medicine", count: 100, tone: "var(--sky)", solid: "var(--blue)" }] },
+  psurg: { id: "psurg", name: "PGET Surgery Paper II mock", label: "PGET Paper II", minutes: 120, negFirst: 0, split: [{ subject: "Surgery", count: 100, tone: "var(--peach)", solid: "var(--warn)" }] },
+  pgyn: {
+    id: "pgyn", name: "PGET Gynaecology Paper II mock", label: "PGET Paper II", minutes: 120, negFirst: 0,
+    split: [{ subject: "Obstetrics", count: 50, tone: "var(--lilac)", solid: "#8a63ff" }, { subject: "Gynaecology", count: 50, tone: "var(--lilac)", solid: "#a05acb" }],
+  },
+  fmed: { id: "fmed", name: "FCPS Part 1 Medicine mock", label: "FCPS Part 1", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied medicine") },
+  fsurg: { id: "fsurg", name: "FCPS Part 1 Surgery mock", label: "FCPS Part 1", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied surgery") },
+  fgyn: { id: "fgyn", name: "FCPS Part 1 Gynaecology mock", label: "FCPS Part 1", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied gynaecology") },
 } as const;
 export type MockFormatId = keyof typeof mockFormats;
-export const mockFormat = (id: unknown) => mockFormats[id === "nums" || id === "aku" ? id : "mdcat"];
+export type MockFormat = { id: MockFormatId; name: string; label: string; minutes: number; negFirst: number; noBack?: boolean; split: readonly { subject: string; count: number; tone: string; solid: string; first?: number }[] };
+export const mockFormat = (id: unknown): MockFormat => (typeof id === "string" && id in mockFormats ? mockFormats[id as MockFormatId] : mockFormats.mdcat);
+/* Whether a mock lets you go back to an earlier question (FCPS Part 1 doesn't). */
+export const noBack = (f: MockFormat) => !!f.noBack;
 export const NEG_MARK = 0.25;
 /* Full mocks each test (MDCAT, NUMS, AKU) has, numbered 1 to MOCKS (server/study.ts). The home page shows the total. */
 export const MOCKS = 12;

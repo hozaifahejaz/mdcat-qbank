@@ -12,9 +12,10 @@ import {
   last, questionsKey,
 } from "@/lib/admin";
 import { subjects, syllabus } from "@/lib/bank";
+import { everyBank } from "@/lib/banks";
 import type { Subject } from "@/lib/dashboard-data";
 import { day, letters } from "@/lib/format";
-import { DUPLICATE_LIMIT, type QuestionFields, type StageId, checklist, missingFields, stageLabel, stages } from "@/lib/qc";
+import { DUPLICATE_LIMIT, type QuestionFields, type StageId, checklist, missingFields, optionCount, stageLabel, stages } from "@/lib/qc";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
 
@@ -25,6 +26,16 @@ const blank = (): QuestionFields => ({
   subject: "Biology", chapter: syllabus.Biology[0]!, topic: "", difficulty: "moderate", source: "", stem: "",
   options: ["", "", "", ""], answer: 0, why: "", wrong: {},
 });
+const fcpsBanks = everyBank.filter((b) => b.id === "fmed" || b.id === "fsurg" || b.id === "fgyn");
+
+/* Four options, or five for a doctor subject (lib/qc.ts optionCount): resized when the subject changes. */
+function withOptions(f: QuestionFields): QuestionFields {
+  const n = optionCount(f.subject);
+  if (f.options.length === n) return f;
+  const options = Array.from({ length: n }, (_, i) => f.options[i] ?? "");
+  const wrong = Object.fromEntries(Object.entries(f.wrong).filter(([k]) => Number(k) < n));
+  return { ...f, options, wrong, answer: f.answer < n ? f.answer : 0 };
+}
 const fieldsOf = (q: AdminQuestion): QuestionFields => ({
   subject: q.subject, chapter: q.chapter, topic: q.topic, difficulty: q.difficulty, source: q.source, stem: q.stem,
   options: [...q.options], answer: q.answer ?? 0, why: q.why, wrong: { ...q.wrong },
@@ -174,6 +185,12 @@ export default function Questions({ user }: { user: AccountUser }) {
               <button type="button" className="dpill light small" disabled={bulkBusy} onClick={() => bulk({ free: false }, "taken out of the free set")}>Pass only</button>
               <button type="button" className="dpill light small" disabled={bulkBusy} onClick={() => bulk({ mdcat: true }, "put on the MDCAT syllabus")}>On MDCAT</button>
               <button type="button" className="dpill light small" disabled={bulkBusy} onClick={() => bulk({ mdcat: false }, "taken off the MDCAT syllabus")}>Off MDCAT</button>
+              {/* Doctor questions: the basic sciences ones also go into the FCPS Part 1 bank of each speciality they fit. */}
+              <select value="" aria-label="FCPS Part 1 bank" disabled={bulkBusy} onChange={(e) => { const [bank, on] = e.target.value.split(":"); if (bank) void bulk({ fcps: { bank, on: on === "on" } }, on === "on" ? "put in that FCPS bank" : "taken out of that FCPS bank"); }}>
+                <option value="">FCPS bank…</option>
+                {fcpsBanks.map((b) => <option key={`${b.id}:on`} value={`${b.id}:on`}>Into {b.name}</option>)}
+                {fcpsBanks.map((b) => <option key={`${b.id}:off`} value={`${b.id}:off`}>Out of {b.name}</option>)}
+              </select>
               <button type="button" className="linkish" onClick={() => setPicked(new Set())}>Clear</button>
             </div>
           )}
@@ -324,7 +341,7 @@ function Editor({ user, q, spread, onChanged }: {
               <div className="form-grid">
                 <label className="fld">
                   <span>Subject</span>
-                  <select value={f.subject} onChange={(e) => { const s = e.target.value as Subject; setF((x) => ({ ...x, subject: s, chapter: syllabus[s][0]! })); }}>
+                  <select value={f.subject} onChange={(e) => { const s = e.target.value as Subject; setF((x) => withOptions({ ...x, subject: s, chapter: syllabus[s][0]! })); }}>
                     {subjects.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </label>

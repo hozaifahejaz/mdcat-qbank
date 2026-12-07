@@ -112,7 +112,8 @@ export type QuestionPage = {
 export const listQuestions = (p: { view: string; subject: string; q: string; offset: number; chapter?: string; free?: string; paper?: string }) =>
   ((get) => (p.offset === 0 ? keep(questionsKey(p), get) : get))(api<QuestionPage>(`/api/admin/questions?${new URLSearchParams({ view: p.view, subject: p.subject, q: p.q, offset: String(p.offset), chapter: p.chapter ?? "", free: p.free ?? "", paper: p.paper ?? "" })}`));
 /* The publishing switches for many questions at once. Only what's given is changed. */
-export const bulkQuestions = (ids: string[], change: { free?: boolean; mdcat?: boolean; paper?: number | null }) =>
+/* fcps: put doctor questions into (on) or take them out of (off) an FCPS Part 1 bank (lib/banks.ts). */
+export const bulkQuestions = (ids: string[], change: { free?: boolean; mdcat?: boolean; paper?: number | null; fcps?: { bank: string; on: boolean } }) =>
   api<{ changed: number }>("/api/admin/questions/bulk", { body: { ids, ...change } });
 
 /* How students are answering: the questions worth a second look (server/insights.ts). */

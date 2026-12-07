@@ -20,8 +20,10 @@ export const onSite: Record<TrackId, boolean> = {
 /* Inside an area that is on, exams and banks that are still left off. Huzaifa 2026-11-30: pre-medical is FSc, MDCAT,
    NUMS and the AKU test, nothing else, so the Army intelligence tests (AMC) and ETEA are off too. The app, the admin
    panel and the server know only the banks listed in banksOnSite; their questions for the others were moved out of
-   the live database into the mdcat-qbank-archive database (migrations/0093). */
+   the live database into the mdcat-qbank-archive database (migrations/0093). The doctor banks are known here so
+   staff can write and check their questions; students reach them only through doctor exams (lib/exams.ts), which
+   stay closed while onSite.doctors is false. */
 export const hiddenExams = new Set(["amc", "etea", "etea-med"]);
-export const banksOnSite = new Set(["fsc1", "fsc2", "mdcat", "nums", "aku"]);
+export const banksOnSite = new Set(["fsc1", "fsc2", "mdcat", "nums", "aku", "bsc", "pmed", "psurg", "pgyn", "fmed", "fsurg", "fgyn"]);
 
 export const isOnSite = (id: string | null | undefined) => !!id && onSite[id as TrackId] === true;

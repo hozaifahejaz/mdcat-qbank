@@ -30,6 +30,12 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const n = items.length;
   const tutor = mode === "tutor";
   const [i, setI] = useState(() => Math.max(0, items.findIndex((x) => x.answer === null && !x.checked)));
+  // FCPS Part 1 mocks (attempt.noBack): Next can't be undone. Questions left behind are shut, except one left
+  // unanswered, which comes back once after the last question. A page reload counts everything before the first
+  // unanswered question as left behind.
+  const oneWay = !!attempt.noBack && mode !== "tutor";
+  const [behind, setBehind] = useState<Set<number>>(() => new Set(oneWay ? items.map((_, k) => k).filter((k) => k < Math.max(0, items.findIndex((x) => x.answer === null && !x.checked))) : []));
+  const [returned, setReturned] = useState<Set<number>>(() => new Set());
   const [answers, setAnswers] = useState<(number | null)[]>(() => items.map((x) => x.answer));
   const [flagged, setFlagged] = useState<boolean[]>(() => items.map((x) => x.flagged));
   const [reveals, setReveals] = useState<(Question | null)[]>(() => items.map((x) => x.reveal));
@@ -214,7 +220,19 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     }
     setBusy(false);
   };
+  // Where Next goes: the next question, or in a one-way mock the next one not left behind, then each skipped one once.
+  const ahead = (): number | null => {
+    if (!oneWay) return i < n - 1 ? i + 1 : null;
+    if (i + 1 < n && !behind.has(i + 1)) return i + 1;
+    const back = items.findIndex((_, k) => k !== i && behind.has(k) && answers[k] === null && !returned.has(k));
+    return back >= 0 ? back : null;
+  };
   const go = (k: number) => {
+    if (oneWay) {
+      if (k !== ahead()) return;
+      setBehind((b) => new Set(b).add(i));
+      if (behind.has(k)) setReturned((r) => new Set(r).add(k));
+    }
     tally(i, !reveals[i]);
     setI(Math.max(0, Math.min(n - 1, k)));
     setSheet(false);
@@ -226,16 +244,17 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     setBookmark(q.id, on).catch((e) => setProblem(friendlyError(e)));
   };
 
-  const last = i === n - 1;
+  const nextUp = ahead();
+  const last = nextUp === null;
   const finish = () => (tutor ? submit() : setDialog("submit"));
   const canSubmit = tutor && !reveal && chosen !== null;
 
-  // Keyboard: A–D or 1–4 to answer, Enter to submit then move on, arrows to move.
+  // Keyboard: A–E or 1–5 to answer, Enter to submit then move on, arrows to move.
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (dialog || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
-      const o = "abcd".indexOf(k) >= 0 ? "abcd".indexOf(k) : "1234".indexOf(k);
+      const o = "abcde".indexOf(k) >= 0 ? "abcde".indexOf(k) : "12345".indexOf(k);
       if (o >= 0 && o < q.options.length) choose(o);
       else if (e.key === "Enter") {
         // Enter submits and then moves on, even with an option still focused from a click. Other focused controls keep their own Enter.
@@ -244,11 +263,11 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         e.preventDefault();
         if (busy) return;
         if (canSubmit) check();
-        else if (!last) go(i + 1);
+        else if (nextUp !== null) go(nextUp);
         else if (!tutor || reveal) finish();
       }
-      else if (e.key === "ArrowRight") go(i + 1);
-      else if (e.key === "ArrowLeft") go(i - 1);
+      else if (e.key === "ArrowRight" && nextUp !== null) go(nextUp);
+      else if (e.key === "ArrowLeft" && !oneWay) go(i - 1);
       else if (e.key === "Escape") setSheet(false);
     };
     window.addEventListener("keydown", key);
@@ -402,6 +421,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                   className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}`}
                   aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}`}
                   aria-current={k === i || undefined}
+                  disabled={oneWay && k !== i}
                   onClick={() => go(k)}
                 >{k + 1}</button>
               ))}
@@ -428,7 +448,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
       <footer className="pfoot-wrap">
         <div className="pfoot dwrap">
-          <button type="button" className="pnavb" disabled={i === 0} onClick={() => go(i - 1)}>
+          <button type="button" className="pnavb" disabled={i === 0 || oneWay} onClick={() => go(i - 1)}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
             <span className="pnav-t">Previous</span>
           </button>
@@ -439,7 +459,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
           {last ? (
             <button type="button" className="pnavb pnext main" disabled={busy} onClick={finish}>End test</button>
           ) : (
-            <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => go(i + 1)}>
+            <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => nextUp !== null && go(nextUp)}>
               Next
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>

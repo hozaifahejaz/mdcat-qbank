@@ -2,6 +2,7 @@
    Cards are paid through Whop (server/pay.ts) once its key is set. Everything else (a bank app, Raast, JazzCash,
    Easypaisa) is a transfer to our bank account: the student uploads a screenshot and an admin approves it. */
 import { api } from "@/lib/api";
+import { planPrices } from "@/lib/prices";
 import { prices } from "@/lib/site";
 import type { StudentUser } from "@/lib/user";
 
@@ -31,9 +32,17 @@ export const plans: Record<PlanId, { name: string; short: string; price: number;
   monthly: { name: "1 month", short: "1 month", price: rs(prices.monthly), days: 30, per: "for 30 days", blurb: `One payment for 30 days, with no automatic charges. Renew for ${renewOff}% less` },
 };
 
+/* The plans with this account's prices: doctors pay per exam (lib/prices.ts), everyone else the pre-medical prices. */
+export function plansFor(u: { area?: string | null; exams?: string[] }): typeof plans {
+  const p = planPrices(u.area, u.exams ?? []);
+  return { season: { ...plans.season, price: p.season }, monthly: { ...plans.monthly, price: p.monthly } };
+}
+
 /* What the free plan gives, in the same words everywhere. */
 export const freeItems = ["100 free questions", "One mini mock", "Every answer explained"];
 export const paidItems = ["The full question bank, every chapter", "MDCAT, NUMS and AKU banks", "Full-length timed mocks", "Past papers", "My mistakes and bookmarks"];
+export const doctorItems = ["Every question in your exams' banks", "Five-option questions like the real papers", "Paper-by-paper timed mocks", "Every answer explained", "My mistakes and bookmarks"];
+export const paidItemsFor = (u: { area?: string | null }) => (u.area === "doctors" ? doctorItems : paidItems);
 
 export const methodNames: Record<Method, string> = {
   card: "Debit or credit card",

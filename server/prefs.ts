@@ -70,8 +70,10 @@ export const prefRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const s = await requireSession(c.db, c.request);
     const b = await body(c.request);
     const area = areaById(typeof b.area === "string" ? b.area : null);
-    if (!area || !area.open) throw fail(400, "bad_area", "Please pick one of the areas that are open.");
-    const exams = cleanExams(area.id, b.exams);
+    // An admin testing as a student may also save an area that is still off (the doctors area, before it opens).
+    const tester = !!testing(s);
+    if (!area || (!area.open && !tester)) throw fail(400, "bad_area", "Please pick one of the areas that are open.");
+    const exams = cleanExams(area.id, b.exams, tester);
     if (!exams.length) throw fail(400, "no_exam", "Please pick at least one exam.");
     const main = examById(exams.includes(String(b.main)) ? String(b.main) : exams[0])!;
     const year = Number.isInteger(b.examYear) && (b.examYear as number) >= 2026 && (b.examYear as number) <= 2035 ? (b.examYear as number) : null;

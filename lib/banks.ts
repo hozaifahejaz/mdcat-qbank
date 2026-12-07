@@ -7,7 +7,8 @@
    Part 1 at the same time. Which questions go in which bank gets filled in as questions are added. */
 import { banksOnSite } from "./on-site";
 
-export type BankId = "fsc1" | "fsc2" | "mdcat" | "nums" | "aku" | "amc" | "eng1" | "eng2" | "ecat" | "net" | "lat";
+export type BankId = "fsc1" | "fsc2" | "mdcat" | "nums" | "aku" | "amc" | "eng1" | "eng2" | "ecat" | "net" | "lat"
+  | "bsc" | "pmed" | "psurg" | "pgyn" | "fmed" | "fsurg" | "fgyn";
 
 export type BankSubject = { name: string; chapters: string[] };
 export type Bank = { id: BankId; name: string; short: string; blurb: string; subjects: BankSubject[] };
@@ -347,6 +348,46 @@ const engineering: Bank[] = [
 ];
 
 /* Every bank ever written. The site uses `banks` below: only those lib/on-site.ts lists. */
+/* Doctors (residency entrance). Every product is one exam for one speciality (Huzaifa 2026-11-24: FCPS Part 1 is a
+   different exam for each speciality), so each exam has its own bank. The questions are written once: a basic
+   sciences question sits in "bsc" (PGET Paper I) and, through bank_questions, in every FCPS bank it fits.
+   Chapters follow the UHS PGET table of specifications (uhs.edu.pk/downloads/TOSPGETNEW.pdf) and the CPSP FCPS-I
+   notice for January 2027 (11 subjects, 2 papers of 100 single-best MCQs, 5 options, 2 hours each). The official
+   FCPS-I curriculum (CPSP, December 2023) is only on the CPSP portal; its chapter lists replace these once a
+   reviewer downloads it. Doctor questions have 5 options (migrations/0132). */
+export const basicSciences: BankSubject[] = [
+  { name: "Anatomy", chapters: ["General anatomy", "Upper limb", "Lower limb", "Thorax", "Abdomen", "Pelvis and perineum", "Head and neck", "Neuroanatomy", "Histology", "Embryology"] },
+  { name: "Physiology", chapters: ["Cell physiology", "Blood", "Nerve and muscle", "Cardiovascular system", "Respiratory system", "Renal system and acid-base", "Gastrointestinal system", "Endocrine system", "Reproduction", "Central nervous system", "Special senses"] },
+  { name: "Pathology", chapters: ["Cell injury and adaptation", "Inflammation and repair", "Haemodynamic disorders", "Immunopathology", "Neoplasia", "Genetic and paediatric disorders", "Haematology", "Systemic pathology"] },
+  { name: "Pharmacology", chapters: ["General pharmacology", "Autonomic drugs", "Central nervous system drugs", "Cardiovascular and renal drugs", "Autacoids and anti-inflammatory drugs", "Endocrine drugs", "Antimicrobials", "Anticancer and immunosuppressant drugs", "Blood and gastrointestinal drugs", "Toxicology"] },
+  { name: "Community Medicine", chapters: ["Epidemiology", "Biostatistics", "Communicable diseases", "Non-communicable diseases", "Nutrition", "Environmental and occupational health", "Maternal and child health", "Health systems"] },
+  { name: "Biochemistry", chapters: ["Biomolecules", "Enzymes", "Carbohydrate metabolism", "Lipid metabolism", "Protein and amino acid metabolism", "Molecular biology", "Vitamins and minerals", "Clinical biochemistry"] },
+  { name: "Microbiology", chapters: ["General microbiology and sterilisation", "Immunology", "Bacteriology", "Virology", "Mycology", "Parasitology"] },
+  { name: "Behavioural Sciences", chapters: ["Behavioural sciences", "Medical ethics", "Communication skills"] },
+];
+const bsc = (name: string) => basicSciences.find((s) => s.name === name)!;
+const medicine: BankSubject = { name: "Medicine", chapters: ["Cardiology", "Respiratory medicine", "Gastroenterology and hepatology", "Nephrology", "Endocrinology and diabetes", "Neurology", "Haematology", "Infectious diseases", "Rheumatology", "Dermatology", "Psychiatry", "Emergencies and poisoning"] };
+const surgery: BankSubject = { name: "Surgery", chapters: ["Principles of surgery", "Trauma and emergencies", "Perioperative care", "Skin, soft tissue and breast", "Head, neck and endocrine", "Upper gastrointestinal", "Hepatobiliary and pancreas", "Colorectal", "Hernia and abdominal wall", "Vascular", "Urology", "Orthopaedics", "Neurosurgery", "Cardiothoracic", "Paediatric surgery", "Plastic surgery and burns"] };
+const obstetrics: BankSubject = { name: "Obstetrics", chapters: ["Antenatal care", "Early pregnancy", "Medical disorders in pregnancy", "Antepartum haemorrhage", "Labour and delivery", "Puerperium", "Fetal medicine"] };
+const gynaecology: BankSubject = { name: "Gynaecology", chapters: ["Menstrual disorders", "Reproductive endocrinology", "Infertility", "Contraception", "Infections", "Prolapse and urogynaecology", "Gynaecological oncology"] };
+export const clinicalSubjects: BankSubject[] = [medicine, surgery, obstetrics, gynaecology];
+/* FCPS Part 1 is basic sciences applied to the speciality: the same subjects, and a part on the speciality itself. */
+const fcpsSubjects = (applied: BankSubject): BankSubject[] => [
+  bsc("Anatomy"), bsc("Physiology"), bsc("Pathology"), bsc("Pharmacology"), bsc("Biochemistry"), bsc("Microbiology"),
+  { name: `Applied ${applied.name.toLowerCase()}`, chapters: applied.chapters },
+];
+const doctors: Bank[] = [
+  { id: "bsc", name: "PGET Paper I", short: "Paper I", blurb: "Basic medical sciences", subjects: basicSciences },
+  { id: "pmed", name: "PGET Medicine", short: "PGET Med", blurb: "Paper II, Medicine", subjects: [medicine] },
+  { id: "psurg", name: "PGET Surgery", short: "PGET Surg", blurb: "Paper II, Surgery", subjects: [surgery] },
+  { id: "pgyn", name: "PGET Gynaecology", short: "PGET Gynae", blurb: "Paper II, Obstetrics and Gynaecology", subjects: [obstetrics, gynaecology] },
+  { id: "fmed", name: "FCPS Part 1 Medicine", short: "FCPS Med", blurb: "Medicine and allied", subjects: fcpsSubjects(medicine) },
+  { id: "fsurg", name: "FCPS Part 1 Surgery", short: "FCPS Surg", blurb: "Surgery and allied", subjects: fcpsSubjects(surgery) },
+  { id: "fgyn", name: "FCPS Part 1 Gynaecology", short: "FCPS Gynae", blurb: "Obstetrics and Gynaecology", subjects: fcpsSubjects({ name: "Gynaecology", chapters: [...obstetrics.chapters, ...gynaecology.chapters] }) },
+];
+/* Doctor banks have five options a question; every other bank has four. */
+export const fiveOptionBanks = new Set<BankId>(doctors.map((b) => b.id));
+
 export const everyBank: Bank[] = [
   { id: "fsc1", name: "FSc Part 1", short: "FSc 1", blurb: "First-year textbooks", subjects: fsc1 },
   { id: "fsc2", name: "FSc Part 2", short: "FSc 2", blurb: "Second-year textbooks", subjects: fsc2 },
@@ -397,6 +438,7 @@ export const everyBank: Bank[] = [
     id: "lat", name: "LAT", short: "LAT", blurb: "HEC Law Admission Test",
     subjects: (Object.keys(latSyllabus) as (keyof typeof latSyllabus)[]).map((name) => ({ name, chapters: latSyllabus[name] })),
   },
+  ...doctors,
 ];
 
 export const banks: Bank[] = everyBank.filter((b) => banksOnSite.has(b.id));
@@ -419,5 +461,17 @@ export const subjectTone: Record<string, { tone: string; solid: string }> = {
   Islamiat: { tone: "var(--lemon)", solid: "#b08d00" },
   Urdu: { tone: "var(--lilac)", solid: "#a05acb" },
   Intelligence: { tone: "var(--lemon)", solid: "#c9a400" },
+  Anatomy: { tone: "var(--peach)", solid: "#d9822b" },
+  Physiology: { tone: "var(--sky)", solid: "var(--blue)" },
+  Pathology: { tone: "var(--lilac)", solid: "#8a63ff" },
+  Pharmacology: { tone: "var(--mint)", solid: "var(--good)" },
+  "Community Medicine": { tone: "var(--lemon)", solid: "#b08d00" },
+  Biochemistry: { tone: "var(--sky)", solid: "#0f9fb5" },
+  Microbiology: { tone: "var(--mint)", solid: "#1f9d6b" },
+  "Behavioural Sciences": { tone: "var(--lilac)", solid: "#a05acb" },
+  Medicine: { tone: "var(--sky)", solid: "var(--blue)" },
+  Surgery: { tone: "var(--peach)", solid: "var(--warn)" },
+  Obstetrics: { tone: "var(--lilac)", solid: "#8a63ff" },
+  Gynaecology: { tone: "var(--lilac)", solid: "#a05acb" },
 };
 export const toneOf = (subject: string) => subjectTone[subject] ?? { tone: "var(--bg)", solid: "var(--muted)" };

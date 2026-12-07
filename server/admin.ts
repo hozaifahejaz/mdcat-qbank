@@ -1,4 +1,4 @@
-import { DUPLICATE_LIMIT, type QuestionFields, type Role, type StageId, checklist, missingFields, roleNames, roles, similarity, stageIds, stageLabel, subjectCodes } from "../lib/qc";
+import { DUPLICATE_LIMIT, type QuestionFields, type Role, type StageId, checklist, doctorHome, missingFields, optionCount, roleNames, roles, similarity, stageIds, stageLabel, subjectCodes } from "../lib/qc";
 import { fail, json, body, str } from "./http";
 import { hashPassword } from "./crypto";
 import { requireSession } from "./session";
@@ -44,7 +44,7 @@ const log = (db: D1Database, actor: Staff, action: string, target: string, detai
 
 type QRow = {
   id: string; subject: string; chapter: string; topic: string; difficulty: QuestionFields["difficulty"]; source: string;
-  stem: string; figure: string | null; options: string; answer: number; why: string; wrong: string; stage: StageId; checks: string;
+  stem: string; figure: string | null; options: string; answer: number; answer_key: number | null; why: string; wrong: string; stage: StageId; checks: string;
   duplicate: number | null; duplicate_of: string | null; blind_by: string | null; blind_answer: number | null;
   reviewed_by: string | null; signed_off_by: string | null; sent_back: string | null; writer_id: string;
   created_at: number; updated_at: number; free: number; paper: number | null; live_copy: string | null; live_stage: StageId | null;
@@ -64,7 +64,7 @@ function present(r: QRow, viewer: Staff) {
   return {
     id: r.id, subject: r.subject, chapter: r.chapter, topic: r.topic, difficulty: r.difficulty, source: r.source,
     stem: r.stem, ...(r.figure ? { figure: r.figure } : {}), options: parse<string[]>(r.options, ["", "", "", ""]),
-    answer: hidden ? null : r.answer, why: hidden ? "" : r.why, wrong: hidden ? {} : parse<Record<number, string>>(r.wrong, {}),
+    answer: hidden ? null : r.answer_key ?? r.answer, why: hidden ? "" : r.why, wrong: hidden ? {} : parse<Record<number, string>>(r.wrong, {}),
     keyHidden: hidden,
     stage: r.stage, checks: parse<boolean[]>(r.checks, []),
     duplicate: r.duplicate, duplicateOf: r.duplicate_of,
@@ -76,15 +76,21 @@ function present(r: QRow, viewer: Staff) {
   };
 }
 
+/* A question's key. answer can only hold 0 to 3 (migrations/0002), so a key of E (4) is kept in answer_key
+   (migrations/0132); every query that reads the key from the table uses KEY_SQL. */
+export const KEY_SQL = "COALESCE(q.answer_key, q.answer)";
+/* The two columns a key is written to: answer, and answer_key when the key is E. */
+const keyColumns = (answer: number) => [answer > 3 ? 0 : answer, answer > 3 ? answer : null] as const;
+
 async function getQuestion(db: D1Database, id: string): Promise<QRow> {
   const r = await db.prepare(`${Q_SELECT} WHERE q.id = ?`).bind(id).first<QRow>();
   if (!r) throw fail(404, "not_found", "That question doesn't exist.");
-  return r;
+  return { ...r, answer: r.answer_key ?? r.answer };
 }
 
 const fieldsOf = (r: QRow): QuestionFields => ({
   subject: r.subject, chapter: r.chapter, topic: r.topic, difficulty: r.difficulty, source: r.source, stem: r.stem,
-  options: parse(r.options, ["", "", "", ""]), answer: r.answer, why: r.why, wrong: parse(r.wrong, {}),
+  options: parse(r.options, ["", "", "", ""]), answer: r.answer_key ?? r.answer, why: r.why, wrong: parse(r.wrong, {}),
 });
 
 /* The question fields from a request, cleaned. Only the fields the template has; nothing about stage or reviewers. */
@@ -95,11 +101,13 @@ function readFields(b: Record<string, unknown>): QuestionFields {
   if (!chapter) throw fail(400, "bad_chapter", "Pick a chapter.");
   const difficulty = (["easy", "moderate", "hard"] as const).find((d) => d === b.difficulty) ?? "moderate";
   const raw = Array.isArray(b.options) ? b.options : [];
-  const options = [0, 1, 2, 3].map((i) => str(raw[i], 1000));
-  const answer = typeof b.answer === "number" && Number.isInteger(b.answer) && b.answer >= 0 && b.answer <= 3 ? b.answer : 0;
+  // Four options, or five for a doctor subject (lib/qc.ts optionCount).
+  const n = optionCount(subject);
+  const options = Array.from({ length: n }, (_, i) => str(raw[i], 1000));
+  const answer = typeof b.answer === "number" && Number.isInteger(b.answer) && b.answer >= 0 && b.answer < n ? b.answer : 0;
   const w = b.wrong && typeof b.wrong === "object" ? (b.wrong as Record<string, unknown>) : {};
   const wrong: Record<number, string> = {};
-  for (let i = 0; i < 4; i++) if (i !== answer && str(w[i], 3000)) wrong[i] = str(w[i], 3000);
+  for (let i = 0; i < n; i++) if (i !== answer && str(w[i], 3000)) wrong[i] = str(w[i], 3000);
   return { subject, chapter, topic: str(b.topic, 120), difficulty, source: str(b.source, 300), stem: str(b.stem, 4000), options, answer, why: str(b.why, 4000), wrong };
 }
 
@@ -166,12 +174,14 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare(`SELECT count(*) AS n FROM questions q JOIN users w ON w.id = q.writer_id WHERE ${filtered}`).bind(...args),
       c.db.prepare(`SELECT q.stage, count(*) AS n FROM questions q WHERE ${scope.sql} GROUP BY q.stage`).bind(...scope.args),
       c.db.prepare("SELECT count(*) AS n FROM questions WHERE writer_id = ?").bind(me.id),
-      c.db.prepare(`SELECT answer, count(*) AS n FROM questions q WHERE ${scope.sql} AND NOT (q.stage = 'blind' AND q.blind_answer IS NULL AND q.writer_id != ?) GROUP BY answer`).bind(...scope.args, me.id),
+      c.db.prepare(`SELECT ${KEY_SQL} AS answer, count(*) AS n FROM questions q WHERE ${scope.sql} AND NOT (q.stage = 'blind' AND q.blind_answer IS NULL AND q.writer_id != ?) GROUP BY 1`).bind(...scope.args, me.id),
     ]);
     const list = rows!.results as QRow[];
     const counts: Record<string, number> = { all: 0, mine: (mine!.results[0] as { n: number }).n };
     (stagesRes!.results as { stage: string; n: number }[]).forEach((r) => { counts[r.stage] = r.n; counts.all! += r.n; });
-    const keyCounts = [0, 1, 2, 3].map((k) => (keys!.results as { answer: number; n: number }[]).find((r) => r.answer === k)?.n ?? 0);
+    const keyCount = (k: number) => (keys!.results as { answer: number; n: number }[]).find((r) => r.answer === k)?.n ?? 0;
+    // E only shows where five-option (doctor) questions are in the list.
+    const keyCounts = (keyCount(4) ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]).map(keyCount);
     const known = keyCounts.reduce((a, b) => a + b, 0);
     return json({
       questions: list.slice(0, PAGE).map((r) => present(r, me)),
@@ -198,11 +208,14 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const now = Date.now();
     if (!b.id) {
       const id = await nextId(c.db, f.subject);
+      // A doctor question is off the MDCAT syllabus and goes straight into its own bank (lib/qc.ts doctorHome).
+      const home = doctorHome[f.subject];
       await c.db.batch([
         c.db.prepare(
-          `INSERT INTO questions (id, subject, chapter, topic, difficulty, source, stem, options, answer, why, wrong, writer_id, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        ).bind(id, f.subject, f.chapter, f.topic, f.difficulty, f.source, f.stem, JSON.stringify(f.options), f.answer, f.why, JSON.stringify(f.wrong), me.id, now, now),
+          `INSERT INTO questions (id, subject, chapter, topic, difficulty, source, stem, options, answer, answer_key, why, wrong, writer_id, created_at, updated_at, mdcat)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        ).bind(id, f.subject, f.chapter, f.topic, f.difficulty, f.source, f.stem, JSON.stringify(f.options), ...keyColumns(f.answer), f.why, JSON.stringify(f.wrong), me.id, now, now, home ? 0 : 1),
+        ...(home ? [c.db.prepare("INSERT OR IGNORE INTO bank_questions (bank, question_id, subject, chapter) VALUES (?, ?, ?, ?)").bind(home, id, f.subject, f.chapter)] : []),
         log(c.db, me, "question.create", id),
       ]);
       return json({ question: present(await getQuestion(c.db, id), me) });
@@ -213,8 +226,8 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (sameContent(fieldsOf(r), f)) return json({ question: present(r, me) });
     const ops = [
       c.db.prepare(
-        `UPDATE questions SET subject = ?, chapter = ?, topic = ?, difficulty = ?, source = ?, stem = ?, options = ?, answer = ?, why = ?, wrong = ?, updated_at = ? WHERE id = ?`,
-      ).bind(f.subject, f.chapter, f.topic, f.difficulty, f.source, f.stem, JSON.stringify(f.options), f.answer, f.why, JSON.stringify(f.wrong), now, r.id),
+        `UPDATE questions SET subject = ?, chapter = ?, topic = ?, difficulty = ?, source = ?, stem = ?, options = ?, answer = ?, answer_key = ?, why = ?, wrong = ?, updated_at = ? WHERE id = ?`,
+      ).bind(f.subject, f.chapter, f.topic, f.difficulty, f.source, f.stem, JSON.stringify(f.options), ...keyColumns(f.answer), f.why, JSON.stringify(f.wrong), now, r.id),
       log(c.db, me, "question.edit", r.id, r.stage === "draft" ? "" : `Edited at ${stageLabel(r.stage)}, back to draft`),
     ];
     if (r.stage !== "draft") {
@@ -288,9 +301,9 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const r = await getQuestion(c.db, str(b.id, 20));
     if (r.stage !== "blind" || r.blind_answer !== null) throw fail(400, "stage", "This question isn't waiting for a blind solve.");
     if (r.writer_id === me.id) throw fail(403, "own_question", "Someone other than the writer has to solve it.");
-    const pick = typeof b.answer === "number" && Number.isInteger(b.answer) && b.answer >= 0 && b.answer <= 3 ? b.answer : -1;
+    const pick = typeof b.answer === "number" && Number.isInteger(b.answer) && b.answer >= 0 && b.answer < parse<string[]>(r.options, []).length ? b.answer : -1;
     if (pick < 0) throw fail(400, "bad_answer", "Pick an answer.");
-    const L = "ABCD";
+    const L = "ABCDE";
     const ops = [
       c.db.prepare("UPDATE questions SET blind_by = ?, blind_answer = ?, updated_at = ? WHERE id = ?").bind(me.id, pick, Date.now(), r.id),
       log(c.db, me, "question.blind", r.id, `Picked ${L[pick]}, key ${L[r.answer]}`),
@@ -333,9 +346,9 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (!r.live_copy || !r.live_stage) throw fail(400, "no_copy", "There's no earlier version of this question to go back to.");
     const f = JSON.parse(r.live_copy) as QuestionFields;
     await c.db.batch([
-      c.db.prepare(`UPDATE questions SET subject = ?, chapter = ?, topic = ?, difficulty = ?, source = ?, stem = ?, options = ?, answer = ?, why = ?, wrong = ?,
+      c.db.prepare(`UPDATE questions SET subject = ?, chapter = ?, topic = ?, difficulty = ?, source = ?, stem = ?, options = ?, answer = ?, answer_key = ?, why = ?, wrong = ?,
           stage = ?, live_copy = NULL, live_stage = NULL, sent_back = NULL, updated_at = ? WHERE id = ?`)
-        .bind(f.subject, f.chapter, f.topic, f.difficulty, f.source, f.stem, JSON.stringify(f.options), f.answer, f.why, JSON.stringify(f.wrong), r.live_stage, Date.now(), r.id),
+        .bind(f.subject, f.chapter, f.topic, f.difficulty, f.source, f.stem, JSON.stringify(f.options), ...keyColumns(f.answer), f.why, JSON.stringify(f.wrong), r.live_stage, Date.now(), r.id),
       log(c.db, me, "question.discard", r.id, `Back to the ${stageLabel(r.live_stage)} version`),
     ]);
     return json({ question: present(await getQuestion(c.db, r.id), me) });
@@ -373,14 +386,28 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       if (year !== null && !(Number.isInteger(year) && year >= 2000 && year <= 2100)) throw fail(400, "bad_year", "Pick a past-paper year, or none.");
       sets.push("paper = ?"); args.push(year); said.push(year ? `past paper ${year}` : "no past paper");
     }
-    if (!sets.length) throw fail(400, "nothing", "Pick what to change.");
+    // An FCPS Part 1 bank lists doctor questions under the same subject and chapter, except that the clinical
+    // subjects sit under its "Applied ..." subject (lib/banks.ts fcpsSubjects).
+    const fcps = b.fcps && typeof b.fcps === "object" ? (b.fcps as { bank?: unknown; on?: unknown }) : null;
+    const applied: Record<string, string> = { fmed: "Applied medicine", fsurg: "Applied surgery", fgyn: "Applied gynaecology" };
+    const fcpsBank = fcps && typeof fcps.bank === "string" && applied[fcps.bank] ? fcps.bank : null;
+    if (fcps && !fcpsBank) throw fail(400, "bad_bank", "Pick an FCPS bank.");
+    const doctorSubjects = JSON.stringify(Object.keys(doctorHome));
+    const listing = fcpsBank ? (fcps!.on
+      ? c.db.prepare(`INSERT OR IGNORE INTO bank_questions (bank, question_id, subject, chapter)
+          SELECT ?1, id, CASE WHEN subject IN ('Medicine', 'Surgery', 'Obstetrics', 'Gynaecology') THEN ?2 ELSE subject END, chapter
+          FROM questions WHERE id IN (SELECT value FROM json_each(?3)) AND subject IN (SELECT value FROM json_each(?4))`).bind(fcpsBank, applied[fcpsBank], JSON.stringify(ids), doctorSubjects)
+      : c.db.prepare("DELETE FROM bank_questions WHERE bank = ? AND question_id IN (SELECT value FROM json_each(?))").bind(fcpsBank, JSON.stringify(ids))) : null;
+    if (fcpsBank) said.push(`${fcps!.on ? "into" : "out of"} ${fcpsBank}`);
+    if (!sets.length && !listing) throw fail(400, "nothing", "Pick what to change.");
     const res = await c.db.batch([
-      c.db.prepare(`UPDATE questions SET ${sets.join(", ")} WHERE id IN (SELECT value FROM json_each(?))`).bind(...args, JSON.stringify(ids)),
+      sets.length ? c.db.prepare(`UPDATE questions SET ${sets.join(", ")} WHERE id IN (SELECT value FROM json_each(?))`).bind(...args, JSON.stringify(ids)) : listing!,
+      ...(sets.length && listing ? [listing] : []),
       log(c.db, me, "question.bulk", ids.length === 1 ? ids[0]! : `${ids.length} questions`, `${said.join(", ")}: ${ids.slice(0, 12).join(", ")}${ids.length > 12 ? "…" : ""}`.slice(0, 480)),
       c.db.prepare("SELECT count(*) AS n FROM questions WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(ids)),
     ]);
     // Not meta.changes: that also counts the rows the bank_version triggers touch.
-    return json({ ok: true, changed: (res[2]!.results[0] as { n: number }).n });
+    return json({ ok: true, changed: (res[res.length - 1]!.results[0] as { n: number }).n });
   },
 
   /* A question's history. Writers see it for their own questions only. While a question waits for its blind solve,
@@ -501,7 +528,7 @@ const userRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare("SELECT kind, detail, created_at FROM security_events WHERE user_id = ? ORDER BY id DESC LIMIT 20").bind(id),
       c.db.prepare("SELECT coalesce(max(count), 0) AS n FROM rate_limits WHERE key = ? AND window_start >= ?").bind(`given:${id}`, Date.now() - DAY),
       // How much they have studied: questions answered (the latest answer to each), how many right, tests, last answer.
-      c.db.prepare(`SELECT count(*) AS answered, sum(CASE WHEN l.answer = q.answer THEN 1 ELSE 0 END) AS correct, max(l.at) AS last_at FROM (
+      c.db.prepare(`SELECT count(*) AS answered, sum(CASE WHEN l.answer = COALESCE(q.answer_key, q.answer) THEN 1 ELSE 0 END) AS correct, max(l.at) AS last_at FROM (
           SELECT question_id, answer, max(counted_at) AS at FROM answers WHERE user_id = ?1 AND counted_at IS NOT NULL AND answer IS NOT NULL GROUP BY question_id
         ) l JOIN questions q ON q.id = l.question_id`).bind(id),
       c.db.prepare("SELECT count(*) AS n FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL AND total > 0").bind(id),
@@ -552,7 +579,8 @@ const userRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     let test: string | null = null;
     if (!b.off) {
       const area = areaById(typeof b.area === "string" ? b.area : null);
-      const exams = area?.open ? cleanExams(area.id, b.exams) : [];
+      // Staff may test an area the site still keeps off (the doctors area, before it opens).
+      const exams = area ? cleanExams(area.id, b.exams, true) : [];
       test = JSON.stringify({ plan: b.plan === "free" ? "free" : "paid", area: exams.length ? area!.id : null, exams });
     }
     try {

@@ -77,23 +77,30 @@ export const everyTrack: Track[] = [
   {
     id: "doctors", name: "Doctors", who: "Residency and licensing", colour: "#2f55f0",
     exams: [
-      { id: "fcps1", name: "FCPS Part 1", body: "CPSP" },
-      // PGET (UHS) replaced JCAT in Punjab from 2026: Paper I basic medical sciences, Paper II the specialty. Pattern
-      // left out until UHS publishes it officially.
-      { id: "pget", name: "PGET", body: "UHS, Punjab" },
+      // CPSP notice for January 2027: 11 subjects, each its own exam; 2 papers of 100 single-best MCQs (5 options),
+      // 2 hours each, on computer. CPSP publishes no subject split.
+      { id: "fcps1", name: "FCPS Part 1", body: "CPSP", href: "/fcps-part-1", pattern: { summary: "2 papers · 100 MCQs each · 2 hours each", parts: [] } },
+      // PGET (UHS) replaced JCAT in Punjab from 2026 (UHS notification, 7 Sep 2026). Paper I split from the UHS table
+      // of specifications; Paper II is the speciality.
+      {
+        id: "pget", name: "PGET", body: "UHS, Punjab", href: "/pget",
+        pattern: { summary: "Paper I · 100 MCQs · 2 hours", parts: [{ name: "Anatomy", n: 20 }, { name: "Physiology", n: 19 }, { name: "Pathology", n: 13 }, { name: "Pharmacology", n: 13 }, { name: "Community medicine", n: 12 }, { name: "Biochemistry", n: 11 }, { name: "Microbiology", n: 7 }, { name: "Behavioural sciences", n: 5 }] },
+      },
       { id: "mdms", name: "MD and MS tests", body: "Medical universities" },
-      { id: "nle", name: "NLE", body: "PMDC" },
+      // The National Registration Exam (PMDC, set by NUMS) is for foreign medical graduates.
+      { id: "nre", name: "NRE", body: "PMDC" },
     ],
     sample: {
       tag: "Anatomy · Upper limb",
       stem: "Which nerve supplies the deltoid muscle?",
-      options: ["Radial nerve", "Axillary nerve", "Musculocutaneous nerve", "Suprascapular nerve"],
+      options: ["Radial nerve", "Axillary nerve", "Musculocutaneous nerve", "Suprascapular nerve", "Long thoracic nerve"],
       answer: 1,
       why: "The axillary nerve (C5, C6) winds round the surgical neck of the humerus and supplies the deltoid and teres minor. A fracture there can weaken shoulder abduction.",
       wrong: {
         0: "The radial nerve supplies the triceps and the extensors of the forearm.",
         2: "The musculocutaneous nerve supplies the biceps, brachialis and coracobrachialis.",
         3: "The suprascapular nerve supplies the supraspinatus and infraspinatus.",
+        4: "The long thoracic nerve supplies the serratus anterior; injury to it gives a winged scapula.",
       },
     },
   },

@@ -40,12 +40,15 @@ export const trackPages: Record<TrackId, TrackPage> = {
   },
   doctors: {
     phrase: "residency",
-    subjects: [{ name: "Anatomy", n: 20, c: R }, { name: "Physiology", n: 20, c: B }, { name: "Biochemistry", n: 10, c: G }, { name: "Pathology", n: 20, c: V }, { name: "Pharmacology", n: 15, c: A }, { name: "Clinical", n: 15, c: T }],
-    mock: { line: "Full papers with the real count and clock.", secs: 3 * 3600 },
-    price: { month: 1499, three: 3999 },
-    perks: ["FCPS Part 1, JCAT, MD/MS and NLE banks", "Basic sciences by system", "Clinical cases for JCAT", "Timed mocks for each exam"],
+    // PGET Paper I, from the UHS table of specifications (lib/site.ts mockFormats.bsc).
+    subjects: [{ name: "Anatomy", n: 20, c: R }, { name: "Physiology", n: 19, c: B }, { name: "Pathology", n: 13, c: V }, { name: "Pharmacology", n: 13, c: A }, { name: "Community medicine", n: 12, c: T }, { name: "Biochemistry", n: 11, c: G }, { name: "Microbiology", n: 7, c: G }, { name: "Behavioural sciences", n: 5, c: V }],
+    mock: { line: "Each paper as it is set: 100 MCQs with five options in 2 hours.", secs: 2 * 3600 },
+    // From Rs 999 / 2,499 for PGET Paper I; a speciality is Rs 1,999 / 4,499 (lib/prices.ts).
+    price: { month: 999, three: 2499 },
+    perks: ["FCPS Part 1 and PGET, per speciality", "Basic sciences by subject and chapter", "Five options, like the real papers", "Timed mocks for each paper"],
     faqs: [
-      { q: "Who checks the questions?", a: "Doctors who have passed that exam check every question before it goes live." },
+      { q: "Is FCPS Part 1 one exam?", a: "No. CPSP sets a different Part 1 for each speciality, so you pick yours: Medicine, Surgery or Gynaecology to start with." },
+      { q: "Who checks the questions?", a: "A doctor checks every question against the standard textbook before it goes live." },
     ],
   },
   law: {

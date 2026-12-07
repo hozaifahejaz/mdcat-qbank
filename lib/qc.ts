@@ -41,7 +41,30 @@ export const subjectCodes: Record<string, string> = {
   "Pakistan Studies": "PST",
   Islamiat: "ISL",
   Urdu: "URD",
+  // Doctors (FCPS Part 1, PGET). PHS because PHY is Physics.
+  Anatomy: "ANA",
+  Physiology: "PHS",
+  Pathology: "PAT",
+  Pharmacology: "PHA",
+  "Community Medicine": "CMD",
+  Biochemistry: "BCH",
+  Microbiology: "MIC",
+  "Behavioural Sciences": "BEH",
+  Medicine: "MED",
+  Surgery: "SUR",
+  Obstetrics: "OBS",
+  Gynaecology: "GYN",
 };
+
+/* The doctor subjects, each with the bank its questions are filed in (lib/banks.ts). Their questions have five
+   options (A to E, as in the CPSP and UHS papers), are off the MDCAT syllabus, and go into their bank when written. */
+export const doctorHome: Record<string, string> = {
+  Anatomy: "bsc", Physiology: "bsc", Pathology: "bsc", Pharmacology: "bsc", "Community Medicine": "bsc",
+  Biochemistry: "bsc", Microbiology: "bsc", "Behavioural Sciences": "bsc",
+  Medicine: "pmed", Surgery: "psurg", Obstetrics: "pgyn", Gynaecology: "pgyn",
+};
+/* How many options a question of this subject has. */
+export const optionCount = (subject: string) => (doctorHome[subject] ? 5 : 4);
 
 /* Above this word overlap with another question, a new one counts as a duplicate and goes back to its writer. */
 export const DUPLICATE_LIMIT = 80;
@@ -64,7 +87,7 @@ export function missingFields(q: QuestionFields): string[] {
   return [
     !q.stem.trim() && "the stem",
     q.options.some((o) => !o.trim()) && "an option",
-    new Set(q.options.map((o) => o.trim().toLowerCase())).size < q.options.length && "four different options",
+    new Set(q.options.map((o) => o.trim().toLowerCase())).size < q.options.length && "different options",
     !q.why.trim() && "why the key is right",
     q.options.some((_, i) => i !== q.answer && !q.wrong[i]?.trim()) && "why each wrong option is wrong",
     !q.source.trim() && "the source",

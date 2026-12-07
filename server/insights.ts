@@ -19,21 +19,23 @@ const MIN_ANSWERS = 10;
 /* Four options, so a quarter right is what guessing gets. */
 const GUESSING = 30;
 
-type QualityRow = { id: string; subject: string; chapter: string; stem: string; key: number; n: number; right: number; p0: number; p1: number; p2: number; p3: number; reports: number };
+type QualityRow = { id: string; subject: string; chapter: string; stem: string; key: number; n: number; right: number; p0: number; p1: number; p2: number; p3: number; p4: number; reports: number };
 
 async function quality(db: D1Database) {
   const { results } = await db
-    .prepare(`SELECT q.id, q.subject, q.chapter, substr(q.stem, 1, 160) AS stem, q.answer AS key, count(*) AS n,
-        sum(CASE WHEN a.answer = q.answer THEN 1 ELSE 0 END) AS right,
+    .prepare(`SELECT q.id, q.subject, q.chapter, substr(q.stem, 1, 160) AS stem, COALESCE(q.answer_key, q.answer) AS key, count(*) AS n,
+        sum(CASE WHEN a.answer = COALESCE(q.answer_key, q.answer) THEN 1 ELSE 0 END) AS right,
         sum(CASE WHEN a.answer = 0 THEN 1 ELSE 0 END) AS p0, sum(CASE WHEN a.answer = 1 THEN 1 ELSE 0 END) AS p1,
         sum(CASE WHEN a.answer = 2 THEN 1 ELSE 0 END) AS p2, sum(CASE WHEN a.answer = 3 THEN 1 ELSE 0 END) AS p3,
+        sum(CASE WHEN a.answer = 4 THEN 1 ELSE 0 END) AS p4,
         (SELECT count(*) FROM reports r WHERE r.question_id = q.id AND r.status = 'open') AS reports
       FROM answers a JOIN questions q ON q.id = a.question_id
       WHERE a.counted_at IS NOT NULL AND a.answer IS NOT NULL
       GROUP BY a.question_id HAVING count(*) >= ${MIN_ANSWERS}`)
     .all<QualityRow>();
   const rows = results.map((r) => {
-    const picks = [r.p0, r.p1, r.p2, r.p3];
+    // E only for five-option (doctor) questions.
+    const picks = [r.p0, r.p1, r.p2, r.p3, ...(r.p4 || r.key === 4 ? [r.p4] : [])];
     const pct = Math.round((r.right / r.n) * 100);
     const top = picks.indexOf(Math.max(...picks));
     // Worth a look: most students miss it, or one wrong option beats the key (the usual sign of a wrong key).
