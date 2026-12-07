@@ -1,10 +1,10 @@
-import { hashPassword, randomToken, sha256, verifyPassword } from "./crypto";
+import { hashPassword, randomCode, randomToken, sha256, timingSafeEqual, verifyPassword } from "./crypto";
 import { claimDevice, checkDevice, listDevices, releaseDevice, removeDevice } from "./devices";
 import type { Env } from "./env";
-import { HttpError, assertJson, assertSameOrigin, body, clientIp, fail, json, redirect, safeNext, str } from "./http";
+import { HttpError, assertJson, assertSameOrigin, body, clientIp, cookie, fail, json, readCookie, redirect, safeNext, str } from "./http";
 import { linkEmail, mailConfigured, sendMail } from "./mail";
 import { type Provider, appleConfigured, clearStateCookie, finishOAuth, googleConfigured, startOAuth, verifyAppleIdToken, verifyGoogleIdToken } from "./oauth";
-import { hit, overLimit, peeked, rateLimit, usedStmt } from "./ratelimit";
+import { hit, overLimit, rateLimit } from "./ratelimit";
 import { type NewSession, type Session, appPlatform, appVersion, bearer, clearSessionCookie, createSession, forgetReusedSessions, getSession, isAndroid, isApp, newSession, note, requireSession, reuseSession, rotateSession } from "./session";
 import { adminRoutes } from "./admin";
 import { visitRoutes } from "./visits";
@@ -17,9 +17,10 @@ import { payRoutes, whopWebhook } from "./pay";
 import { offlineRoutes, revokeDevicePacks, revokeUserPacks } from "./offline";
 import { checkCode, sendCode, smsConfigured } from "./sms";
 import { checkCaptcha } from "./turnstile";
-import { checkIntegrity } from "./integrity";
+import { checkIntegrity, integrityMode } from "./integrity";
 import { type UserRow, createUser, publicUser, publicUserById, tolerant, userByEmail, userById, userByPhone, userColumns, userForOAuth } from "./users";
 import { normalisePhone } from "../lib/phone";
+import { site } from "../lib/site";
 
 const HOUR = 60 * 60 * 1000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -33,10 +34,15 @@ const signedIn = (request: Request, s: NewSession, extra: Record<string, unknown
     : json({ ok: true, ...extra }, { headers: { "set-cookie": s.cookie } });
 
 /* Proof that a person, not a script, is signing in: Turnstile on the website; in the app, which can't show Turnstile,
-   Google's Play Integrity check (server/integrity.ts). */
+   Google's Play Integrity check (server/integrity.ts). Anyone can send the header that says "I am the app", so it only
+   stands in for Turnstile while Play Integrity is being enforced. Until then a request that claims to be the app goes
+   through Turnstile like any other (and Play Integrity, if in "log" mode, still notes what it sees). */
 async function humanCheck(c: Ctx, b: Record<string, unknown>): Promise<void> {
-  if (isAndroid(c.request)) await checkIntegrity(c.env, { action: "auth", deviceKey: str(b.deviceKey, 64), token: b.integrity });
-  else if (!isApp(c.request)) await checkCaptcha(c.env, b.captcha, c.ip);
+  if (isAndroid(c.request)) {
+    await checkIntegrity(c.env, { action: "auth", deviceKey: str(b.deviceKey, 64), token: b.integrity });
+    if (integrityMode(c.env) === "enforce") return;
+  }
+  await checkCaptcha(c.env, b.captcha, c.ip);
 }
 
 function password(v: unknown): string {
@@ -84,30 +90,81 @@ async function enter(c: Ctx, b: Record<string, unknown>, who: string | { user: U
   return signedIn(c.request, made.out, { ...extra, user: await publicUser(c.db, known.user, known.linked), device });
 }
 
-async function newToken(db: D1Database, userId: string, kind: "verify_email" | "reset_password", ttl: number): Promise<string> {
+/* The name and password someone typed when signing up again with an address nobody has confirmed yet. They wait on the
+   confirmation link (tokens.pending) and only replace the account's own once that link is opened, so a stranger who
+   types someone else's address can't change that account or sign it out. */
+type Pending = { name: string; hash: string; b?: string };
+/* The browser a sign-up was made in keeps this cookie for a day. The confirmation link only trusts the password that
+   came with a sign-up when it is opened in that same browser; anywhere else, the person who opened it (who owns the
+   inbox) chooses the password. So signing up with someone else's address, before or after they do, never leaves a
+   password on their account that a stranger knows. */
+const SIGNUP_COOKIE = "__Host-su";
+
+/* A new link, which ends the earlier ones of its kind. Without `pending` (a resend), the details waiting on the latest
+   earlier link move to the new one. */
+async function newToken(db: D1Database, userId: string, kind: "verify_email" | "reset_password", ttl: number, pending?: Pending): Promise<string> {
   const token = randomToken();
+  const id = await sha256(token);
+  const now = Date.now();
   await db.batch([
-    db.prepare("UPDATE tokens SET used_at = ? WHERE user_id = ? AND kind = ? AND used_at IS NULL").bind(Date.now(), userId, kind),
-    db.prepare("INSERT INTO tokens (id, user_id, kind, expires_at) VALUES (?, ?, ?, ?)").bind(await sha256(token), userId, kind, Date.now() + ttl),
+    db.prepare(`INSERT INTO tokens (id, user_id, kind, expires_at, pending) VALUES (?1, ?2, ?3, ?4,
+        coalesce(?5, (SELECT pending FROM tokens WHERE user_id = ?2 AND kind = ?3 AND used_at IS NULL AND expires_at > ?6 ORDER BY expires_at DESC LIMIT 1)))`)
+      .bind(id, userId, kind, now + ttl, pending ? JSON.stringify(pending) : null, now),
+    db.prepare("UPDATE tokens SET used_at = ? WHERE user_id = ? AND kind = ? AND used_at IS NULL AND id <> ?").bind(now, userId, kind, id),
   ]);
   return token;
 }
 
-async function useToken(db: D1Database, token: unknown, kind: "verify_email" | "reset_password"): Promise<string> {
+async function useToken(db: D1Database, token: unknown, kind: "verify_email" | "reset_password"): Promise<{ userId: string; pending: Pending | null }> {
   const id = await sha256(str(token, 200));
   const row = await db
-    .prepare("UPDATE tokens SET used_at = ?1 WHERE id = ?2 AND kind = ?3 AND used_at IS NULL AND expires_at > ?1 RETURNING user_id")
+    .prepare("UPDATE tokens SET used_at = ?1 WHERE id = ?2 AND kind = ?3 AND used_at IS NULL AND expires_at > ?1 RETURNING user_id, pending")
     .bind(Date.now(), id, kind)
-    .first<{ user_id: string }>();
+    .first<{ user_id: string; pending: string | null }>();
   if (!row) throw fail(400, "link_expired", kind === "verify_email" ? "This confirmation link has expired or was already used." : "This reset link has expired or was already used.");
-  return row.user_id;
+  let pending: Pending | null = null;
+  try {
+    const p = row.pending ? (JSON.parse(row.pending) as Partial<Pending>) : null;
+    if (p && typeof p.name === "string" && typeof p.hash === "string") pending = { name: p.name, hash: p.hash, ...(typeof p.b === "string" ? { b: p.b } : {}) };
+  } catch {}
+  return { userId: row.user_id, pending };
 }
 
-async function sendVerifyEmail(c: Ctx, userId: string, to: string, next: string) {
-  const token = await newToken(c.db, userId, "verify_email", 24 * HOUR);
+async function sendVerifyEmail(c: Ctx, userId: string, to: string, next: string, pending?: Pending) {
+  const token = await newToken(c.db, userId, "verify_email", 24 * HOUR, pending);
   const url = `${c.origin}/auth/callback?verify=${encodeURIComponent(token)}&next=${encodeURIComponent(next)}`;
   const m = linkEmail("Confirm your email", "Tap the button to confirm your email and finish creating your account. The link works for 24 hours.", "Confirm my email", url);
   await sendMail(c.env, to, "Confirm your email", m.text, m.html);
+}
+
+/* The second step for staff (writers, reviewers, admins) signing in with a password: a 6-digit code sent to the
+   account's email, good for 10 minutes and 5 tries. A password alone, guessed or leaked, then opens nothing. Signing in
+   with Google has Google's own second step. Skipped only where email can't be sent at all, or before the table exists. */
+const CODE_MINUTES = 10;
+async function secondStep(c: Ctx, u: UserRow, given: unknown): Promise<void> {
+  if (!u.email || !mailConfigured(c.env)) return;
+  const code = str(given, 12).replace(/\D/g, "");
+  const now = Date.now();
+  try {
+    if (!code) {
+      await rateLimit(c.db, `code:send:${u.id}`, 5, HOUR);
+      const fresh = randomCode();
+      await c.db.prepare("INSERT INTO signin_codes (user_id, code_hash, expires_at, tries) VALUES (?1, ?2, ?3, 0) ON CONFLICT (user_id) DO UPDATE SET code_hash = ?2, expires_at = ?3, tries = 0")
+        .bind(u.id, await sha256(`${u.id}:${fresh}`), now + CODE_MINUTES * 60 * 1000).run();
+      const text = `Your ${site.name} sign-in code is ${fresh}. It works for ${CODE_MINUTES} minutes.\n\nIf you didn't just sign in, change your password.`;
+      await sendMail(c.env, u.email, `${fresh} is your ${site.name} sign-in code`, text, `<p style="font-family:Arial,Helvetica,sans-serif;font-size:16px">Your ${site.name} sign-in code is <b style="font-size:22px;letter-spacing:2px">${fresh}</b>. It works for ${CODE_MINUTES} minutes.</p><p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#64666d">If you didn't just sign in, change your password.</p>`);
+      throw fail(401, "code_needed", "We emailed you a 6-digit code. Enter it to finish signing in.");
+    }
+    // Each try is counted in the same statement that reads the code, so tries sent together can't outrun the limit.
+    const row = await c.db.prepare("UPDATE signin_codes SET tries = tries + 1 WHERE user_id = ?1 AND expires_at > ?2 AND tries < 5 RETURNING code_hash")
+      .bind(u.id, now).first<{ code_hash: string }>();
+    if (!row) throw fail(401, "code_expired", "That code has expired. Sign in again to get a new one.");
+    if (!timingSafeEqual(row.code_hash, await sha256(`${u.id}:${code}`))) throw fail(401, "bad_code", "That code isn't right. Check the email and try again.");
+    await c.db.prepare("DELETE FROM signin_codes WHERE user_id = ?").bind(u.id).run();
+  } catch (e) {
+    if (/no such table/i.test(String((e as Error)?.message ?? e))) return;
+    throw e;
+  }
 }
 
 /* ---------- Routes ---------- */
@@ -163,19 +220,17 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
       return json({ status: "check_email" });
     }
     const hash = await hashPassword(pw);
-    let userId: string;
+    const browser = randomToken();
+    const mine: Pending = { name: fullName, hash, b: await sha256(browser) };
+    const answer = () => json({ status: "check_email" }, { headers: { "set-cookie": cookie(SIGNUP_COOKIE, browser, { maxAge: 24 * 60 * 60 }) } });
     if (existing) {
-      userId = existing.id;
-      // Nobody confirmed this address yet, so whoever signed up with it before loses their way in, sessions included.
-      await c.db.batch([
-        c.db.prepare("UPDATE users SET name = ?, password_hash = ?, active_session_id = NULL, active_device_id = NULL WHERE id = ?").bind(fullName, hash, userId),
-        c.db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(userId),
-      ]);
+      // Nobody confirmed this address yet. The account is left exactly as it is: the new name and password ride on the
+      // confirmation link and take over only when whoever owns the inbox opens it (verify-email, below).
+      await sendVerifyEmail(c, existing.id, addr, next, mine);
     } else {
-      userId = await createUser(c.db, { name: fullName, email: addr, passwordHash: hash });
+      await sendVerifyEmail(c, await createUser(c.db, { name: fullName, email: addr, passwordHash: hash }), addr, next, mine);
     }
-    await sendVerifyEmail(c, userId, addr, next);
-    return json({ status: "check_email" });
+    return answer();
   },
 
   "POST /api/auth/resend-verification": async (c) => {
@@ -192,8 +247,32 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
   "POST /api/auth/verify-email": async (c) => {
     const b = await body(c.request);
     await rateLimit(c.db, `verify:ip:${c.ip}`, 30, HOUR);
-    const userId = await useToken(c.db, b.token, "verify_email");
-    await c.db.prepare("UPDATE users SET email_verified_at = coalesce(email_verified_at, ?) WHERE id = ?").bind(Date.now(), userId).run();
+    const { userId, pending } = await useToken(c.db, b.token, "verify_email");
+    const now = Date.now();
+    const browser = readCookie(c.request, SIGNUP_COOKIE);
+    const sameBrowser = !!pending?.b && !!browser && timingSafeEqual(pending.b, await sha256(browser));
+    if (sameBrowser) {
+      // Opened in the browser that signed up: the details from that sign-up are the account's now, and whoever signed
+      // up with this address before (while it was unconfirmed) loses their way in, sessions included.
+      await c.db.batch([
+        c.db.prepare("UPDATE users SET name = ?, password_hash = ?, active_session_id = NULL, active_device_id = NULL WHERE id = ? AND email_verified_at IS NULL").bind(pending!.name, pending!.hash, userId),
+        c.db.prepare("DELETE FROM sessions WHERE user_id = ? AND (SELECT email_verified_at FROM users WHERE id = ?) IS NULL").bind(userId, userId),
+        revokeUserPacks(c.db, userId),
+        c.db.prepare("UPDATE users SET email_verified_at = coalesce(email_verified_at, ?) WHERE id = ?").bind(now, userId),
+      ]);
+      return enter(c, b, userId);
+    }
+    // Opened somewhere else (another phone, or a link someone else's sign-up sent). Whoever opened it owns the inbox,
+    // but nothing says the password on the account is theirs. If the account was still unconfirmed, it is confirmed,
+    // its password and sessions are dropped, and they choose a password themselves on the next screen.
+    const [changed] = await c.db.batch([
+      c.db.prepare("UPDATE users SET email_verified_at = ?1, password_hash = NULL, active_session_id = NULL, active_device_id = NULL, name = CASE WHEN ?3 != '' THEN ?3 ELSE name END WHERE id = ?2 AND email_verified_at IS NULL").bind(now, userId, pending?.name ?? ""),
+      c.db.prepare("DELETE FROM sessions WHERE user_id = ?1 AND (SELECT password_hash FROM users WHERE id = ?1) IS NULL AND NOT EXISTS (SELECT 1 FROM identities WHERE user_id = ?1)").bind(userId),
+    ]);
+    if (changed!.meta.changes) {
+      await revokeUserPacks(c.db, userId).run();
+      return json({ status: "set_password", token: await newToken(c.db, userId, "reset_password", HOUR) });
+    }
     return enter(c, b, userId);
   },
 
@@ -203,27 +282,40 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     // Only wrong tries count. The tight limit is per address and email together, so someone guessing at an account
     // from elsewhere can't lock its owner out; the wider ones bound guessing from many addresses.
     const limits: [string, number, number][] = [[`signin:ip:${c.ip}`, 30, HOUR], [`signin:pair:${addr}:${c.ip}`, 5, HOUR / 4], [`signin:email:${addr}`, 40, HOUR]];
-    // One trip reads the three counters and the account, while the person-not-a-script check runs beside it.
+    // Every try is counted before the password is looked at, in the same trip that reads the account, so a burst of
+    // guesses sent at the same moment can't all slip in under the limit. A right password gives its count back.
     const [rows, human] = await Promise.all([
       tolerant(() => c.db.batch([
-        ...limits.map(([key]) => usedStmt(c.db, key)),
+        ...limits.map(([key, , window]) => hit(c.db, key, window)),
         c.db.prepare(`SELECT ${userColumns()} FROM users WHERE email = ?`).bind(addr),
         c.db.prepare("SELECT provider FROM identities WHERE user_id = (SELECT id FROM users WHERE email = ?)").bind(addr),
       ])),
       // Its failure is reported after the counters have had their say, as before.
       humanCheck(c, b).then(() => null, (e: unknown) => e),
     ]);
-    limits.forEach(([, limit, window], k) => peeked(rows[k]!.results[0] as { count: number; window_start: number } | undefined, limit, window));
-    if (human) throw human;
+    const uncount = () => c.db.prepare("UPDATE rate_limits SET count = max(0, count - 1) WHERE key IN (?, ?, ?)").bind(...limits.map(([key]) => key));
+    // Past a limit, the try isn't looked at at all, and its counts are taken back: only tries that were looked at and
+    // found wrong stay counted, so hammering one address's limit can't use up the account's wider one and lock its owner out.
+    try {
+      limits.forEach(([, limit, window], k) => overLimit(rows[k]!.results[0] as { count: number; window_start: number } | undefined, limit, window));
+    } catch (e) {
+      await uncount().run();
+      throw e;
+    }
+    if (human) { await uncount().run(); throw human; }
     const u = rows[3]!.results[0] as UserRow | undefined;
     const ok = await verifyPassword(typeof b.password === "string" ? b.password : "", u?.password_hash ?? null);
-    if (!u || !ok) {
-      const counted = await c.db.batch(limits.map(([key, , window]) => hit(c.db, key, window)));
-      limits.forEach(([, limit, window], k) => overLimit(counted[k]!.results[0] as { count: number; window_start: number } | undefined, limit + 1, window));
-      throw fail(401, "invalid_credentials", "That email and password don't match. Check them, or reset your password.");
+    if (!u || !ok) throw fail(401, "invalid_credentials", "That email and password don't match. Check them, or reset your password.");
+    if (!u.email_verified_at && mailConfigured(c.env)) { await uncount().run(); throw fail(403, "email_not_confirmed", "Please confirm your email first. We sent you a link when you signed up."); }
+    // Staff accounts need the code from their email as well as the password (secondStep, above).
+    if (u.role !== "student") {
+      try { await secondStep(c, u, b.code); } catch (e) {
+        if (e instanceof HttpError && e.code === "code_needed") await uncount().run();
+        throw e;
+      }
     }
-    if (!u.email_verified_at && mailConfigured(c.env)) throw fail(403, "email_not_confirmed", "Please confirm your email first. We sent you a link when you signed up.");
-    return enter(c, b, { user: u, linked: rows[4]!.results as { provider: string }[] });
+    const [res] = await Promise.all([enter(c, b, { user: u, linked: rows[4]!.results as { provider: string }[] }), uncount().run()]);
+    return res;
   },
 
   "POST /api/auth/forgot": async (c) => {
@@ -246,7 +338,7 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     const b = await body(c.request);
     const pw = password(b.password);
     await rateLimit(c.db, `reset:ip:${c.ip}`, 20, HOUR);
-    const userId = await useToken(c.db, b.token, "reset_password");
+    const { userId } = await useToken(c.db, b.token, "reset_password");
     // A new password signs out every other session.
     await c.db.batch([
       c.db.prepare("UPDATE users SET password_hash = ?, email_verified_at = coalesce(email_verified_at, ?), active_session_id = NULL, active_device_id = NULL WHERE id = ?").bind(await hashPassword(pw), Date.now(), userId),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Env } from "../env";
-import { priceFor, signed } from "../pay";
+import { covers, priceFor, signed } from "../pay";
 
 const SECRET = "ws_test_secret_value";
 
@@ -13,6 +13,17 @@ const env = { WHOP_WEBHOOK_SECRET: SECRET } as Env;
 const req = (h: Record<string, string>) => new Request("https://markhorprep.com/api/pay/whop", { method: "POST", headers: h });
 
 describe("Whop payments", () => {
+  it("opens a plan only when the money charged covers it", () => {
+    const pkr = (amount: string) => ({ currency: "pkr", subtotal: { amount, currency: "pkr" }, total: { amount, currency: "pkr" } });
+    expect(covers(pkr("1999.00"), "season", 1999)).toBe(true);
+    expect(covers(pkr("1499.00"), "season", 1499)).toBe(true); // a renewal
+    expect(covers(pkr("799.00"), "season", 1999)).toBe(false); // the cheaper plan's money
+    expect(covers(pkr("10.00"), "monthly", 799)).toBe(false);
+    expect(covers({ currency: "usd", total: { amount: "1999", currency: "usd" } }, "season", 1999)).toBe(false);
+    expect(covers(pkr("1999.00"), "season", 5)).toBe(false); // a note that names too little
+    expect(covers({}, "monthly", 799)).toBe(true); // no amount reported: judged on the note
+  });
+
   it("charges the plan price, less the renewal discount while a paid plan runs", () => {
     expect(priceFor("monthly", "free")).toBe(799);
     expect(priceFor("season", "free")).toBe(1999);

@@ -17,9 +17,13 @@ export default function ResetPassword() {
   const [expired, setExpired] = useState(false);
   const [missing, setMissing] = useState(false);
   const [done, setDone] = useState(false);
+  // Arriving from a confirmation link opened in another browser: the password is being chosen for the first time.
+  const [first, setFirst] = useState(false);
 
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("token") ?? "";
+    const q = new URLSearchParams(window.location.search);
+    const t = q.get("token") ?? "";
+    setFirst(q.get("first") === "1");
     setToken(t);
     if (!t) setMissing(true);
   }, []);
@@ -46,8 +50,8 @@ export default function ResetPassword() {
     <AuthFrame>
       <div className="card auth-card">
         <div>
-          <h1>Choose a new password</h1>
-          <p className="lede">At least 8 characters. This signs you out everywhere else.</p>
+          <h1>{first ? "Choose your password" : "Choose a new password"}</h1>
+          <p className="lede">{first ? "Your email is confirmed. Choose a password of at least 8 characters to finish." : "At least 8 characters. This signs you out everywhere else."}</p>
         </div>
         {missing ? (
           <>

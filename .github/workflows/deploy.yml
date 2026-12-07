@@ -1,9 +1,11 @@
 name: Deploy to Cloudflare Pages
 
-# main goes to production. Any other branch gets its own preview at <branch>.mdcat-qbank.pages.dev, kept out of search
-# engines.
+# Only main is deployed. Branches get no preview: a preview is a public copy of the site at
+# <branch>.mdcat-qbank.pages.dev that keeps running whatever code the branch had, against the real database, long
+# after that code was fixed on main. To look at a branch, run it on your own computer (npm run preview).
 on:
   push:
+    branches: [main]
     # The Android app has its own workflow (android.yml); a push that only changes it leaves the site alone.
     paths-ignore:
       - "android/**"
@@ -37,22 +39,13 @@ jobs:
           fi
       - name: Create Pages project if missing
         run: npx wrangler pages project create mdcat-qbank --production-branch=main || true
-      # Database changes in migrations/ go to the D1 database before the new code. Main only, since branch
-      # previews share the same database. Needs the API token to have "D1: Edit" (docs/auth-setup.md); if it
+      # Database changes in migrations/ go to the D1 database before the new code. Needs the API token to have "D1: Edit" (docs/auth-setup.md); if it
       # doesn't, the site still deploys and this step shows the error.
       - name: Apply database migrations
         id: migrate
         if: github.ref_name == 'main'
         continue-on-error: true
         run: npx wrangler d1 migrations apply mdcat-qbank-eu --remote
-      # A preview is a copy of the site on another address. Search engines must never list it, or it would compete
-      # with markhorprep.com: no robots access, no sitemap, and a noindex header on every page.
-      - name: Keep previews out of search engines
-        if: github.ref_name != 'main'
-        run: |
-          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
-          rm -f out/sitemap.xml out/urls.txt
-          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> out/_headers
       # Before the deploy, note whether the list of public pages differs from the one that is live.
       - name: Compare the page list with the live one
         if: github.ref_name == 'main'
@@ -63,6 +56,12 @@ jobs:
           if cmp -s live-sitemap.xml out/sitemap.xml; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       - name: Deploy
         run: npx wrangler pages deploy --project-name=mdcat-qbank --branch="${GITHUB_REF_NAME}" --commit-dirty=true
+      # Old previews and old production versions stay reachable at their own addresses for ever unless removed, still
+      # running the code they were built from. Every preview goes, and all but the latest three production versions.
+      - name: Remove old deployments
+        if: github.ref_name == 'main'
+        continue-on-error: true
+        run: node scripts/remove-old-deployments.mjs
       # IndexNow: tells Bing and the other search engines that take part which pages to read again, so new and
       # changed pages show up in hours instead of days. The key is public by design (public/<key>.txt proves the
       # site sent it). Only when the page list changed, and never fails the deploy.

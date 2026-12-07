@@ -29,7 +29,10 @@ export default function Callback() {
     (async () => {
       if (token) {
         try {
-          setEntered(await api<Entered>("/api/auth/verify-email", { body: { token, ...thisDevice() } }));
+          const res = await api<Entered & { status?: string; token?: string }>("/api/auth/verify-email", { body: { token, ...thisDevice() } });
+          // Confirmed from a different browser than the one that signed up: the password is chosen here, by the inbox's owner.
+          if (res.status === "set_password" && res.token) return window.location.replace(`/reset-password?first=1&token=${encodeURIComponent(res.token)}`);
+          setEntered(res);
         } catch (e) {
           return setProblem(`${friendlyError(e)} If you already confirmed it, just sign in.`);
         }

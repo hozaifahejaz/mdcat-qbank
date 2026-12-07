@@ -50,6 +50,9 @@ export default function Ascent({ mode = "signin" }: { mode?: Mode }) {
   const [busy, setBusy] = useState<"email" | "google" | null>(null);
   const [error, setError] = useState("");
   const [unconfirmed, setUnconfirmed] = useState(false);
+  // Staff accounts are asked for a code from their email after the password (server/routes.ts secondStep).
+  const [codeAsked, setCodeAsked] = useState(false);
+  const [code, setCode] = useState("");
   const [info, setInfo] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [captchaReset, setCaptchaReset] = useState(0);
@@ -110,11 +113,16 @@ export default function Ascent({ mode = "signin" }: { mode?: Mode }) {
         else { setSentTo(addr); setBusy(null); }
         return;
       }
-      const res = await api<Entered>("/api/auth/signin", { body: { email: addr, password, captcha: spend(), ...thisDevice() } });
+      const res = await api<Entered>("/api/auth/signin", { body: { email: addr, password, captcha: spend(), ...(codeAsked && code.trim() ? { code: code.trim() } : {}), ...thisDevice() } });
       remember("email");
       setEntered(res);
       return;
     } catch (err) {
+      const asked = err instanceof ApiError ? err.code : "";
+      if (asked === "code_needed" || asked === "code_expired") {
+        setCodeAsked(asked === "code_needed"); setCode(""); setBusy(null);
+        if (asked === "code_needed") return setInfo(friendlyError(err));
+      }
       setUnconfirmed(err instanceof ApiError && err.code === "email_not_confirmed");
       fall(friendlyError(err));
     }
@@ -208,6 +216,13 @@ export default function Ascent({ mode = "signin" }: { mode?: Mode }) {
             <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"}>{show ? "Hide" : "Show"}</button>
           </div>
         </div>
+        {codeAsked && (
+          <label className="x5-field">
+            <span>Code from your email</span>
+            <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={code}
+              onChange={(e) => { setCode(e.target.value.replace(/\D/g, "")); setError(""); }} placeholder="6 digits" />
+          </label>
+        )}
         <Turnstile siteKey={siteKey} onToken={setCaptcha} resetKey={captchaReset} />
         {error && (
           <p className="x5-note bad" role="alert">
