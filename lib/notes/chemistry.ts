@@ -84,6 +84,20 @@ export const chemistry: Record<string, Note> = {
         "Every ionization energy is endothermic.",
         "A very large jump between successive ionization energies shows the next electron comes from an inner shell, which reveals the group.",
       ] },
+      { h: "Discovering the particles", points: [
+        "Cathode rays are streams of electrons. They travel in straight lines, carry negative charge, and their e/m value is the same whatever gas is in the tube.",
+        "J.J. Thomson measured e/m for the electron; Millikan's oil drop experiment found its charge, 1.6 x 10⁻¹⁹ C.",
+        "Isotopes have the same atomic number but different mass numbers; isobars have the same mass number but different atomic numbers.",
+        "Chadwick discovered the neutron in 1932 by bombarding beryllium with alpha particles.",
+        "Rutherford's gold foil experiment showed most of the atom is empty space with a small, dense, positive nucleus.",
+      ] },
+      { h: "Orbitals and their shapes", points: [
+        "An s orbital is spherical; a p orbital is dumbbell-shaped and there are three (px, py, pz) at right angles.",
+        "The number of orbitals in a subshell is 2l + 1: one s, three p, five d, seven f.",
+        "A d orbital has four lobes (except dz², which has two lobes and a ring); there are five d orbitals in each d subshell.",
+        "When transition metals form ions, the 4s electrons are lost before the 3d ones: Fe²⁺ is [Ar] 3d⁶, Fe³⁺ is [Ar] 3d⁵.",
+        "An atom with unpaired electrons is paramagnetic (drawn into a magnetic field); one with all electrons paired is diamagnetic.",
+      ] },
     ],
     facts: [
       ["Mass of a proton ÷ mass of an electron", "About 1836"],
@@ -190,6 +204,20 @@ export const chemistry: Record<string, Note> = {
         "The unit cell is the smallest repeating block of a lattice. In the cubic system a = b = c and all angles are 90°.",
         "Ionic, covalent, metallic and molecular crystals differ in the forces that hold them. Molecular crystals such as iodine are soft with low melting points.",
         "Isomorphism: different compounds with the same crystal form. Polymorphism: one compound with more than one crystal form.",
+      ] },
+      { h: "Gas law calculations", points: [
+        "Always use kelvin: T(K) = T(°C) + 273. Doubling the Celsius temperature does not double the volume.",
+        "Combined gas law: P₁V₁/T₁ = P₂V₂/T₂ for a fixed amount of gas.",
+        "Avogadro's law: equal volumes of gases at the same temperature and pressure contain equal numbers of molecules.",
+        "R = 0.0821 dm³ atm K⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹. Physically, R is the work done when one mole of gas is heated by 1 K at constant pressure.",
+        "Graham's law: rate of diffusion is inversely proportional to the square root of molar mass, so H₂ diffuses four times faster than O₂.",
+      ] },
+      { h: "Changes of state", points: [
+        "Boiling happens throughout the liquid at one fixed temperature for a given pressure; evaporation happens only at the surface.",
+        "A pressure cooker raises the pressure, so water boils above 100 °C and food cooks faster.",
+        "Vapour pressure depends on temperature and on the strength of intermolecular forces, not on the amount of liquid or the container.",
+        "Evaporation happens at all temperatures from the surface and causes cooling, because the fastest molecules escape.",
+        "Molar heat of vaporisation is always larger than molar heat of fusion, because vaporising separates molecules completely.",
       ] },
     ],
     facts: [
@@ -440,6 +468,20 @@ export const chemistry: Record<string, Note> = {
       { h: "Forces between molecules", points: [
         "The van der Waals forces are London dispersion forces, dipole to dipole forces and hydrogen bonding.",
         "2-Nitrophenol forms hydrogen bonds inside its own molecule, so it has few between molecules.",
+      ] },
+      { h: "Bond strength and length", points: [
+        "Bond energy is the energy needed to break one mole of a bond in the gas phase; higher bond energy means a stronger bond.",
+        "Triple bonds are shorter and stronger than double bonds, which are shorter and stronger than single bonds (C≡C < C=C < C–C in length).",
+        "Bond length grows with atomic size: H–F is shorter than H–Cl, which is shorter than H–Br.",
+        "A bond between atoms of very different electronegativity has partial ionic character, which also makes it stronger.",
+        "Dipole moment = charge x distance, measured in debye. H₂O and NH₃ have dipole moments because their lone pairs make them bent or pyramidal.",
+      ] },
+      { h: "Lone pairs and bond angles", points: [
+        "Lone pairs repel more strongly than bond pairs, so they squeeze bond angles: CH₄ 109.5°, NH₃ 107°, H₂O 104.5°.",
+        "BF₃ is trigonal planar (120°) with no lone pair; NH₃ is trigonal pyramidal with one lone pair.",
+        "Coordinate (dative) bonds form when one atom gives both electrons, as in NH₄⁺, H₃O⁺ and the Al₂Cl₆ dimer.",
+        "In NH₄⁺ all four N–H bonds become identical once formed, so the ion is a regular tetrahedron.",
+        "Hydrogen bonding needs H joined to N, O or F. It explains the high boiling point of water and why ice is less dense than liquid water.",
       ] },
     ],
     facts: [
@@ -701,6 +743,20 @@ export const chemistry: Record<string, Note> = {
         "A peptide bond, –CO–NH–, forms with loss of one water. Three amino acids have two peptide bonds.",
         "Below its isoelectric point an amino acid is positive and moves to the cathode.",
       ] },
+      { h: "Reaction types", points: [
+        "Alkanes are also called paraffins (little affinity): their strong, non-polar C–C and C–H bonds make them unreactive.",
+        "Alkenes undergo electrophilic addition, because the π bond is a region of high electron density.",
+        "Catalytic hydrogenation (H₂ over Ni at about 250 °C) turns alkenes and alkynes into alkanes; this is how vegetable ghee is made.",
+        "Benzene prefers electrophilic substitution over addition, because substitution keeps its stable delocalised ring.",
+        "Ozonolysis splits an alkene at the C=C bond into two carbonyl compounds, which shows where the double bond was.",
+      ] },
+      { h: "Acidity and tests", points: [
+        "Terminal alkynes are weakly acidic: the sp carbon holds the anion's lone pair close to the nucleus.",
+        "Terminal alkynes give a white precipitate with ammoniacal AgNO₃ and a red precipitate with ammoniacal Cu₂Cl₂; internal alkynes give neither.",
+        "Bromine water is decolourised by alkenes and alkynes (addition) but not by alkanes in the dark.",
+        "Baeyer's test: cold dilute alkaline KMnO₄ turns from purple to brown with alkenes, forming a diol.",
+        "Acidic order of hydrocarbons: alkyne > alkene > alkane, following the s character of the carbon (sp > sp² > sp³).",
+      ] },
     ],
     facts: [
       ["Alkanes", "CₙH₂ₙ₊₂"],
@@ -849,6 +905,20 @@ export const chemistry: Record<string, Note> = {
         "An acyl chloride reacts with an alcohol at room temperature to give an ester and HCl.",
         "Boiling an ester with NaOH gives the sodium salt of the acid and the alcohol.",
         "A nitrile is hydrolysed by acid to a carboxylic acid with the same number of carbons. An amide gives the acid and NH₄⁺.",
+      ] },
+      { h: "Addition to the carbonyl group", points: [
+        "The C=O carbon is partly positive, so nucleophiles attack it: this is nucleophilic addition.",
+        "HCN adds to aldehydes and ketones to give cyanohydrins, which add one carbon to the chain.",
+        "Sodium bisulphite adds to aldehydes and most methyl ketones, giving crystalline products that are used to separate them.",
+        "Aldehydes are more reactive than ketones: ketones have two electron-donating alkyl groups and more crowding round the carbonyl carbon.",
+        "Aldol condensation needs an α-hydrogen; aldehydes without one, such as HCHO and benzaldehyde, undergo the Cannizzaro reaction instead.",
+      ] },
+      { h: "Acid strength", points: [
+        "Carboxylic acids are acidic because the carboxylate ion is stabilised by resonance, spreading the negative charge over two oxygens.",
+        "Electron-withdrawing groups strengthen an acid: Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH.",
+        "The nearer the halogen to –COOH, the stronger the effect: 2-chlorobutanoic acid is stronger than 4-chlorobutanoic acid.",
+        "Alkyl groups donate electrons and weaken an acid: HCOOH is stronger than CH₃COOH.",
+        "Carboxylic acids react with NaHCO₃ to give CO₂ (effervescence); phenols are too weak to do this.",
       ] },
     ],
     facts: [

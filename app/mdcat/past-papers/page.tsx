@@ -45,7 +45,7 @@ export default function PastPapers() {
               <h3>UHS MDCAT {x.year} paper</h3>
               <dl>
                 <div><dt>Questions</dt><dd>{x.total}</dd></div>
-                <div><dt>Time</dt><dd>{x.year === 2024 ? 3.5 : x.year <= 2019 ? 2.5 : mdcat.hours} hours</dd></div>
+                <div><dt>Time</dt><dd>{x.year >= 2022 && x.year <= 2024 ? 3.5 : x.year <= 2019 ? 2.5 : mdcat.hours} hours</dd></div>
                 <div><dt>Solved free</dt><dd>{x.samples.length}</dd></div>
               </dl>
               <div className="tl-acts"><a className="x3-btn x3-blue" href={paperPath(x.year)}>Open the paper</a></div>
