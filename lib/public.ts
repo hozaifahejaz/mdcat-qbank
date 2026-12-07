@@ -256,4 +256,5 @@ export const boardPath = (body: string, year: number) => `/mdcat/${body.toLowerC
 export const bodyInfo: Record<string, { full: string; region: string }> = {
   KMU: { full: "Khyber Medical University", region: "Khyber Pakhtunkhwa" },
   SZABMU: { full: "Shaheed Zulfiqar Ali Bhutto Medical University", region: "Islamabad, AJK and Gilgit-Baltistan" },
+  SIBA: { full: "SIBA Testing Services (Sukkur IBA University)", region: "Sindh" },
 };
