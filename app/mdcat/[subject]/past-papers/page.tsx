@@ -5,6 +5,7 @@ import PaperDeck from "@/components/public/PaperDeck";
 import { signupHref } from "@/lib/exams";
 import { faqData, ld, paperPath, papers, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
+import { chapterPapers, chapterPapersPath } from "@/lib/chapter-papers";
 import "../../../landing-new.css";
 import "../../../public.css";
 
@@ -68,7 +69,7 @@ export default async function SubjectPapers({ params }: { params: Promise<{ subj
         <thead><tr><th>Chapter</th><th className="n">All papers</th><th className="n">{list[0]!.year}</th></tr></thead>
         <tbody>
           {rows.map(([c, v]) => (
-            <tr key={c}><td>{known.has(c) ? <a href={`/mdcat/${s.slug}/${known.get(c)}`}>{c}</a> : c}</td><td className="n">{v.total}</td><td className="n">{v.latest || ""}</td></tr>
+            <tr key={c}><td>{known.has(c) ? <a href={chapterPapers(s.name, c).length ? chapterPapersPath(s.slug, known.get(c)!) : `/mdcat/${s.slug}/${known.get(c)}`}>{c}</a> : c}</td><td className="n">{v.total}</td><td className="n">{v.latest || ""}</td></tr>
           ))}
         </tbody>
         <tfoot><tr><td>Total</td><td className="n">{all}</td><td className="n">{rows.reduce((t, [, v]) => t + v.latest, 0)}</td></tr></tfoot>
