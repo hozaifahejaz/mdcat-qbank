@@ -88,7 +88,7 @@ export function Stand({ data, free }: { data: Dashboard; free?: boolean }) {
         <span className="meter" role="img" aria-label={`${pct(t.answered, t.available)}% of the ${bank.name} bank answered`}><i style={{ width: `${pct(t.answered, t.available)}%` }} /></span>
         {free && !t.available
           ? <p className="muted">Free questions for this exam are coming. <a className="link" href="/pricing">A paid plan opens the whole bank.</a></p>
-          : <p className="muted">{nf(t.answered)} of {nf(t.available)} {free ? "free" : bank.short} questions.{free ? <> <a className="link" href="/pricing">A paid plan opens the whole bank.</a></> : left > 0 && days > 0 && <> About <b>{nf(perDay)} a day</b> finishes it by the exam.</>}</p>}
+          : <p className="muted">{nf(t.answered)} of {nf(t.available)} {free ? "free" : bank.short} questions.{free ? <> <a className="link" href="/pricing">A paid plan opens the whole bank.</a></> : left > 0 && days > 0 && bank.id === "mdcat" && <> About <b>{nf(perDay)} a day</b> finishes it by the exam.</>}</p>}
       </div>
       <div className="st-cell">
         <h2>Time per question</h2>

@@ -29,7 +29,7 @@ export default function Page() {
       </ul>
 
       <h2>How to ask</h2>
-      <p>Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> from the email on your account with the date you paid and how you paid. We reply within 2 working days.</p>
+      <p><a href="/contact?topic=payment">Send us a message</a> (topic: Payments and plans) from the email on your account, with the date you paid and how you paid. We usually answer within one working day, on your ticket page.</p>
       <p>Approved refunds go back to the card or account you paid from within 14 working days. Your plan ends when the refund is made.</p>
     </LegalPage>
   );

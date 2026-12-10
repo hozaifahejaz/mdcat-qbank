@@ -134,6 +134,9 @@ export const watchReview = (id: string, show: (r: Review) => void) => fresh(`rev
 export const warmReview = (id: string) => { if (seen(`review:${id}`) === undefined) warm(`review:${id}`, () => getReview(id)); };
 export const getHistory = () => api<{ tests: TestResult[] }>("/api/study/history").then((r) => r.tests);
 export const watchHistory = (show: (t: TestResult[]) => void) => fresh("history", getHistory, show, true);
+/* Sets and tests started and not ended yet (Results, "In progress"). */
+export type OpenTest = { id: string; kind: TestResult["kind"]; mode: string; title: string; date: string; total: number; done: number };
+export const getOpenTests = () => api<{ open: OpenTest[] }>("/api/study/open").then((r) => r.open);
 export const warmHistory = () => warm("history", getHistory, true);
 /* These two carry answers and explanations, so they are remembered only while the tab stays open on the site. */
 export const warmMistakes = () => { warm("mistakes", getMistakes); warm("bookmarks", getBookmarks); };

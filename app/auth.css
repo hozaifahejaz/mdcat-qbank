@@ -207,3 +207,5 @@ html[data-look="new"] .side-new { display: block; position: absolute; left: 0; r
 @media (prefers-reduced-motion: reduce) { .sn-note, .sn-card { animation: none; } }
 .acct .inline { flex-wrap: wrap; }
 .acct .check { align-items: flex-start; overflow-wrap: anywhere; }
+.gate-loading { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.gate-loading p { margin: 0; font-size: .9375rem; }

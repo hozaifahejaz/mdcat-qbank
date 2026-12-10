@@ -26,6 +26,22 @@ const lifetime = (role: string) => (role === "student" ? LIFETIME_MS : STAFF_LIF
 const agent = (request: Request) => (request.headers.get("user-agent") ?? "").slice(0, 300);
 /* A browser's name and system without version numbers, so an update doesn't look like a different browser. */
 const family = (ua: string | null) => (ua ?? "").replace(/[\d._]+/g, "").replace(/\s+/g, " ").trim();
+/* The browser without its system and without "Mobile": what stays the same when a phone asks for the desktop site. */
+const browserOf = (ua: string | null) => family(ua).replace(/\([^)]*\)/, "").replace(/\bMobile(\/\S*)?/g, "").replace(/\s+/g, " ").trim();
+/* The device a system string can come from. A phone's "Request desktop site" turns Android into Linux and iPhone or
+   iPad into Macintosh, so each pair counts as one. */
+const deviceOf = (ua: string | null) => {
+  const p = (/\(([^)]*)\)/.exec(ua ?? "")?.[1] ?? "").toLowerCase();
+  if (/android|linux/.test(p)) return "android-linux";
+  if (/iphone|ipad|ipod|macintosh|mac os/.test(p)) return "apple";
+  if (/windows/.test(p)) return "windows";
+  if (/cros/.test(p)) return "chromeos";
+  return p.replace(/[\d._]+/g, "");
+};
+/* Whether two user agents can be the same browser on the same device: the same family, or the same browser with
+   only the mobile/desktop switch between them. */
+export const sameBrowser = (a: string | null, b: string | null) =>
+  family(a) === family(b) || (browserOf(a) === browserOf(b) && deviceOf(a) === deviceOf(b));
 
 export const note = (db: D1Database, userId: string, kind: string, detail = "") =>
   db.prepare("INSERT INTO security_events (user_id, kind, detail, created_at) VALUES (?, ?, ?, ?)").bind(userId, kind, detail.slice(0, 300), Date.now());
@@ -143,10 +159,11 @@ export async function requireSession(db: D1Database, request: Request): Promise<
   return s;
 }
 
-/* A session belongs to the browser it was made in. Used from a different kind of browser, it is ended and noted.
+/* A session belongs to the browser it was made in. Used from a different kind of browser, it is ended and noted
+   (switching the same browser between its phone and desktop site is not a different browser).
    Used from many addresses in a short time, it is noted (phones change address often, so that alone ends nothing). */
 export async function watchSession(db: D1Database, s: Session, request: Request): Promise<void> {
-  if (family(s.user_agent) !== family(agent(request))) {
+  if (!sameBrowser(s.user_agent, agent(request))) {
     reused.delete(s.id);
     await db.batch([
       db.prepare("DELETE FROM sessions WHERE id = ?").bind(s.id),

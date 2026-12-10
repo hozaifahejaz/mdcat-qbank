@@ -110,7 +110,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
       }
       const done = await finishTest(attempt.id);
       // Nothing was checked, so there's no result to show.
-      leave(done.empty ? "/practice" : `/review?id=${encodeURIComponent(attempt.id)}`);
+      leave(done.empty ? "/practice" : `/review?id=${encodeURIComponent(attempt.id)}`, true);
     } catch (e) {
       leaving.current = false;
       setBusy(false);
@@ -150,7 +150,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     return saveAnswer(attempt.id, items[k]!.idx, u.answer, u.flag, u.secs, u.flagOnly)
       .then(() => true, (e) => {
         if (e instanceof ApiError && (e.code === "time_up" || e.code === "finished")) {
-          if (!leaving.current) { leaving.current = true; leave(`/review?id=${encodeURIComponent(attempt.id)}`); }
+          if (!leaving.current) { leaving.current = true; leave(`/review?id=${encodeURIComponent(attempt.id)}`, true); }
           return true;
         }
         // Already checked, or refused outright: sending it again can't help.
@@ -261,7 +261,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
           return;
         } catch (e) {
           if (e instanceof ApiError && (e.code === "time_up" || e.code === "finished")) {
-            if (!leaving.current) { leaving.current = true; leave(`/review?id=${encodeURIComponent(attempt.id)}`); }
+            if (!leaving.current) { leaving.current = true; leave(`/review?id=${encodeURIComponent(attempt.id)}`, true); }
             return;
           }
           if (e instanceof ApiError && (e.status === 0 || e.status >= 500) && tries < 3) { await new Promise((r) => setTimeout(r, 1200 * (tries + 1))); continue; }
@@ -383,14 +383,25 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
   // The result opens under the options: bring it into view on a small screen once the answer is submitted.
   const resultRef = useRef<HTMLDivElement>(null);
-  const shown = useRef<Question | null>(reveal);
+  // Only right after Submit: going back to a question already answered starts at its stem, like any other.
+  const shown = useRef<{ i: number; r: Question | null }>({ i, r: reveal });
   useEffect(() => {
-    if (reveal && shown.current !== reveal && resultRef.current) {
+    if (reveal && shown.current.i === i && shown.current.r !== reveal && resultRef.current) {
       const r = resultRef.current.getBoundingClientRect();
       if (r.top > window.innerHeight * 0.6) window.scrollBy({ top: r.top - window.innerHeight * 0.4, behavior: "smooth" });
     }
-    shown.current = reveal;
+    shown.current = { i, r: reveal };
   }, [reveal, i]);
+
+  // The Navigator takes keyboard focus when it opens (the question on screen), and gives it back when it closes.
+  const palRef = useRef<HTMLElement>(null);
+  const palBtn = useRef<HTMLButtonElement>(null);
+  const palWas = useRef(false);
+  useEffect(() => {
+    if (sheet) palRef.current?.querySelector<HTMLElement>(".cell.now, .cell:not(:disabled)")?.focus({ preventScroll: true });
+    else if (palWas.current && palRef.current?.contains(document.activeElement)) palBtn.current?.focus({ preventScroll: true });
+    palWas.current = sheet;
+  }, [sheet]);
 
   // The navigator runs in question order. A paper set out subject by subject gets a heading over each block; a mixed
   // set is one plain grid, so the numbers never jump about.
@@ -521,11 +532,13 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         </Protected>
       </main>
 
-      <aside className={`palette dcard${sheet ? " open" : ""}`} aria-label="Navigator" aria-hidden={!sheet || undefined}>
+      <aside ref={palRef} className={`palette dcard${sheet ? " open" : ""}`} aria-label="Navigator" aria-hidden={!sheet || undefined}>
         <div className="pal-h">
           <b>Navigator</b>
           <button type="button" className="link" onClick={() => setSheet(false)}>Close</button>
         </div>
+        {/* The numbers scroll; the key and the End button stay in view at the foot of the sheet. */}
+        <div className="pal-body">
         {groups.map((g) => (
           <div key={g.s} className="pal-group">
             {groups.length > 1 && <span className="pal-s">{g.s}</span>}
@@ -544,6 +557,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             </div>
           </div>
         ))}
+        </div>
+        <div className="pal-foot">
         {tutor ? (
           <ul className="legend">
             <li><i className="cell ok" />Correct</li>
@@ -569,6 +584,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
           </ul>
         )}
         <button type="button" className="dpill dark" disabled={busy} onClick={() => { setSheet(false); finish(); }}>End test and see results</button>
+        </div>
       </aside>
       {sheet && <button type="button" className="pscrim" aria-label="Close" onClick={() => setSheet(false)} />}
 
@@ -582,7 +598,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
               <span className="pnav-t">Previous</span>
             </button>
           )}
-          <button type="button" className="pnavb pall" onClick={() => setSheet(true)} aria-expanded={sheet}>
+          <button ref={palBtn} type="button" className="pnavb pall" onClick={() => setSheet(true)} aria-expanded={sheet}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg>
             Navigator
           </button>

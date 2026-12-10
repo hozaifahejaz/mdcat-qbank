@@ -62,7 +62,7 @@ export default function Tickets({ user: me }: { user: AccountUser }) {
           {rows === null ? <div className="sk" style={{ height: 240 }} />
             : rows.length === 0 ? <Empty title={view === "waiting" && !q ? "All caught up" : "No tickets here"} text={q ? "Try another search." : view === "waiting" ? "Every open ticket has an answer from you." : "Tickets appear here when someone writes in from the contact page."} />
             : (
-              <div className="table-scroll"><table className="utable">
+              <div className="table-scroll"><table className="utable tk-table">
                 <thead><tr><th>Ticket</th><th>Status</th><th className="hide-sm">Updated</th></tr></thead>
                 <tbody>
                   {rows.map((t) => (

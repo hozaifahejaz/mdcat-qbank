@@ -64,11 +64,11 @@ export default function Overview({ user }: { user: AccountUser }) {
         ) : <p className="muted">Nothing waiting on you.</p>}
       </section>
 
-      <section className="dcard panel">
-        <div className="panel-h"><h2>Question bank</h2><span className="muted">{total} question{total === 1 ? "" : "s"} in total</span></div>
+      <section className="dcard panel ov-bank">
+        <div className="panel-h"><h2>Question bank</h2><span className="muted">{total.toLocaleString("en-GB")} question{total === 1 ? "" : "s"} in total</span></div>
         <ul className="stage-grid">
           {stages.filter((s) => s.id !== "auto").map((s) => (
-            <li key={s.id}><a href={`/admin/questions?stage=${s.id}`}><span className={`stage s-${s.id}`}>{s.label}</span><b>{d.byStage[s.id]}</b></a></li>
+            <li key={s.id}><a href={`/admin/questions?stage=${s.id}`}><span className={`stage s-${s.id}`}>{s.label}</span><b>{(d.byStage[s.id] ?? 0).toLocaleString("en-GB")}</b></a></li>
           ))}
         </ul>
         <h3 className="panel-title">Live questions by subject</h3>
@@ -79,13 +79,13 @@ export default function Overview({ user }: { user: AccountUser }) {
               <li key={p.subject}>
                 <span>{p.subject}</span>
                 <span className="meter"><i style={{ width: `${Math.min(100, (n / (p.count * 20)) * 100)}%`, background: p.solid }} /></span>
-                <b>{n}</b>
+                <b>{n.toLocaleString("en-GB")}</b>
               </li>
             );
           })}
           {/* Subjects outside the MDCAT paper (AKU Mathematics): a count with no target bar. */}
           {Object.entries(d.liveBySubject).filter(([name]) => !paper.some((p) => p.subject === name)).map(([name, n]) => (
-            <li key={name}><span>{name}</span><span className="meter" /><b>{n}</b></li>
+            <li key={name}><span>{name}</span><span className="meter" /><b>{n.toLocaleString("en-GB")}</b></li>
           ))}
         </ul>
         <p className="muted small">Bars fill at 20 questions per paper slot (for example 1,620 for Biology&apos;s 81), enough for every student to sit many mocks without repeats.</p>
@@ -96,7 +96,7 @@ export default function Overview({ user }: { user: AccountUser }) {
           <section className="dcard panel">
             <div className="panel-h"><h2>Accounts</h2><a className="link" href="/admin/users">Manage</a></div>
             <dl className="kpis">
-              <div><dt>Accounts</dt><dd>{d.users.total}</dd></div>
+              <div><dt>Accounts</dt><dd>{d.users.total.toLocaleString("en-GB")}</dd></div>
               <div><dt>New this week</dt><dd>{d.users.newThisWeek}</dd></div>
               <div><dt>Paid now</dt><dd>{Object.values(d.users.paid).reduce((a, b) => a + b, 0)}</dd></div>
               <div><dt>Staff</dt><dd>{d.users.staff}</dd></div>

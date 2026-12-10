@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import AppShell, { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
 import type { TestResult } from "@/lib/dashboard-data";
-import { band, day, kindNames, pct } from "@/lib/format";
+import { band, day, dayTime, kindNames, pct } from "@/lib/format";
+import { friendlyError } from "@/lib/auth";
 import { useMyBanks } from "@/lib/my-banks";
 import { hoursText, paperMinutes, type MockFormat, type MockFormatId, mockFormat, mockFormats, NEG_MARK } from "@/lib/site";
-import { type Catalog, testHref, watchCatalog, watchHistory } from "@/lib/study";
+import { type Catalog, type OpenTest, finishTest, getOpenTests, testHref, watchCatalog, watchHistory } from "@/lib/study";
 import type { AccountUser } from "@/lib/user";
 
 /* Every finished test, newest first. */
@@ -307,7 +308,10 @@ export function HistoryScreen() {
 }
 
 function History() {
-  const recent = useRecent();
+  const [recent, setRecent] = useState<TestResult[] | null>(null);
+  useEffect(() => { watchHistory(setRecent).catch(() => setRecent([])); }, []);
+  const [open, setOpen] = useState<OpenTest[]>([]);
+  useEffect(() => { getOpenTests().then(setOpen, () => {}); }, []);
   const [kind, setKind] = useState<TestResult["kind"] | "all">("all");
   const rows = (recent ?? []).filter((t) => kind === "all" || t.kind === kind);
   // Only the kinds of test this account has actually taken get a filter (a doctor never sits a mini mock or a past paper).
@@ -316,6 +320,7 @@ function History() {
   return (
     <div className="dgrid">
       <PageHead title="Results" sub={recent?.length ? `${recent.length} test${recent.length > 1 ? "s" : ""}` : undefined} />
+      {open.length > 0 && <InProgress open={open} onEnded={(id) => { setOpen((o) => o.filter((t) => t.id !== id)); watchHistory(setRecent).catch(() => {}); }} />}
       <section className="dcard panel">
         {kinds.length > 1 && <div className="chips" role="group" aria-label="Type">
           {(["all", ...kinds] as const).map((k) => (
@@ -336,7 +341,7 @@ function History() {
                     <th scope="row">{t.title}</th>
                     <td className="num"><b>{t.score}</b>/{t.total} <span className={`acc ${band(p).cls}`}>{p}%</span></td>
                     <td><span className="kind">{kindNames[t.kind]}</span></td>
-                    <td>{day(t.date)}</td>
+                    <td>{dayTime(t.date)}</td>
                     <td className="num">{t.minutes} min</td>
                     <td className="num"><a className="link" href={`/review?id=${t.id}`}>Review</a></td>
                   </tr>
@@ -347,5 +352,44 @@ function History() {
         </div>}
       </section>
     </div>
+  );
+}
+
+/* Every set or test started and not yet ended, so an older one is never out of reach: carry on, or end it now. */
+function InProgress({ open, onEnded }: { open: OpenTest[]; onEnded: (id: string) => void }) {
+  const [sure, setSure] = useState("");
+  const [busy, setBusy] = useState("");
+  const [err, setErr] = useState("");
+  const end = async (id: string) => {
+    setBusy(id); setErr("");
+    try { await finishTest(id); onEnded(id); } catch (e) { setErr(friendlyError(e)); }
+    setBusy(""); setSure("");
+  };
+  return (
+    <section className="dcard panel" aria-labelledby="open-h">
+      <div className="panel-h"><h2 id="open-h">In progress</h2></div>
+      {err && <p className="note-bad" role="alert">{err}</p>}
+      <ul className="open-list">
+        {open.map((t) => (
+          <li key={t.id}>
+            <span className="open-t">
+              <b>{t.title}</b>
+              <span className="muted small">{kindNames[t.kind]} · started {dayTime(t.date)} · {t.done} of {t.total} answered</span>
+            </span>
+            <span className="open-acts">
+              {sure === t.id
+                ? <>
+                    <button type="button" className="dpill light small" onClick={() => setSure("")}>Keep it</button>
+                    <button type="button" className="dpill dark small" disabled={busy === t.id} onClick={() => end(t.id)}>{busy === t.id ? "Ending…" : t.done ? "End and see results" : "End it"}</button>
+                  </>
+                : <>
+                    <button type="button" className="dpill light small" onClick={() => setSure(t.id)}>End</button>
+                    <a className="dpill dark small" href={`/test?id=${encodeURIComponent(t.id)}`}>Continue</a>
+                  </>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

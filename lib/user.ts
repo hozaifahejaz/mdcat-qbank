@@ -60,7 +60,10 @@ export function knowUser(u: AccountUser) {
   rememberUser(u);
   asking = Promise.resolve(u);
   askedAt = Date.now();
+  // The frame around the page (sidebar name, plan) shows the change at once, not after the next page.
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent<AccountUser>(USER_EVENT, { detail: u }));
 }
+export const USER_EVENT = "me-changed";
 
 /* On sign-out: the next ask goes to the server. */
 export function forgetUser() {

@@ -106,7 +106,7 @@
 /* Subjects */
 .subjects { display: grid; gap: 8px; }
 .subj { border-radius: var(--r-md); background: var(--bg); }
-.subj summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1.4fr) 16px; gap: 16px; align-items: center; padding: 14px 16px; border-radius: var(--r-md); }
+.subj summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1.4fr) 6.5rem minmax(0, 1.4fr) 16px; gap: 16px; align-items: center; padding: 14px 16px; border-radius: var(--r-md); }
 .subj summary::-webkit-details-marker { display: none; }
 @media (hover: hover) { .subj summary:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); } }
 .subj-name { display: flex; align-items: center; gap: 10px; font-weight: 700; flex-wrap: wrap; row-gap: 0; }
@@ -648,6 +648,25 @@
 .test-bar { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: var(--pill); color: var(--on-pill); font-size: .8125rem; box-shadow: var(--shadow); }
 @media (max-width: 760px) { .test-bar { left: 12px; right: 12px; top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; } body:has(.player) .test-bar, body:has(.tabbar) .test-bar { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 .test-bar a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.test-bar-acts { display: inline-flex; gap: 14px; }
 
 /* In a test the bar sits above the Next button, not on it. */
 @media (min-width: 761px) { body:has(.player) .test-bar { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* The smallest phones: the number cards two to a row (the third across the full width), so no label touches an edge. */
+@media (max-width: 359px) {
+  .home .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .kpis .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* The admin sidebar has twice the links of the student one: on laptop screens it tightens so the account and Sign out
+   at its foot stay in view. */
+@media (min-width: 761px) and (max-height: 860px) {
+  .side-admin { gap: 4px; }
+  .side-admin .side-top { padding-bottom: 4px; }
+  .side-admin .side-nav { gap: 8px; }
+  .side-admin .side-group + .side-group { padding-top: 8px; }
+  .side-admin .side-label { padding-bottom: 4px; }
+  .side-admin ul a, .side-admin ul button { padding-block: 6px; }
+  .side-admin .side-foot { gap: 6px; }
+}

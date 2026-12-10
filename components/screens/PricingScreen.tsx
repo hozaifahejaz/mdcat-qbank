@@ -12,8 +12,14 @@ const buy = (plan: string) => `/signup?next=${encodeURIComponent(`/checkout?plan
    the two can never say different things. */
 export default function PricingScreen() {
   // A student who is already signed in (the account as this browser last saw it) gets a way back in, not "Sign in".
+  // Signed in, the buttons go straight to the app or to checkout, and the plan the student holds is named.
   const [inside, setInside] = useState(false);
-  useEffect(() => { setInside(!!lastUser()); }, []);
+  const [plan, setPlan] = useState<string | null>(null);
+  useEffect(() => {
+    const u = lastUser();
+    setInside(!!u);
+    if (u) setPlan(u.plan !== "free" && u.planExpiresAt && new Date(u.planExpiresAt).getTime() < Date.now() ? "free" : u.plan);
+  }, []);
   return (
     <div className="x3 x4 x8 hm">
       <PublicNav inside={inside} />
@@ -24,7 +30,8 @@ export default function PricingScreen() {
               <h1>Pricing</h1>
               <p>One payment, no automatic charges.{site.payments ? "" : " Payments open soon."}</p>
             </div>
-            <Plans href={{ free: "/signup", month: buy("monthly"), three: buy("season") }} />
+            {plan === "bundle" && <p className="hm-pay">Your account has full access, so there is nothing to buy.</p>}
+            <Plans plan={plan} href={inside ? { free: "/dashboard", month: "/checkout?plan=monthly", three: "/checkout?plan=season" } : { free: "/signup", month: buy("monthly"), three: buy("season") }} />
           </div>
         </section>
       </main>

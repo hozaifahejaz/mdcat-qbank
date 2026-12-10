@@ -13,7 +13,7 @@ import { planNames } from "@/lib/format";
 import { LEGACY, banksFor, examById } from "@/lib/exams";
 import { isStaff, roleNames } from "@/lib/qc";
 import { site, supportHref } from "@/lib/site";
-import { type AccountUser, getCurrentUser, lastUser } from "@/lib/user";
+import { type AccountUser, USER_EVENT, getCurrentUser, lastUser } from "@/lib/user";
 
 /* The sidebar, grouped like the study loop: practice, then review what went wrong. */
 /* short is the label under a phone tab, when the full one is too long. */
@@ -100,7 +100,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
 
   return (
     <div className={bare ? "dash bare" : `dash frame ${aside || hasAside ? "has-aside" : ""}`}>
-      {!bare && <aside className={`side ${open ? "open" : ""}`} aria-label="Sidebar">
+      {!bare && <aside className={`side${admin ? " side-admin" : ""} ${open ? "open" : ""}`} aria-label="Sidebar">
         <div className="side-top">
           <Logo href={nav.home} />
           <ThemeToggle />
@@ -124,7 +124,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
           })}
         </nav>
         <div className="side-foot">
-          {!admin && user?.plan === "free" && <a className="dpill dark small" href="/pricing">Upgrade</a>}
+          {!admin && user?.plan === "free" && path !== "/checkout" && <a className="dpill dark small" href="/pricing">Upgrade</a>}
           {!admin && ending !== null && <a className="dpill light small" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>}
           <ul>
             {switchLink && <li><a href={switchLink.href}><Icon name={switchLink.icon} />{switchLink.label}</a></li>}
@@ -146,14 +146,14 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
         {!bare && <header className="topbar">
           <button type="button" className="icon-btn menu-btn" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}><Icon name="menu" /></button>
           <p className="crumbs">
-            <b>{title ?? here?.label ?? "Study"}</b>
+            <b>{title ?? here?.label ?? (admin ? "Admin" : "Study")}</b>
           </p>
           <a className="m-brand" href={nav.home} aria-label={`${site.name} home`}>
             <Markhor height={32} />
           </a>
-          <h1 className="m-title">{title ?? here?.label ?? "Study"}</h1>
+          <p className="m-title" aria-hidden="true">{title ?? here?.label ?? (admin ? "Admin" : "Study")}</p>
           <div className="topbar-end">
-            {!admin && user?.plan === "free" && <a className="dpill dark small hide-xs" href="/pricing">Upgrade</a>}
+            {!admin && user?.plan === "free" && path !== "/checkout" && <a className="dpill dark small hide-xs" href="/pricing">Upgrade</a>}
             <ThemeToggle />
             <a className="avatar m-avatar" href="/account" aria-label="Account">{user ? initials(user.name) : ""}</a>
           </div>
@@ -197,7 +197,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
               <li><a href={supportHref}><Icon name="help" />Help<span className="chev"><Icon name="chevron" size={16} /></span></a></li>
               <li><button type="button" className="danger" onClick={async () => { await signOut(); window.location.replace("/"); }}><Icon name="signout" />Sign out</button></li>
             </ul>
-            {!admin && user?.plan === "free" && <a className="dpill dark block" href="/pricing">Upgrade</a>}
+            {!admin && user?.plan === "free" && path !== "/checkout" && <a className="dpill dark block" href="/pricing">Upgrade</a>}
             {!admin && ending !== null && <a className="dpill light block" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>}
           </div>
         </>
@@ -232,6 +232,11 @@ function SharedFrame({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => { setUser((u) => u ?? lastUser()); }, []);
   // Asked again on each page (the answer is shared for half a minute), so a new name or plan shows in the frame.
   useEffect(() => { getCurrentUser().then((u) => { if (u) setUser(u); }); }, [path]);
+  useEffect(() => {
+    const changed = (e: Event) => setUser((e as CustomEvent<AccountUser>).detail);
+    window.addEventListener(USER_EVENT, changed);
+    return () => window.removeEventListener(USER_EVENT, changed);
+  }, []);
   const set = useCallback((m: Meta) => setMeta((o) => (o.active === m.active && o.title === m.title && o.bare === m.bare && o.aside === m.aside ? o : m)), []);
   const ctx = useMemo(() => ({ user, set, slot }), [user, set, slot]);
   return (
@@ -251,7 +256,10 @@ function TestBar({ user }: { user: AccountUser }) {
   return (
     <div className="test-bar" role="status">
       <span><b>Testing as a student</b> · {user.plan === "free" ? "Free" : "Paid"} · {names.length ? names.join(", ") : "new sign-up"}</span>
-      <a href="/admin/test">Change or stop</a>
+      <span className="test-bar-acts">
+        <a href="/admin/test">Change</a>
+        <a href="/admin/test?stop=1">Stop</a>
+      </span>
     </div>
   );
 }

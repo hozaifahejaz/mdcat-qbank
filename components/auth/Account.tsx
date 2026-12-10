@@ -11,7 +11,8 @@ import DeviceList from "@/components/auth/DeviceList";
 
 const providerName: Record<string, string> = { email: "Email and password", phone: "Phone (SMS code)", google: "Google", apple: "Apple" };
 
-/* /account, in the app frame: name, how they sign in, their two devices (with the 30-day swap rule), and sign out. */
+/* /account, in the app frame: name, how they sign in, their devices, and sign out. The device rules themselves are
+   stated in the terms, not here. */
 export default function Account() {
   return <AppShell active="/account">{(user) => <AccountBody me={user} />}</AppShell>;
 }
@@ -19,6 +20,7 @@ export default function Account() {
 function AccountBody({ me }: { me: AccountUser }) {
   const [user, setUser] = useState<AccountUser>(me);
   const [devices, setDevices] = useState<Device[] | null>(null);
+  const [showPw, setShowPw] = useState(false);
   const [name, setName] = useState(me.name ?? "");
   const [saved, setSaved] = useState("");
   const [error, setError] = useState("");
@@ -90,19 +92,19 @@ function AccountBody({ me }: { me: AccountUser }) {
           <dt>Plan</dt><dd>{planNames[user.plan]}</dd>
         </dl>
         <form className="fld" onSubmit={saveName}>
-          <span>Name</span>
+          <label htmlFor="acct-name">Name</label>
           <div className="inline">
-            <input autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); setSaved(""); }} />
+            <input id="acct-name" autoComplete="name" maxLength={80} value={name} onChange={(e) => { setName(e.target.value); setSaved(""); }} />
             <button className="dpill dark small">Save</button>
           </div>
           {saved && <span className="muted small" role="status">{saved}</span>}
         </form>
         {user.methods.includes("email") && (
           <form className="fld" onSubmit={changePassword}>
-            <span>Change password</span>
-            <input type="password" autoComplete="current-password" placeholder="Current password" aria-label="Current password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value, note: "", bad: "" })} />
+            <span>Change password <button type="button" className="link quiet" onClick={() => setShowPw(!showPw)} aria-label={showPw ? "Hide passwords" : "Show passwords"}>{showPw ? "Hide" : "Show"}</button></span>
+            <input type={showPw ? "text" : "password"} autoComplete="current-password" placeholder="Current password" aria-label="Current password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value, note: "", bad: "" })} />
             <div className="inline">
-              <input type="password" autoComplete="new-password" placeholder="New password" aria-label="New password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value, note: "", bad: "" })} />
+              <input type={showPw ? "text" : "password"} maxLength={200} autoComplete="new-password" placeholder="New password" aria-label="New password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value, note: "", bad: "" })} />
               <button className="dpill dark small" disabled={pw.busy || !pw.current || !pw.next}>{pw.busy ? "Saving" : "Change"}</button>
             </div>
             {pw.note && <span className="muted small" role="status">{pw.note}</span>}
@@ -115,7 +117,7 @@ function AccountBody({ me }: { me: AccountUser }) {
       <section className="dcard panel">
         <div>
           <h2 className="panel-title">Devices</h2>
-          <p className="muted">The devices you use with this account. Removing one is possible once every 30 days.</p>
+          <p className="muted">Devices signed in to your account.</p>
         </div>
         {devices ? (
           <DeviceList
@@ -123,7 +125,7 @@ function AccountBody({ me }: { me: AccountUser }) {
             action={(d) => d.active
               ? <span className="muted small">This device</span>
               : askId === d.id
-                ? <span className="ask-row"><span className="muted small">It will be signed out. You can swap a device once every 30 days.</span><button type="button" className="dpill danger small" onClick={() => remove(d)}>Remove</button><button type="button" className="dpill light small" onClick={() => setAskId("")}>Keep</button></span>
+                ? <span className="ask-row"><span className="muted small">It will be signed out.</span><button type="button" className="dpill danger small" onClick={() => remove(d)}>Remove</button><button type="button" className="dpill light small" onClick={() => setAskId("")}>Keep</button></span>
                 : <button type="button" className="dpill light small" disabled={busyId === d.id} onClick={() => setAskId(d.id)}>{busyId === d.id ? "Removing" : "Remove"}</button>}
           />
         ) : !error && <div className="sk" style={{ height: 120 }} />}
@@ -132,12 +134,12 @@ function AccountBody({ me }: { me: AccountUser }) {
       </div>
 
       <section className="dcard panel acct-out">
-        <p className="muted">Signing out here frees this device&apos;s slot for your other one.</p>
+        <p className="muted">Sign out of your account on this device.</p>
         <button type="button" className="dpill light small" onClick={async () => { await signOut(); window.location.replace("/"); }}>Sign out</button>
       </section>
 
       {user.role === "student" && (
-        <p className="muted small">Want to leave for good? <a href="/account/delete">Delete your account</a></p>
+        <p className="muted small">Want to leave for good? <a className="link" href="/account/delete">Delete your account</a></p>
       )}
     </div>
   );

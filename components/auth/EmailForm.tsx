@@ -80,12 +80,12 @@ export default function EmailForm({ mode, next, siteKey, onSignedIn }: { mode: M
       {mode === "signup" && (
         <label className="field">
           <span>Full name</span>
-          <input className="input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ayesha Khan" required />
+          <input className="input" autoComplete="name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ayesha Khan" required />
         </label>
       )}
       <label className="field">
         <span>Email</span>
-        <input className="input" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+        <input className="input" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
       </label>
       <div className="field">
         <div className="row">

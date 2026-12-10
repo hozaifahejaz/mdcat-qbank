@@ -6,7 +6,9 @@ import { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
 import { friendlyError } from "@/lib/auth";
 import { type AdminUser, type UserDetail, actionNames, noteNames, createAccount, getUser, lastUsers, listUsers, resetDevices, setPlan, setRole, signOutUser } from "@/lib/admin";
-import { day, fullDay, planNames } from "@/lib/format";
+import { day, dayYear, fullDay, planNames } from "@/lib/format";
+
+const methodNames: Record<string, string> = { email: "Email", phone: "Phone", google: "Google", apple: "Apple" };
 import { formatPhone } from "@/lib/phone";
 import { type Role, roleNames, roles } from "@/lib/qc";
 import type { AccountUser } from "@/lib/user";
@@ -53,6 +55,12 @@ export default function Users({ user: me }: { user: AccountUser }) {
     if (p.get("id")) setSel(p.get("id"));
     if (p.get("q")) setQ(p.get("q")!);
   }, []);
+  // The open account is kept in the address, so a reload comes back to it.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (sel && sel !== "new") url.searchParams.set("id", sel); else url.searchParams.delete("id");
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url.pathname + url.search);
+  }, [sel]);
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), toast.includes("password is") ? 30000 : 3000); return () => clearTimeout(t); } }, [toast]);
 
   return (
@@ -85,10 +93,10 @@ export default function Users({ user: me }: { user: AccountUser }) {
                           <span className="muted small">{u.email ?? (u.phone ? formatPhone(u.phone) : "")}</span>
                         </button>
                       </td>
-                      <td>{planActive(u) ? <span className="badge good">{planNames[u.plan]}</span> : <span className="muted">Free</span>}</td>
+                      <td>{planActive(u) ? <span className="badge good">{planNames[u.plan]}</span> : u.role !== "student" ? <span className="muted">Staff</span> : <span className="muted">Free</span>}</td>
                       <td>{u.owner ? <span className="badge">Owner</span> : u.role === "student" ? <span className="muted">Student</span> : <span className="badge">{roleNames[u.role]}</span>}</td>
                       <td className="hide-sm">{u.devices}/2</td>
-                      <td className="hide-sm muted">{day(u.createdAt)}</td>
+                      <td className="hide-sm muted">{dayYear(u.createdAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -151,7 +159,7 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
       <dl className="sum">
         {u.email && <div><dt>Email</dt><dd>{u.email}{!u.emailVerified && <span className="muted"> (not confirmed)</span>}</dd></div>}
         {u.phone && <div><dt>Phone</dt><dd>{formatPhone(u.phone)}</dd></div>}
-        <div><dt>Signs in with</dt><dd>{[u.email && "email", u.phone && "phone", ...d.methods].filter(Boolean).join(", ") || "–"}</dd></div>
+        <div><dt>Signs in with</dt><dd>{[...new Set([u.email && "email", u.phone && "phone", ...d.methods].filter(Boolean) as string[])].map((m) => methodNames[m] ?? m).join(", ") || "–"}</dd></div>
         <div><dt>Joined</dt><dd>{fullDay(u.createdAt)}</dd></div>
         <div><dt>Last seen</dt><dd>{u.lastSeen ? fullDay(u.lastSeen) : "–"}</dd></div>
         <div><dt>Account ID</dt><dd><code className="small">{u.id}</code></dd></div>
@@ -170,7 +178,7 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
       {!locked && <>
       <div className="usec">
         <h3 className="panel-title">Plan</h3>
-        <p className="muted small">{planActive(u) ? `${planNames[u.plan]}${u.planExpiresAt ? ` until ${fullDay(u.planExpiresAt)}` : ""}.` : "Free plan."} Use this for bank transfers, refunds or support until online payments open.</p>
+        <p className="muted small">{planActive(u) ? `${planNames[u.plan]}${u.planExpiresAt ? ` until ${fullDay(u.planExpiresAt)}` : ""}.` : "Free plan."} Use this for refunds, gifts and support cases. Bank transfers are approved under Payments.</p>
         <div className="form-grid">
           <label className="fld">
             <span>Plan</span>

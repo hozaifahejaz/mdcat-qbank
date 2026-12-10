@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { figureAlt } from "@/components/test/Figure";
 
 /* The drawing that goes with a question: a structure, a circuit, a ray diagram or a set of shapes. Figures are SVG
    drawn in black on a clear background, stored with the question (questions.figure). They are shown as an image, so
@@ -17,7 +18,7 @@ export function ZoomFigure({ svg, label }: { svg?: string | null; label?: string
   }, [big]);
   if (!svg || !svg.trim().startsWith("<svg")) return null;
   const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  const alt = label || "Figure for this question";
+  const alt = figureAlt(svg, label);
   return (
     <figure className="qfig">
       <button type="button" className="qfig-btn" onClick={() => setBig(true)} aria-label="Enlarge the figure">

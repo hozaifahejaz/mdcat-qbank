@@ -423,7 +423,7 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     await rateLimit(c.db, `delete:${s.user_id}`, 10, HOUR);
     const u = await userById(c.db, s.user_id);
     if (!u) throw fail(401, "signed_out", "Please sign in.");
-    if (u.role !== "student") throw fail(403, "staff_account", "Staff accounts can't be deleted here. Ask an admin.");
+    if (u.role !== "student") throw fail(403, "staff_account", "Staff accounts can't be deleted here. Ask the owner to make this a student account first.");
     if (u.password_hash) {
       if (!(await verifyPassword(typeof b.password === "string" ? b.password : "", u.password_hash))) {
         throw fail(401, "wrong_password", "That password isn't right.");

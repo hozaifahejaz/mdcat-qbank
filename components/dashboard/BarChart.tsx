@@ -43,6 +43,7 @@ export default function BarChart({ daily }: { daily: DayActivity[] }) {
   const step = steps.find((s) => s * 3 >= max) ?? Math.ceil(max / 3);
   const top = step * 3;
   const ticks = [0, step, step * 2, top];
+  // Date labels at even steps, counted back from the latest day so the last label is always today.
   const every = Math.ceil(cols.length / 5);
   const h = hover === null ? null : cols[hover];
 
@@ -95,7 +96,7 @@ export default function BarChart({ daily }: { daily: DayActivity[] }) {
           )}
         </div>
         <div className="dc-x" aria-hidden="true">
-          {cols.map((c, i) => <span key={c.key}>{(i % every === 0 && cols.length - 1 - i >= every) || i === cols.length - 1 ? c.label : ""}</span>)}
+          {cols.map((c, i) => <span key={c.key}>{(cols.length - 1 - i) % every === 0 ? c.label : ""}</span>)}
         </div>
       </div>
 

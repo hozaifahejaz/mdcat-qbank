@@ -586,6 +586,12 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     } else {
       const results = found[0] as { id: string; subject: string }[];
       ids = asked.length ? asked.filter((id) => results.some((r) => r.id === id)) : results.map((r) => r.id);
+      // A set from the whole bank is named by what is in it ("Biology + Chemistry"), so Results can tell sets apart.
+      if (title.endsWith("Mixed practice")) {
+        const inSet = new Set(results.filter((r) => ids.includes(r.id)).map((r) => r.subject));
+        const named = subjects.filter((x) => inSet.has(x));
+        if (named.length && named.length <= 3) title = title.replace("Mixed practice", named.join(" + ")).slice(0, 120);
+      }
     }
     if (!ids.length) throw fail(409, "empty", me.paid ? "No questions match that yet. Try more chapters, or All questions." : "No free questions match that yet. Try more chapters, or upgrade for the whole bank.");
 
@@ -799,6 +805,17 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (!a) throw fail(404, "not_found", "We couldn't find that test.");
     if (!a.finished_at) throw fail(409, "open", "Finish this test to see the answers.", { attempt: a.id });
     return json(readReview(res));
+  },
+
+  /* Sets and tests started and not yet ended, newest first: Results lists them under "In progress". */
+  "GET /api/study/open": async (c) => {
+    const me = await student(c, false);
+    const [open] = await afterClosing(c.db, me.id, () => [
+      c.db.prepare(`SELECT a.id, a.kind, a.mode, a.title, a.started_at, a.total, (SELECT count(*) FROM answers x WHERE x.attempt_id = a.id AND x.answer IS NOT NULL) AS done
+        FROM attempts a WHERE a.user_id = ? AND a.finished_at IS NULL AND a.total > 0 AND a.retry = 0 ORDER BY a.started_at DESC LIMIT 20`).bind(me.id),
+    ]);
+    return json({ open: (open!.results as { id: string; kind: string; mode: string; title: string; started_at: number; total: number; done: number }[])
+      .map((a) => ({ id: a.id, kind: a.kind, mode: a.mode, title: a.title, date: new Date(a.started_at).toISOString(), total: a.total, done: a.done })) });
   },
 
   "GET /api/study/history": async (c) => {

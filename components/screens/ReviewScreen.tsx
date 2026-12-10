@@ -181,7 +181,7 @@ function ReviewItem({ r, n, open, saved, onSave, onReport }: { r: Scored & { sta
       <details open={open}>
         <summary>
           <span className={`rstat ${r.status}`}>{label}</span>
-          <span className="rq"><b>Q{n}.</b> <span {...script(r.q.stem)}><StemText text={r.q.stem} /></span></span>
+          <span className="rq">{r.flagged && <svg className="rflag" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" role="img" aria-label="Flagged"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>}<b>Q{n}.</b> <span {...script(r.q.stem)}><StemText text={r.q.stem} /></span></span>
           {r.flagged && <span className="badge">Flagged</span>}
           <svg className="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>

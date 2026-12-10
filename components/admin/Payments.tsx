@@ -69,7 +69,7 @@ function Row({ t, onDone }: { t: Transfer; onDone: () => void }) {
         {(t.twins ?? 0) > 0 && <span className="note-warn small">Another upload from this student for the same amount within a day. Check it isn&apos;t the same payment twice.</span>}
         {t.status !== "pending" && t.decided_at && <span className="muted small">{t.status === "approved" ? "Approved" : "Turned down"} {fullDay(new Date(t.decided_at).toISOString())}, {new Date(t.decided_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" })}{t.decided_name ? ` by ${t.decided_name}` : ""}.</span>}
         {t.reference && <span className="muted small">Reference: {t.reference}</span>}
-        <span className="muted small">{running ? `Has a plan until ${day(new Date(t.plan_expires_at!).toISOString())}; approving adds ${plans[t.plan].days} days to it.` : `Approving opens ${plans[t.plan].days} days from today.`}</span>
+        {t.status === "pending" && !t.gone && <span className="muted small">{running ? `Has a plan until ${day(new Date(t.plan_expires_at!).toISOString())}; approving adds ${plans[t.plan].days} days to it.` : `Approving opens ${plans[t.plan].days} days from today.`}</span>}
         {t.status === "rejected" && t.note && <span className="muted small">Reason given: {t.note}</span>}
       </div>
       {proof
