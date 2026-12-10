@@ -33,7 +33,11 @@ export default function Protected({ user, children }: { user: AccountUser; child
   const code = useMemo(() => ({ "--wm-light": tileUrl(shortId(user.id)), "--wm-dark": tileUrl(shortId(user.id), 0.01) }) as React.CSSProperties, [user]);
 
   useEffect(() => {
-    const hide = () => setHidden(true);
+    // Tab from the last control moves focus to the browser's own bar, which reads as the window losing focus. That
+    // isn't leaving, so a blur straight after a plain Tab doesn't hide the question.
+    let tabbed = 0;
+    const tab = (e: KeyboardEvent) => { if (e.key === "Tab" && !e.altKey && !e.metaKey && !e.ctrlKey) tabbed = Date.now(); };
+    const hide = () => { if (Date.now() - tabbed > 400) setHidden(true); };
     const vis = () => { if (document.visibilityState !== "visible") setHidden(true); };
     const key = (e: KeyboardEvent) => {
       if (e.key === "PrintScreen") {
@@ -42,10 +46,12 @@ export default function Protected({ user, children }: { user: AccountUser; child
       }
     };
     window.addEventListener("blur", hide);
+    window.addEventListener("keydown", tab, true);
     document.addEventListener("visibilitychange", vis);
     window.addEventListener("keyup", key);
     return () => {
       window.removeEventListener("blur", hide);
+      window.removeEventListener("keydown", tab, true);
       document.removeEventListener("visibilitychange", vis);
       window.removeEventListener("keyup", key);
     };
@@ -61,8 +67,8 @@ export default function Protected({ user, children }: { user: AccountUser; child
       <div className="wm-code" style={code} aria-hidden="true" />
       {hidden && (
         <div className="guard-cover">
-          <p><b>Question hidden</b></p>
-          <p className="muted">Questions are hidden while {site.name} isn&apos;t the window in front.</p>
+          <p><b>Paused while you were away</b></p>
+          <p className="muted">The question hides while another window is in front of {site.name}.</p>
           <button type="button" className="dpill dark small" onClick={() => setHidden(false)}>Show question</button>
         </div>
       )}

@@ -9,10 +9,11 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
 import { clock, letters, script } from "@/lib/format";
-import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, setBookmark } from "@/lib/study";
+import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, savePosition, setBookmark } from "@/lib/study";
 import type { Question } from "@/lib/bank";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
+import { NEG_MARK } from "@/lib/site";
 
 const SIZE_KEY = "q-text-size";
 const sizeNames = ["Normal", "Large", "Larger"];
@@ -29,13 +30,26 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const { mode, title, items } = attempt;
   const n = items.length;
   const tutor = mode === "tutor";
-  const [i, setI] = useState(() => Math.max(0, items.findIndex((x) => x.answer === null && !x.checked)));
+  const [i, setI] = useState(() => {
+    // A one-way mock reopens on the first question not yet left behind, or the skipped one being answered.
+    const p = attempt.position;
+    if (attempt.noBack && attempt.mode !== "tutor" && p?.behind?.length) {
+      const back = new Set(p.behind), ret = new Set(p.returned ?? []);
+      const ahead = items.findIndex((_, k) => !back.has(k));
+      if (ahead >= 0) return ahead;
+      const open = items.findIndex((x, k) => x.answer === null && !ret.has(k));
+      return open >= 0 ? open : items.length - 1;
+    }
+    return Math.max(0, items.findIndex((x) => x.answer === null && !x.checked));
+  });
   // FCPS Part 1 mocks (attempt.noBack): Next can't be undone. Questions left behind are shut, except one left
   // unanswered, which comes back once after the last question. A page reload counts everything before the first
   // unanswered question as left behind.
   const oneWay = !!attempt.noBack && mode !== "tutor";
-  const [behind, setBehind] = useState<Set<number>>(() => new Set(oneWay ? items.map((_, k) => k).filter((k) => k < Math.max(0, items.findIndex((x) => x.answer === null && !x.checked))) : []));
-  const [returned, setReturned] = useState<Set<number>>(() => new Set());
+  // The place is kept on the server (savePosition), so a reload carries on exactly where the candidate was.
+  const kept = attempt.position;
+  const [behind, setBehind] = useState<Set<number>>(() => new Set(!oneWay ? [] : kept?.behind ?? items.map((_, k) => k).filter((k) => k < Math.max(0, items.findIndex((x) => x.answer === null && !x.checked)))));
+  const [returned, setReturned] = useState<Set<number>>(() => new Set(oneWay ? kept?.returned ?? [] : []));
   const [answers, setAnswers] = useState<(number | null)[]>(() => items.map((x) => x.answer));
   const [flagged, setFlagged] = useState<boolean[]>(() => items.map((x) => x.flagged));
   const [reveals, setReveals] = useState<(Question | null)[]>(() => items.map((x) => x.reveal));
@@ -66,7 +80,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const chosen = answers[i] ?? null;
   const reveal = tutor ? reveals[i] : null;
   const answered = tutor ? reveals.filter(Boolean).length : answers.filter((a) => a !== null).length;
-  const modeName = mode === "mock" ? "Mock" : tutor ? (left === null ? "Tutor" : "Timed tutor") : left === null ? "Test" : "Timed test";
+  const modeName = attempt.kind === "past-paper" ? "Past paper" : mode === "mock" ? "Mock" : tutor ? (left === null ? "Tutor" : "Timed tutor") : left === null ? "Test" : "Timed test";
 
   /* Adds the time since the question came up to its total, and starts counting again from now. */
   const tally = (k: number, counts: boolean) => {
@@ -295,8 +309,14 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const go = (k: number) => {
     if (oneWay) {
       if (k !== ahead()) return;
-      setBehind((b) => new Set(b).add(i));
-      if (behind.has(k)) setReturned((r) => new Set(r).add(k));
+      const nb = new Set(behind).add(i);
+      const nr = new Set(returned);
+      if (behind.has(k)) nr.add(k);
+      setBehind(nb);
+      setReturned(nr);
+      // Shut for good: everything left behind that is answered or has had its one return, except where we're going.
+      const closed = [...nb].filter((x) => x !== k && (answers[x] !== null || nr.has(x)));
+      savePosition(attempt.id, { behind: [...nb], returned: [...nr], closed }).catch(() => {});
     }
     tally(i, !reveals[i]);
     setI(Math.max(0, Math.min(n - 1, k)));
@@ -325,7 +345,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
       else if (e.key === "Enter") {
         // Enter submits and then moves on, even with an option still focused from a click. Other focused controls keep their own Enter.
         const t = e.target as HTMLElement;
-        if (sheet || (t.closest("button, a") && !t.closest(".opt, .pfoot, .qsubmit"))) return;
+        if (sheet || (t.closest("button, a") && !t.closest(".opt, .pnext, .qsubmit"))) return;
         e.preventDefault();
         if (busy) return;
         if (canSubmit) check();
@@ -418,16 +438,18 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             <div className="qhead">
               <h1 className="qno">Question {i + 1}</h1>
               <span className="qacts">
-                <button type="button" className={`qact${flagged[i] ? " on" : ""}`} aria-pressed={flagged[i]} title="Flag this question to come back to it in this test" onClick={toggleFlag}>
+                {!oneWay && <button type="button" className={`qact${flagged[i] ? " on" : ""}`} aria-pressed={flagged[i]} title="Flag this question to come back to it in this test" onClick={(e) => { toggleFlag(); if (e.detail > 0) e.currentTarget.blur(); }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill={flagged[i] ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>
                   <span>{flagged[i] ? "Flagged" : "Flag"}</span>
-                </button>
-                <button type="button" className={`qact${marked ? " on" : ""}`} aria-pressed={marked} title={marked ? "Remove this bookmark" : "Bookmark this question to find it again under My mistakes"} onClick={toggleMark}>
+                </button>}
+                <button type="button" className={`qact${marked ? " on" : ""}`} aria-pressed={marked} title={marked ? "Remove this bookmark" : "Bookmark this question to find it again under My mistakes"} onClick={(e) => { toggleMark(); if (e.detail > 0) e.currentTarget.blur(); }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill={marked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
                   <span>{marked ? "Bookmarked" : "Bookmark"}</span>
                 </button>
               </span>
             </div>
+            {!tutor && (attempt.negFirst ?? 0) > item.idx && <p className="neg-note">Minus {NEG_MARK} if wrong</p>}
+            {oneWay && behind.has(i) && <p className="neg-note">Skipped question, back once. After Next it closes.</p>}
             <p id="stem" className="stem" {...script(q.stem)}>{rich(q.stem)}</p>
             <Figure svg={q.figure} />
 
@@ -468,7 +490,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
             {!reveal && (
               <p className="qfoot">
-                <span className="kbd-hint muted hide-sm">A to D to pick · Enter to {tutor ? "submit" : "move on"} · right-click to cross out</span>
+                <span className="kbd-hint muted hide-sm">{q.options.length > 4 ? "A to E" : "A to D"} or 1 to {q.options.length} to pick · Enter to {tutor ? "submit" : "move on"} · arrows to move · right-click to cross out</span>
                 <span className="kbd-hint muted show-sm">Hold an option to cross it out</span>
                 <button type="button" className="link quiet" onClick={() => setDialog("report")}>Report a problem</button>
               </p>
@@ -490,7 +512,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                 <button
                   key={k}
                   type="button"
-                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}`}
+                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}${oneWay && k !== i ? " shut" : ""}${(attempt.negFirst ?? 0) > items[k]!.idx && !tutor ? " neg" : ""}`}
                   aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
                   aria-current={k === i || undefined}
                   disabled={oneWay && k !== i}
@@ -510,6 +532,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         ) : (
           <ul className="legend">
             <li><i className="cell done" />Answered</li>
+            {(attempt.negFirst ?? 0) > 0 && <li><i className="cell neg" />Minus {NEG_MARK} if wrong</li>}
             <li><i className="cell" />Not answered</li>
             <li><i className="cell flag" />Flagged</li>
           </ul>
@@ -543,7 +566,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>.{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
+            <b>{flagged.filter(Boolean).length} flagged</b>.{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null}{(attempt.negFirst ?? 0) > 0 && !tutor ? <> Each wrong answer in Q1 to Q{attempt.negFirst} loses {NEG_MARK}.</> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : attempt.kind === "mini-mock" ? "This is your one mini mock: it can't be sat again once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
           {problem && <p className="note-bad" role="alert">{problem}</p>}
           <div className="dlg-actions">
@@ -569,14 +592,33 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 }
 
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
+  // Focus moves into the dialog (to its first button, which is always the safe one), stays there while it is open,
+  // and goes back to the button that opened it when it closes.
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    const all = () => [...(box.current?.querySelectorAll<HTMLElement>("button, a[href], input, textarea, select") ?? [])].filter((x) => !x.hasAttribute("disabled"));
+    (box.current?.querySelector<HTMLElement>(".dlg-actions button, .dlg-actions a, input, button") ?? box.current)?.focus();
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const f = all();
+      if (!f.length) return;
+      const first = f[0]!, last = f[f.length - 1]!;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!box.current?.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { document.removeEventListener("keydown", trap); before?.focus?.(); };
+  }, []);
   return (
     <div className="dlg-scrim" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="dlg dcard" role="dialog" aria-modal="true" aria-labelledby="dlg-h">
+      <div ref={box} tabIndex={-1} className="dlg dcard" role="dialog" aria-modal="true" aria-labelledby="dlg-h">
         <h2 id="dlg-h">{title}</h2>
         {children}
       </div>

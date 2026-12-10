@@ -9,13 +9,17 @@ import { warm } from "@/lib/cache";
 import { type ChapterStat, type Dashboard, ESTIMATE_AFTER, estimateScore, getDashboard } from "@/lib/dashboard-data";
 import { band, ENOUGH, pct } from "@/lib/format";
 import { examDateFor, goalChoices, savePrefs } from "@/lib/prefs";
-import { paper } from "@/lib/site";
+import { mockFormat, paper } from "@/lib/site";
 
 /* The parts of the dashboard that tell a student where they stand and what to study next: today's goal and streak,
    coverage and pace, and the subjects table that opens into chapters. */
 
 const nf = (n: number) => n.toLocaleString("en-GB");
-export const daysUntil = (iso: string) => Math.max(0, Math.ceil((new Date(iso + "T09:00:00+05:00").getTime() - Date.now()) / 86_400_000));
+/* Whole calendar days from today in Pakistan to the exam day. */
+export const daysUntil = (iso: string) => {
+  const today = new Date(Date.now() + 5 * 3_600_000).toISOString().slice(0, 10);
+  return Math.max(0, Math.round((Date.parse(`${iso.slice(0, 10)}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000));
+};
 const totalsOf = (d: Dashboard) => d.subjects.flatMap((s) => s.chapters).reduce((t, c) => ({ answered: t.answered + c.answered, available: t.available + c.available, correct: t.correct + c.correct }), { answered: 0, available: 0, correct: 0 });
 
 /* Today's goal and the streak in one strip, with the goal changed in place. */
@@ -70,6 +74,9 @@ export function Stand({ data, free }: { data: Dashboard; free?: boolean }) {
   const secs = data.secondsPerQuestion ?? null;
   const est = bank.id === "mdcat" ? estimateScore(data, paper) : null;
   const total = paper.reduce((n, p) => n + p.count, 0);
+  // The seconds a question the student's own paper allows (MDCAT 60, NUMS 66, doctors' papers 72).
+  const f = mockFormat(bank.id);
+  const allowed = Math.round((f.minutes * 60) / Math.max(1, f.split.reduce((n, p) => n + p.count, 0)));
   return (
     <section className="st" aria-label="Where you stand">
       <div className="st-cell">
@@ -81,13 +88,15 @@ export function Stand({ data, free }: { data: Dashboard; free?: boolean }) {
       <div className="st-cell">
         <h2>Time per question</h2>
         <strong>{secs === null ? "–" : secs}<small>{secs === null ? "" : " sec"}</small></strong>
-        <p className="muted">{secs === null ? "Shows after 20 answers." : secs <= 60 ? <>Inside the <b>60 seconds</b> the paper allows.</> : <>The paper allows <b>60 seconds</b>. Timed tests build speed.</>}</p>
+        <p className="muted">{secs === null ? "Shows after 20 answers." : secs <= allowed ? <>Inside the <b>{allowed} seconds</b> the paper allows.</> : <>The paper allows <b>{allowed} seconds</b>. Timed tests build speed.</>}</p>
       </div>
       {bank.id === "mdcat" && (
         <div className="st-cell">
           <h2>Estimated score</h2>
           <strong>{est === null ? "–" : est}<small>/{total}</small></strong>
-          {est === null
+          {est === null && free
+            ? <p className="muted">Your free mini mock gives a first score. <a className="link" href="/pricing">Full mocks</a> give the true one.</p>
+            : est === null
             ? <p className="muted">Shows after {ESTIMATE_AFTER} answers with at least 30 in Biology, Chemistry and Physics.</p>
             : <p className="muted">From your latest answer to each question. A full mock is the truer test.</p>}
         </div>
@@ -112,7 +121,7 @@ export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: st
   const [pressed, setPressed] = useState<string | null>(null);
   const lit = pressed ?? bankId;
   const ahead = (id: string) => { if (id !== bankId) warm(`dashboard:${id}`, () => getDashboard(undefined, id), true); };
-  const practice = (subject: string, chapter?: string) => `/practice?${new URLSearchParams({ bank: bankId, subject, ...(chapter ? { chapter } : {}) })}`;
+  const practice = (subject: string, chapter?: string) => `/practice?${new URLSearchParams({ bank: bankId, subject, ...(chapter ? { chapter, all: "1" } : {}) })}`;
   return (
     <section className="box" aria-labelledby="subj-h">
       <div className="panel-h">

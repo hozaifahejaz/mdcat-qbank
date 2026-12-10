@@ -24,7 +24,7 @@ export function AskHost() {
       <p className="muted">{a.text}</p>
       <div className="dlg-actions">
         <button type="button" className="dpill light" onClick={() => answer(false)}>Cancel</button>
-        <button type="button" className={`dpill ${a.danger ? "danger" : "dark"}`} autoFocus onClick={() => answer(true)}>{a.yes}</button>
+        <button type="button" className={`dpill ${a.danger ? "danger" : "dark"}`} onClick={() => answer(true)}>{a.yes}</button>
       </div>
     </Dialog>
   );

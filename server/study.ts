@@ -267,6 +267,10 @@ function sitting(a: AttemptRow, rows: AnswerRow[], qs: Map<string, Served>, save
     id: a.id, kind: a.kind, mode: a.mode, title: a.title, startedAt: a.started_at, deadlineAt: a.deadline_at, now: Date.now(),
     // An FCPS Part 1 mock plays like the CPSP test: no going back (lib/site.ts noBack). Its title names its format.
     noBack: a.kind === "mock" && Object.values(mockFormats).some((f) => "noBack" in f && f.noBack && a.title.startsWith(`${f.name} `)),
+    // AKU: wrong answers among the first questions lose marks.
+    negFirst: a.neg_first ?? 0,
+    // A one-way mock's place: the questions left behind and the skipped ones already brought back (migration 0300).
+    position: a.position ? parse<{ behind?: number[]; returned?: number[] }>(a.position, {}) : null,
     items: rows.filter((r) => qs.has(r.question_id)).map((r) => {
       const q = qs.get(r.question_id)!;
       return { idx: r.idx, q: ask(q), answer: r.answer, flagged: !!r.flagged, checked: !!r.checked, bookmarked: saved.has(q.id), seconds: r.seconds, reveal: a.mode === "tutor" && r.checked ? full(q) : null, stats: (a.mode === "tutor" && r.checked && stats.get(q.id)) || null };
@@ -667,12 +671,30 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
           AND attempt_id = (SELECT id FROM attempts WHERE id = ?1 AND user_id = ?2 AND finished_at IS NULL AND (deadline_at IS NULL OR deadline_at + ${GRACE} >= ?5))`)
         .bind(id, me.id, b.flagged ? 1 : 0, Number.isInteger(idx) ? idx : -1, Date.now()) :
       c.db.prepare(`UPDATE answers SET answer = ?3, flagged = ?4, seconds = coalesce(?5, seconds) WHERE idx = ?6 AND checked = 0 AND ?7 = 1
-          AND attempt_id = (SELECT id FROM attempts WHERE id = ?1 AND user_id = ?2 AND finished_at IS NULL AND (deadline_at IS NULL OR deadline_at + ${GRACE} >= ?8))`)
+          AND attempt_id = (SELECT id FROM attempts WHERE id = ?1 AND user_id = ?2 AND finished_at IS NULL AND (deadline_at IS NULL OR deadline_at + ${GRACE} >= ?8)
+            AND ?6 NOT IN (SELECT value FROM json_each(coalesce(json_extract(position, '$.closed'), '[]'))))`)
         .bind(id, me.id, answer ?? null, b.flagged ? 1 : 0, secs(b.seconds), Number.isInteger(idx) ? idx : -1, Number.isInteger(idx) && answer !== undefined ? 1 : 0, Date.now()),
     ]);
     await stillOpen(c.db, own!.results[0] as AttemptRow | undefined);
     if (!Number.isInteger(idx) || (answer === undefined && !flagOnly)) throw fail(400, "bad_answer", "That answer didn't save. Please try again.");
     if (!saved!.meta.changes) throw fail(409, "locked", "This answer is already checked.");
+    return json({ ok: true });
+  },
+
+  /* A one-way mock (FCPS Part 1) keeps its place on the server: which questions are left behind, which skipped ones
+     have had their one return, and which are shut for good. Shut questions only ever grow, and the answer route
+     refuses a change to one. */
+  "POST /api/study/position": async (c) => {
+    const me = await student(c, true);
+    const b = await body(c.request);
+    const id = str(b.id, 64);
+    const ints = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x) && x >= 0 && x < 1000).slice(0, 1000) : []);
+    const a = await stillOpen(c.db, (await c.db.prepare("SELECT * FROM attempts WHERE id = ?1 AND user_id = ?2").bind(id, me.id).first<AttemptRow>()) ?? undefined);
+    if (a.kind !== "mock") throw fail(400, "bad_position", "Only a mock keeps a place.");
+    const old = parse<{ behind?: number[]; returned?: number[]; closed?: number[] }>(a.position ?? "{}", {});
+    const merge = (x: number[] = [], y: number[]) => [...new Set([...x, ...y])].sort((m, n) => m - n);
+    const pos = { behind: merge(old.behind, ints(b.behind)), returned: merge(old.returned, ints(b.returned)), closed: merge(old.closed, ints(b.closed)) };
+    await c.db.prepare("UPDATE attempts SET position = ? WHERE id = ? AND user_id = ? AND finished_at IS NULL").bind(JSON.stringify(pos), a.id, me.id).run();
     return json({ ok: true });
   },
 

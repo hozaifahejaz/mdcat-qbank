@@ -45,7 +45,7 @@ export type StartOptions = {
 
 export type Item = { idx: number; q: Asked; answer: number | null; flagged: boolean; checked: boolean; bookmarked: boolean; seconds: number | null; reveal: Question | null; stats: Stats | null };
 /* noBack: an FCPS Part 1 mock, where Next can't be undone and a skipped question comes back once (lib/site.ts). */
-export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[]; noBack?: boolean };
+export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[]; noBack?: boolean; negFirst?: number; position?: { behind?: number[]; returned?: number[] } | null };
 
 export type Scored = { idx?: number; q: Question; chosen: number | null; flagged: boolean; bookmarked: boolean; seconds: number | null; stats: Stats | null };
 export type Review = { attempt: TestResult & { mode: Mode; seconds: number; negFirst?: number }; withdrawn: number; unanswered?: number; items: Scored[] };
@@ -93,6 +93,7 @@ export const getOpenAttempt = (id: string) => cached(`attempt:${id}`, () => fetc
 export const warmAttempt = (id: string) => warm(`attempt:${id}`, () => fetchAttempt(id));
 export const saveAnswer = (id: string, idx: number, answer: number | null, flagged: boolean, seconds?: number, flagOnly = false) =>
   api("/api/study/answer", { body: { id, idx, answer, flagged, seconds, ...(flagOnly ? { flagOnly: true } : {}) } });
+export const savePosition = (id: string, p: { behind: number[]; returned: number[]; closed: number[] }) => api("/api/study/position", { body: { id, ...p } });
 export const checkAnswer = (id: string, idx: number, answer: number, seconds?: number) => api<{ answer: number; reveal: Question; stats: Stats | null }>("/api/study/check", { body: { id, idx, answer, seconds } });
 /* Tutor sets: the result of the question on screen, fetched while it is being read, so Submit can show it at once
    (peekAnswer) and only has to lock the answer in behind it (lockAnswer). Kept in memory only. */

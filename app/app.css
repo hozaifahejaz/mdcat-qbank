@@ -279,7 +279,7 @@ ul.legend .cell.flag::after { top: 4px; right: 4px; width: 8px; height: 8px; }
 @media print { .guard { display: none; } }
 
 /* Dialogs */
-.dlg-scrim { position: fixed; inset: 0; z-index: 50; background: rgba(10, 10, 12, .45); display: grid; place-items: center; padding: 16px; }
+.dlg-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(10, 10, 12, .45); display: grid; place-items: center; padding: 16px; }
 .dlg { width: min(460px, 100%); padding: 24px; display: grid; gap: 14px; box-sizing: border-box; }
 .dlg h2 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; }
 .dlg form { display: grid; gap: 14px; }
@@ -898,3 +898,22 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .freeout { display: grid; gap: 10px; }
 .freeout h2 { font-size: 1.125rem; margin: 0; }
 .setup-go-txt b { overflow-wrap: anywhere; }
+.neg-note { margin: 0 0 8px; font-size: .8125rem; font-weight: 600; color: var(--warn); }
+.cell.shut { opacity: .45; cursor: default; }
+.cell.neg { box-shadow: inset 0 -3px 0 var(--warn); }
+
+/* Receipts on phones: each payment a small block, so nothing is cut off at the edge. */
+@media (max-width: 640px) {
+  table.rcpts thead { display: none; }
+  table.rcpts, table.rcpts tbody, table.rcpts tr, table.rcpts th, table.rcpts td { display: block; width: auto; text-align: left; }
+  table.rcpts tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.rcpts th, table.rcpts td { padding: 2px 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+}
+/* The mock's top bar on the smallest phones: the cross alone says Exit. */
+@media (max-width: 359px) { .ptop > .pbtn:first-child span { display: none; } }
+/* Explanations and review text at a reading width on wide screens. */
+.expl p, .expl li, .expl .tbl-note { max-width: 75ch; }
+/* Small links in the app get a finger-sized target without looking any bigger. */
+.link.quiet, .pal-h .link, .rv-acts .link { padding-block: 10px; margin-block: -10px; display: inline-block; }
+/* Phones zoom the page when a field under 16 px is tapped. */
+@media (max-width: 760px) { input, select, textarea { font-size: max(16px, 1em); } }

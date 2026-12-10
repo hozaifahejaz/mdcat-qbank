@@ -113,6 +113,9 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
     if (p.get("mode") === "timed") { setTutor(false); setTimed(true); }
     const t = p.get("topic");
     if (t) setTopic(t);
+    // A weak topic or chapter is weak because it has been worked through, so its link opens on every question, not
+    // only unused ones (which would often be none).
+    if (t || p.get("all") === "1") setPicked([]);
     return () => { live = false; };
   }, [bank]);
 

@@ -392,7 +392,7 @@ export const everyBank: Bank[] = [
   { id: "fsc1", name: "FSc Part 1", short: "FSc 1", blurb: "First-year textbooks", subjects: fsc1 },
   { id: "fsc2", name: "FSc Part 2", short: "FSc 2", blurb: "Second-year textbooks", subjects: fsc2 },
   {
-    id: "mdcat", name: "MDCAT", short: "MDCAT", blurb: "PMDC syllabus",
+    id: "mdcat", name: "MDCAT", short: "MDCAT", blurb: "Every subject on the paper",
     subjects: (["Biology", "Chemistry", "Physics", "English", "Logical Reasoning"] as const).map(mdcatSubject),
   },
   {

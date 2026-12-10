@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useState } from "react";
 import { type Bank, banks } from "@/lib/banks";
-import { LEGACY, bankAmong, banksFor } from "@/lib/exams";
+import { LEGACY, bankAmong, banksFor, examById } from "@/lib/exams";
 import { lastUser } from "@/lib/user";
 
 /* The banks this browser's account may see: the banks of the exams it chose (lib/exams.ts), every bank for staff.
@@ -11,8 +11,21 @@ export function myBanks(): Bank[] {
   const u = lastUser();
   if (!u) return before;
   if (u.role !== "student" && !u.testing) return banks;
-  const mine = banksFor(u.exams ?? LEGACY.exams);
+  const mine = yourExamFirst(banksFor(u.exams ?? LEGACY.exams), u.exams ?? LEGACY.exams);
   return mine.length ? mine : before;
+}
+
+/* The student's own exam banks lead, in the order they chose their exams; the FSc textbook banks come after. */
+function yourExamFirst(list: Bank[], exams: string[]): Bank[] {
+  const book = (b: Bank) => b.id === "fsc1" || b.id === "fsc2";
+  const rank = (b: Bank) => {
+    if (book(b)) return 1000 + (b.id === "fsc1" ? 0 : 1);
+    const k = exams.findIndex((id) => examById(id)?.bank === b.id);
+    if (k >= 0) return k;
+    const j = exams.findIndex((id) => (examById(id)?.banks ?? []).includes(b.id));
+    return j >= 0 ? 100 + j : 500;
+  };
+  return list.map((b, i) => ({ b, i })).sort((x, y) => rank(x.b) - rank(y.b) || x.i - y.i).map((x) => x.b);
 }
 
 /* One of the account's banks by id, or undefined when it isn't theirs. */
