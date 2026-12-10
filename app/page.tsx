@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name}: MDCAT MCQs, Past Papers and Mocks` },
   description: "MDCAT preparation: chapter-wise MCQs with full explanations, solved past papers 2008 to 2026, timed mocks and merit calculators. NUMS and AKU too.",
   alternates: { canonical: "/" },
+  robots: { "max-image-preview": "large", "max-snippet": -1 },
 };
 
 const faqs = medicalFaqs();

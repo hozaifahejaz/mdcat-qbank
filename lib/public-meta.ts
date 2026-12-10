@@ -26,6 +26,8 @@ export function pageMeta({ title, description, path, updated = checked }: { titl
     title: full,
     description: fitDescription(description),
     alternates: { canonical: path },
+    /* Lets Google show the share picture large (bigger result thumbnails, Discover) and any length of snippet. */
+    robots: { "max-image-preview": "large", "max-snippet": -1 },
     openGraph: { type: "article", siteName: site.name, title: full, description, url: path, images },
     twitter,
     other: { "last-modified": updated },

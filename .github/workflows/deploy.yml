@@ -23,6 +23,9 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Two commits, so the IndexNow step can see which files the push changed.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,7 +56,12 @@ jobs:
         continue-on-error: true
         run: |
           curl -fsS --max-time 20 https://markhorprep.com/sitemap.xml -o live-sitemap.xml || true
-          if cmp -s live-sitemap.xml out/sitemap.xml; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if cmp -s live-sitemap.xml out/sitemap.xml; then changed=false; else changed=true; fi
+          # Wording on public pages (titles, descriptions, text) changes without the page list changing; Bing kept
+          # old titles for weeks when only new pages were announced (checked 10 Dec 2026). Any change to the code or
+          # data the public pages are built from counts too. Question-bank migrations and the app do not.
+          if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -qE '^(app/(guides|mdcat|medical-colleges|nums-mdcat|aku-test|fsc-|ibcc-|about|page\.tsx)|components/(public|guide|landing)/|lib/(public|guides|colleges|college-|notes/|topics|chapter-papers|paper-chapters|share-image|on-site)|public/og/)'; then changed=true; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
       - name: Deploy
         run: npx wrangler pages deploy --project-name=mdcat-qbank --branch="${GITHUB_REF_NAME}" --commit-dirty=true
       # Old previews and old production versions stay reachable at their own addresses for ever unless removed, still
@@ -64,7 +72,7 @@ jobs:
         run: node scripts/remove-old-deployments.mjs
       # IndexNow: tells Bing and the other search engines that take part which pages to read again, so new and
       # changed pages show up in hours instead of days. The key is public by design (public/<key>.txt proves the
-      # site sent it). Only when the page list changed, and never fails the deploy.
+      # site sent it). Only when the page list or the public pages' code changed, and never fails the deploy.
       - name: Tell search engines the pages changed
         if: github.ref_name == 'main' && steps.pages.outputs.changed == 'true'
         continue-on-error: true
