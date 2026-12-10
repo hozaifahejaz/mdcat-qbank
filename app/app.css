@@ -924,3 +924,8 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .link.quiet, .pal-h .link, .rv-acts .link { padding-block: 10px; margin-block: -10px; display: inline-block; }
 /* Phones zoom the page when a field under 16 px is tapped. */
 @media (max-width: 760px) { input, select, textarea { font-size: max(16px, 1em); } }
+
+/* A data table inside a stem (lib/blocks.tsx StemText): set apart from the question text and kept at text weight. */
+.stem-table { display: block; margin: 10px 0; white-space: normal; font-size: .875em; font-weight: 400; }
+/* A long reading passage in a stem: set apart in smaller, lighter text, with the question itself below it. */
+.stem .passage { display: block; margin-bottom: 12px; padding-left: 12px; border-left: 3px solid var(--line); font-size: 1rem; font-weight: 400; }

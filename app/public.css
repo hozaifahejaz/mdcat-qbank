@@ -390,3 +390,5 @@
 .pub .xtable th, .pub .xtable td { padding: 7px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--x-line); }
 .pub .xtable th { font-weight: 700; background: var(--x-bg); }
 .pub .xtable tr:last-child td { border-bottom: 0; }
+.pub .stem-table { display: block; margin: 10px 0; white-space: normal; font-size: .875em; font-weight: 400; }
+.pub .passage { display: block; margin-bottom: 12px; padding-left: 12px; border-left: 3px solid var(--x-line); font-weight: 400; }

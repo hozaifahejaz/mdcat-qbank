@@ -1,5 +1,6 @@
 "use client";
 
+import { StemText } from "@/lib/blocks";
 import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { go as leave } from "@/components/Nav";
@@ -450,7 +451,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             </div>
             {!tutor && (attempt.negFirst ?? 0) > item.idx && <p className="neg-note">Minus {NEG_MARK} if wrong</p>}
             {oneWay && behind.has(i) && <p className="neg-note">Skipped question, back once. After Next it closes.</p>}
-            <p id="stem" className="stem" {...script(q.stem)}>{rich(q.stem)}</p>
+            <div id="stem" className="stem" {...script(q.stem)}><StemText text={q.stem} /></div>
             <Figure svg={q.figure} />
 
             {reveal ? (

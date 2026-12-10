@@ -1,5 +1,6 @@
 "use client";
 
+import { StemText } from "@/lib/blocks";
 import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
 import { useEffect, useState } from "react";
 import AppShell, { PageHead } from "@/components/app/AppShell";
@@ -73,7 +74,7 @@ function Mistakes({ user }: { user: AccountUser }) {
               <li key={q.id}>
                 <button type="button" className="mrow" aria-expanded={open === q.id} onClick={() => setOpen(open === q.id ? null : q.id)}>
                   <span className="mq">
-                    <b {...script(q.stem)}>{rich(q.stem)}</b>
+                    <b {...script(q.stem)}><StemText text={q.stem} /></b>
                     <span className="muted small">
                       {q.subject} · {q.topic}
                       {m && <> · you chose {letters[m.chosen]} on {day(m.date)}{m.tries > 1 ? ` · wrong ${m.tries} times` : ""}</>}

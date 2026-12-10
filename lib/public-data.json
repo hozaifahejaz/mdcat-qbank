@@ -17099,7 +17099,7 @@
      {
       "id": "PHY-7124",
       "topic": "Newton's laws",
-      "stem": "A 4 kg block on a horizontal table (μk = 0.2) is tied by a string over a light frictionless pulley to a hanging 1 kg mass. Once moving, the acceleration of the system is (g = 10 m s⁻²)",
+      "stem": "A 4 kg block on a horizontal table (μ_{k} = 0.2) is tied by a string over a light frictionless pulley to a hanging 1 kg mass. Once moving, the acceleration of the system is (g = 10 m s⁻²)",
       "options": [
        "2.0 m s⁻²",
        "1.6 m s⁻²",
@@ -17914,11 +17914,11 @@
        "90°"
       ],
       "answer": 2,
-      "why": "The angle with the x-axis is θ = tan⁻¹(A_{y} ÷ Aₓ). Here A_{y} ÷ Aₓ = 5√3 ÷ 5 = √3, and tan 60° = √3, so θ = 60°. Both components are positive, so the vector lies in the first quadrant.",
+      "why": "The angle with the x-axis is θ = tan⁻¹(A_{y} ÷ A_{x}). Here A_{y} ÷ A_{x} = 5√3 ÷ 5 = √3, and tan 60° = √3, so θ = 60°. Both components are positive, so the vector lies in the first quadrant.",
       "wrong": {
-       "0": "tan 30° = 1/√3, which would need A_{y} = Aₓ/√3. Here the ratio is √3, giving 60°.",
+       "0": "tan 30° = 1/√3, which would need A_{y} = A_{x}/√3. Here the ratio is √3, giving 60°.",
        "1": "45° needs the two components to be equal, so that tan θ = 1.",
-       "3": "90° would need Aₓ = 0, with the vector pointing straight along the y-axis."
+       "3": "90° would need A_{x} = 0, with the vector pointing straight along the y-axis."
       }
      },
      {
@@ -18016,16 +18016,16 @@
       "topic": "Rectangular components",
       "stem": "A vector A makes an angle θ with the x-axis. Its rectangular components are:",
       "options": [
-       "Aₓ = A sin θ and A_{y} = A cos θ",
-       "Aₓ = A tan θ and A_{y} = A/tan θ",
-       "Aₓ = A_{y} = A/2",
-       "Aₓ = A cos θ and A_{y} = A sin θ"
+       "A_{x} = A sin θ and A_{y} = A cos θ",
+       "A_{x} = A tan θ and A_{y} = A/tan θ",
+       "A_{x} = A_{y} = A/2",
+       "A_{x} = A cos θ and A_{y} = A sin θ"
       ],
       "answer": 3,
-      "why": "Draw the vector A at angle θ to the x-axis and drop perpendiculars to the axes, forming a right-angled triangle with A as the hypotenuse. The side along the x-axis is adjacent to θ, so Aₓ = A cos θ. The side along the y-axis is opposite θ, so A_{y} = A sin θ.",
+      "why": "Draw the vector A at angle θ to the x-axis and drop perpendiculars to the axes, forming a right-angled triangle with A as the hypotenuse. The side along the x-axis is adjacent to θ, so A_{x} = A cos θ. The side along the y-axis is opposite θ, so A_{y} = A sin θ.",
       "wrong": {
        "0": "These are swapped. For an angle measured from the x-axis, the x-component is adjacent to θ and uses cos θ.",
-       "1": "Components are found with sine and cosine of the angle, since A is the hypotenuse. Tan gives the ratio A_{y}/Aₓ, not a component.",
+       "1": "Components are found with sine and cosine of the angle, since A is the hypotenuse. Tan gives the ratio A_{y}/A_{x}, not a component.",
        "2": "The two components are equal only at 45°, and even then each is A cos 45° = A/√2, not A/2."
       }
      },
@@ -18050,7 +18050,7 @@
      {
       "id": "PHY-0509",
       "topic": "Rectangular components",
-      "stem": "A vector has rectangular components Aₓ = −3 units and A_{y} = 4 units. Its magnitude is:",
+      "stem": "A vector has rectangular components A_{x} = −3 units and A_{y} = 4 units. Its magnitude is:",
       "options": [
        "1 unit",
        "5 units",
@@ -18058,7 +18058,7 @@
        "25 units"
       ],
       "answer": 1,
-      "why": "The two rectangular components are at right angles, so the magnitude comes from Pythagoras' theorem: A = √(Aₓ² + A_{y}²) = √((−3)² + 4²) = √(9 + 16) = √25 = 5 units. The negative sign only shows direction; squaring removes it.",
+      "why": "The two rectangular components are at right angles, so the magnitude comes from Pythagoras' theorem: A = √(A_{x}² + A_{y}²) = √((−3)² + 4²) = √(9 + 16) = √25 = 5 units. The negative sign only shows direction; squaring removes it.",
       "wrong": {
        "0": "1 unit comes from adding −3 and 4 directly. Perpendicular components must be combined with Pythagoras' theorem.",
        "2": "7 units adds the sizes 3 and 4. That ignores the fact that the components are at right angles.",
@@ -18130,7 +18130,7 @@
        "6"
       ],
       "answer": 0,
-      "why": "In component form, A·B = AₓBₓ + A_{y}B_{y} + A_{z}B_{z}. Substituting, A·B = (2)(1) + (3)(−1) + (−1)(1) = 2 − 3 − 1 = −2. A negative answer means the angle between the vectors is more than 90°.",
+      "why": "In component form, A·B = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z}. Substituting, A·B = (2)(1) + (3)(−1) + (−1)(1) = 2 − 3 − 1 = −2. A negative answer means the angle between the vectors is more than 90°.",
       "wrong": {
        "1": "Zero would mean the vectors are perpendicular. Here the products add up to −2, not zero.",
        "2": "+2 comes from a sign slip. The terms are 2, −3 and −1, which add to −2.",
@@ -20249,10 +20249,10 @@
     "topic": "Genetic code",
     "stem": "Amino acids X, Y and Z have mRNA codons UCA (X), ACU (Y) and GUC (Z). Which DNA coding (sense) strand codes for the polypeptide Y-X-Y-Y-X-Z-Z-X-Z-Y?",
     "options": [
-     "5'-ACUUCAACUACUUCAGUCGUCUCAGUCACU-3'",
-     "5'-ACTTCAACTACTTCAGTCGTCTCAGTCACT-3'",
-     "3'-TGAAGTTGATGAAGTCAGCAGAGTCAGTGA-5'",
-     "3'-UGAAGUUGAUGAAGUCAGCAGAGUCAGUGA-5'"
+     "5'-ACU UCA ACU ACU UCA GUC GUC UCA GUC ACU-3'",
+     "5'-ACT TCA ACT ACT TCA GTC GTC TCA GTC ACT-3'",
+     "3'-TGA AGT TGA TGA AGT CAG CAG AGT CAG TGA-5'",
+     "3'-UGA AGU UGA UGA AGU CAG CAG AGU CAG UGA-5'"
     ],
     "answer": 1,
     "why": "Work it out in two steps. First write the mRNA by replacing each amino acid with its codon, in order: Y-X-Y-Y-X-Z-Z-X-Z-Y becomes ACU UCA ACU ACU UCA GUC GUC UCA GUC ACU. Second, convert that to the DNA coding strand. The coding (sense) strand has the same base sequence as the mRNA and the same 5′ to 3′ direction, with thymine in place of uracil. So it reads 5′-ACTTCAACTACTTCAGTCGTCTCAGTCACT-3′. Options containing U cannot be DNA. The remaining 3′ to 5′ option is the template (antisense) strand, which is complementary to the mRNA, not the coding strand.",
@@ -21414,7 +21414,7 @@
      "Latent heat"
     ],
     "answer": 2,
-    "why": "Read the unit piece by piece. J mol⁻¹ K⁻¹ means joules per mole per kelvin, so the quantity is an amount of heat for one mole and a one kelvin rise in temperature. That is the molar specific heat: the heat needed to raise the temperature of one mole of a substance by 1 K. Specific heat capacity is defined per kilogram, so its unit is J kg⁻¹ K⁻¹. Latent heat involves no change in temperature, so its unit is J kg⁻¹. Thermal conductivity has the unit W m⁻¹ K⁻¹. For gases there are two molar specific heats, Cp and Cv, and they differ by the gas constant: Cp − Cv = R.",
+    "why": "Read the unit piece by piece. J mol⁻¹ K⁻¹ means joules per mole per kelvin, so the quantity is an amount of heat for one mole and a one kelvin rise in temperature. That is the molar specific heat: the heat needed to raise the temperature of one mole of a substance by 1 K. Specific heat capacity is defined per kilogram, so its unit is J kg⁻¹ K⁻¹. Latent heat involves no change in temperature, so its unit is J kg⁻¹. Thermal conductivity has the unit W m⁻¹ K⁻¹. For gases there are two molar specific heats, C_{p} and C_{v}, and they differ by the gas constant: C_{p} − C_{v} = R.",
     "wrong": {
      "0": "Specific heat capacity is per kilogram, with unit J kg⁻¹ K⁻¹.",
      "1": "Thermal conductivity has the unit W m⁻¹ K⁻¹. It measures how well a material conducts heat.",
@@ -21433,9 +21433,9 @@
      "curve bending downward"
     ],
     "answer": 2,
-    "why": "Acceleration is the rate of change of velocity. If the acceleration is constant, the velocity changes by the same amount in every second. The equation is v = vᵢ + at, which has the same form as the straight line y = c + mx, with velocity on the vertical axis and time on the horizontal axis. So the velocity-time graph is a straight line. Its slope is the acceleration and its intercept is the initial velocity. A curved velocity-time graph would mean the acceleration is changing. The parabola belongs to the displacement-time graph of the same motion, since s = vᵢt + ½at² contains t².",
+    "why": "Acceleration is the rate of change of velocity. If the acceleration is constant, the velocity changes by the same amount in every second. The equation is v = v_{i} + at, which has the same form as the straight line y = c + mx, with velocity on the vertical axis and time on the horizontal axis. So the velocity-time graph is a straight line. Its slope is the acceleration and its intercept is the initial velocity. A curved velocity-time graph would mean the acceleration is changing. The parabola belongs to the displacement-time graph of the same motion, since s = v_{i}t + ½at² contains t².",
     "wrong": {
-     "0": "A parabola is the displacement-time graph for constant acceleration, since s = vᵢt + ½at².",
+     "0": "A parabola is the displacement-time graph for constant acceleration, since s = v_{i}t + ½at².",
      "1": "A v-t graph that curves upward means the acceleration is increasing, not constant.",
      "3": "A v-t graph that curves downward means the acceleration is decreasing, not constant."
     }
@@ -22318,7 +22318,7 @@
     "subject": "Logical Reasoning",
     "id": "LR-0007",
     "topic": "Quantitative comparison",
-    "stem": "Quantity A: the price of a television on sale at 25% off. Quantity B: the price of the same television on sale at $25 off. Which is greater?",
+    "stem": "Quantity A: the price of a television on sale at 25% off.\nQuantity B: the price of the same television on sale at $25 off.\nWhich is greater?",
     "options": [
      "Quantity A",
      "Quantity B",
@@ -23158,7 +23158,7 @@
     "Biology": [
      {
       "chapter": "Coordination and control",
-      "n": 24
+      "n": 23
      },
      {
       "chapter": "Biological molecules",
@@ -23174,7 +23174,7 @@
      },
      {
       "chapter": "Human physiology",
-      "n": 6
+      "n": 7
      },
      {
       "chapter": "Reproduction",
@@ -26468,7 +26468,7 @@
      "subject": "English",
      "id": "ENG-9102",
      "topic": "Prepositions of place",
-     "stem": "Choose the correct preposition: The keys were found ______ the drawer where you left them last week.",
+     "stem": "Choose the best preposition: The keys were found ______ the drawer where you left them last week.",
      "options": [
       "on",
       "in",
@@ -26807,11 +26807,11 @@
       "n": 10
      },
      {
-      "chapter": "Evolution",
-      "n": 8
+      "chapter": "Biological molecules",
+      "n": 7
      },
      {
-      "chapter": "Biological molecules",
+      "chapter": "Evolution",
       "n": 7
      },
      {
@@ -26829,6 +26829,10 @@
      {
       "chapter": "Enzymes",
       "n": 2
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 1
      },
      {
       "chapter": "Chromosomes and DNA",
@@ -28368,13 +28372,13 @@
      "topic": "Electronic configuration",
      "stem": "What is the electronic configuration of carbon (atomic number 6) in its ground state?",
      "options": [
-      "1s2 2s2 2p3",
-      "1s2 2s2 2p4",
-      "1s2 2s2 2p2",
-      "1s2 2s2 2p1"
+      "1s^{2} 2s^{2} 2p^{3}",
+      "1s^{2} 2s^{2} 2p^{4}",
+      "1s^{2} 2s^{2} 2p^{2}",
+      "1s^{2} 2s^{2} 2p^{1}"
      ],
      "answer": 2,
-     "why": "A carbon atom has 6 protons, so the neutral atom has 6 electrons. By the Aufbau principle the electrons go into the orbitals of lowest energy first, in the order 1s, 2s, 2p. An s subshell holds at most 2 electrons. So two electrons fill 1s, two fill 2s, and the remaining two enter 2p, which gives 1s2 2s2 2p2. By Hund's rule the two 2p electrons go into separate p orbitals with the same spin, so carbon has two unpaired electrons in the ground state. The other choices add up to different totals: 2p1 gives 5 electrons (boron), 2p3 gives 7 (nitrogen) and 2p4 gives 8 (oxygen).",
+     "why": "A carbon atom has 6 protons, so the neutral atom has 6 electrons. By the Aufbau principle the electrons go into the orbitals of lowest energy first, in the order 1s, 2s, 2p. An s subshell holds at most 2 electrons. So two electrons fill 1s, two fill 2s, and the remaining two enter 2p, which gives 1s^{2} 2s^{2} 2p^{2}. By Hund's rule the two 2p electrons go into separate p orbitals with the same spin, so carbon has two unpaired electrons in the ground state. The other choices add up to different totals: 2p^{1} gives 5 electrons (boron), 2p^{3} gives 7 (nitrogen) and 2p^{4} gives 8 (oxygen).",
      "wrong": {
       "0": "This has 7 electrons and is the configuration of nitrogen.",
       "1": "This has 8 electrons and is the configuration of oxygen.",
@@ -28807,7 +28811,7 @@
      "options": [
       "NaCl",
       "CaO",
-      "H₃N→BF₃",
+      "H₃N·BF₃",
       "H₂O"
      ],
      "answer": 2,
@@ -28938,13 +28942,13 @@
      "topic": "Electronic configuration",
      "stem": "What is the ground state electronic configuration of chromium (Z = 24)?",
      "options": [
-      "[Ar] 3d4 4s2",
-      "[Ar] 3d6 4s0",
-      "[Ar] 3d5 4s1",
-      "[Ar] 3d3 4s2 4p1"
+      "[Ar] 3d^{4} 4s^{2}",
+      "[Ar] 3d^{6} 4s0",
+      "[Ar] 3d^{5} 4s^{1}",
+      "[Ar] 3d^{3} 4s^{2} 4p^{1}"
      ],
      "answer": 2,
-     "why": "Argon has 18 electrons, so chromium has 6 more to place. Following the usual filling order we would expect [Ar] 3d4 4s2. The actual configuration is [Ar] 3d5 4s1. The 3d and 4s subshells are very close in energy, and a half filled d subshell, with one electron in each of the five d orbitals, is especially stable because of its symmetry and the extra exchange energy. So one electron moves from 4s to 3d, which gives six unpaired electrons. Copper shows a similar exception for a completely filled d subshell: it is [Ar] 3d10 4s1 and not 3d9 4s2. These are the two exceptions to remember in the first transition series.",
+     "why": "Argon has 18 electrons, so chromium has 6 more to place. Following the usual filling order we would expect [Ar] 3d^{4} 4s^{2}. The actual configuration is [Ar] 3d^{5} 4s^{1}. The 3d and 4s subshells are very close in energy, and a half filled d subshell, with one electron in each of the five d orbitals, is especially stable because of its symmetry and the extra exchange energy. So one electron moves from 4s to 3d, which gives six unpaired electrons. Copper shows a similar exception for a completely filled d subshell: it is [Ar] 3d^{10} 4s^{1} and not 3d^{9} 4s^{2}. These are the two exceptions to remember in the first transition series.",
      "wrong": {
       "0": "This is the expected arrangement, but chromium gains stability by half filling the 3d subshell.",
       "1": "The 4s orbital is not left empty in the neutral chromium atom.",
@@ -30369,7 +30373,7 @@
       "Overflow"
      ],
      "answer": 3,
-     "why": "To spill is to let a liquid, or anything loose, fall or flow out of its container by accident, so that it runs over the edge and spreads about. Overflow carries the same idea of something running over the edge of what holds it. Gather is the opposite, since it means to bring things together in one place. Deliver means to take something to the person it is meant for. Spoil is the trap in this question. It looks and sounds like spill, but it means to damage something or to go bad, as when milk spoils in hot weather. Words that look alike are often put among the choices, so always test each choice in the sentence itself.",
+     "why": "To spill is to let a liquid, or anything loose, fall or flow out of its container by accident, so that it runs over the edge and spreads about. Overflow carries the same idea of something running over the edge of what holds it. Gather is the opposite, since it means to bring things together in one place. Deliver means to take something to the person it is meant for. Spoil is the trap in this question. It looks and sounds like spill, but it means to damage something or to go bad, as when milk spoils in hot weather. Words that look alike are often put among the choices, so Overflow is the closest of the four, though it does not fit every sentence that uses spill.",
      "wrong": {
       "0": "Gather means to collect together, the opposite idea.",
       "1": "Deliver means to carry something to someone.",
@@ -30784,7 +30788,7 @@
     "Biology": [
      {
       "chapter": "Cell structure and function",
-      "n": 9
+      "n": 8
      },
      {
       "chapter": "Human physiology",
@@ -30792,10 +30796,6 @@
      },
      {
       "chapter": "Biological molecules",
-      "n": 6
-     },
-     {
-      "chapter": "Evolution",
       "n": 6
      },
      {
@@ -30815,8 +30815,24 @@
       "n": 3
      },
      {
+      "chapter": "Biodiversity and classification",
+      "n": 3
+     },
+     {
       "chapter": "Homeostasis",
       "n": 3
+     },
+     {
+      "chapter": "Evolution",
+      "n": 2
+     },
+     {
+      "chapter": "Bacteria",
+      "n": 1
+     },
+     {
+      "chapter": "Ecology",
+      "n": 1
      },
      {
       "chapter": "Enzymes",
@@ -31235,14 +31251,14 @@
       "The ovary alone",
       "The uterus",
       "The follicles",
-      "The hypothalamus, through gonadotrophin-releasing hormone"
+      "The hypothalamus"
      ],
      "answer": 3,
-     "why": "The hypothalamus secretes gonadotrophin-releasing hormone (GnRH), which travels to the anterior pituitary and makes it release FSH and LH. The ovaries do influence this through feedback by estrogen and progesterone, but the direct control comes from the hypothalamus. The uterus does not regulate pituitary hormones.",
+     "why": "The hypothalamus secretes gonadotrophin-releasing hormone (GnRH), which travels to the anterior pituitary and makes it release FSH and LH. The ovaries do influence this through feedback by oestrogen and progesterone, but the direct control comes from the hypothalamus. The uterus does not regulate pituitary hormones.",
      "wrong": {
       "0": "Ovarian hormones give feedback, but GnRH from the hypothalamus directly controls release.",
       "1": "The uterus responds to hormones but does not control the pituitary.",
-      "2": "Follicles make estrogen, which acts by feedback only."
+      "2": "Follicles make oestrogen, which acts by feedback only."
      }
     },
     {
@@ -31523,11 +31539,11 @@
       "4"
      ],
      "answer": 0,
-     "why": "A Gram-positive wall is a single thick layer of peptidoglycan (murein), with teichoic acids woven through it. This thick layer traps the crystal violet stain, so the cells stay purple. A Gram-negative wall has two layers: a thin peptidoglycan layer and an outer membrane of lipopolysaccharide, which loses the stain.",
+     "why": "A Gram-positive wall is a single thick layer of peptidoglycan (murein), with teichoic acids woven through it. This thick layer holds the crystal violet stain, so the cells stay purple. A Gram-negative wall has two layers: a thin peptidoglycan layer and an outer membrane of lipopolysaccharide. Alcohol damages the outer membrane, and the thin peptidoglycan cannot hold the stain, so the cells lose it.",
      "wrong": {
       "1": "Two layers describes the Gram-negative wall.",
-      "2": "Three layers is not how either wall is described.",
-      "3": "Four layers is too many."
+      "2": "Neither wall has three main layers: Gram-positive has one and Gram-negative two.",
+      "3": "Neither wall has four main layers; even with the plasma membrane counted, a Gram-negative cell has three."
      }
     },
     {
@@ -33157,7 +33173,7 @@
       "The permittivity of the medium"
      ],
      "answer": 3,
-     "why": "Gauss's law states that the total electric flux through a closed surface equals the enclosed charge divided by ε0. Using a symmetrical surface it gives the electric field, and it links flux and charge directly. The permittivity, however, is a constant of the medium that the law uses; it must be known in advance rather than found from it.",
+     "why": "Gauss's law states that the total electric flux through a closed surface equals the enclosed charge divided by ε_{0}. Using a symmetrical surface it gives the electric field, and it links flux and charge directly. The permittivity, however, is a constant of the medium that the law uses; it must be known in advance rather than found from it.",
      "wrong": {
       "0": "It gives the field for symmetrical charge distributions.",
       "1": "It gives the flux from the enclosed charge.",
@@ -33339,19 +33355,19 @@
      "subject": "Physics",
      "id": "PHY-11939",
      "topic": "Molar specific heats",
-     "stem": "n moles of an ideal gas with molar specific heat Cp at constant pressure are heated by ΔT. The increase in internal energy is:",
+     "stem": "n moles of an ideal gas with molar specific heat C_{p} at constant pressure are heated by ΔT. The increase in internal energy is:",
      "options": [
       "nCpΔT",
-      "n(Cp + R)ΔT",
-      "n(Cp - R)ΔT",
+      "n(C_{p} + R)ΔT",
+      "n(C_{p} - R)ΔT",
       "n(2Cp + R)ΔT"
      ],
      "answer": 2,
-     "why": "Internal energy of an ideal gas depends only on temperature, and its change is always ΔU = nCvΔT, whatever the process. For an ideal gas, Cp - Cv = R, so Cv = Cp - R and ΔU = n(Cp - R)ΔT. nCpΔT is the heat supplied at constant pressure, which also covers the work done in expanding.",
+     "why": "Internal energy of an ideal gas depends only on temperature, and its change is always ΔU = nCvΔT, whatever the process. For an ideal gas, C_{p} - C_{v} = R, so C_{v} = C_{p} - R and ΔU = n(C_{p} - R)ΔT. nCpΔT is the heat supplied at constant pressure, which also covers the work done in expanding.",
      "wrong": {
       "0": "nCpΔT is the heat supplied at constant pressure, not ΔU.",
-      "1": "Cp + R is larger than Cp; Cv is smaller.",
-      "3": "This has no basis in the relation Cp - Cv = R."
+      "1": "C_{p} + R is larger than C_{p}; C_{v} is smaller.",
+      "3": "This has no basis in the relation C_{p} - C_{v} = R."
      }
     },
     {
@@ -33727,7 +33743,7 @@
       "Sievert"
      ],
      "answer": 3,
-     "why": "The equivalent dose takes account of how harmful each type of radiation is: equivalent dose = absorbed dose x RBE (quality factor). Its SI unit is the sievert (Sv). The gray (1 J/kg) measures absorbed dose, the rad is an older unit of absorbed dose, and the becquerel measures activity (decays per second).",
+     "why": "The equivalent dose takes account of how harmful each type of radiation is: equivalent dose = absorbed dose × radiation weighting factor (older books call it RBE or quality factor). Its SI unit is the sievert (Sv). The gray (1 J kg⁻¹) measures absorbed dose, the rad is an older unit of absorbed dose, and the becquerel measures activity (decays per second).",
      "wrong": {
       "0": "The gray is the unit of absorbed dose.",
       "1": "The rad is an older unit of absorbed dose.",
@@ -33746,7 +33762,7 @@
       "Decreases linearly with time"
      ],
      "answer": 2,
-     "why": "The activity is proportional to the number of undecayed nuclei: A = λN. As nuclei decay, N falls, so the rate falls too, and N = N0e^{-λt}. The activity therefore falls exponentially, halving every half-life. It never quite reaches zero in a linear way, and it is not simply inversely proportional to time.",
+     "why": "The activity is proportional to the number of undecayed nuclei: A = λN. As nuclei decay, N falls, so the rate falls too, and N = N_{0}e^{-λt}. The activity therefore falls exponentially, halving every half-life. It never quite reaches zero in a linear way, and it is not simply inversely proportional to time.",
      "wrong": {
       "0": "The rate falls as nuclei are used up.",
       "1": "The decay is exponential, not 1/t.",
@@ -34487,10 +34503,6 @@
       "n": 12
      },
      {
-      "chapter": "Evolution",
-      "n": 8
-     },
-     {
       "chapter": "Human physiology",
       "n": 8
      },
@@ -34520,6 +34532,14 @@
      },
      {
       "chapter": "Acellular life",
+      "n": 4
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 4
+     },
+     {
+      "chapter": "Evolution",
       "n": 4
      },
      {
@@ -34874,7 +34894,7 @@
       "90% water"
      ],
      "answer": 0,
-     "why": "Water makes up 70 to 90% of most living cells, and brain cells are about 85% water. Bone is an exception because most of its mass is mineral, mainly calcium phosphate, laid down in a protein matrix. As a result bone contains only about 20% water. Tooth enamel has even less, around 10% or below.",
+     "why": "Water makes up 70 to 90% of most living cells, and brain cells are about 85% water. Bone is an exception because most of its mass is mineral, mainly calcium phosphate, laid down in a protein matrix. As a result bone contains only about 20% water.",
      "wrong": {
       "1": "40% is too high for bone, which is largely mineral.",
       "2": "About 85% is typical of brain cells, not bone.",
@@ -36340,7 +36360,7 @@
      "why": "In homogeneous catalysis the catalyst and the reactants are in the same phase, for example all in solution or all gases, as when NO catalyses the oxidation of SO₂ to SO₃. Your book calls this the contact process; the NO-catalysed route is really the older lead chamber process, and the contact process uses solid V₂O₅. In heterogeneous catalysis the catalyst is in a different phase, usually a solid acting on gases, as iron does in the Haber process.",
      "wrong": {
       "0": "Heterogeneous catalysts are in a different phase from the reactants.",
-      "2": "Enzymes are one kind of catalyst, but the phase rule defines homogeneous.",
+      "2": "Enzymes are one kind of catalyst, but whether catalysis is homogeneous depends on the phase of catalyst and reactants.",
       "3": "Negative catalysts (inhibitors) slow reactions down."
      }
     },
@@ -37515,7 +37535,7 @@
       "The permittivity of the medium"
      ],
      "answer": 3,
-     "why": "Gauss's law says the electric flux through a closed surface equals the enclosed charge divided by ε0. With a symmetrical surface it gives the electric field, and it links flux and charge directly. Permittivity, however, is a property of the medium that must be known or measured beforehand; Gauss's law uses it rather than finding it.",
+     "why": "Gauss's law says the electric flux through a closed surface equals the enclosed charge divided by ε_{0}. With a symmetrical surface it gives the electric field, and it links flux and charge directly. Permittivity, however, is a property of the medium that must be known or measured beforehand; Gauss's law uses it rather than finding it.",
      "wrong": {
       "0": "Gauss's law gives the field for symmetrical charge distributions.",
       "1": "Gauss's law gives the flux from the enclosed charge.",
@@ -37553,7 +37573,7 @@
       "Both the medium and the system of units"
      ],
      "answer": 3,
-     "why": "In Coulomb's law F = kq1q2/r², k = 1/(4πε0εr). Its value depends on the medium through the permittivity: it is smaller in water than in air. It also depends on the units chosen: in SI units, k = 9 × 10⁹ N m² C⁻² in a vacuum, while in other systems it can be set to 1. It does not depend on whether the charges are positive or negative.",
+     "why": "In Coulomb's law F = kq1q2/r², k = 1/(4πε_{0}εr). Its value depends on the medium through the permittivity: it is smaller in water than in air. It also depends on the units chosen: in SI units, k = 9 × 10⁹ N m² C⁻² in a vacuum, while in other systems it can be set to 1. It does not depend on whether the charges are positive or negative.",
      "wrong": {
       "0": "The medium matters, but so does the system of units.",
       "1": "The units matter, but so does the medium.",
@@ -38020,7 +38040,7 @@
      "subject": "Physics",
      "id": "PHY-11776",
      "topic": "Half-life",
-     "stem": "Strontium of a certain isotope has a half-life of 8.70 hours. Its decay constant is about:",
+     "stem": "An isotope of strontium has a half-life of 8.70 hours. Its decay constant is about:",
      "options": [
       "2.2 × 10⁻⁵ s",
       "4.5 × 10⁴ s⁻¹",
@@ -38032,7 +38052,7 @@
      "wrong": {
       "0": "The decay constant is measured in s⁻¹, not seconds.",
       "1": "This is the reciprocal of the right answer, with the wrong unit sense.",
-      "3": "3.2 × 10⁻⁵ does not follow from 0.693 / 31,320."
+      "3": "3.2 × 10⁻⁵ s⁻¹ comes from using 1 ÷ 31,320 = 3.2 × 10⁻⁵ without the factor 0.693."
      }
     },
     {
@@ -38353,16 +38373,20 @@
       "n": 3
      },
      {
-      "chapter": "Evolution",
-      "n": 3
+      "chapter": "Acellular life",
+      "n": 2
      },
      {
-      "chapter": "Acellular life",
+      "chapter": "Evolution",
       "n": 2
      },
      {
       "chapter": "Immunity",
       "n": 2
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 1
      }
     ],
     "Chemistry": [
@@ -38467,11 +38491,11 @@
     ],
     "Physics": [
      {
-      "chapter": "Waves",
-      "n": 7
+      "chapter": "Modern and nuclear physics",
+      "n": 6
      },
      {
-      "chapter": "Modern and nuclear physics",
+      "chapter": "Waves",
       "n": 6
      },
      {
@@ -38512,6 +38536,10 @@
      },
      {
       "chapter": "Alternating current",
+      "n": 1
+     },
+     {
+      "chapter": "Physical optics",
       "n": 1
      }
     ]
@@ -40220,11 +40248,11 @@
       "Cu⁺"
      ],
      "answer": 0,
-     "why": "The copper atom has the configuration [Ar] 3d10 4s1, with a completely filled d subshell. When it forms Cu⁺ it loses the 4s electron and becomes [Ar] 3d10, still with a full d subshell. To form Cu²⁺ it must lose one more electron, and this comes from the 3d subshell, giving [Ar] 3d9. Nine electrons in a subshell that holds ten means it is partly filled, with one unpaired electron. That is why copper(II) compounds are coloured and paramagnetic, such as blue copper sulphate, while copper(I) compounds are usually white. It is also the reason copper counts as a transition element.",
+     "why": "The copper atom has the configuration [Ar] 3d^{10} 4s^{1}, with a completely filled d subshell. When it forms Cu⁺ it loses the 4s electron and becomes [Ar] 3d^{10}, still with a full d subshell. To form Cu²⁺ it must lose one more electron, and this comes from the 3d subshell, giving [Ar] 3d^{9}. Nine electrons in a subshell that holds ten means it is partly filled, with one unpaired electron. That is why copper(II) compounds are coloured and paramagnetic, such as blue copper sulphate, while copper(I) compounds are usually white. It is also the reason copper counts as a transition element.",
      "wrong": {
-      "1": "Cu⁻ would be 3d10 4s2, with the d subshell full.",
-      "2": "The neutral atom is 3d10 4s1, with the d subshell full.",
-      "3": "Cu⁺ is 3d10, with the d subshell full."
+      "1": "Cu⁻ would be 3d^{10} 4s^{2}, with the d subshell full.",
+      "2": "The neutral atom is 3d^{10} 4s^{1}, with the d subshell full.",
+      "3": "Cu⁺ is 3d^{10}, with the d subshell full."
      }
     },
     {
@@ -40746,10 +40774,10 @@
      "topic": "Hund's rule",
      "stem": "Nitrogen has atomic number 7. Which is its ground state electronic configuration?",
      "options": [
-      "1s2 2s2 2px2 2py1",
-      "1s2 2s2 2px2 2pz1",
-      "1s2 2s2 2px1 2py1 2pz1",
-      "1s2 2s1 2px2 2py1 2pz1"
+      "1s^{2} 2s^{2} 2px2 2py1",
+      "1s^{2} 2s^{2} 2px2 2pz1",
+      "1s^{2} 2s^{2} 2px1 2py1 2pz1",
+      "1s^{2} 2s^{1} 2px2 2py1 2pz1"
      ],
      "answer": 2,
      "why": "Nitrogen has seven electrons. Two fill 1s, two fill 2s, and three are left for the 2p subshell, which has three orbitals of equal energy, px, py and pz. Hund's rule says that when orbitals of the same energy are available, electrons go into separate orbitals with the same spin before any pairing takes place. This keeps the electrons as far apart as possible and lowers their repulsion. So the three electrons go one into each p orbital, giving 2px1 2py1 2pz1 and three unpaired electrons. This half filled p subshell is especially stable, which explains why nitrogen has a higher first ionisation energy than oxygen.",
@@ -41018,7 +41046,7 @@
       "Oxygen has a larger atomic radius than nitrogen"
      ],
      "answer": 1,
-     "why": "Ionisation energy generally rises across a period, but there is a dip from nitrogen to oxygen. Nitrogen is 2p3, with one electron in each of the three p orbitals. This half filled arrangement is stable, and each electron has an orbital to itself. Oxygen is 2p4, so its fourth p electron has to share an orbital with another. Two electrons in the same orbital repel each other, which makes one of them easier to remove. Removing it also leaves the stable half filled 2p3 arrangement behind. So less energy is needed for oxygen (1314 kJ mol⁻¹) than for nitrogen (1402 kJ mol⁻¹), although oxygen has one more proton.",
+     "why": "Ionisation energy generally rises across a period, but there is a dip from nitrogen to oxygen. Nitrogen is 2p^{3}, with one electron in each of the three p orbitals. This half filled arrangement is stable, and each electron has an orbital to itself. Oxygen is 2p^{4}, so its fourth p electron has to share an orbital with another. Two electrons in the same orbital repel each other, which makes one of them easier to remove. Removing it also leaves the stable half filled 2p^{3} arrangement behind. So less energy is needed for oxygen (1314 kJ mol⁻¹) than for nitrogen (1402 kJ mol⁻¹), although oxygen has one more proton.",
      "wrong": {
       "0": "Being paramagnetic does not explain the lower ionisation energy.",
       "2": "Oxygen has the larger nuclear charge, 8 against 7.",
@@ -41069,15 +41097,15 @@
      "topic": "Electronic configuration",
      "stem": "What is the ground state electronic configuration of copper (Z = 29)?",
      "options": [
-      "[Ar] 3d9 4s2",
-      "[Ar] 3d8 4s2 4p1",
-      "[Ar] 3d10 4s0 4p1",
-      "[Ar] 3d10 4s1"
+      "[Ar] 3d^{9} 4s^{2}",
+      "[Ar] 3d^{8} 4s^{2} 4p^{1}",
+      "[Ar] 3d^{10} 4s0 4p^{1}",
+      "[Ar] 3d^{10} 4s^{1}"
      ],
      "answer": 3,
-     "why": "Argon accounts for 18 electrons, which leaves 11 for copper. The usual filling order would give [Ar] 3d9 4s2. The real configuration is [Ar] 3d10 4s1. The 3d and 4s subshells are very close in energy, and a completely filled d subshell is especially stable, so one electron shifts from 4s to 3d. Chromium shows the same kind of exception for a half filled subshell: it is [Ar] 3d5 4s1 and not 3d4 4s2. These are the two exceptions in the first transition series. The single 4s electron of copper explains why it forms Cu⁺, and losing one d electron as well gives the common Cu²⁺ ion.",
+     "why": "Argon accounts for 18 electrons, which leaves 11 for copper. The usual filling order would give [Ar] 3d^{9} 4s^{2}. The real configuration is [Ar] 3d^{10} 4s^{1}. The 3d and 4s subshells are very close in energy, and a completely filled d subshell is especially stable, so one electron shifts from 4s to 3d. Chromium shows the same kind of exception for a half filled subshell: it is [Ar] 3d^{5} 4s^{1} and not 3d^{4} 4s^{2}. These are the two exceptions in the first transition series. The single 4s electron of copper explains why it forms Cu⁺, and losing one d electron as well gives the common Cu²⁺ ion.",
      "wrong": {
-      "0": "This is the expected order, but the filled 3d10 arrangement is more stable.",
+      "0": "This is the expected order, but the filled 3d^{10} arrangement is more stable.",
       "1": "The 4p subshell is not used before 3d and 4s are filled.",
       "2": "The 4p subshell is higher in energy than 4s."
      }
@@ -42337,10 +42365,6 @@
       "n": 7
      },
      {
-      "chapter": "Evolution",
-      "n": 7
-     },
-     {
       "chapter": "Biological molecules",
       "n": 6
      },
@@ -42373,11 +42397,23 @@
       "n": 3
      },
      {
+      "chapter": "Evolution",
+      "n": 3
+     },
+     {
       "chapter": "Immunity",
       "n": 3
      },
      {
       "chapter": "Acellular life",
+      "n": 2
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 2
+     },
+     {
+      "chapter": "Ecology",
       "n": 2
      }
     ],
@@ -42504,7 +42540,7 @@
      },
      {
       "chapter": "Waves",
-      "n": 7
+      "n": 6
      },
      {
       "chapter": "Current electricity",
@@ -42537,6 +42573,10 @@
      {
       "chapter": "Work and energy",
       "n": 2
+     },
+     {
+      "chapter": "Physical optics",
+      "n": 1
      }
     ]
    },
@@ -45338,7 +45378,7 @@
      "subject": "Physics",
      "id": "PHY-9502",
      "topic": "Molar specific heats",
-     "stem": "For an ideal gas the molar specific heat at constant volume is Cv = (5/2)R. Its molar specific heat at constant pressure is:",
+     "stem": "For an ideal gas the molar specific heat at constant volume is C_{v} = (5/2)R. Its molar specific heat at constant pressure is:",
      "options": [
       "(3/2)R",
       "(5/2)R",
@@ -45346,10 +45386,10 @@
       "(9/2)R"
      ],
      "answer": 2,
-     "why": "The two molar specific heats of an ideal gas are linked by Cp − Cv = R, where R is the molar gas constant. So Cp = Cv + R = (5/2)R + R = (7/2)R. The reason for the difference is this. At constant volume the gas does no work, and all the heat supplied goes into raising the internal energy. At constant pressure the gas expands as it warms and does work on its surroundings, so extra heat is needed for the same rise in temperature. For one mole and a rise of one kelvin, this extra work is exactly R. The value Cv = (5/2)R belongs to a diatomic gas such as oxygen or nitrogen.",
+     "why": "The two molar specific heats of an ideal gas are linked by C_{p} − C_{v} = R, where R is the molar gas constant. So C_{p} = C_{v} + R = (5/2)R + R = (7/2)R. The reason for the difference is this. At constant volume the gas does no work, and all the heat supplied goes into raising the internal energy. At constant pressure the gas expands as it warms and does work on its surroundings, so extra heat is needed for the same rise in temperature. For one mole and a rise of one kelvin, this extra work is exactly R. The value C_{v} = (5/2)R belongs to a diatomic gas such as oxygen or nitrogen.",
      "wrong": {
-      "0": "(3/2)R is Cv for a monatomic gas.",
-      "1": "Cp is always larger than Cv, so it cannot be the same value.",
+      "0": "(3/2)R is C_{v} for a monatomic gas.",
+      "1": "C_{p} is always larger than C_{v}, so it cannot be the same value.",
       "3": "This adds 2R. The difference is one R only."
      }
     },
@@ -45528,7 +45568,7 @@
      "subject": "Physics",
      "id": "PHY-9512",
      "topic": "Coulomb's law",
-     "stem": "The value of the constant k = 1/(4πε0) in Coulomb's law for charges in free space is:",
+     "stem": "The value of the constant k = 1/(4πε_{0}) in Coulomb's law for charges in free space is:",
      "options": [
       "8.85 × 10⁻¹² N m² C⁻²",
       "6.67 × 10⁻¹¹ N m² C⁻²",
@@ -45536,9 +45576,9 @@
       "9.0 × 10⁹ N m² C⁻²"
      ],
      "answer": 3,
-     "why": "Coulomb's law gives the force between two point charges as F = kq1q2/r². The constant k depends on the medium between the charges and on the system of units. In SI units, for free space, k = 1/(4πε0), where ε0 is the permittivity of free space, 8.85 × 10⁻¹² C² N⁻¹ m⁻². Working this out gives k = 9.0 × 10⁹ N m² C⁻². Such a large value shows how strong the electric force is: two charges of 1 C placed 1 m apart would push on each other with a force of 9 × 10⁹ N. In any other medium the force is smaller by the relative permittivity of that medium.",
+     "why": "Coulomb's law gives the force between two point charges as F = kq1q2/r². The constant k depends on the medium between the charges and on the system of units. In SI units, for free space, k = 1/(4πε_{0}), where ε_{0} is the permittivity of free space, 8.85 × 10⁻¹² C² N⁻¹ m⁻². Working this out gives k = 9.0 × 10⁹ N m² C⁻². Such a large value shows how strong the electric force is: two charges of 1 C placed 1 m apart would push on each other with a force of 9 × 10⁹ N. In any other medium the force is smaller by the relative permittivity of that medium.",
      "wrong": {
-      "0": "8.85 × 10⁻¹² is the value of ε0 itself, and its unit is different.",
+      "0": "8.85 × 10⁻¹² is the value of ε_{0} itself, and its unit is different.",
       "1": "6.67 × 10⁻¹¹ is the gravitational constant G.",
       "2": "1.6 × 10⁻¹⁹ is the size of the charge on an electron, in coulombs."
      }
@@ -45631,9 +45671,9 @@
       "CpΔT = PΔV"
      ],
      "answer": 0,
-     "why": "The first law says that the heat supplied to a gas equals the rise in its internal energy plus the work done by the gas: Q = ΔU + W. At constant pressure the heat supplied to one mole is Q = CpΔT. The internal energy of an ideal gas depends only on temperature, and its rise is always ΔU = CvΔT, whatever the process. The work done by the gas as it expands against the constant pressure is W = PΔV. Putting these in gives CpΔT = CvΔT + PΔV. Since PΔV = RΔT for one mole, this leads straight to the result Cp − Cv = R.",
+     "why": "The first law says that the heat supplied to a gas equals the rise in its internal energy plus the work done by the gas: Q = ΔU + W. At constant pressure the heat supplied to one mole is Q = CpΔT. The internal energy of an ideal gas depends only on temperature, and its rise is always ΔU = CvΔT, whatever the process. The work done by the gas as it expands against the constant pressure is W = PΔV. Putting these in gives CpΔT = CvΔT + PΔV. Since PΔV = RΔT for one mole, this leads straight to the result C_{p} − C_{v} = R.",
      "wrong": {
-      "1": "This has Cp and Cv the wrong way round. Cp is the larger one.",
+      "1": "This has C_{p} and C_{v} the wrong way round. C_{p} is the larger one.",
       "2": "The work done by the gas is added to the rise in internal energy, not subtracted.",
       "3": "This leaves out the rise in internal energy."
      }
@@ -45699,7 +45739,7 @@
      "subject": "Physics",
      "id": "PHY-9521",
      "topic": "Frequency and period",
-     "stem": "A wave has a period of 20 μs. Its frequency is:",
+     "stem": "A wave has a period of 20 μ_{s}. Its frequency is:",
      "options": [
       "5.0 × 10³ Hz",
       "5.0 × 10⁴ Hz",
@@ -45707,10 +45747,10 @@
       "5.0 × 10⁻² Hz"
      ],
      "answer": 1,
-     "why": "The period T is the time for one complete vibration, and the frequency f is the number of vibrations in one second, so each is the reciprocal of the other: f = 1/T. The prefix micro means 10⁻⁶, so T = 20 μs = 20 × 10⁻⁶ s = 2.0 × 10⁻⁵ s. Then f = 1 ÷ (2.0 × 10⁻⁵) = 5.0 × 10⁴ Hz, which is 50 kHz. This is above the highest frequency that people can hear, about 20 kHz, so a sound wave of this frequency would be ultrasound. Always change the period to seconds before taking the reciprocal.",
+     "why": "The period T is the time for one complete vibration, and the frequency f is the number of vibrations in one second, so each is the reciprocal of the other: f = 1/T. The prefix micro means 10⁻⁶, so T = 20 μ_{s} = 20 × 10⁻⁶ s = 2.0 × 10⁻⁵ s. Then f = 1 ÷ (2.0 × 10⁻⁵) = 5.0 × 10⁴ Hz, which is 50 kHz. This is above the highest frequency that people can hear, about 20 kHz, so a sound wave of this frequency would be ultrasound. Always change the period to seconds before taking the reciprocal.",
      "wrong": {
-      "0": "This is ten times too small. It would be right for a period of 200 μs.",
-      "2": "This is the frequency for a period of 5 μs.",
+      "0": "This is ten times too small. It would be right for a period of 200 μ_{s}.",
+      "2": "This is the frequency for a period of 5 μ_{s}.",
       "3": "This takes 1/20 and ignores the prefix micro."
      }
     },
@@ -45916,7 +45956,7 @@
       "8.4 × 10² s"
      ],
      "answer": 2,
-     "why": "The half-life T½ is the time in which half of the nuclei in a sample decay. It is linked to the decay constant λ by T½ = ln 2 ÷ λ = 0.693/λ. Here T½ = 0.693 ÷ (5.8 × 10⁻⁴) = 1195 s, which is about 1.2 × 10³ s, or roughly 20 minutes. The relation comes from the decay law N = N0e^{−λt}: setting N = N0/2 gives e^{−λT½} = ½, so λT½ = ln 2. A large decay constant means a short half-life. Leaving out the factor 0.693 gives 1/λ, which is the mean life of the nuclei, not the half-life.",
+     "why": "The half-life T½ is the time in which half of the nuclei in a sample decay. It is linked to the decay constant λ by T½ = ln 2 ÷ λ = 0.693/λ. Here T½ = 0.693 ÷ (5.8 × 10⁻⁴) = 1195 s, which is about 1.2 × 10³ s, or roughly 20 minutes. The relation comes from the decay law N = N_{0}e^{−λt}: setting N = N_{0}/2 gives e^{−λT½} = ½, so λT½ = ln 2. A large decay constant means a short half-life. Leaving out the factor 0.693 gives 1/λ, which is the mean life of the nuclei, not the half-life.",
      "wrong": {
       "0": "This multiplies 0.693 by λ. It must be divided.",
       "1": "This is 1/λ, the mean life. The factor 0.693 is missing.",
@@ -45954,7 +45994,7 @@
       "Twist at right angles to each other"
      ],
      "answer": 0,
-     "why": "Each wire lies in the magnetic field of the other. A current in the first wire sets up a field in circles around it, given by the right hand rule. At the second wire this field is at right angles to the wire, so the second wire feels a force F = BIL. Using Fleming's left hand rule, when the two currents are in the same direction the force on each wire points towards the other, so the wires attract. When the currents are in opposite directions the wires repel. The force on each metre is F/L = μ0I₁I₂/(2πd). This effect is used to define the ampere.",
+     "why": "Each wire lies in the magnetic field of the other. A current in the first wire sets up a field in circles around it, given by the right hand rule. At the second wire this field is at right angles to the wire, so the second wire feels a force F = BIL. Using Fleming's left hand rule, when the two currents are in the same direction the force on each wire points towards the other, so the wires attract. When the currents are in opposite directions the wires repel. The force on each metre is F/L = μ_{0}I₁I₂/(2πd). This effect is used to define the ampere.",
      "wrong": {
       "1": "Wires repel when their currents are in opposite directions.",
       "2": "Each wire is in the field of the other, so there is a force.",
@@ -46745,10 +46785,6 @@
       "n": 7
      },
      {
-      "chapter": "Evolution",
-      "n": 7
-     },
-     {
       "chapter": "Inheritance",
       "n": 7
      },
@@ -46773,7 +46809,15 @@
       "n": 4
      },
      {
+      "chapter": "Biodiversity and classification",
+      "n": 3
+     },
+     {
       "chapter": "Enzymes",
+      "n": 3
+     },
+     {
+      "chapter": "Evolution",
       "n": 3
      },
      {
@@ -46782,6 +46826,10 @@
      },
      {
       "chapter": "Chromosomes and DNA",
+      "n": 1
+     },
+     {
+      "chapter": "Ecology",
       "n": 1
      }
     ],
@@ -49757,7 +49805,7 @@
      "subject": "Physics",
      "id": "PHY-9607",
      "topic": "Work done",
-     "stem": "The work done by a force is zero when the angle between the force and the displacement is:",
+     "stem": "The work done by a force is zero when the angle between the force and the displacement, measured anticlockwise from the displacement, is:",
      "options": [
       "0°",
       "60°",
@@ -51053,10 +51101,6 @@
    "chapters": {
     "Biology": [
      {
-      "chapter": "Evolution",
-      "n": 15
-     },
-     {
       "chapter": "Human physiology",
       "n": 15
      },
@@ -51067,6 +51111,10 @@
      {
       "chapter": "Coordination and control",
       "n": 9
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 6
      },
      {
       "chapter": "Homeostasis",
@@ -51081,11 +51129,19 @@
       "n": 5
      },
      {
+      "chapter": "Ecology",
+      "n": 5
+     },
+     {
       "chapter": "Immunity",
       "n": 5
      },
      {
       "chapter": "Enzymes",
+      "n": 4
+     },
+     {
+      "chapter": "Evolution",
       "n": 4
      },
      {
@@ -54127,7 +54183,7 @@
       "λ = 0.693/T½"
      ],
      "answer": 3,
-     "why": "The number of undecayed nuclei falls with time as N = N0e^{−λt}. After one half-life, N = N0/2, so ½ = e^{−λT½}. Taking natural logarithms gives λT½ = ln 2 = 0.693, and so λ = 0.693/T½. The two quantities are inversely related: an isotope with a short half-life has a large decay constant, meaning that each nucleus has a high chance of decaying in each second. The decay constant has the unit s⁻¹. The reciprocal 1/λ is a different quantity, the mean life of a nucleus, which is longer than the half-life by a factor of 1.44.",
+     "why": "The number of undecayed nuclei falls with time as N = N_{0}e^{−λt}. After one half-life, N = N_{0}/2, so ½ = e^{−λT½}. Taking natural logarithms gives λT½ = ln 2 = 0.693, and so λ = 0.693/T½. The two quantities are inversely related: an isotope with a short half-life has a large decay constant, meaning that each nucleus has a high chance of decaying in each second. The decay constant has the unit s⁻¹. The reciprocal 1/λ is a different quantity, the mean life of a nucleus, which is longer than the half-life by a factor of 1.44.",
      "wrong": {
       "0": "1/T½ leaves out the factor 0.693.",
       "1": "The two are inversely related, so they are not multiplied.",
@@ -54564,7 +54620,7 @@
       "Eight times"
      ],
      "answer": 0,
-     "why": "The capacitance of a parallel plate capacitor is C = ε0A/d, where A is the area of one plate and d is the distance between the plates. The area is length times width, so doubling both makes the area four times larger, which by itself would make the capacitance four times larger. Doubling the separation by itself would halve the capacitance. Putting the two changes together: C' = ε0(4A)/(2d) = 2ε0A/d = 2C. The capacitance is doubled. Questions of this kind are best done by writing the formula and putting the factors in one at a time.",
+     "why": "The capacitance of a parallel plate capacitor is C = ε_{0}A/d, where A is the area of one plate and d is the distance between the plates. The area is length times width, so doubling both makes the area four times larger, which by itself would make the capacitance four times larger. Doubling the separation by itself would halve the capacitance. Putting the two changes together: C' = ε_{0}(4A)/(2d) = 2ε_{0}A/d = 2C. The capacitance is doubled. Questions of this kind are best done by writing the formula and putting the factors in one at a time.",
      "wrong": {
       "1": "Half would result from doubling the separation alone.",
       "2": "Four times would result from the larger area alone.",
@@ -55381,16 +55437,16 @@
       "n": 16
      },
      {
-      "chapter": "Evolution",
-      "n": 12
-     },
-     {
       "chapter": "Cell structure and function",
       "n": 9
      },
      {
       "chapter": "Coordination and control",
       "n": 8
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 6
      },
      {
       "chapter": "Homeostasis",
@@ -55413,6 +55469,10 @@
       "n": 5
      },
      {
+      "chapter": "Ecology",
+      "n": 5
+     },
+     {
       "chapter": "Reproduction",
       "n": 5
      },
@@ -55430,6 +55490,10 @@
      },
      {
       "chapter": "Acellular life",
+      "n": 1
+     },
+     {
+      "chapter": "Evolution",
       "n": 1
      }
     ],
@@ -59777,10 +59841,6 @@
       "n": 13
      },
      {
-      "chapter": "Evolution",
-      "n": 11
-     },
-     {
       "chapter": "Coordination and control",
       "n": 8
      },
@@ -59797,12 +59857,20 @@
       "n": 7
      },
      {
-      "chapter": "Cell structure and function",
+      "chapter": "Biodiversity and classification",
       "n": 6
      },
      {
       "chapter": "Immunity",
       "n": 6
+     },
+     {
+      "chapter": "Cell structure and function",
+      "n": 5
+     },
+     {
+      "chapter": "Ecology",
+      "n": 5
      },
      {
       "chapter": "Homeostasis",
@@ -59827,6 +59895,10 @@
      {
       "chapter": "Biological molecules",
       "n": 2
+     },
+     {
+      "chapter": "Bacteria",
+      "n": 1
      }
     ],
     "Chemistry": [
@@ -64177,10 +64249,6 @@
       "n": 13
      },
      {
-      "chapter": "Evolution",
-      "n": 12
-     },
-     {
       "chapter": "Coordination and control",
       "n": 8
      },
@@ -64189,11 +64257,19 @@
       "n": 7
      },
      {
+      "chapter": "Biodiversity and classification",
+      "n": 6
+     },
+     {
       "chapter": "Bioenergetics",
       "n": 5
      },
      {
       "chapter": "Biological molecules",
+      "n": 5
+     },
+     {
+      "chapter": "Ecology",
       "n": 5
      },
      {
@@ -64222,6 +64298,10 @@
      },
      {
       "chapter": "Acellular life",
+      "n": 1
+     },
+     {
+      "chapter": "Evolution",
       "n": 1
      }
     ],
@@ -68573,10 +68653,6 @@
       "n": 13
      },
      {
-      "chapter": "Evolution",
-      "n": 12
-     },
-     {
       "chapter": "Cell structure and function",
       "n": 10
      },
@@ -68589,8 +68665,16 @@
       "n": 6
      },
      {
+      "chapter": "Ecology",
+      "n": 6
+     },
+     {
       "chapter": "Reproduction",
       "n": 6
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 5
      },
      {
       "chapter": "Bioenergetics",
@@ -68622,6 +68706,10 @@
      },
      {
       "chapter": "Acellular life",
+      "n": 1
+     },
+     {
+      "chapter": "Evolution",
       "n": 1
      }
     ],
@@ -72946,10 +73034,6 @@
       "n": 13
      },
      {
-      "chapter": "Evolution",
-      "n": 9
-     },
-     {
       "chapter": "Coordination and control",
       "n": 8
      },
@@ -72978,6 +73062,10 @@
       "n": 6
      },
      {
+      "chapter": "Biodiversity and classification",
+      "n": 5
+     },
+     {
       "chapter": "Bioenergetics",
       "n": 5
      },
@@ -72988,6 +73076,10 @@
      {
       "chapter": "Inheritance",
       "n": 5
+     },
+     {
+      "chapter": "Ecology",
+      "n": 4
      },
      {
       "chapter": "Enzymes",
@@ -76388,7 +76480,7 @@
       "1 A"
      ],
      "answer": 3,
-     "why": "For a battery with negligible internal resistance, the potential difference across the resistor equals the e.m.f. and stays the same whatever resistor is connected. Ohm's law gives I = V/R, so with V fixed the current is inversely proportional to the resistance. Doubling the resistance halves the current, from 2 A to 1 A. If the first resistance was R, then V = 2R, and the new current is V/2R = 2R/2R = 1 A. Had the resistance been halved instead, the current would have doubled to 4 A.",
+     "why": "For a battery with negligible internal resistance, the potential difference across the resistor equals the emf and stays the same whatever resistor is connected. Ohm's law gives I = V/R, so with V fixed the current is inversely proportional to the resistance. Doubling the resistance halves the current, from 2 A to 1 A. If the first resistance was R, then V = 2R, and the new current is V/2R = 2R/2R = 1 A. Had the resistance been halved instead, the current would have doubled to 4 A.",
      "wrong": {
       "0": "The current cannot stay the same when the resistance changes.",
       "1": "4 A would result from halving the resistance.",
@@ -77334,16 +77426,20 @@
    "chapters": {
     "Biology": [
      {
-      "chapter": "Evolution",
-      "n": 18
-     },
-     {
       "chapter": "Human physiology",
       "n": 13
      },
      {
+      "chapter": "Biodiversity and classification",
+      "n": 10
+     },
+     {
       "chapter": "Chromosomes and DNA",
       "n": 8
+     },
+     {
+      "chapter": "Ecology",
+      "n": 7
      },
      {
       "chapter": "Cell structure and function",
@@ -77383,6 +77479,10 @@
      },
      {
       "chapter": "Biological molecules",
+      "n": 1
+     },
+     {
+      "chapter": "Evolution",
       "n": 1
      }
     ],
@@ -80541,15 +80641,15 @@
      "subject": "Physics",
      "id": "PHY-10328",
      "topic": "Projectile motion",
-     "stem": "A projectile is fired with speed vᵢ at angle θ above level ground. Its total time of flight is:",
+     "stem": "A projectile is fired with speed v_{i} at angle θ above level ground. Its total time of flight is:",
      "options": [
-      "vᵢ sin θ / g",
-      "vᵢ² sin 2θ / g",
-      "vᵢ² sin² θ / 2g",
-      "2vᵢ sin θ / g"
+      "v_{i} sin θ / g",
+      "v_{i}² sin 2θ / g",
+      "v_{i}² sin² θ / 2g",
+      "2v_{i} sin θ / g"
      ],
      "answer": 3,
-     "why": "Only the vertical motion decides how long the projectile stays in the air. The vertical component of the launch velocity is vᵢ sin θ, and gravity reduces it at the rate g. The time to reach the top, where the vertical velocity is zero, is vᵢ sin θ / g. The fall back to the ground takes the same time, so the total time of flight is T = 2vᵢ sin θ / g. It is greatest when the projectile is fired straight up, at θ = 90°.",
+     "why": "Only the vertical motion decides how long the projectile stays in the air. The vertical component of the launch velocity is v_{i} sin θ, and gravity reduces it at the rate g. The time to reach the top, where the vertical velocity is zero, is v_{i} sin θ / g. The fall back to the ground takes the same time, so the total time of flight is T = 2v_{i} sin θ / g. It is greatest when the projectile is fired straight up, at θ = 90°.",
      "wrong": {
       "0": "This is the time to reach the highest point only.",
       "1": "This is the horizontal range.",
@@ -81742,12 +81842,12 @@
    "chapters": {
     "Biology": [
      {
-      "chapter": "Evolution",
-      "n": 18
-     },
-     {
       "chapter": "Human physiology",
       "n": 12
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 10
      },
      {
       "chapter": "Cell structure and function",
@@ -81755,6 +81855,10 @@
      },
      {
       "chapter": "Bioenergetics",
+      "n": 5
+     },
+     {
+      "chapter": "Ecology",
       "n": 5
      },
      {
@@ -81772,6 +81876,10 @@
      {
       "chapter": "Inheritance",
       "n": 4
+     },
+     {
+      "chapter": "Evolution",
+      "n": 3
      },
      {
       "chapter": "Homeostasis",
@@ -86139,8 +86247,8 @@
    "chapters": {
     "Biology": [
      {
-      "chapter": "Evolution",
-      "n": 18
+      "chapter": "Biodiversity and classification",
+      "n": 13
      },
      {
       "chapter": "Coordination and control",
@@ -86179,6 +86287,14 @@
       "n": 2
      },
      {
+      "chapter": "Ecology",
+      "n": 2
+     },
+     {
+      "chapter": "Plant physiology",
+      "n": 2
+     },
+     {
       "chapter": "Reproduction",
       "n": 2
      },
@@ -86188,6 +86304,10 @@
      },
      {
       "chapter": "Enzymes",
+      "n": 1
+     },
+     {
+      "chapter": "Evolution",
       "n": 1
      }
     ],
@@ -86294,7 +86414,7 @@
      },
      {
       "chapter": "Waves",
-      "n": 14
+      "n": 13
      },
      {
       "chapter": "Current electricity",
@@ -86331,6 +86451,10 @@
      {
       "chapter": "Fluid dynamics",
       "n": 2
+     },
+     {
+      "chapter": "Physical optics",
+      "n": 1
      },
      {
       "chapter": "Vectors and equilibrium",
@@ -89619,7 +89743,7 @@
       "power"
      ],
      "answer": 1,
-     "why": "When a net force F acts on a body of mass m over a distance d, the body speeds up from vᵢ to vf. Using 2ad = vf² − vᵢ² and F = ma, the work done is Fd = ½mvf² − ½mvᵢ². So the work done by the net force equals the change in kinetic energy of the body. This result is called the work-energy principle. For example, the work done by the brakes of a car equals the kinetic energy the car loses in stopping.",
+     "why": "When a net force F acts on a body of mass m over a distance d, the body speeds up from v_{i} to vf. Using 2ad = vf² − v_{i}² and F = ma, the work done is Fd = ½mvf² − ½mv_{i}². So the work done by the net force equals the change in kinetic energy of the body. This result is called the work-energy principle. For example, the work done by the brakes of a car equals the kinetic energy the car loses in stopping.",
      "wrong": {
       "0": "Potential energy changes only with work against a conservative force.",
       "2": "Change in momentum equals impulse, force times time.",
@@ -93210,12 +93334,12 @@
     {
      "id": "PHY-0538",
      "topic": "Projectile motion",
-     "stem": "For a projectile launched at angle θ with speed vᵢ, the vertical component of velocity after time t is:",
+     "stem": "For a projectile launched at angle θ with speed v_{i}, the vertical component of velocity after time t is:",
      "options": [
-      "vᵢ sin θ − gt",
-      "vᵢ cos θ − gt",
-      "vᵢ sin θ + gt",
-      "vᵢ sin θ"
+      "v_{i} sin θ − gt",
+      "v_{i} cos θ − gt",
+      "v_{i} sin θ + gt",
+      "v_{i} sin θ"
      ],
      "answer": 0,
      "why": "The initial vertical component of velocity is v_{i} sin θ. Taking upward as positive, the vertical acceleration is −g. Using v_{f} = v_{i} + at for the vertical motion, v_{y} = v_{i} sin θ − gt.",
@@ -93230,7 +93354,7 @@
      "topic": "Projectile motion",
      "stem": "At the highest point of its path, an ideal projectile has:",
      "options": [
-      "a velocity equal to its horizontal component, vᵢ cos θ",
+      "a velocity equal to its horizontal component, v_{i} cos θ",
       "zero velocity",
       "zero acceleration",
       "maximum speed"
@@ -93246,12 +93370,12 @@
     {
      "id": "PHY-0540",
      "topic": "Projectile motion",
-     "stem": "The maximum height reached by a projectile launched at speed vᵢ and angle θ is:",
+     "stem": "The maximum height reached by a projectile launched at speed v_{i} and angle θ is:",
      "options": [
-      "vᵢ² sin 2θ / g",
-      "vᵢ² sin²θ / 2g",
-      "2vᵢ sin θ / g",
-      "vᵢ² / 2g"
+      "v_{i}² sin 2θ / g",
+      "v_{i}² sin²θ / 2g",
+      "2v_{i} sin θ / g",
+      "v_{i}² / 2g"
      ],
      "answer": 1,
      "why": "At maximum height the vertical velocity is zero. For the vertical motion, use 2aS = v_{f}² − u² with a = −g, v_{f} = 0 and initial vertical velocity u = v_{i} sin θ. This gives −2gh = −v_{i}² sin²θ, so h = v_{i}² sin²θ ÷ 2g.",
@@ -97124,7 +97248,7 @@
       "Potassium iodide"
      ],
      "answer": 3,
-     "why": "A strong electrolyte ionises completely in water. Potassium iodide is an ionic salt, so in solution it is fully split into K+ and I⁻ ions and conducts electricity well. Acetic acid, ammonium hydroxide and carbonic acid ionise only slightly, so they are weak electrolytes.",
+     "why": "A strong electrolyte ionises completely in water. Potassium iodide is an ionic salt, so in solution it is fully split into K⁺ and I⁻ ions and conducts electricity well. Acetic acid, ammonium hydroxide and carbonic acid ionise only slightly, so they are weak electrolytes.",
      "wrong": {
       "0": "Acetic acid is a weak acid, only slightly ionised.",
       "1": "Ammonium hydroxide is a weak base.",
@@ -98204,7 +98328,7 @@
       "Half"
      ],
      "answer": 0,
-     "why": "For a parallel plate capacitor C = ε0A/d. Doubling the area doubles C, and halving the separation doubles C again. Together C' = ε0(2A)/(d/2) = 4ε0A/d = 4C. Capacitance grows with larger plates because they hold more charge, and with closer plates because the field between them is stronger for the same charge.",
+     "why": "For a parallel plate capacitor C = ε_{0}A/d. Doubling the area doubles C, and halving the separation doubles C again. Together C' = ε_{0}(2A)/(d/2) = 4ε_{0}A/d = 4C. Capacitance grows with larger plates because they hold more charge, and with closer plates because the field between them is stronger for the same charge.",
      "wrong": {
       "1": "Twice accounts for only one of the two changes.",
       "2": "Both changes increase C, so it cannot stay the same.",
@@ -99885,11 +100009,11 @@
       "n": 1
      },
      {
-      "chapter": "s-block elements",
+      "chapter": "Transition elements",
       "n": 1
      },
      {
-      "chapter": "Transition elements",
+      "chapter": "s-block elements",
       "n": 1
      }
     ],
@@ -102097,13 +102221,13 @@
      "topic": "Electronic configuration",
      "stem": "What is the electronic configuration of chromium (Z = 24)?",
      "options": [
-      "[Ar] 3d6",
-      "[Ar] 4s2 3d4",
-      "[Ar] 4s1 3d5",
-      "[Ar] 4s2 4p4"
+      "[Ar] 3d^{6}",
+      "[Ar] 4s^{2} 3d^{4}",
+      "[Ar] 4s^{1} 3d^{5}",
+      "[Ar] 4s^{2} 4p^{4}"
      ],
      "answer": 2,
-     "why": "By the filling order alone, chromium would be [Ar] 4s2 3d4. In fact one 4s electron moves into the 3d subshell, giving [Ar] 4s1 3d5. This arrangement has six unpaired electrons, one in each of the five 3d orbitals and one in 4s, and a half-filled d subshell is extra stable because of its symmetry and exchange energy. Copper shows the same kind of exception: [Ar] 4s1 3d10.",
+     "why": "By the filling order alone, chromium would be [Ar] 4s^{2} 3d^{4}. In fact one 4s electron moves into the 3d subshell, giving [Ar] 4s^{1} 3d^{5}. This arrangement has six unpaired electrons, one in each of the five 3d orbitals and one in 4s, and a half-filled d subshell is extra stable because of its symmetry and exchange energy. Copper shows the same kind of exception: [Ar] 4s^{1} 3d^{10}.",
      "wrong": {
       "0": "This leaves no electron in 4s, which chromium does have.",
       "1": "This is the expected order, but the real configuration is the more stable half-filled one.",
@@ -102249,17 +102373,17 @@
      "topic": "Electronic configuration of ions",
      "stem": "What is the electronic configuration of the Fe³⁺ ion? (Fe, Z = 26)",
      "options": [
-      "[Ar] 4s2 3d3",
-      "[Ar] 4s1 3d4",
-      "[Ar] 4s0 3d5",
-      "[Ar] 4s0 3d6"
+      "[Ar] 4s^{2} 3d^{3}",
+      "[Ar] 4s^{1} 3d^{4}",
+      "[Ar] 4s0 3d^{5}",
+      "[Ar] 4s0 3d^{6}"
      ],
      "answer": 2,
-     "why": "Iron atom: [Ar] 4s2 3d6. When a transition metal forms a positive ion, it loses its 4s electrons first, because once the 3d orbitals are filled the 4s electrons are the outermost and highest in energy. So Fe²⁺ is [Ar] 3d6, and losing one more electron from 3d gives Fe³⁺ as [Ar] 3d5. A half-filled d subshell is especially stable, which is why Fe³⁺ is a common and stable ion.",
+     "why": "Iron atom: [Ar] 4s^{2} 3d^{6}. When a transition metal forms a positive ion, it loses its 4s electrons first, because once the 3d orbitals are filled the 4s electrons are the outermost and highest in energy. So Fe²⁺ is [Ar] 3d^{6}, and losing one more electron from 3d gives Fe³⁺ as [Ar] 3d^{5}. A half-filled d subshell is especially stable, which is why Fe³⁺ is a common and stable ion.",
      "wrong": {
       "0": "Electrons are removed from 4s before 3d, so 4s cannot still be full.",
       "1": "All the 4s electrons are lost before any 3d electrons.",
-      "3": "[Ar] 3d6 is Fe²⁺, which has lost only two electrons."
+      "3": "[Ar] 3d^{6} is Fe²⁺, which has lost only two electrons."
      }
     },
     {
@@ -102958,7 +103082,7 @@
       "J mol^{−1} K"
      ],
      "answer": 0,
-     "why": "Molar specific heat is the heat needed to raise the temperature of one mole of a substance by one kelvin: C = Q / (n delta T). Dividing joules by moles and by kelvins gives J mol^{−1} K^{−1}. For an ideal gas Cv and Cp are measured in this unit, and their difference equals the gas constant R = 8.314 J mol^{−1} K^{−1}.",
+     "why": "Molar specific heat is the heat needed to raise the temperature of one mole of a substance by one kelvin: C = Q / (n delta T). Dividing joules by moles and by kelvins gives J mol^{−1} K^{−1}. For an ideal gas C_{v} and C_{p} are measured in this unit, and their difference equals the gas constant R = 8.314 J mol^{−1} K^{−1}.",
      "wrong": {
       "1": "Heat must be divided by moles and kelvins, not multiplied.",
       "2": "The amount of substance must be in the denominator.",
@@ -102969,7 +103093,7 @@
      "subject": "Physics",
      "id": "PHY-10631",
      "topic": "Molar specific heats",
-     "stem": "An ideal gas has Cv = (3/2)R. What is Cp?",
+     "stem": "An ideal gas has C_{v} = (3/2)R. What is C_{p}?",
      "options": [
       "R",
       "(3/2)R",
@@ -102977,11 +103101,11 @@
       "(7/2)R"
      ],
      "answer": 2,
-     "why": "For an ideal gas Cp - Cv = R, because at constant pressure the gas also does work as it expands, needing extra heat of R per mole per kelvin. So Cp = (3/2)R + R = (5/2)R. Cv = (3/2)R is the value for a monatomic gas such as helium or argon, and the ratio gamma = Cp / Cv = 5/3.",
+     "why": "For an ideal gas C_{p} - C_{v} = R, because at constant pressure the gas also does work as it expands, needing extra heat of R per mole per kelvin. So C_{p} = (3/2)R + R = (5/2)R. C_{v} = (3/2)R is the value for a monatomic gas such as helium or argon, and the ratio gamma = C_{p} / C_{v} = 5/3.",
      "wrong": {
-      "0": "R alone is the difference Cp - Cv, not Cp.",
-      "1": "(3/2)R is Cv; Cp must be larger.",
-      "3": "(7/2)R is Cp for a diatomic gas, which has Cv = (5/2)R."
+      "0": "R alone is the difference C_{p} - C_{v}, not C_{p}.",
+      "1": "(3/2)R is C_{v}; C_{p} must be larger.",
+      "3": "(7/2)R is C_{p} for a diatomic gas, which has C_{v} = (5/2)R."
      }
     },
     {
@@ -103442,10 +103566,6 @@
       "n": 7
      },
      {
-      "chapter": "Evolution",
-      "n": 7
-     },
-     {
       "chapter": "Human physiology",
       "n": 7
      },
@@ -103470,8 +103590,16 @@
       "n": 4
      },
      {
+      "chapter": "Evolution",
+      "n": 4
+     },
+     {
       "chapter": "Inheritance",
       "n": 4
+     },
+     {
+      "chapter": "Biodiversity and classification",
+      "n": 3
      },
      {
       "chapter": "Immunity",
@@ -105096,7 +105224,7 @@
      "subject": "Chemistry",
      "id": "CHE-11407",
      "topic": "Electronic configuration",
-     "stem": "Which element has the configuration [Kr] 5s2 4d2?",
+     "stem": "Which element has the configuration [Kr] 5s^{2} 4d^{2}?",
      "options": [
       "Mo",
       "Se",
@@ -105104,11 +105232,11 @@
       "Zr"
      ],
      "answer": 3,
-     "why": "Krypton has 36 electrons. Adding 5s2 4d2 gives 36 + 4 = 40 electrons, so the atomic number is 40: zirconium, the second element of the 4d series. Strontium (38) is [Kr] 5s2, molybdenum (42) is [Kr] 5s1 4d5, and selenium (34) comes before krypton.",
+     "why": "Krypton has 36 electrons. Adding 5s^{2} 4d^{2} gives 36 + 4 = 40 electrons, so the atomic number is 40: zirconium, the second element of the 4d series. Strontium (38) is [Kr] 5s^{2}, molybdenum (42) is [Kr] 5s^{1} 4d^{5}, and selenium (34) comes before krypton.",
      "wrong": {
-      "0": "Molybdenum (Z = 42) is [Kr] 5s1 4d5.",
+      "0": "Molybdenum (Z = 42) is [Kr] 5s^{1} 4d^{5}.",
       "1": "Selenium (Z = 34) is before krypton.",
-      "2": "Strontium (Z = 38) is [Kr] 5s2."
+      "2": "Strontium (Z = 38) is [Kr] 5s^{2}."
      }
     },
     {
@@ -105579,7 +105707,7 @@
       "Potassium iodide"
      ],
      "answer": 3,
-     "why": "A strong electrolyte ionises completely in water. Potassium iodide is an ionic salt, so in solution it is fully split into K+ and I⁻ ions and conducts electricity well. Acetic acid, ammonium hydroxide and carbonic acid ionise only slightly, so they are weak electrolytes.",
+     "why": "A strong electrolyte ionises completely in water. Potassium iodide is an ionic salt, so in solution it is fully split into K⁺ and I⁻ ions and conducts electricity well. Acetic acid, ammonium hydroxide and carbonic acid ionise only slightly, so they are weak electrolytes.",
      "wrong": {
       "0": "Acetic acid is a weak acid, only slightly ionised.",
       "1": "Ammonium hydroxide is a weak base.",
@@ -105693,7 +105821,7 @@
       "From s to p orbitals"
      ],
      "answer": 0,
-     "why": "Cu²⁺ is 3d9. In water, the surrounding ligands split its d orbitals into two sets of slightly different energy. An electron jumps from a lower d orbital to a higher one by absorbing light in the orange-red region, so the remaining light we see is blue. These d-d transitions give most transition metal ions their colours.",
+     "why": "Cu²⁺ is 3d^{9}. In water, the surrounding ligands split its d orbitals into two sets of slightly different energy. An electron jumps from a lower d orbital to a higher one by absorbing light in the orange-red region, so the remaining light we see is blue. These d-d transitions give most transition metal ions their colours.",
      "wrong": {
       "1": "The colour comes from transitions within the d orbitals.",
       "2": "p-p transitions are not the cause of transition metal colour.",
@@ -106510,7 +106638,7 @@
       "Half"
      ],
      "answer": 0,
-     "why": "For a parallel plate capacitor C = ε0A/d. Doubling the area doubles C, and halving the separation doubles C again. Together C' = ε0(2A)/(d/2) = 4ε0A/d = 4C. Capacitance grows with larger plates because they hold more charge, and with closer plates because the field between them is stronger for the same charge.",
+     "why": "For a parallel plate capacitor C = ε_{0}A/d. Doubling the area doubles C, and halving the separation doubles C again. Together C' = ε_{0}(2A)/(d/2) = 4ε_{0}A/d = 4C. Capacitance grows with larger plates because they hold more charge, and with closer plates because the field between them is stronger for the same charge.",
      "wrong": {
       "1": "Twice accounts for only one of the two changes.",
       "2": "Both changes increase C, so it cannot stay the same.",
@@ -106529,7 +106657,7 @@
       "Stays the same"
      ],
      "answer": 2,
-     "why": "A dielectric becomes polarised and sets up an opposing field that reduces the field between the plates by the factor εr. With the capacitor isolated, the charge on the plates stays fixed. Removing the slab removes this opposing field, so the field rises to its full value, E = σ/ε0, εr times larger. The potential difference rises too.",
+     "why": "A dielectric becomes polarised and sets up an opposing field that reduces the field between the plates by the factor εr. With the capacitor isolated, the charge on the plates stays fixed. Removing the slab removes this opposing field, so the field rises to its full value, E = σ/ε_{0}, εr times larger. The potential difference rises too.",
      "wrong": {
       "0": "The dielectric reduces the field; removing it lets the field rise.",
       "1": "The plates are still charged, so the field cannot be zero.",
@@ -106548,7 +106676,7 @@
       "Plate separation"
      ],
      "answer": 3,
-     "why": "C = ε0εrA/d, so capacitance is inversely proportional to the separation d. Bringing the plates closer increases C. Reducing the plate area or the dielectric constant would reduce C. Capacitance does not depend on the charge at all: changing the charge changes the voltage in the same ratio, so Q/V stays fixed.",
+     "why": "C = ε_{0}εrA/d, so capacitance is inversely proportional to the separation d. Bringing the plates closer increases C. Reducing the plate area or the dielectric constant would reduce C. Capacitance does not depend on the charge at all: changing the charge changes the voltage in the same ratio, so Q/V stays fixed.",
      "wrong": {
       "0": "Smaller plates give a smaller capacitance.",
       "1": "A smaller dielectric constant gives a smaller capacitance.",
@@ -106719,10 +106847,10 @@
       "Directed out through the sides"
      ],
      "answer": 0,
-     "why": "The fields of all the turns of a long solenoid add up inside it to give a strong field directed along the axis. Away from the ends this field is nearly uniform, with B = μ0nI, where n is the number of turns per metre. Outside, the field is weak. The field lines run through the solenoid like those of a bar magnet.",
+     "why": "The fields of all the turns of a long solenoid add up inside it to give a strong field directed along the axis. Away from the ends this field is nearly uniform, with B = μ_{0}nI, where n is the number of turns per metre. Outside, the field is weak. The field lines run through the solenoid like those of a bar magnet.",
      "wrong": {
       "1": "Circular field lines surround a straight wire, not the inside of a solenoid.",
-      "2": "The field inside is strong, B = μ0nI.",
+      "2": "The field inside is strong, B = μ_{0}nI.",
       "3": "Inside, the field runs along the axis, not out through the sides."
      }
     },
@@ -106757,7 +106885,7 @@
       "The induced emf"
      ],
      "answer": 0,
-     "why": "Self-inductance depends only on the coil's construction: for a solenoid L = μ0N²A/l, so it increases with the number of turns, the cross-sectional area and an iron core, and decreases with length. It does not depend on the current or its rate of change. Those determine the induced emf, through ε = -L(ΔI/Δt), but L itself stays the same.",
+     "why": "Self-inductance depends only on the coil's construction: for a solenoid L = μ_{0}N²A/l, so it increases with the number of turns, the cross-sectional area and an iron core, and decreases with length. It does not depend on the current or its rate of change. Those determine the induced emf, through ε = -L(ΔI/Δt), but L itself stays the same.",
      "wrong": {
       "1": "L is a property of the coil and does not change with current.",
       "2": "The rate of change of current sets the emf, not L.",
@@ -109458,7 +109586,7 @@
       "0"
      ],
      "answer": 1,
-     "why": "The sum of the oxidation numbers in a neutral compound is zero. Sodium is +1 and oxygen is −2. Let the oxidation number of W be x: 2(+1) + 4x + 13(−2) = 0, so 2 + 4x - 26 = 0, 4x = 24, and x = +6. This is the highest oxidation state of tungsten, which has six valence electrons (5d4 6s2). Any water of crystallisation is neutral and does not change the result.",
+     "why": "The sum of the oxidation numbers in a neutral compound is zero. Sodium is +1 and oxygen is −2. Let the oxidation number of W be x: 2(+1) + 4x + 13(−2) = 0, so 2 + 4x - 26 = 0, 4x = 24, and x = +6. This is the highest oxidation state of tungsten, which has six valence electrons (5d^{4} 6s^{2}). Any water of crystallisation is neutral and does not change the result.",
      "wrong": {
       "0": "+5 would make the compound's total charge −4.",
       "2": "+8 is higher than tungsten's six valence electrons allow.",
@@ -109572,7 +109700,7 @@
       "5"
      ],
      "answer": 1,
-     "why": "l = 2 means a d orbital. Element 23 is vanadium, with configuration 1s2 2s2 2p6 3s2 3p6 4s2 3d3. The only d subshell holding electrons is 3d, which has 3 electrons. So there are 3 electrons with l = 2. (s electrons have l = 0 and p electrons have l = 1.)",
+     "why": "l = 2 means a d orbital. Element 23 is vanadium, with configuration 1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6} 4s^{2} 3d^{3}. The only d subshell holding electrons is 3d, which has 3 electrons. So there are 3 electrons with l = 2. (s electrons have l = 0 and p electrons have l = 1.)",
      "wrong": {
       "0": "The 4s subshell has 2 electrons, but those have l = 0.",
       "2": "Vanadium has only 3 d electrons.",
@@ -111226,11 +111354,11 @@
       "n": 1
      },
      {
-      "chapter": "s-block elements",
+      "chapter": "Transition elements",
       "n": 1
      },
      {
-      "chapter": "Transition elements",
+      "chapter": "s-block elements",
       "n": 1
      }
     ],
@@ -113467,7 +113595,7 @@
      "subject": "Chemistry",
      "id": "CHE-11031",
      "topic": "Electronic configuration and position",
-     "stem": "An ion with a 3- charge has the configuration 1s2 2s2 2p6 3s2 3p6. In which period and group is the element?",
+     "stem": "An ion with a 3- charge has the configuration 1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{6}. In which period and group is the element?",
      "options": [
       "Period 3, Group IIIA",
       "Period 3, Group VA",
@@ -113475,7 +113603,7 @@
       "Period 5, Group VA"
      ],
      "answer": 1,
-     "why": "The ion has 18 electrons. Since it has gained 3 electrons, the neutral atom has 15: phosphorus, 1s2 2s2 2p6 3s2 3p3. Its outermost shell is n = 3, so it is in Period 3, and it has 5 valence electrons (3s2 3p3), so it is in Group VA (15). The P³⁻ ion has the same configuration as argon.",
+     "why": "The ion has 18 electrons. Since it has gained 3 electrons, the neutral atom has 15: phosphorus, 1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{3}. Its outermost shell is n = 3, so it is in Period 3, and it has 5 valence electrons (3s^{2} 3p^{3}), so it is in Group VA (15). The P³⁻ ion has the same configuration as argon.",
      "wrong": {
       "0": "Group IIIA elements form 3+ ions, not 3- ions.",
       "2": "The outermost shell is n = 3, so the element is in Period 3.",
@@ -114991,7 +115119,7 @@
     ],
     "Logical Reasoning": [
      {
-      "chapter": "Logical problems",
+      "chapter": "Logical deductions",
       "n": 3
      },
      {
@@ -114999,7 +115127,7 @@
       "n": 3
      },
      {
-      "chapter": "Logical deductions",
+      "chapter": "Logical problems",
       "n": 2
      },
      {
@@ -116845,7 +116973,7 @@
       "C (Z = 6)"
      ],
      "answer": 3,
-     "why": "Paramagnetism increases with the number of unpaired electrons. Li (1s2 2s1) has 1, Be (1s2 2s2) has 0, B (2s2 2p1) has 1, and C (2s2 2p2) has 2, because by Hund's rule the two p electrons occupy separate orbitals with parallel spins. Carbon has the most unpaired electrons.",
+     "why": "Paramagnetism increases with the number of unpaired electrons. Li (1s^{2} 2s^{1}) has 1, Be (1s^{2} 2s^{2}) has 0, B (2s^{2} 2p^{1}) has 1, and C (2s^{2} 2p^{2}) has 2, because by Hund's rule the two p electrons occupy separate orbitals with parallel spins. Carbon has the most unpaired electrons.",
      "wrong": {
       "0": "Lithium has only one unpaired electron.",
       "1": "Beryllium has no unpaired electrons, so it is diamagnetic.",
@@ -116921,7 +117049,7 @@
       "B"
      ],
      "answer": 3,
-     "why": "Dumbbell-shaped orbitals are p orbitals; s orbitals are spherical. H (1s1), He (1s2) and Li (1s2 2s1) have electrons only in s orbitals. Boron (1s2 2s2 2p1) is the first element with an electron in a 2p orbital.",
+     "why": "Dumbbell-shaped orbitals are p orbitals; s orbitals are spherical. H (1s^{1}), He (1s^{2}) and Li (1s^{2} 2s^{1}) have electrons only in s orbitals. Boron (1s^{2} 2s^{2} 2p^{1}) is the first element with an electron in a 2p orbital.",
      "wrong": {
       "0": "Hydrogen has only a 1s electron.",
       "1": "Helium has only 1s electrons.",
@@ -117111,9 +117239,9 @@
       "CsI"
      ],
      "answer": 0,
-     "why": "Lattice energy depends on the charges of the ions and how close they can get. All four have +1 and −1 ions, so size decides. Li+ and F⁻ are the smallest cation and anion here, so they are closest together and attract most strongly, giving LiF the highest lattice energy (about 1030 kJ mol⁻¹). CsI, with the largest ions, has the lowest.",
+     "why": "Lattice energy depends on the charges of the ions and how close they can get. All four have +1 and −1 ions, so size decides. Li⁺ and F⁻ are the smallest cation and anion here, so they are closest together and attract most strongly, giving LiF the highest lattice energy (about 1030 kJ mol⁻¹). CsI, with the largest ions, has the lowest.",
      "wrong": {
-      "1": "Na⁺ and Cl⁻ are larger than Li+ and F⁻.",
+      "1": "Na⁺ and Cl⁻ are larger than Li⁺ and F⁻.",
       "2": "K⁺ and Cl⁻ are larger still.",
       "3": "Cs+ and I⁻ are the largest ions, giving the lowest lattice energy."
      }
