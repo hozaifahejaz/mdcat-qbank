@@ -379,3 +379,14 @@
 .pq .pq-stem { white-space: pre-line; }
 .pq h3.long { font-weight: 500; }
 .pq h3.long > span:first-child { font-weight: 700; }
+
+/* Explanations written as blocks (lib/blocks.tsx) on public pages: a small table or list inside the answer. */
+.pub .xblocks { display: grid; gap: 10px; margin: 0 0 10px; }
+.pub .xblocks p { margin: 0; }
+.pub .xlist { margin: 0; padding-left: 1.3em; }
+.pub .xkey { padding: 10px 14px; border-radius: 12px; background: var(--x-bg); }
+.pub .xtable { overflow-x: auto; max-width: 100%; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--x-line); }
+.pub .xtable table { border-collapse: collapse; width: 100%; font-size: .9375em; line-height: 1.45; }
+.pub .xtable th, .pub .xtable td { padding: 7px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--x-line); }
+.pub .xtable th { font-weight: 700; background: var(--x-bg); }
+.pub .xtable tr:last-child td { border-bottom: 0; }

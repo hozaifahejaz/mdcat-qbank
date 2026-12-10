@@ -1,4 +1,5 @@
 import { Figure } from "@/components/test/Figure";
+import { Blocks, isBlocks } from "@/lib/blocks";
 import { script } from "@/lib/format";
 import type { PublicQuestion } from "@/lib/public";
 import { rich } from "@/lib/rich";
@@ -18,7 +19,7 @@ export default function Question({ q, n }: { q: PublicQuestion; n: number }) {
       <details>
         <summary>Show the answer and explanation</summary>
         <p className="ans"><b>Answer: {letters[q.answer]}.</b> {rich(q.options[q.answer])}</p>
-        <p {...script(q.why)}>{rich(q.why)}</p>
+        {isBlocks(q.why) ? <Blocks text={q.why} /> : <p {...script(q.why)}>{rich(q.why)}</p>}
         {Object.keys(q.wrong).length > 0 && (
           <ul>
             {q.options.map((_, i) => (q.wrong[String(i)] ? <li key={i}><b>{letters[i]} is wrong:</b> {rich(q.wrong[String(i)])}</li> : null))}

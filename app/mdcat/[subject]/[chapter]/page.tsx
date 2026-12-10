@@ -137,7 +137,12 @@ export default async function Chapter({ params }: { params: Params }) {
 
 /* The sample questions as a schema.org Quiz, so search engines can read them as practice questions. */
 /* Question text for structured data: the bank's _{…} and ^{…} marks become plain characters. */
-const plain = (t: string) => { let o = t, prev = ""; while (o !== prev) { prev = o; o = o.replace(/_\{([^{}]*)\}/g, "$1").replace(/\^\{([^{}]*)\}/g, "^$1"); } return o; };
+const plain = (t: string) => {
+  let o = t, prev = "";
+  while (o !== prev) { prev = o; o = o.replace(/_\{([^{}]*)\}/g, "$1").replace(/\^\{([^{}]*)\}/g, "^$1"); }
+  // Block explanations (a table or list) read as plain sentences in the page's structured data.
+  return o.split("\n").filter((l) => !/^\s*\|?\s*:?-{3,}/.test(l)).map((l) => l.trim().replace(/^\|\s*|\s*\|$/g, "").replace(/\s*\|\s*/g, ", ").replace(/^[-#>]+\s*/, "").replace(/\*\*/g, "")).filter(Boolean).join(" ");
+};
 
 function quizData(chapter: string, subject: string, path: string, qs: { stem: string; options: string[]; answer: number; why: string }[]) {
   return {

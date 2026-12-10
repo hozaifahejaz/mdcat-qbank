@@ -1,4 +1,4 @@
-import { DUPLICATE_LIMIT, type QuestionFields, type Role, type StageId, checklist, doctorHome, missingFields, optionCount, roleNames, roles, similarity, stageIds, stageLabel, subjectCodes } from "../lib/qc";
+import { DUPLICATE_LIMIT, keyGivesAway, type QuestionFields, type Role, type StageId, checklist, doctorHome, missingFields, optionCount, roleNames, roles, similarity, stageIds, stageLabel, subjectCodes } from "../lib/qc";
 import { fail, json, body, str } from "./http";
 import { hashPassword } from "./crypto";
 import { requireSession } from "./session";
@@ -255,7 +255,12 @@ const questionRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       const missing = missingFields(f);
       if (missing.length) throw fail(400, "incomplete", `Fill in ${missing.join(", ")} first.`);
       const dup = await closestMatch(c.db, { ...f, id: r.id });
-      if (dup.pct >= DUPLICATE_LIMIT) {
+      if (keyGivesAway(f)) {
+        await c.db.batch([
+          backToDraft(c.db, r.id, "Auto check: the answer is much longer than every other option, which gives it away. Even out the options."),
+          log(c.db, me, "question.auto_fail", r.id, "key much longer than the other options"),
+        ]);
+      } else if (dup.pct >= DUPLICATE_LIMIT) {
         await c.db.batch([
           backToDraft(c.db, r.id, `Auto check: ${dup.pct}% the same as ${dup.id}. Rewrite it or delete it.`),
           c.db.prepare("UPDATE questions SET duplicate = ?, duplicate_of = ? WHERE id = ?").bind(dup.pct, dup.id, r.id),

@@ -95,6 +95,17 @@ export function missingFields(q: QuestionFields): string[] {
   ].filter(Boolean) as string[];
 }
 
+/* The longest-option cue: when the key is much longer than every other option, a test-wise student picks it without
+   knowing the subject. Short options (a word, a number) are left alone; past that, the key may be at most 1.5 times
+   the longest wrong option. */
+export const KEY_LENGTH_LIMIT = 1.5;
+export function keyGivesAway(q: Pick<QuestionFields, "options" | "answer">): boolean {
+  const key = q.options[q.answer]?.trim() ?? "";
+  const others = q.options.filter((_, i) => i !== q.answer).map((o) => o.trim().length);
+  if (key.length < 30 || !others.length) return false;
+  return key.length > KEY_LENGTH_LIMIT * Math.max(...others);
+}
+
 const words = (s: string) => new Set(s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 2));
 
 /* Word overlap (Jaccard) between two questions' stems and options, 0 to 100. */
