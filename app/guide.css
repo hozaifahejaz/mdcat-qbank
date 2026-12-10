@@ -71,6 +71,8 @@
 
 /* Other guides */
 .gd-more { padding-top: 96px; }
+.gd-all { text-align: center; margin-top: 28px; font-weight: 600; }
+.gd-all a { color: var(--x-blue); }
 .gd .gd-more h2 { text-align: center; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 32px; }
 /* Guides as cards: "Keep reading" and the list on /guides. */
 .gd-cards { list-style: none; max-width: 1000px; margin-inline: auto !important; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -128,7 +130,7 @@
 .gd-panel { position: relative; overflow: hidden; isolation: isolate; max-width: 1000px; margin-inline: auto; display: grid; justify-items: center; gap: 16px; text-align: center; padding: 64px 32px; border-radius: 28px; background: var(--x-cta, var(--x-blue)); color: #fff; box-shadow: var(--x-shadow-lg), 0 24px 48px -20px color-mix(in srgb, var(--x-blue) 60%, transparent); }
 .gd-panel::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(60% 80% at 50% 0%, rgba(255,255,255,.16), transparent 70%); }
 .gd .gd-panel h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; }
-.gd .gd-panel p { color: rgba(255,255,255,.8); max-width: 36rem; text-wrap: balance; }
+.gd .gd-panel p { color: #fff; max-width: 36rem; text-wrap: balance; }
 .gd-panel .x3-btn { margin-top: 10px; }
 
 @media (max-width: 960px) {

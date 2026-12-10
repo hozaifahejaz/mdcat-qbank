@@ -246,7 +246,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
   const nextUp = ahead();
   const last = nextUp === null;
-  const finish = () => (tutor ? submit() : setDialog("submit"));
+  // A practice set ends at once only when every question has been checked; otherwise it asks first, like a timed test.
+  const finish = () => (tutor && answered === n ? submit() : setDialog("submit"));
   const canSubmit = tutor && !reveal && chosen !== null;
 
   // Keyboard: A–E or 1–5 to answer, Enter to submit then move on, arrows to move.
@@ -471,7 +472,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>. {attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
+            <b>{flagged.filter(Boolean).length} flagged</b>. {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
           <div className="dlg-actions">
             <button type="button" className="dpill light" onClick={() => setDialog(null)}>Keep going</button>

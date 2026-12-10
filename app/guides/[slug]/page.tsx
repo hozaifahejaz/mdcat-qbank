@@ -50,7 +50,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     </aside>
   );
   const { body, sections } = withSections(g.body, quiz);
-  const others = guides.filter((x) => x !== g);
+  // The six guides that follow this one in the list (wrapping round), so every guide is still linked from six others.
+  const at = guides.indexOf(g);
+  const others = Array.from({ length: Math.min(6, guides.length - 1) }, (_, k) => guides[(at + 1 + k) % guides.length]!);
   const list = (
     <ol>
       {sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`}><span>{two(i + 1)}</span>{s.name}</a></li>)}
@@ -123,6 +125,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </li>
             ))}
           </ul>
+          <p className="gd-all"><a href="/guides">All {guides.length} guides</a></p>
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(article)} />

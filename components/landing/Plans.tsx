@@ -8,7 +8,7 @@ import { trackPages } from "@/lib/track-pages";
 const page = trackPages.medical;
 const rs = (n: number) => n.toLocaleString("en-GB");
 const save = Math.round((1 - page.price.three / (page.price.month * 3)) * 100);
-const ways = ["visa", "mastercard", "unionpay", "raast", "jazzcash", "easypaisa"] as const;
+const ways = ["visa", "mastercard", "raast", "jazzcash", "easypaisa"] as const;
 
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>

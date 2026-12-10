@@ -88,8 +88,7 @@ export function Stand({ data, free }: { data: Dashboard; free?: boolean }) {
           <h2>Estimated score</h2>
           <strong>{est === null ? "–" : est}<small>/{total}</small></strong>
           {est === null
-            ? <><span className="meter" role="img" aria-label={`${Math.min(t.answered, ESTIMATE_AFTER)} of ${ESTIMATE_AFTER} answers`}><i style={{ width: `${Math.min(100, pct(t.answered, ESTIMATE_AFTER))}%` }} /></span>
-              <p className="muted">Shows after {ESTIMATE_AFTER} answers with at least 30 in Biology, Chemistry and Physics.</p></>
+            ? <p className="muted">Shows after {ESTIMATE_AFTER} answers with at least 30 in Biology, Chemistry and Physics.</p>
             : <p className="muted">From your latest answer to each question. A full mock is the truer test.</p>}
         </div>
       )}
@@ -144,7 +143,7 @@ export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: st
                   <span className="muted">{nf(t.answered)} of {nf(t.available)} answered{onPaper ? ` · ${onPaper} on the paper` : ""}</span>
                 </span>
                 <span className="sj-cover"><span className="meter" style={{ ["--c" as string]: tone.solid }} role="img" aria-label={`${pct(t.answered, t.available)}% answered`}><i style={{ width: `${pct(t.answered, t.available)}%` }} /></span></span>
-                <span className="sj-acc"><b>{t.answered ? `${acc}%` : "–"}</b><span className={`status-chip ${b.cls}`}><i />{b.word}</span></span>
+                <span className="sj-acc"><b>{t.answered ? <>{acc}%<small> right</small></> : "–"}</b><span className={`status-chip ${b.cls}`}><i />{b.word}</span></span>
                 <span className="sj-chev" aria-hidden="true"><Icon name="chevron" size={18} /></span>
               </button>
               {isOpen && (

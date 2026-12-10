@@ -1,4 +1,4 @@
-import ExamLanding, { Arrow } from "@/components/exam/ExamLanding";
+import ExamLanding, { LinkRows } from "@/components/exam/ExamLanding";
 import { bankById } from "@/lib/banks";
 import { checkedText, data, mdcat, nums, round } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -60,6 +60,7 @@ export default function Nums() {
         list: bank.subjects.map((s) => ({ name: s.name, inPaper: inPaper[s.name], chapters: s.chapters.map((name) => ({ name })) })),
       },
       extra: (
+        <>
         <section className="x3-sec">
           <div className="x3-wrap">
             <div className="x3-head">
@@ -71,14 +72,15 @@ export default function Nums() {
                 <tbody>{rows.map(([k, a, b]) => <tr key={k}><th>{k}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
               </table>
             </div>
-            <p className="xe-after">
-              <a className="hm-link" href="/nums-mdcat/syllabus">NUMS syllabus<Arrow /></a>
-              <a className="hm-link" href="/nums-mdcat/paper-pattern">Paper pattern and passing marks<Arrow /></a>
-              <a className="hm-link" href="/nums-mdcat/colleges">NUMS colleges, admission and fee<Arrow /></a>
-              <a className="hm-link" href="/mdcat/aggregate-calculator/nums">NUMS aggregate<Arrow /></a>
-            </p>
           </div>
         </section>
+        <LinkRows title={["More on", "the NUMS MDCAT."]} rows={[
+          { t: "NUMS syllabus", s: "Every unit, beside the MDCAT syllabus", href: "/nums-mdcat/syllabus" },
+          { t: "Paper pattern and passing marks", s: `${nums.mcqs} MCQs in ${nums.time}`, href: "/nums-mdcat/paper-pattern" },
+          { t: "NUMS colleges, admission and fee", s: "Army Medical College and the affiliated colleges", href: "/nums-mdcat/colleges" },
+          { t: "NUMS aggregate calculator", s: "Your merit from the test, FSc and matric", href: "/mdcat/aggregate-calculator/nums" },
+        ]} />
+        </>
       ),
       faqs,
       note: <>Pattern as announced by NUMS for its 2026 test, held on {nums.held2026}. Checked {checkedText}. NUMS publishes its syllabus and policy on <a href="https://numspak.edu.pk" rel="noopener">numspak.edu.pk</a>.</>,

@@ -49,7 +49,9 @@ export default async function Chapter({ params }: { params: Params }) {
     { name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" },
     { name: s.name, href: `/mdcat/${s.slug}` }, { name: c.name, href: `/mdcat/${s.slug}/${c.slug}` },
   ];
-  const topics = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
+  // One name per topic: "Classification of enzymes" goes when plain "Classification" is already listed.
+  const named = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
+  const topics = named.filter((t) => !named.some((u) => u !== t && t.toLowerCase().startsWith(u.toLowerCase() + " ")));
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
   const note = noteFor(s.name, c.slug);
   const parts = topicsOf(s.slug, c.slug);

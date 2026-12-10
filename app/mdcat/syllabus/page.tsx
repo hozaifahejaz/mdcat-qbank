@@ -108,7 +108,7 @@ export default function Syllabus() {
           <h2 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}: {s.chapters.length} chapters</h2>
           <div className="pub-grid">
             {s.chapters.map((c, i) => (
-              <a key={c.slug} className="tile" href={`/mdcat/${s.slug}/${c.slug}`}><b>{i + 1}. {c.name}</b><em>{weight(s.name, c.name)}{c.total} MCQs to practice</em></a>
+              <a key={c.slug} className="tile wrap" href={`/mdcat/${s.slug}/${c.slug}`}><b>{i + 1}. {c.name}</b><em>{weight(s.name, c.name)}{c.total} MCQs to practice</em></a>
             ))}
           </div>
         </section>

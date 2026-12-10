@@ -1,6 +1,6 @@
 import { normalisePhone } from "../lib/phone";
 import { type Bank, REASONING, bankById } from "../lib/banks";
-import { MOCKS, mockFormat, mockFormats, NEG_MARK, paper } from "../lib/site";
+import { MOCKS, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes } from "../lib/site";
 import { REPORT_HIDE, bankCounts, chaptersOf, subjectTotals } from "./counts";
 import { uuid } from "./crypto";
 import { requireActiveSession } from "./devices";
@@ -286,6 +286,8 @@ function reviewStmts(db: D1Database, id: string, userId: string) {
     db.prepare("SELECT question_id FROM bookmarks WHERE user_id = ?").bind(userId),
     db.prepare(`SELECT * FROM served WHERE id IN (${shown})`).bind(id, userId),
     db.prepare(statsSql(shown)).bind(id, userId),
+    // Practice questions the student never checked: left out of the score, and the results page says how many.
+    db.prepare(`SELECT count(*) AS n FROM answers x WHERE x.attempt_id = ${DONE} AND (x.checked IS NULL OR x.checked = 0) AND (SELECT mode FROM attempts WHERE id = ?1) = 'tutor'`).bind(id, userId),
   ];
 }
 function readReview(res: D1Result[]) {
@@ -299,6 +301,7 @@ function readReview(res: D1Result[]) {
     attempt: { ...result(a), mode: a.mode, seconds: a.seconds ?? 0 },
     // Questions taken down since the test was sat. They still count in the saved score but can't be shown.
     withdrawn: rows.filter((r) => !qs.has(r.question_id)).length,
+    unanswered: (res[5]?.results[0] as { n: number } | undefined)?.n ?? 0,
     items: rows.filter((r) => qs.has(r.question_id)).map((r) => ({ q: full(qs.get(r.question_id)!), chosen: r.answer, flagged: !!r.flagged, bookmarked: saved.has(r.question_id), seconds: r.seconds, stats: stats.get(r.question_id) ?? null })),
   };
 }
@@ -596,7 +599,8 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const once = kind === "mini-mock" && !me.paid ? " AND NOT EXISTS (SELECT 1 FROM attempts WHERE user_id = ?2 AND kind = 'mini-mock')" : "";
     // Timed tests get a minute a question; the mock is the real paper's 3 hours for 180.
     // A full mock gets its paper's own time (NUMS: 150 questions in 2 hours 45 minutes).
-    const deadline = !clock ? null : kind === "mock" ? now + format.minutes * 60 * 1000 : now + ids.length * 60 * 1000;
+    // A past paper gets the time that year's paper allowed.
+    const deadline = !clock ? null : kind === "mock" ? now + format.minutes * 60 * 1000 : kind === "past-paper" && year ? now + paperMinutes(year) * 60 * 1000 : now + ids.length * 60 * 1000;
     // The same trip that saves the test also reads its questions, so the player opens without asking again.
     const made = await c.db.batch([
       c.db.prepare(`INSERT INTO attempts (id, user_id, kind, mode, title, question_ids, mock_no, paper, started_at, deadline_at, total, neg_first)

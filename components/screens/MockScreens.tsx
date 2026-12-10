@@ -6,7 +6,7 @@ import Empty from "@/components/app/Empty";
 import type { TestResult } from "@/lib/dashboard-data";
 import { band, day, kindNames, pct } from "@/lib/format";
 import { useMyBanks } from "@/lib/my-banks";
-import { hoursText, type MockFormat, type MockFormatId, mockFormat, mockFormats, NEG_MARK } from "@/lib/site";
+import { hoursText, paperMinutes, type MockFormat, type MockFormatId, mockFormat, mockFormats, NEG_MARK } from "@/lib/site";
 import { type Catalog, testHref, watchCatalog, watchHistory } from "@/lib/study";
 import type { AccountUser } from "@/lib/user";
 
@@ -277,7 +277,7 @@ function PastPapers({ user }: { user: AccountUser }) {
               <li key={y}>
                 <div>
                   <b>UHS MDCAT {y}</b>
-                  <span className="muted">{count} MCQ{count === 1 ? "" : "s"} · {count} minute{count === 1 ? "" : "s"}</span>
+                  <span className="muted">{count} MCQ{count === 1 ? "" : "s"} · {hoursText(paperMinutes(y))}</span>
                 </div>
                 {t ? <span className="pp-score"><b>{t.score}</b>/{t.total} <span className="muted">· {day(t.date)}</span></span> : <span className="muted small">Not taken</span>}
                 <div className="pp-act">

@@ -76,8 +76,8 @@ export default async function Place({ params }: { params: Params }) {
           <table className="pub-table">
             <thead><tr><th>College</th>{many && <th>City</th>}{withMerit.length > 0 && <th className="n">Closing merit 2026</th>}</tr></thead>
             <tbody>
-              {government.map(([name, city]) => (
-                <tr key={name}><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td>{many && <td>{city}</td>}{withMerit.length > 0 && <td className="n">{closing(name) ? `${closing(name)!.toFixed(2)}%` : ""}</td>}</tr>
+              {(withMerit.length ? [...government].sort((x, y) => (closing(y[0]) ?? 0) - (closing(x[0]) ?? 0)) : government).map(([name, city]) => (
+                <tr key={name}><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td>{many && <td>{city}</td>}{withMerit.length > 0 && <td className="n">{closing(name) ? `${closing(name)!.toFixed(2)}%` : <small>Not listed</small>}</td>}</tr>
               ))}
             </tbody>
           </table>

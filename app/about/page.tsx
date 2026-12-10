@@ -31,7 +31,7 @@ export default function About() {
 
       <div className="pub-stats">
         <div><b>{bankSize}</b><span>original MCQs</span></div>
-        <div><b>3</b><span>tests: MDCAT, NUMS, AKU</span></div>
+        <div><b>4</b><span>tests: MDCAT, NUMS, AKU, FSc</span></div>
         <div><b>{subjects.reduce((n, s) => n + s.chapters.length, 0)}</b><span>MDCAT chapters covered</span></div>
         <div><b>100</b><span>questions free</span></div>
       </div>

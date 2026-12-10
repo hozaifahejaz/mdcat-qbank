@@ -5,15 +5,31 @@ import ExamLabel from "@/components/exams/ExamLabel";
 import { BankButtons } from "@/components/screens/PracticeScreen";
 import type { Dashboard } from "@/lib/dashboard-data";
 import { band, judged, pct } from "@/lib/format";
+import { testHref } from "@/lib/study";
 
 const weekday = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "narrow" });
 
 /* The phone home screen: a button per question bank, straight into practice, and one progress card. Everything else
    lives on the Progress tab. */
 export default function MobileHome({ data, onBank }: { data: Dashboard; onBank?: (bank: string) => void }) {
+  // A student who has answered nothing yet gets one clear place to start, as on the desktop dashboard.
+  const brandNew = !data.resume && data.recent.length === 0
+    && data.subjects.some((x) => x.chapters.some((c) => c.available > 0)) && !data.subjects.some((x) => x.chapters.some((c) => c.answered > 0));
   return (
     <div className="dgrid m-home">
       {data.resume && <NextCard data={data} />}
+      {brandNew && (
+        <section className="next-card" aria-label="Start here">
+          <div className="next-txt">
+            <span className="next-k">Start here</span>
+            <b>Your first 10 questions</b>
+            <span>Easy ones first, each with a full explanation.</span>
+          </div>
+          <div className="next-act">
+            <a className="dpill dark" href={testHref({ kind: "practice", count: 10, title: "Your first 10 questions" })}>Start</a>
+          </div>
+        </section>
+      )}
       <section aria-labelledby="mh-start">
         <div className="m-home-top">
           <h1 id="mh-start" className="m-home-h">Start practicing</h1>
