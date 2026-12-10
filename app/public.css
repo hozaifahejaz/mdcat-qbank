@@ -221,7 +221,8 @@
 .qz-nav button.wrong { color: #fff; background: #d23c3c; box-shadow: none; }
 .qz-nav button[aria-current].right, .qz-nav button[aria-current].wrong { box-shadow: 0 0 0 2px var(--x-card), 0 0 0 4px var(--x-ink); }
 .qz-nav button:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
-.qz.js.qz-long .qz-nav { position: relative; flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; padding-right: 32px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+/* A long paper's numbers wrap into rows rather than one strip many screens wide. */
+.qz.js.qz-long .qz-nav { flex-wrap: wrap; }
 .qz.js.qz-long .qz-nav li { flex: none; }
 /* Phones: a short set (8 questions) stays on one row instead of leaving "8" alone on a second line. */
 @media (max-width: 480px) {
@@ -342,7 +343,7 @@
 .pub .pp-years { gap: 4px 14px; font-size: .8125rem; font-weight: 500; max-width: 720px; }
 .pub .pp-years a { color: var(--x-mute); }
 .pub .pp-years b { font-weight: 700; }
-@media (max-width: 600px) { .pub .pp-years { gap: 0 4px; font-size: .875rem; } .pub .pp-years a, .pub .pp-years b { display: inline-block; padding: 9px 8px; } }
+@media (max-width: 600px) { .pub .pp-years { gap: 0 4px; font-size: .875rem; } .pub .pp-years a, .pub .pp-years b { display: inline-block; padding: 12px 8px; } }
 
 /* A three-column comparison that reads as one block per row on phones, each cell under its own label. */
 @media (max-width: 600px) {
@@ -358,3 +359,18 @@
 .pub .qfig { margin: 6px 0 16px; }
 .pub .qfig img { display: block; max-width: min(100%, 760px); height: auto; }
 :root[data-theme="dark"] .pub .qfig img { filter: invert(1) hue-rotate(180deg); }
+
+/* Anything that scrolls sideways shows a soft shadow at the edge where more is hidden, and none once the end is
+   reached (the covers scroll with the content, the shadows stay put). */
+.pub-scroll, .gd .pub-scroll {
+  background:
+    linear-gradient(to right, var(--x-card) 40%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--x-card) 40%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .16), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .16), transparent) right center / 12px 100% no-repeat scroll,
+    var(--x-card);
+}
+/* Finger-sized targets for small links on phones, with no change to how they look. */
+@media (max-width: 760px) {
+  .pub details > summary { min-height: 44px; display: flex; align-items: center; }
+}

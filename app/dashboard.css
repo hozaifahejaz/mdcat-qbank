@@ -140,7 +140,12 @@
 .weak li .muted { font-size: 0.8125rem; }
 
 /* Recent tests */
-.table-scroll { overflow-x: auto; margin-inline: -4px; }
+.table-scroll { overflow-x: auto; margin-inline: -4px;
+  background:
+    linear-gradient(to right, var(--card) 40%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .16), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .16), transparent) right center / 12px 100% no-repeat scroll; }
 .recent { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 560px; }
 .recent th, .recent td { text-align: left; padding: 11px 4px; border-top: 1px solid var(--line); white-space: nowrap; }
 .recent thead th { border-top: 0; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 0; }
