@@ -205,3 +205,5 @@ html[data-look="new"] .side-new { display: block; position: absolute; left: 0; r
 .sn-today s { display: block; height: 100%; border-radius: 9px; background: var(--blue); }
 .sn-mock { left: 46%; top: 190px; width: 180px; rotate: 2deg; animation-delay: -1.5s; }
 @media (prefers-reduced-motion: reduce) { .sn-note, .sn-card { animation: none; } }
+.acct .inline { flex-wrap: wrap; }
+.acct .check { align-items: flex-start; overflow-wrap: anywhere; }

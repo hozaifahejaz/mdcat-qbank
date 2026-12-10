@@ -62,6 +62,8 @@ export default function ContactForm() {
       const r = await api<{ id: number; link: string }>("/api/support", { body: { name: name.trim(), email: email.trim().toLowerCase(), topic, message: text, captcha: token, website: trap } });
       setSent({ id: r.id, link: r.link, email: email.trim() });
       setText("");
+      // The new ticket joins the list straight away, where the note below says it is.
+      if (signedIn) api<{ tickets: Mine[] }>("/api/support/mine").then((x) => setMine(x.tickets), () => {});
     } catch (err) {
       setError(friendlyError(err));
     }
@@ -75,7 +77,7 @@ export default function ContactForm() {
           Message sent{sent.id ? <>, your ticket number is <b>#{sent.id}</b></> : ""}.
           {TICKET_EMAILS
             ? <> We&apos;ll reply to <b>{sent.email}</b>, usually within one working day.{sent.link && " Save your ticket's link below to see the conversation or add to it."}</>
-            : <> Our answer will be on your ticket page, usually within one working day. {signedIn ? "You'll find it on this page, under your earlier messages." : "Open it below and bookmark it, so you can come back to it."}</>}
+            : <> Our answer will be on your ticket page, usually within one working day. {signedIn ? "It is listed on this page under your messages: press Send another message to see the list." : "Open it below and bookmark it, so you can come back to it."}</>}
         </p>
         <div className="role-row">
           {sent.link && <a className="dpill dark small" href={sent.link}>See your ticket</a>}

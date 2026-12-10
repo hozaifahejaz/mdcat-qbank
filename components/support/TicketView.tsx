@@ -20,7 +20,7 @@ export default function TicketView() {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const t = p.get("t") ?? undefined, id = p.get("id") ?? undefined;
-    if (!t && !id) setLoadErr("This link is missing its ticket. Open the link from your email again.");
+    if (!t && !id) setLoadErr("This link is missing its ticket. Open the link you saved when you sent it, or send a new message from the contact page.");
     else setRef({ t, id });
   }, []);
 

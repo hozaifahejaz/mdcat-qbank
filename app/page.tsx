@@ -4,6 +4,7 @@ import { PublicFooter } from "@/components/public/Frame";
 import Plans from "@/components/landing/Plans";
 import { startHref } from "@/lib/exams";
 import { PublicNav } from "@/components/public/Frame";
+import DeletedNote from "@/components/public/DeletedNote";
 import { abs, bankSize, data, faqData, ld, round } from "@/lib/public";
 import { hoursText, mockFormats, MOCKS, site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
@@ -71,6 +72,7 @@ export default function Home() {
   return (
     <div className="x3 x4 x8 hm" id="top">
       <PublicNav home="#top" />
+      <DeletedNote />
 
       <header className="hm-hero">
         <div className="x3-wrap hm-herowrap">
