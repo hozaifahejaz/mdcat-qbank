@@ -133,6 +133,53 @@ export const merit = {
   ] as [string, string, number, number | null][],
 };
 
+/* UHS closing merit for MBBS on open merit in Punjab's private colleges, first selection list of 18 November 2026 (final
+   order of merit of 17 November), as worked out from the UHS list by Pakistan Era (20 November 2026) and reported by
+   Pakistan Observer (19 November 2026); the two agree on every college. Seats: open merit + overseas seats on that list.
+   Selected students paid Rs 600,000 to UHS to confirm, the rest of the fee to the college. */
+export const meritPrivate = {
+  listed: "18 November 2026",
+  confirm: 600000,
+  seats: 4317,
+  overseas: 183,
+  colleges: [
+    ["Al-Aleem Medical College", "Lahore", 91.6051, 150],
+    ["Shalamar Medical and Dental College", "Lahore", 91.4768, 150],
+    ["Sharif Medical and Dental College", "Lahore", 90.0909, 150],
+    ["FMH College of Medicine and Dentistry", "Lahore", 89.725, 150],
+    ["Lahore Medical and Dental College", "Lahore", 88.6528, 150],
+    ["Akhtar Saeed Medical and Dental College, Rawalpindi", "Rawalpindi", 87.1167, 100],
+    ["Akhtar Saeed Medical and Dental College, Lahore", "Lahore", 87.0404, 150],
+    ["Rashid Latif Medical College", "Lahore", 86.2028, 150],
+    ["University College of Medicine and Dentistry", "Lahore", 83.9361, 150],
+    ["Rahbar Medical and Dental College", "Lahore", 83.75, 150],
+    ["Watim Medical College", "Rawalpindi", 83.5364, 100],
+    ["Aziz Fatimah Medical and Dental College", "Faisalabad", 83.5, 150],
+    ["Central Parks Medical College", "Lahore", 82.5091, 150],
+    ["Abu Umara Medical and Dental College", "Lahore", 82.1639, 100],
+    ["Multan Medical and Dental College", "Multan", 81.5101, 150],
+    ["RLKU Medical and Dental College", "Lahore", 81.4972, 100],
+    ["Avicenna Medical College", "Lahore", 81.4389, 150],
+    ["Sialkot Medical College", "Sialkot", 81.425, 100],
+    ["Continental Medical College", "Lahore", 81.1667, 100],
+    ["Bakhtawar Amin Medical and Dental College", "Multan", 80.9091, 150],
+    ["Azra Naheed Medical College", "Lahore", 80.2222, 150],
+    ["Pak Red Crescent Medical and Dental College", "Lahore", 79.0778, 100],
+    ["University Medical and Dental College", "Faisalabad", 78.8722, 150],
+    ["Independent Medical College", "Faisalabad", 77.6167, 100],
+    ["Islam Medical College", "Sialkot", 77.5861, 150],
+    ["Abwa Medical College", "Faisalabad", 77.0253, 150],
+    ["RYK Medical and Dental College", "Rahim Yar Khan", 76.9737, 100],
+    ["Amna Inayat Medical College", "Sheikhupura", 76.3212, 100],
+    ["M. Islam Medical College", "Gujranwala", 76.25, 150],
+    ["Niazi Medical and Dental College", "Sargodha", 75.8833, 150],
+    ["Queens Medical College", "Kasur", 75.8131, 100],
+    ["Shahida Islam Medical College", "Lodhran", 75.7917, 150],
+    ["Rai Medical College", "Sargodha", 75.6091, 100],
+    ["Sahara Medical College", "Narowal", 75.1354, 150],
+  ] as [string, string, number, number][],
+};
+
 /* KMU closing merit for MBBS and BDS on open merit in Khyber Pakhtunkhwa's public colleges. `now`: round 1 of the
    2026-27 session, KMU's "Round 1 Day 4 Closing Aggregate" notice of 19 November 2026 (as read by Education in Karachi,
    22 November 2026; KMU's round 2 interview bands of 1 to 3 December run from the same 95.3950 down). `before`: final

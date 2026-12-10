@@ -95,31 +95,27 @@ export const publicCount = publicColleges.reduce((n, r) => n + r.list.length, 0)
 export const privateCount = privateColleges.reduce((n, c) => n + c.list.length, 0);
 export const privateSeats = privateColleges.reduce((n, c) => n + c.list.reduce((m, x) => m + x[1], 0), 0);
 
-/* One page per city or region (/medical-colleges/lahore ...), drawn from the two lists above. `cities` are matched
-   against a public college's city and a private group's name or a private college's own city after its comma. */
-export const places: { slug: string; name: string; cities: string[]; region?: string }[] = [
+/* One page per city or province (/medical-colleges/lahore, /medical-colleges/punjab ...). A city page lists the
+   colleges in `cities`; a province page every college in that province. Colleges come from lib/college-directory.ts. */
+export const places: { slug: string; name: string; cities: string[]; province?: "Punjab" | "Sindh" | "Khyber Pakhtunkhwa" | "Balochistan" | "Islamabad" | "Azad Kashmir" }[] = [
   { slug: "lahore", name: "Lahore", cities: ["Lahore"] },
   { slug: "karachi", name: "Karachi", cities: ["Karachi"] },
   { slug: "islamabad", name: "Islamabad and Rawalpindi", cities: ["Islamabad", "Rawalpindi", "Wah Cantt", "Taxila"] },
   { slug: "faisalabad", name: "Faisalabad", cities: ["Faisalabad"] },
   { slug: "multan", name: "Multan", cities: ["Multan"] },
   { slug: "peshawar", name: "Peshawar", cities: ["Peshawar"] },
-  { slug: "balochistan", name: "Balochistan", cities: ["Quetta"], region: "Balochistan" },
-  { slug: "azad-kashmir", name: "Azad Kashmir", cities: ["Mirpur"], region: "Azad Jammu and Kashmir" },
+  { slug: "hyderabad", name: "Hyderabad and Jamshoro", cities: ["Hyderabad", "Jamshoro", "Tando Muhammad Khan", "Tando Adam"] },
+  { slug: "abbottabad", name: "Abbottabad", cities: ["Abbottabad"] },
+  { slug: "sialkot", name: "Sialkot", cities: ["Sialkot"] },
+  { slug: "gujranwala", name: "Gujranwala", cities: ["Gujranwala"] },
+  { slug: "sargodha", name: "Sargodha", cities: ["Sargodha"] },
+  { slug: "bahawalpur", name: "Bahawalpur", cities: ["Bahawalpur"] },
+  { slug: "punjab", name: "Punjab", cities: [], province: "Punjab" },
+  { slug: "sindh", name: "Sindh", cities: [], province: "Sindh" },
+  { slug: "kpk", name: "Khyber Pakhtunkhwa", cities: [], province: "Khyber Pakhtunkhwa" },
+  { slug: "balochistan", name: "Balochistan", cities: [], province: "Balochistan" },
+  { slug: "azad-kashmir", name: "Azad Kashmir", cities: [], province: "Azad Kashmir" },
 ];
-
-export function collegesIn(place: (typeof places)[number]) {
-  const government = publicColleges.flatMap((r) => r.list.filter(([, city]) => place.region ? r.region === place.region : place.cities.includes(city)));
-  const privates = privateColleges.flatMap((g) => g.list
-    .map(([name, seats]) => {
-      const own = name.includes(", ") ? name.slice(name.lastIndexOf(", ") + 2) : "";
-      const cut = own ? name.slice(0, name.lastIndexOf(", ")) : name;
-      const city = own || g.city;
-      return { name: cut, city, seats, group: g.city };
-    })
-    .filter((c) => place.cities.some((x) => c.city === x || (!c.city.includes(" ") && c.city === x) || (c.group === x))));
-  return { government, privates };
-}
 
 /* Colleges that admit through NUMS on its own test, as named in NUMS's 2026-27 MBBS selection lists and its central
    admission policy for affiliated colleges (2025-26). Seats: PMDC's private college list above, where it has the
