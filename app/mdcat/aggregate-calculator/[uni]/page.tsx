@@ -16,11 +16,19 @@ export const generateStaticParams = () => universities.map((u) => ({ uni: u.slug
 type Params = Promise<{ uni: string }>;
 const w = mdcat.weights;
 
+/* Titles in the words students search with, which differ by university. */
+const titles: Record<string, string> = {
+  uhs: `UHS Aggregate Calculator ${site.season}: MDCAT Merit for Punjab`,
+  kmu: `KMU Aggregate Calculator ${site.season}: MBBS and BDS Merit in KPK`,
+  sindh: `Sindh MDCAT Aggregate Calculator ${site.season} (DUHS, LUMHS)`,
+  nums: `NUMS Aggregate Calculator ${site.season} for MBBS and BDS`,
+};
+
 export async function generateMetadata({ params }: { params: Params }) {
   const u = universityBySlug((await params).uni);
   if (!u) return {};
   return pageMeta({
-    title: `${u.name} Aggregate Calculator ${site.season} for MBBS and BDS`,
+    title: titles[u.slug] ?? `${u.name} Aggregate Calculator ${site.season} for MBBS and BDS`,
     description: `Work out your ${u.name} aggregate for MBBS or BDS admission in ${u.region}: ${u.test} ${w.mdcat}%, FSc ${w.hssc}%, matric ${w.ssc}%. Free, instant, with the formula explained step by step.`,
     path: `/mdcat/aggregate-calculator/${u.slug}`,
   });

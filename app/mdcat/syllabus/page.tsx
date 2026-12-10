@@ -25,6 +25,7 @@ const faqs = [
   { q: "What are the MDCAT passing marks?", a: `You need at least ${mdcat.pass.mbbs}% in the MDCAT to be eligible for MBBS and ${mdcat.pass.bds}% for BDS. On a ${mdcat.mcqs}-mark paper that is ${Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} marks for MBBS and ${Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} for BDS. Passing only makes you eligible; admission goes by aggregate.` },
   { q: "What was the MDCAT syllabus in 2026?", a: `PMDC's MDCAT curriculum has five subjects: ${subjects.map((s) => `${s.name} (${s.chapters.length} chapters)`).join(", ")}. The paper is ${mdcat.mcqs} MCQs: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}.` },
   { q: "Has the MDCAT syllabus changed since 2022 and 2023?", a: "Yes. The 2022 and 2023 papers had 200 MCQs, with Biology 68, Chemistry 54, Physics 54, English 18 and Logical Reasoning 6. The 2025 and 2026 papers had 180 MCQs in 3 hours, with a bigger share for Biology and Logical Reasoning and a smaller one for Physics and English. PMDC issued its current syllabus in June 2025." },
+  { q: "What was the MDCAT syllabus in 2025, 2023 and 2022?", a: "2025 was the first year of PMDC's syllabus of June 2025, the same one used in 2026: 180 MCQs. The 2022 and 2023 papers followed the PMC syllabus of those years with 200 MCQs. The chapters overlap heavily; the marks per subject changed." },
   { q: "Is there negative marking in the MDCAT?", a: "No. There was no negative marking in the 2025 or 2026 MDCAT, so never leave a question blank." },
   { q: "Where can I download the official MDCAT syllabus PDF?", a: "PMDC publishes the official syllabus as a PDF on pmdc.pk, and the admitting university of each province (UHS in Punjab, for example) publishes an information guide before the test. The chapter list on this page follows that syllabus." },
   { q: "Is the syllabus the same in Punjab (UHS), KPK (KMU), Sindh and Balochistan?", a: "Yes. Each province holds its own paper through its admitting university, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, but all of them follow the same PMDC syllabus and the same marks per subject." },
@@ -86,6 +87,20 @@ export default function Syllabus() {
           <tr><td>Time</td>{history.map((h) => <td key={h.year} className="n">{h.time}</td>)}<td className="n">{mdcat.hours} hours</td></tr>
         </tfoot>
       </table>
+      <h2>MDCAT syllabus by year</h2>
+      <div className="pub-scroll"><table className="pub-table">
+        <thead><tr><th>Year</th><th>Syllabus</th><th className="n">MCQs</th><th>Past paper</th></tr></thead>
+        <tbody>
+          <tr><td>{next.year}</td><td>Same as 2026 until PMDC issues a new one</td><td className="n">{mdcat.mcqs}</td><td>Not held yet</td></tr>
+          <tr><td>2026</td><td>PMDC syllabus of June 2025</td><td className="n">{mdcat.mcqs}</td><td><a href="/mdcat/past-paper-2026">2026 paper</a></td></tr>
+          <tr><td>2025</td><td>PMDC syllabus of June 2025, first year in use</td><td className="n">180</td><td><a href="/mdcat/past-paper-2025">2025 paper</a></td></tr>
+          <tr><td>2024</td><td>Earlier PMDC syllabus</td><td className="n">See paper</td><td><a href="/mdcat/past-paper-2024">2024 paper</a></td></tr>
+          <tr><td>2023</td><td>PMC syllabus, 200-MCQ pattern</td><td className="n">200</td><td><a href="/mdcat/past-paper-2023">2023 paper</a></td></tr>
+          <tr><td>2022</td><td>PMC syllabus, 200-MCQ pattern</td><td className="n">200</td><td><a href="/mdcat/past-paper-2022">2022 paper</a></td></tr>
+        </tbody>
+      </table></div>
+      <p className="note">Searching for an older syllabus PDF? The chapters on this page are the ones to study now: the 2022 and 2023 syllabus had the same subjects with a different marks split, shown in the table above.</p>
+
       <p className="note">The marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>. If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
 
       {subjects.map((s) => (

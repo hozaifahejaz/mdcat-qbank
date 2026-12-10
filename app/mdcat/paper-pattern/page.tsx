@@ -13,7 +13,7 @@ const w = mdcat.weights;
 const byYear = [...papers].sort((a, b) => b.year - a.year);
 
 export const metadata = pageMeta({
-  title: `MDCAT Paper Pattern ${site.season}: Marks Distribution and Total Marks`,
+  title: `UHS MDCAT Paper Pattern ${site.season}: Marks Distribution`,
   description: `The MDCAT is ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Passing marks, no negative marking, and how the pattern changed since 2022.`,
   path: "/mdcat/paper-pattern",
 });
@@ -24,7 +24,7 @@ const faqs = [
   { q: "What is the MDCAT marks distribution?", a: subjects.map((s) => `${s.name} ${s.count} (${Math.round((s.count / mdcat.mcqs) * 100)}%)`).join(", ") + "." },
   { q: "Is there negative marking in the MDCAT?", a: "No. A wrong answer costs nothing, so answer every question." },
   { q: "How many marks do I need to pass the MDCAT?", a: `${mdcat.pass.mbbs}% for MBBS and ${mdcat.pass.bds}% for BDS, which is ${need(mdcat.pass.mbbs)} and ${need(mdcat.pass.bds)} out of ${mdcat.mcqs}. Passing makes you eligible; seats go by aggregate.` },
-  { q: "Is the paper pattern the same in every province?", a: "Yes. UHS in Punjab, KMU in Khyber Pakhtunkhwa and the universities in Sindh and Balochistan each set their own paper, but all follow PMDC's pattern and marks per subject." },
+  { q: "Is the UHS paper pattern different from KMU, Sindh and Balochistan?", a: "Yes. UHS in Punjab, KMU in Khyber Pakhtunkhwa and the universities in Sindh and Balochistan each set their own paper, but all follow PMDC's pattern and marks per subject." },
   { q: "How much does the MDCAT count in the aggregate?", a: `${w.mdcat}%. FSc counts for ${w.hssc}% and matric for ${w.ssc}%.` },
 ];
 
