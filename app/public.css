@@ -382,9 +382,10 @@
 }
 /* A sample question keeps the stem's own line breaks (two quantities, a passage, a list of statements), and a long
    stem reads in normal weight rather than as one block of bold. */
-.pq .pq-stem { white-space: pre-line; }
-.pq h3.long { font-weight: 500; }
-.pq h3.long > span:first-child { font-weight: 700; }
+/* The stem keeps its line breaks (data lines, Quantity A / Quantity B) and reads at the app's stem weight; only the
+   question number stays bold. It stays an h3 for search engines. */
+.pq h3 { white-space: pre-line; }
+.pq h3 .pq-stem { white-space: pre-line; font-weight: 500; }
 
 /* Explanations written as blocks (lib/blocks.tsx) on public pages: a small table or list inside the answer. */
 .pub .xblocks { display: grid; gap: 10px; margin: 0 0 10px; }
