@@ -53,7 +53,11 @@
 @media (hover: hover) { .pub a.tile:hover { background: var(--x-bg); } .pub a.tile:hover b { color: var(--x-blue); } }
 .pub .tile b { font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
 .pub .tile small { display: block; font-size: .8125rem; line-height: 1.5; color: var(--x-mute); margin-top: 3px; font-weight: 400; }
-.pub .tile em { font-style: normal; font-size: .8125rem; color: var(--x-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pub .tile em { font-style: normal; font-size: .8125rem; color: var(--x-faint); font-variant-numeric: tabular-nums; }
+/* A tile's count goes under its name when the two don't fit side by side, never past the card's edge. */
+.pub .tile { flex-wrap: wrap; row-gap: 2px; }
+.pub .tile > * { min-width: 0; }
+.pub .tile > :first-child { flex: 1 1 12em; }
 .pub .tile.wrap { flex-wrap: wrap; row-gap: 2px; }
 .pub .tile.wrap em { max-width: 100%; }
 @media (max-width: 380px) { .pub .tile.wrap em { white-space: normal; } }
@@ -349,3 +353,8 @@
   .pub .pub-table.stack3 td:first-child { font-weight: 700; font-size: 1rem; }
   .pub .pub-table.stack3 td[data-k]::before { content: attr(data-k); display: block; font-size: .75rem; font-weight: 700; color: var(--x-mute); margin-top: 6px; }
 }
+
+/* A question's drawing on a public page (components/test/Figure.tsx). */
+.pub .qfig { margin: 6px 0 16px; }
+.pub .qfig img { display: block; max-width: min(100%, 760px); height: auto; }
+:root[data-theme="dark"] .pub .qfig img { filter: invert(1) hue-rotate(180deg); }

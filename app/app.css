@@ -160,8 +160,14 @@
 .qact.on { color: var(--warn) !important; }
 .stem { font-size: 1.125rem; font-weight: 500; line-height: 1.6; white-space: pre-line; } /* keeps line breaks in passages and statements */
 .qfig { margin: 4px 0 18px; } /* a question's drawing (components/test/Figure.tsx) */
-.qfig img { display: block; max-width: min(100%, 560px); height: auto; max-height: 360px; -webkit-user-drag: none; user-select: none; }
+.qfig img { display: block; max-width: min(100%, 760px); height: auto; max-height: 420px; -webkit-user-drag: none; user-select: none; }
+.qfig-btn { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; max-width: 100%; }
+.qfig-big { position: fixed; inset: 0; z-index: 200; background: var(--card); display: flex; align-items: center; justify-content: center; padding: 56px 12px 12px; overflow: auto; touch-action: pinch-zoom; cursor: zoom-out; }
+.qfig-big img { width: min(100%, 1400px); max-width: none; max-height: none; height: auto; }
+.qfig-close { position: fixed; top: 12px; right: 12px; min-height: 40px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; }
 :root[data-theme="dark"] .qfig img { filter: invert(1) hue-rotate(180deg); } /* black line art reads white on the dark page */
+/* Very long words, base sequences and formulas break rather than running off a phone screen. */
+.stem, .otext, .qresult, .expl, .rv-q, .rv-body { overflow-wrap: anywhere; }
 
 /* Options: a radio, a letter and the text. No boxes until one is picked. */
 .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -882,3 +888,13 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .xf-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; }
 .xf-way { padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; gap: 2px; text-align: center; }
 .xf-way b { font-size: .8125em; color: var(--muted); }
+
+/* Save state beside the question counter in timed tests: a quiet tick, or how many answers are still waiting. */
+.psaved { margin-left: 8px; font-size: .75rem; font-weight: 700; color: var(--muted); }
+.psaved.wait { color: var(--bad, #c0392b); }
+.cell.unsaved { outline: 2px dashed var(--bad, #c0392b); outline-offset: 1px; }
+.checkout .plan-top { display: none; }
+@media (max-width: 960px) { .checkout .plan-top { display: grid; margin-bottom: 18px; } }
+.freeout { display: grid; gap: 10px; }
+.freeout h2 { font-size: 1.125rem; margin: 0; }
+.setup-go-txt b { overflow-wrap: anywhere; }

@@ -105,6 +105,14 @@ export default function Users({ user: me }: { user: AccountUser }) {
   );
 }
 
+/* How long each plan runs when it is opened by hand: 1 month 30 days, 3 months 90, full access a year. */
+const planDays = (p: AdminUser["plan"]) => (p === "monthly" ? 30 : p === "season" ? 90 : 365);
+/* A new end date for a plan chosen by hand: from today, or from the end of the same plan still running. */
+const endFrom = (u: AdminUser, p: AdminUser["plan"]) => {
+  const running = planActive(u) && u.plan === p && u.planExpiresAt ? new Date(u.planExpiresAt).getTime() : 0;
+  return isoDay(new Date(Math.max(Date.now(), running || 0) + (running ? 0 : planDays(p) * 864e5)));
+};
+
 function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; onClose: () => void; onChanged: (message: string) => void }) {
   const [d, setD] = useState<UserDetail | null>(null);
   const [err, setErr] = useState("");
@@ -117,7 +125,7 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
     setD(x);
     setR(x.user.role);
     setP(planActive(x.user) ? x.user.plan : "free");
-    setUntil(x.user.planExpiresAt ? isoDay(new Date(x.user.planExpiresAt)) : isoDay(new Date(Date.now() + 365 * 864e5)));
+    setUntil(x.user.planExpiresAt ? isoDay(new Date(x.user.planExpiresAt)) : isoDay(new Date(Date.now() + planDays(planActive(x.user) ? x.user.plan : "season") * 864e5)));
   }, (e) => setErr(friendlyError(e))), [id]);
   useEffect(() => { load(); }, [load]);
 
@@ -166,13 +174,22 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
         <div className="form-grid">
           <label className="fld">
             <span>Plan</span>
-            <select value={plan} onChange={(e) => setP(e.target.value as AdminUser["plan"])} disabled={busy}>
+            <select value={plan} onChange={(e) => { const p = e.target.value as AdminUser["plan"]; setP(p); if (p !== "free") setUntil(endFrom(u, p)); }} disabled={busy}>
               {(Object.keys(planNames) as AdminUser["plan"][]).map((p) => <option key={p} value={p}>{planNames[p]}</option>)}
             </select>
           </label>
           {plan !== "free" && <label className="fld"><span>Ends on</span><input type="date" value={until} min={isoDay(new Date())} onChange={(e) => setUntil(e.target.value)} disabled={busy} /></label>}
         </div>
-        <div><button type="button" className="dpill dark small" disabled={busy || !planChanged} onClick={() => act(() => setPlan(u.id, plan, plan === "free" ? null : `${until}T23:59:59+05:00`), "Plan updated.")}>Save plan</button></div>
+        {plan !== "free" && <p className="muted small">Ends on {fullDay(`${until}T12:00:00+05:00`)}, {Math.max(0, Math.round((new Date(`${until}T23:59:59+05:00`).getTime() - Date.now()) / 864e5))} days from today.</p>}
+        <div className="role-row">
+          <button type="button" className="dpill dark small" disabled={busy || !planChanged}
+            onClick={() => act(() => setPlan(u.id, plan, plan === "free" ? null : `${until}T23:59:59+05:00`), "Plan updated.",
+              plan === "free" ? `End ${u.name || "this account"}'s plan now? They go back to the free plan.` : `Give ${u.name || "this account"} the ${planNames[plan].toLowerCase()} until ${fullDay(`${until}T12:00:00+05:00`)}?`)}>Save plan</button>
+          {planActive(u) && u.plan !== "bundle" && <>
+            <button type="button" className="dpill light small" disabled={busy} onClick={() => { const d = isoDay(new Date(Math.max(Date.now(), u.planExpiresAt ? new Date(u.planExpiresAt).getTime() : 0) + 30 * 864e5)); act(() => setPlan(u.id, u.plan, `${d}T23:59:59+05:00`), "30 days added.", `Add 30 days? The plan will end on ${fullDay(`${d}T12:00:00+05:00`)}.`); }}>Add 30 days</button>
+            <button type="button" className="dpill light small" disabled={busy} onClick={() => { const d = isoDay(new Date(Math.max(Date.now(), u.planExpiresAt ? new Date(u.planExpiresAt).getTime() : 0) + 90 * 864e5)); act(() => setPlan(u.id, u.plan, `${d}T23:59:59+05:00`), "90 days added.", `Add 90 days? The plan will end on ${fullDay(`${d}T12:00:00+05:00`)}.`); }}>Add 90 days</button>
+          </>}
+        </div>
       </div>
 
       <div className="usec">

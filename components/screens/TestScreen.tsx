@@ -47,9 +47,9 @@ export default function TestScreen() {
         const code = e instanceof ApiError ? e.code : "";
         setState({
           kind: "problem",
-          title: code === "open_test" ? "You have a test running" : code === "needs_pass" ? "This needs a paid plan" : code === "empty" || code === "not_ready" ? "Questions coming soon" : code === "not_found" ? "We couldn't find that test" : "This test didn't open",
+          title: code === "open_test" ? "You have a test running" : code === "needs_pass" ? "This needs a paid plan" : code === "empty" ? "No questions match that" : code === "not_ready" ? "Not ready yet" : code === "daily_limit" ? "That's today's new questions"  : code === "not_found" ? "We couldn't find that test" : "This test didn't open",
           text: friendlyError(e),
-          pass: code === "needs_pass",
+          pass: code === "needs_pass" || (code === "empty" && /upgrade/i.test(friendlyError(e))),
           resume: code === "open_test" && e instanceof ApiError && typeof e.extra.attempt === "string" ? e.extra.attempt : undefined,
         });
       }
@@ -66,7 +66,8 @@ export default function TestScreen() {
                 <div className="hello-ctas">
                   {state.pass && <a className="dpill dark small" href="/pricing">See plans</a>}
                   {state.resume && <a className="dpill dark small" href={`/test?id=${encodeURIComponent(state.resume)}`}>Go to that test</a>}
-                  <a className={`dpill ${state.pass || state.resume ? "light" : "dark"} small`} href="/dashboard">Back to dashboard</a>
+                  {!state.resume && <a className={`dpill ${state.pass ? "light" : "dark"} small`} href="/practice">Create a test</a>}
+                  <a className="dpill light small" href="/dashboard">Back to dashboard</a>
                 </div>
               </Empty>
             </section>

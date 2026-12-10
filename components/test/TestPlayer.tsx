@@ -1,6 +1,6 @@
 "use client";
 
-import { Figure } from "@/components/test/Figure";
+import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { go as leave } from "@/components/Nav";
 import Explanation, { AnsweredOptions, ResultStrip } from "@/components/test/Explanation";
@@ -77,6 +77,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   };
 
   const leaving = useRef(false);
+  const flushRef = useRef<() => Promise<boolean>>(async () => true);
+  const timeUp = useRef(false);
   // Answers still being locked in behind a result that is already on screen.
   const locks = useRef(new Set<Promise<void>>());
   const submit = useCallback(async () => {
@@ -85,13 +87,19 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     setBusy(true);
     try {
       await Promise.allSettled([...locks.current]);
+      // Every answer must be on the server before the test is marked. With the clock run out the server marks it
+      // anyway, so then it goes ahead with what it has.
+      if (!(await flushRef.current()) && !timeUp.current) {
+        const k = unsaved.current.size;
+        throw new Error(`${k} answer${k === 1 ? " hasn't" : "s haven't"} reached us yet. Check your connection and press End test again. Nothing is lost.`);
+      }
       const done = await finishTest(attempt.id);
       // Nothing was checked, so there's no result to show.
       leave(done.empty ? "/practice" : `/review?id=${encodeURIComponent(attempt.id)}`);
     } catch (e) {
       leaving.current = false;
       setBusy(false);
-      setProblem(friendlyError(e));
+      setProblem(e instanceof Error && !(e instanceof ApiError) ? e.message : friendlyError(e));
     }
   }, [attempt.id]);
 
@@ -99,27 +107,83 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
-  useEffect(() => { if (left !== null && left <= 0) submit(); }, [left, submit]);
+  useEffect(() => { if (left !== null && left <= 0) { timeUp.current = true; submit(); } }, [left, submit]);
+
+  /* Answers and flags that haven't reached the server yet, the latest per question. A save that fails on a dropped
+     connection stays here and is sent again every few seconds, as soon as the browser is back online, and before the
+     test ends, so nothing picked offline is lost. Kept on this device too, so a reload while offline keeps them. */
+  type Unsaved = { answer: number | null; flag: boolean; secs: number; seq: number; flagOnly: boolean };
+  const store = `unsaved:${attempt.id}`;
+  const unsaved = useRef(new Map<number, Unsaved>());
+  const inflight = useRef(new Set<number>());
+  const seq = useRef(0);
+  const [waiting, setWaiting] = useState<number[]>([]);
+  const sync = () => {
+    setWaiting([...unsaved.current.keys()].sort((a, b) => a - b));
+    try {
+      if (unsaved.current.size) localStorage.setItem(store, JSON.stringify([...unsaved.current]));
+      else localStorage.removeItem(store);
+    } catch {}
+  };
+  const send = (k: number): Promise<boolean> => {
+    const u = unsaved.current.get(k);
+    if (!u) return Promise.resolve(true);
+    if (inflight.current.has(k)) return Promise.resolve(false);
+    inflight.current.add(k);
+    pending.current++;
+    const mine = u.seq;
+    return saveAnswer(attempt.id, items[k]!.idx, u.answer, u.flag, u.secs, u.flagOnly)
+      .then(() => true, (e) => {
+        if (e instanceof ApiError && (e.code === "time_up" || e.code === "finished")) {
+          if (!leaving.current) { leaving.current = true; leave(`/review?id=${encodeURIComponent(attempt.id)}`); }
+          return true;
+        }
+        // Already checked, or refused outright: sending it again can't help.
+        if (e instanceof ApiError && (e.code === "locked" || (e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429))) return true;
+        return false;
+      })
+      .then((done) => {
+        inflight.current.delete(k);
+        pending.current--;
+        const now = unsaved.current.get(k);
+        if (done && now?.seq === mine) unsaved.current.delete(k);
+        sync();
+        // A newer pick came in while this one was on its way: send that too.
+        if (done && now && now.seq !== mine) return send(k);
+        return done;
+      });
+  };
+  const flush = async () => (await Promise.all([...unsaved.current.keys()].map(send))).every(Boolean);
+  flushRef.current = flush;
+  const save = (k: number, answer: number | null, flag: boolean, flagOnly = false) => {
+    unsaved.current.set(k, { answer, flag, secs: tally(k, !reveals[k]), seq: ++seq.current, flagOnly });
+    sync();
+    void send(k);
+  };
+  // Picks made offline before a reload come back from this device and are sent again.
+  useEffect(() => {
+    let kept: [number, Unsaved][] = [];
+    try { kept = JSON.parse(localStorage.getItem(store) || "[]"); } catch {}
+    if (!Array.isArray(kept) || !kept.length) return;
+    for (const [k, u] of kept) if (items[k] && !items[k]!.checked) unsaved.current.set(k, { ...u, seq: ++seq.current });
+    setAnswers((a) => a.map((x, k) => { const u = unsaved.current.get(k); return u && !u.flagOnly ? u.answer : x; }));
+    setFlagged((f) => f.map((x, k) => unsaved.current.get(k)?.flag ?? x));
+    sync();
+    void flush();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const retry = () => { if (unsaved.current.size) void flush(); };
+    const t = setInterval(retry, 5000);
+    window.addEventListener("online", retry);
+    return () => { clearInterval(t); window.removeEventListener("online", retry); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only unsaved answers need a warning; everything else is already on the server.
   useEffect(() => {
-    const warn = (e: BeforeUnloadEvent) => { if (pending.current > 0 && !leaving.current) e.preventDefault(); };
+    const warn = (e: BeforeUnloadEvent) => { if ((pending.current > 0 || unsaved.current.size > 0) && !leaving.current) e.preventDefault(); };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
-
-  const save = (k: number, answer: number | null, flag: boolean) => {
-    pending.current++;
-    saveAnswer(attempt.id, items[k]!.idx, answer, flag, tally(k, !reveals[k]))
-      .then(() => setProblem(""))
-      .catch((e) => {
-        if (e instanceof ApiError && (e.code === "time_up" || e.code === "finished")) {
-          leaving.current = true;
-          leave(`/review?id=${encodeURIComponent(attempt.id)}`);
-        } else if (!(e instanceof ApiError && e.code === "locked")) setProblem(`Your last answer didn't save. ${friendlyError(e)}`);
-      })
-      .finally(() => { pending.current--; });
-  };
 
   const out = struck[i] ?? [];
   const strike = (o: number) => {
@@ -152,7 +216,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const toggleFlag = () => {
     const f = !flagged[i];
     setFlagged((x) => x.map((v, k) => (k === i ? f : v)));
-    if (!reveal) save(i, answers[i] ?? null, f);
+    // After the answer is shown only the flag changes; the answer itself is locked.
+    save(i, answers[i] ?? null, f, !!reveal);
   };
   /* Tutor sets: the result of the question on screen is fetched while the student reads it, so Submit shows it
      without waiting on the network. Held in memory only, and never asked for in a timed test or a mock. */
@@ -318,7 +383,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             <span>Exit</span>
           </button>
           <div className="ptitle">
-            <b>{i + 1} <span className="muted">of {n}</span></b>
+            <b>{i + 1} <span className="muted">of {n}</span>{!tutor && <span className={`psaved${waiting.length ? " wait" : ""}`} title={waiting.length ? "Waiting to save" : "All answers saved"} aria-label={waiting.length ? `${waiting.length} waiting to save` : "All answers saved"}>{waiting.length ? `${waiting.length} unsaved` : "✓"}</span>}</b>
             <span className="muted hide-xs">{modeName} · {title}</span>
           </div>
           <div className="ptop-end">
@@ -341,7 +406,13 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
       <main className="pbody dwrap">
         {note && i === 0 && <p className="note-chip">{note}</p>}
-        {problem && <p className="note-bad" role="alert">{problem}</p>}
+        {problem && !dialog && <p className="note-bad" role="alert">{problem}</p>}
+        {waiting.length > 0 && (
+          <p className="note-bad" role="status">
+            {waiting.length === 1 ? `Your answer to question ${waiting[0]! + 1} is waiting to save.` : `${waiting.length} answers are waiting to save (questions ${waiting.slice(0, 6).map((k) => k + 1).join(", ")}${waiting.length > 6 ? "…" : ""}).`}{" "}
+            It stays picked here and is sent as soon as the connection is back.
+          </p>
+        )}
         <Protected user={user}>
           <article key={i} className="qpage" aria-labelledby="stem">
             <div className="qhead">
@@ -419,8 +490,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                 <button
                   key={k}
                   type="button"
-                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}`}
-                  aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}`}
+                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}`}
+                  aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
                   aria-current={k === i || undefined}
                   disabled={oneWay && k !== i}
                   onClick={() => go(k)}
@@ -472,8 +543,9 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>. {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
+            <b>{flagged.filter(Boolean).length} flagged</b>.{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
+          {problem && <p className="note-bad" role="alert">{problem}</p>}
           <div className="dlg-actions">
             <button type="button" className="dpill light" onClick={() => setDialog(null)}>Keep going</button>
             <button type="button" className="dpill dark" disabled={busy} onClick={submit}>{busy ? "Ending…" : "End test"}</button>

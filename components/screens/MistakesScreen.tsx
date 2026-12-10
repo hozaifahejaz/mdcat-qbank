@@ -1,6 +1,6 @@
 "use client";
 
-import { Figure } from "@/components/test/Figure";
+import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
 import { useEffect, useState } from "react";
 import AppShell, { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
@@ -28,12 +28,14 @@ function Mistakes({ user }: { user: AccountUser }) {
   const [saved, setSaved] = useState<Question[]>([]);
   const [open, setOpen] = useState<string | null>(null);
   const [error, setError] = useState("");
+  // Nothing is said about an empty list until the list has actually arrived.
+  const [loaded, setLoaded] = useState({ wrong: false, saved: false });
   // A long list is shown a page at a time.
   const [limit, setLimit] = useState(PAGE);
 
   useEffect(() => {
-    watchMistakes(setMistakes).catch((e) => setError(friendlyError(e)));
-    watchBookmarks(setSaved).catch((e) => setError(friendlyError(e)));
+    watchMistakes((m) => { setMistakes(m); setLoaded((l) => ({ ...l, wrong: true })); }).catch((e) => { setError(friendlyError(e)); setLoaded((l) => ({ ...l, wrong: true })); });
+    watchBookmarks((b) => { setSaved(b); setLoaded((l) => ({ ...l, saved: true })); }).catch((e) => { setError(friendlyError(e)); setLoaded((l) => ({ ...l, saved: true })); });
     if (new URLSearchParams(window.location.search).get("tab") === "saved") setTab("saved");
   }, []);
 
@@ -85,14 +87,15 @@ function Mistakes({ user }: { user: AccountUser }) {
                     <AnsweredOptions q={q} chosen={m?.chosen} />
                     <Explanation q={q} chosen={m?.chosen} />
                     <div className="hello-ctas">
-                      <a className="dpill light small" href={testHref({ kind: "practice", ids: [q.id], title: q.topic || q.chapter })}>Try it again</a>
+                      <a className="dpill light small" href={testHref({ kind: "practice", ids: [q.id], title: q.topic || q.chapter, retry: true })}>Try it again</a>
                       {!m && <button type="button" className="dpill light small" onClick={() => unsave(q.id)}>Remove bookmark</button>}
                     </div>
                   </div>
                 )}
               </li>
             ))}
-            {!rows.length && <li><Empty title={tab === "wrong" ? "No mistakes yet" : "No bookmarks yet"} text={tab === "wrong" ? "Questions you get wrong land here so you can retry them." : "Bookmark a question while you practice to keep it here."} /></li>}
+            {!rows.length && !loaded[tab === "wrong" ? "wrong" : "saved"] && <li><div className="sk" style={{ height: 120 }} /></li>}
+            {!rows.length && loaded[tab === "wrong" ? "wrong" : "saved"] && <li><Empty title={tab === "wrong" ? "No mistakes yet" : "No bookmarks yet"} text={tab === "wrong" ? "Questions you get wrong land here so you can retry them." : "Bookmark a question while you practice to keep it here."} /></li>}
           </ul>
           {rows.length > limit && <button type="button" className="dpill light small more-btn" onClick={() => setLimit((n) => n + PAGE)}>Show {Math.min(PAGE, rows.length - limit)} more</button>}
         </Protected>

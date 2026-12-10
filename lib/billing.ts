@@ -63,9 +63,16 @@ export async function getReceipts(_user: StudentUser): Promise<Receipt[]> {
 }
 
 /* Which ways to pay are switched on in the live site. */
-export type PayConfig = { card: boolean; transfer: boolean };
+export type PayConfig = { card: boolean; transfer: boolean; failed?: boolean };
 let configPromise: Promise<PayConfig> | null = null;
-export const payConfig = () => (configPromise ??= api<{ card: boolean; transfer?: boolean }>("/api/pay/config").then((c) => ({ card: c.card, transfer: !!c.transfer }), () => ({ card: false, transfer: false })));
+/* A failed request is never kept: "couldn't load" is not "closed", and the next call asks again. */
+export const payConfig = (fresh = false): Promise<PayConfig> => {
+  if (fresh) configPromise = null;
+  return (configPromise ??= api<{ card: boolean; transfer?: boolean }>("/api/pay/config").then((c) => ({ card: c.card, transfer: !!c.transfer }), () => {
+    configPromise = null;
+    return { card: false, transfer: false, failed: true };
+  }));
+};
 export const cardOpen = () => payConfig().then((c) => c.card);
 
 /* The bank account to send a transfer to, and what each plan costs this account today. */
