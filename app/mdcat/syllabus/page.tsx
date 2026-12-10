@@ -29,7 +29,7 @@ const faqs = [
   { q: "Is there negative marking in the MDCAT?", a: "No. There was no negative marking in the 2025 or 2026 MDCAT, so never leave a question blank." },
   { q: "Where can I download the official MDCAT syllabus PDF?", a: "PMDC publishes the official syllabus as a PDF on pmdc.pk, and the admitting university of each province (UHS in Punjab, for example) publishes an information guide before the test. The chapter list on this page follows that syllabus." },
   { q: "Is the syllabus the same in Punjab (UHS), KPK (KMU), Sindh and Balochistan?", a: "Yes. Each province holds its own paper through its admitting university, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, but all of them follow the same PMDC syllabus and the same marks per subject." },
-  { q: "Which chapters carry the most weightage in the MDCAT?", a: `PMDC fixes the marks per subject, not per chapter. In the UHS MDCAT ${data.paper.year} paper the most tested chapters were ${(["Biology", "Chemistry", "Physics"] as const).map((sub) => [sub, data.paper.chapters[sub] ?? []] as const).map(([sub, list]) => `${sub}: ${list.slice(0, 3).map((x) => `${x.chapter} (${x.n})`).join(", ")}`).join("; ")}. The count beside each chapter on this page shows the rest.` },
+  { q: "Which chapters carry the most weightage in the MDCAT?", a: `PMDC fixes the marks per subject, not per chapter. In the UHS MDCAT ${data.paper.year} paper the most tested chapters were ${(["Biology", "Chemistry", "Physics"] as const).map((sub) => [sub, data.paper.chapters[sub] ?? []] as const).map(([sub, list]) => `${sub}: ${list.slice(0, 3).map((x) => `${x.chapter} (${x.n})`).join(", ")}`).join("; ")}. The count beside each chapter on this page shows the rest, and the chapter-wise weightage page counts every UHS paper since 2008.` },
   { q: "Is the NUMS syllabus the same as the MDCAT syllabus?", a: "No. NUMS publishes its own syllabus for its own test. Most Biology, Chemistry and Physics content overlaps, but NUMS has no Logical Reasoning and lists some units PMDC does not." },
 ];
 
@@ -101,7 +101,7 @@ export default function Syllabus() {
       </table></div>
       <p className="note">Searching for an older syllabus PDF? The chapters on this page are the ones to study now: the 2022 and 2023 syllabus had the same subjects with a different marks split, shown in the table above.</p>
 
-      <p className="note">The marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>. If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
+      <p className="note">How many questions each chapter really got, over every UHS paper since 2008: <a href="/mdcat/chapter-wise-weightage">MDCAT chapter-wise weightage</a>. The marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>. If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
 
       {subjects.map((s) => (
         <section key={s.slug}>

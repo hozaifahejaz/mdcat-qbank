@@ -29,6 +29,9 @@ export function paperSubjectRoute(p: PaperData) {
       title: [`${w.body} MDCAT ${p.year} ${f.s.name} MCQs with Answers (Solved)`, `${w.body} MDCAT ${p.year} ${f.s.name} MCQs, Solved`, `MDCAT ${p.year} ${f.s.name} MCQs`].find((t) => t.length <= 60)!,
       description: `All ${f.qs.length} ${f.s.name} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}), solved with full explanations.${top.length ? ` Most came from ${list(top.map((c) => `${c.chapter} (${c.n})`))}.` : ""}`,
       path: `${w.path}/${f.s.slug}`,
+      /* Every question here is also on the whole paper's page and on its chapter's past papers page, so search sees
+         this section once, through those (2026-12-11: Google already declined 28 chapter pages as repeats). */
+      index: false,
     });
   }
   async function Page({ params }: { params: Promise<{ part: string }> }) {

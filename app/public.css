@@ -311,6 +311,13 @@
 .qz.exam .pd-tabs { opacity: .45; pointer-events: none; }
 .qz-nav button.ans { color: var(--x-ink); background: var(--x-bg); box-shadow: inset 0 0 0 1px var(--x-ink); }
 .pd-key { display: none; }
+/* Answer key under a solved paper: numbered cells, five to eight a row. */
+.pub-key { max-width: 760px; margin: 24px auto 0; background: var(--x-card); border-radius: 20px; box-shadow: inset 0 0 0 1px var(--x-line); padding: 4px 20px; }
+.pub-key summary { cursor: pointer; font-weight: 700; padding: 14px 0; color: var(--x-ink); }
+.pub-key h3 { font-size: .9375rem; margin: 12px 0 8px; color: var(--x-ink); }
+.pub-key ol { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.pub-key li { display: flex; justify-content: space-between; gap: 6px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--x-ink) 4%, var(--x-card)); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--x-ink); }
+.pub-key li b { font-weight: 400; color: var(--x-mute); }
 @media print {
   .x3-nav, .x3-foot, .gd-close, .hm-waves, .pub-acts, .pp-jump, .qz-top, .qz-foot, .qz-done, .pub-main > :not(.pd):not(h1):not(header), .pub-main > h2 { display: none !important; }
   .pub-hero { padding: 0 !important; background: none !important; }

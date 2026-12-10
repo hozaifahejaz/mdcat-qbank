@@ -18,8 +18,10 @@ export function fitDescription(d: string, max = 158) {
 }
 
 /* The search details of a public page: its own title and description, its address, how it looks when shared, and
-   the date its facts were last checked (scripts/build-seo.mjs reads that for the sitemap). */
-export function pageMeta({ title, description, path, updated = checked }: { title: string; description: string; path: string; updated?: string }): Metadata {
+   the date its facts were last checked (scripts/build-seo.mjs reads that for the sitemap). index: false keeps a page
+   that repeats another one's questions out of search while its links still count (scripts/build-seo.mjs then leaves
+   it out of the sitemap too). */
+export function pageMeta({ title, description, path, updated = checked, index = true }: { title: string; description: string; path: string; updated?: string; index?: boolean }): Metadata {
   const full = fitTitle(title);
   const { images, twitter } = shareImage(path, full);
   return {
@@ -27,7 +29,7 @@ export function pageMeta({ title, description, path, updated = checked }: { titl
     description: fitDescription(description),
     alternates: { canonical: path },
     /* Lets Google show the share picture large (bigger result thumbnails, Discover) and any length of snippet. */
-    robots: { "max-image-preview": "large", "max-snippet": -1 },
+    robots: index ? { "max-image-preview": "large", "max-snippet": -1 } : { index: false, follow: true },
     openGraph: { type: "article", siteName: site.name, title: full, description, url: path, images },
     twitter,
     other: { "last-modified": updated },

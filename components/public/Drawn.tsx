@@ -74,7 +74,7 @@ export function ToolHero({ kicker, title, accent, sub, children }: {
 }
 
 /* A centred section heading in plain words, as on the home page. */
-export function ToolHead({ title, sub }: { title: string; sub?: string }) {
+export function ToolHead({ title, sub }: { title: string; sub?: React.ReactNode }) {
   return (
     <div className="tl-head">
       <h2>{title}</h2>

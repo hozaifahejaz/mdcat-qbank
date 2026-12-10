@@ -17,8 +17,8 @@ const allPapers = () => [...papers, ...boards].map((o) => ({ o, ...who(o) }));
 export const paperMeta = (p: PaperData) => {
   const w = who(p);
   return pageMeta({
-    title: `${w.body} MDCAT ${p.year} Question Paper with Answers (Solved)`,
-    description: `All ${p.samples.length} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}) with answers and full explanations. Free to solve, with the chapter each question came from.`,
+    title: `${w.body} MDCAT ${p.year} Question Paper and Answer Key (Solved)`,
+    description: `All ${p.samples.length} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}) with the answer key and a full explanation for each. Free to solve, with the chapter each question came from.`,
     path: w.path,
   });
 };
@@ -51,6 +51,21 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
 
       <h2 id="solve" className="pp-anchor">Solve the paper</h2>
       <PaperDeck exam={minutes(p)} print groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
+
+      {/* The answer key on its own, in the order the player numbers the questions (subject by subject): what people
+          searching "MDCAT 2026 key" want, without opening each explanation. */}
+      <details className="pub-key" id="answer-key">
+        <summary>Answer key: all {p.samples.length} answers</summary>
+        {(() => {
+          let n = 0;
+          return sets.map(({ s, qs }) => (
+            <div key={s.slug}>
+              <h3>{s.name}</h3>
+              <ol start={n + 1}>{qs.map((q) => { n++; return <li key={q.id}><b>{n}</b>{"ABCDE"[q.answer]}</li>; })}</ol>
+            </div>
+          ));
+        })()}
+      </details>
 
       <p className="note">Or solve one section on its own: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`${w.path}/${s.slug}`}>{s.name}</a></span>)}.</p>
 

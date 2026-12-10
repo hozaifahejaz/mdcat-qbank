@@ -17,7 +17,7 @@ export function collegeMeta(c: CollegePage) {
   const kind = c.kind === "private" ? "private" : "government";
   return pageMeta({
     title: (m
-      ? [`${c.name} Merit 2026: Closing Merit and Admission`, `${c.name}, ${c.city}: Merit 2026`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
+      ? [...(m.before ? [`${c.name} Closing Merit 2026 and 2025, MBBS`, `${c.name} Closing Merit 2026 and 2025`] : []), `${c.name} Closing Merit 2026 and Admission`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
       : [`${c.name}, ${c.city}: Admission, Seats and Fee`, `${c.name}, ${c.city}: Admission and Fee`, `${c.name}, ${c.city}: Admission`, `${c.name}: Admission and Fee`, `${c.name}`]).find((t) => t.length <= 60) ?? c.name,
     description: m
       ? `${c.name}, ${c.city}: MBBS closed at ${pct(m.now)} on open merit (${m.nowLabel})${m.before ? `, against ${pct(m.before)} a year earlier` : ""}. Teaching hospitals, marks you need and how ${c.body ?? "admission"} works.`

@@ -61,7 +61,7 @@ export default function MostRepeated() {
           )}
         </section>
       ))}
-      <p className="note">Counts are from the <a href="/mdcat/past-paper-2026">UHS MDCAT {p.year} paper analysis</a>. See the <a href="/mdcat/syllabus">full syllabus</a> or sit the <a href="/mdcat/mock-test">free mock test</a>.</p>
+      <p className="note">Counts are from the <a href="/mdcat/past-paper-2026">UHS MDCAT {p.year} paper analysis</a>. See the <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage over every UHS paper</a>, the <a href="/mdcat/syllabus">full syllabus</a> or sit the <a href="/mdcat/mock-test">free mock test</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">
