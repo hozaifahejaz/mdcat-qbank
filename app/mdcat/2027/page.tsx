@@ -8,8 +8,8 @@ import "../../public.css";
 import "../../tools.css";
 
 export const metadata = pageMeta({
-  title: `MDCAT ${next.year}: Expected Date, Syllabus, Registration and Study Plan`,
-  description: `Everything confirmed so far about MDCAT ${next.year}: test date, registration, syllabus, passing marks and paper pattern, plus a month-by-month plan to prepare from now.`,
+  title: `MDCAT ${next.year} Registration, Date and Syllabus: Latest Update`,
+  description: `MDCAT ${next.year} registration, test date and syllabus: what PMDC has confirmed, whether the test moves next to the FSc exams, 2026 dates and fee for reference, and a plan from now.`,
   path: "/mdcat/2027",
 });
 
@@ -27,7 +27,8 @@ const faqs = [
   { q: `How to prepare for MDCAT ${next.year}?`, a: `Start with Biology and Chemistry, which are ${subjects[0]!.count + subjects[1]!.count} of the ${mdcat.mcqs} MCQs. Practice MCQs on every chapter as you finish it, fix your weakest chapters next, and sit a full timed mock every week in the last two months.` },
   { q: "Can I clear MDCAT in one month?", a: `You can pass it, since passing needs ${mdcat.pass.mbbs}% for MBBS. A public medical college seat usually needs far more. With one month, do MCQs from the highest-weight Biology and Chemistry chapters and two or three full mocks.` },
   { q: `Has PMDC announced MDCAT ${next.year} registration?`, a: `Not yet. As of ${checkedText}, PMDC has issued no notice for MDCAT ${next.year}: no registration dates, fee or test date. Reports that the test will be held days after the FSc exams come from a minister's remarks, not a PMDC notice.` },
-  { q: `When does MDCAT ${next.year} registration open?`, a: "PMDC opens online registration a few weeks before the test, on pmdc.pk. The 2027 dates are not out yet." },
+  { q: `When does MDCAT ${next.year} registration open?`, a: `PMDC opens online registration a few weeks before the test. In 2026 it ran from 22 June to 8 July, with a late fee to 13 July, for a test first set for 16 August. The ${next.year} dates are not out yet; if the test moves next to the FSc exams, registration will come earlier in the year.` },
+  { q: `Will MDCAT ${next.year} be held right after the FSc exams?`, a: `${next.talk} If it is, there will be no gap after the board exams, so prepare for both together from now.` },
 ];
 
 export default function Mdcat2027() {
@@ -49,7 +50,12 @@ export default function Mdcat2027() {
 
         <section className="tl-sec">
           <ToolHead title={`MDCAT ${next.year} registration`} sub={`Not open yet. Checked ${checkedText}.`} />
-          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test, and this page will show the dates and fee the day the notice is out. Have these ready so you can apply on the first day: your CNIC or B-form, a recent passport-size photo, your matric result, your FSc result or roll number, and your province of domicile, since you sit the paper of that province.</p>
+          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test, and this page will show the dates and fee the day the notice is out. For reference, 2026 registration ran from 22 June to 8 July for Rs 9,000, and to 13 July for Rs 13,000. The steps are in <a href="/guides/how-to-register-for-mdcat">how to register for MDCAT {next.year}</a>. Have these ready so you can apply on the first day: your CNIC or B-form, a recent passport-size photo, your matric result, your FSc result or roll number, and your province of domicile, since you sit the paper of that province.</p>
+        </section>
+
+        <section className="tl-sec">
+          <ToolHead title={`If MDCAT ${next.year} comes right after FSc`} sub="Reported, not yet confirmed by PMDC." />
+          <p className="tl-note">{next.talk} If it happens, registration and the test will come months earlier than in 2026, and there will be no summer between the board exams and the MDCAT. The safe plan is to finish Biology and Chemistry with MCQs before your FSc exams start: <a href="/guides/mdcat-and-fsc-together">how to prepare for MDCAT and FSc together</a>.</p>
         </section>
 
         <section className="tl-sec">
@@ -64,7 +70,7 @@ export default function Mdcat2027() {
         <section className="tl-sec">
           <ToolHead title="Start here" />
           <div className="tl-go">
-            <a className="x3-card" href="/mdcat/mock-test"><Drawn name="stopwatch" /><b>Free mock test</b><span>30 MCQs, 30 minutes</span></a>
+            <a className="x3-card" href="/mdcat/full-mock-test"><Drawn name="stopwatch" /><b>Full mock test</b><span>{mdcat.mcqs} MCQs, {mdcat.hours} hours</span></a>
             <a className="x3-card" href="/mdcat/aggregate-calculator"><Drawn name="calculator" /><b>Aggregate calculator</b><span>See what you need</span></a>
             <a className="x3-card" href="/mdcat/past-papers"><Drawn name="papers" /><b>Past papers</b><span>Solved, with answers</span></a>
           </div>

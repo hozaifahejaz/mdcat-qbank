@@ -57,6 +57,7 @@ export default function Mdcat() {
         <LinkRows title={["More for", "the MDCAT."]} rows={[
           { t: `Past paper ${data.paper.year}`, s: `The UHS paper solved, chapter by chapter`, href: "/mdcat/past-papers" },
           { t: "Free mock test", s: "A timed mini paper, no sign-up", href: "/mdcat/mock-test" },
+          { t: "Full-length mock", s: `${mdcat.mcqs} MCQs in ${mdcat.hours} hours, free`, href: "/mdcat/full-mock-test" },
           { t: `Syllabus and paper pattern`, s: "Every chapter PMDC lists and the marks per subject", href: "/mdcat/syllabus" },
           { t: `MDCAT ${site.season}`, s: "What is known so far, and a study plan", href: "/mdcat/2027" },
           { t: "Aggregate calculator", s: "Your merit from MDCAT, FSc and matric marks", href: "/mdcat/aggregate-calculator" },

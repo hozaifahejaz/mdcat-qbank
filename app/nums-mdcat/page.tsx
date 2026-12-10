@@ -13,12 +13,13 @@ const bank = bankById("nums")!;
 const size = round(data.banks.nums ?? 0);
 
 export const metadata = pageMeta({
-  title: "NUMS MDCAT 2027: Syllabus, Paper Pattern and MCQs by Chapter",
-  description: `NUMS MDCAT syllabus unit by unit, paper pattern (${nums.mcqs} MCQs in ${nums.time}), aggregate calculator and ${size} practice MCQs sorted by the NUMS syllabus, each with a full explanation.`,
+  title: "NUMS MDCAT 2027: Date, Registration, Syllabus and MCQs",
+  description: `NUMS MDCAT 2027 date and registration (2026: registration from 18 May, test on ${nums.held2026}), the syllabus unit by unit, the ${nums.mcqs}-MCQ paper pattern and ${size} practice MCQs.`,
   path: "/nums-mdcat",
 });
 
 const faqs = [
+  { q: "When is NUMS MDCAT 2027?", a: `NUMS has not announced it yet. In 2026 registration opened on 18 May and the test was held on ${nums.held2026}, about a month before the provincial MDCAT. Expect the 2027 notice on numspak.edu.pk in spring, and register for both tests if you want both.` },
   { q: "What is NUMS MDCAT?", a: `It is the admission test of the National University of Medical Sciences (NUMS), Rawalpindi, for MBBS and BDS at Army Medical College, the CMH medical colleges and its other affiliated colleges. It is ${nums.mcqs} MCQs in ${nums.time} on the NUMS syllabus, held on its own date apart from the provincial MDCAT.` },
   { q: "Is the NUMS MDCAT different from the MDCAT?", a: `Yes. NUMS holds its own test for the army medical colleges and its affiliated colleges. Its subject paper has ${nums.mcqs} MCQs against ${mdcat.mcqs} in the MDCAT, it has no Logical Reasoning section, and it adds a short psychological test.` },
   { q: "How many MCQs are in the NUMS MDCAT?", a: `The subject paper has ${nums.mcqs} MCQs in ${nums.time}: ${nums.split.map(([s, n]) => `${s} ${n}`).join(", ")}. A separate psychological test of 50 items follows it. There is no negative marking.` },

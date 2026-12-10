@@ -29,7 +29,7 @@ export const metadata = pageMeta({
 const faqs = [
   { q: "Is this MDCAT mock test free?", a: "Yes, and it needs no account. Every time you start it you get a new mix of questions." },
   { q: "How is it like the real MDCAT?", a: `It keeps the real paper's pace of one minute per MCQ and its subject split (${subjects.map((s) => `${s.name} ${s.count}`).join(", ")} out of ${mdcat.mcqs}), and there is no negative marking.` },
-  { q: "Is there a full-length MDCAT mock (FLP)?", a: `Yes. In the app, full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marked like the real paper. A free account includes one mini mock, and a paid plan opens full mocks.` },
+  { q: "Is there a full-length MDCAT mock (FLP)?", a: `Yes. The free full-length mock has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, with no sign-up. In the app, full mocks are marked like the real paper and saved to your progress.` },
   { q: "What score should I aim for?", a: `You need ${mdcat.pass.mbbs}% to pass for MBBS. Public medical college seats usually go to much higher scores, so use the mock to find your weakest subject and practice it by chapter.` },
 ];
 
@@ -48,7 +48,7 @@ export default function MockTest() {
           <div className="pub-faq">
             {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
-          <p className="tl-note">Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>.</p>
+          <p className="tl-note">Ready for the whole paper? Sit the <a href="/mdcat/full-mock-test">free full-length mock</a>, {mdcat.mcqs} MCQs in {mdcat.hours} hours. Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>.</p>
         </section>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />

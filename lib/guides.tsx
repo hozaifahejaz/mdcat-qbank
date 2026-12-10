@@ -2,7 +2,7 @@
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
 import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
-import { data, entry, mdcat, merit, meritKmu, nums, subjects } from "@/lib/public";
+import { data, entry, mdcat, merit, meritKmu, next, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 import { collegeHref } from "@/lib/college-pages";
 
@@ -31,12 +31,35 @@ const bdsMarks = Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100);
 /* MDCAT marks that reach an aggregate when FSc and matric are both `pct` percent; above the paper's total = out of reach. */
 const needFor = (agg: number, pct: number) => Math.ceil(((agg - (pct / 100) * (mdcat.weights.hssc + mdcat.weights.ssc)) / mdcat.weights.mdcat) * mdcat.mcqs);
 const needAt90 = needFor(lowest, 90);
+/* Both provinces' public colleges in one ranking by closing merit, for the top colleges guide; and last year's ends of
+   the Punjab list with how many colleges closed lower than a year before, for the expected merit guide. */
+const topAll = [
+  ...merit.colleges.map(([name, city, m]) => ({ name, city, merit: m, province: "Punjab" })),
+  ...meritKmu.colleges.map(([name, city, m]) => ({ name, city, merit: m, province: "Khyber Pakhtunkhwa" })),
+].sort((a, b) => b.merit - a.merit);
+const withBefore = merit.colleges.filter((c) => c[3] !== null);
+const lowestBefore = Math.min(...withBefore.map((c) => c[3]!));
+const highestBefore = Math.max(...withBefore.map((c) => c[3]!));
+const compared = withBefore.length;
+const closedLower = withBefore.filter((c) => c[2] < c[3]!).length;
 const reach = (n: number) => (n > mdcat.mcqs ? "mumkin nahin" : `${Math.max(n, 0)} / ${mdcat.mcqs}`);
+
+/* The preparation guides, listed together on the main study plan so it works as their hub. */
+const prepGuides: [string, string, string][] = [
+  ["/guides/mdcat-and-fsc-together", `MDCAT ${site.season} with FSc`, "if the test comes right after your board exams"],
+  ["/guides/mdcat-preparation-during-fsc", "MDCAT preparation during FSc", "starting in 1st or 2nd year"],
+  ["/guides/mdcat-preparation-in-one-month", "MDCAT preparation in one month", "the last four weeks"],
+  ["/guides/mdcat-preparation-in-15-days", "MDCAT preparation in 15 days", "the final stretch"],
+  ["/guides/mdcat-preparation-for-repeaters", "MDCAT preparation for repeaters", "a second attempt"],
+  ["/guides/best-books-for-mdcat-preparation", "Best books for MDCAT", "what to read and what to skip"],
+  ["/guides/how-to-practice-mcqs", "How to practice MCQs", "a method that raises your score"],
+  ["/guides/mdcat-ki-tayari-kaise-karein", "MDCAT ki tayari kaise karein", "the same plan in Roman Urdu"],
+];
 
 export const guides: Guide[] = [
   {
     slug: "how-to-prepare-for-mdcat",
-    title: `MDCAT preparation ${site.season}: how to prepare at home, a study plan`,
+    title: `How to Prepare for MDCAT ${site.season}: Study Plan at Home`,
     description: `The best way to prepare for MDCAT ${site.season}, at home or alongside an academy: what to study first, how many hours and MCQs a day, and when to start full mocks.`,
     answer: `The best way to prepare is to finish the syllabus chapter by chapter with MCQs after every chapter, spend your time in proportion to the paper (${split}), and switch to full timed mocks in the last six weeks.`,
     updated: "2026-12-05",
@@ -106,6 +129,12 @@ export const guides: Guide[] = [
           <li>Doing thousands of MCQs without reading the explanations.</li>
           <li>Leaving English and Logical Reasoning to the last week.</li>
           <li>Ignoring FSc marks. They are {mdcat.weights.hssc}% of your <a href="/mdcat/aggregate-calculator">aggregate</a>.</li>
+        </ul>
+
+        <h2>Every preparation guide</h2>
+        <p>One plan for each situation. Pick the one that matches the time you have.</p>
+        <ul>
+          {prepGuides.map(([href, name, when]) => <li key={href}><a href={href}>{name}</a>: {when}</li>)}
         </ul>
       </>
     ),
@@ -217,8 +246,8 @@ export const guides: Guide[] = [
   },
   {
     slug: "medical-colleges-in-pakistan",
-    title: "Medical colleges in Pakistan: government and private list with merit",
-    description: `Every government and private medical college in Pakistan on PMDC's lists, by province and city, with MBBS seats, the closing merit of Punjab's public colleges and how to choose.`,
+    title: "Medical Colleges in Pakistan 2026: List, Merit and Top 10",
+    description: `The top 10 government medical colleges by 2026 closing merit, then all ${publicCount} government and ${privateCount} private medical colleges in Pakistan by province and city, with MBBS seats.`,
     answer: `PMDC's lists carry ${publicCount} government and ${privateCount} private medical colleges. Government colleges cost far less and fill first, so their merit is highest: the last open merit seat in Punjab closed at ${merit.colleges.at(-1)![2].toFixed(2)}% in 2026.`,
     updated: "2026-12-01",
     facts: [
@@ -229,10 +258,6 @@ export const guides: Guide[] = [
     ],
     body: (
       <>
-        <h2>How admission works</h2>
-        <p>Every medical and dental college in Pakistan admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. You need at least {entry.hssc}% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS) to be eligible at all. Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
-        <p>Government colleges are filled by the admitting university of each province, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, in order of aggregate. Private colleges use the same aggregate and are filled after them.</p>
-
         <h2>Top government medical colleges in Punjab by merit</h2>
         <p>Students rank colleges by the merit they close at. This is the aggregate of the last student admitted to MBBS on open merit in the UHS first list of {merit.listed.now}.</p>
         <div className="pub-scroll"><table className="pub-table">
@@ -241,7 +266,11 @@ export const guides: Guide[] = [
             {merit.colleges.slice(0, 10).map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
           </tbody>
         </table></div>
-        <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/merit-list/uhs">UHS merit list page</a>.</p>
+        <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/merit-list/uhs">UHS merit list page</a>, and every province together is on <a href="/guides/top-medical-colleges-in-pakistan">top medical colleges in Pakistan by merit</a>.</p>
+
+        <h2>How admission works</h2>
+        <p>Every medical and dental college in Pakistan admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. You need at least {entry.hssc}% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS) to be eligible at all. Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+        <p>Government colleges are filled by the admitting university of each province, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, in order of aggregate. Private colleges use the same aggregate and are filled after them.</p>
 
         <h2>Top government medical colleges in Khyber Pakhtunkhwa by merit</h2>
         <p>KMU fills the public colleges of Khyber Pakhtunkhwa. These are the closing merits for MBBS on open merit in {meritKmu.now.round} of the {meritKmu.now.session} session ({meritKmu.now.date}).</p>
@@ -292,8 +321,8 @@ export const guides: Guide[] = [
   },
   {
     slug: "mbbs-fee-in-pakistan",
-    title: "MBBS fee in Pakistan 2026: government and private medical colleges",
-    description: "Government medical colleges in Punjab charge about Rs 18,000 a year, private ones up to PMDC's cap of Rs 1.89 million. What the cap leaves out, and 5-year costs.",
+    title: "MBBS Fee in Pakistan 2026: Govt Rs 18,000, Private Rs 1.89m",
+    description: "MBBS fee in government medical colleges is about Rs 18,000 a year in Punjab; private colleges charge up to PMDC's cap of Rs 1.89 million. 5-year totals and what the cap leaves out.",
     answer: "A government medical college in Punjab charges about Rs 18,000 a year. Private colleges are capped by PMDC at Rs 1.8 million a year in tuition, Rs 1.89 million for 2025-26 after the allowed 5% rise, and some may charge more with PMDC's approval.",
     updated: "2026-12-01",
     facts: [
@@ -304,6 +333,17 @@ export const guides: Guide[] = [
     ],
     body: (
       <>
+        <h2>Government and private fee at a glance</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th></th><th>Government (Punjab)</th><th>Private, at the 2025-26 cap</th></tr></thead>
+          <tbody>
+            <tr><td>Tuition a year</td><td>About Rs 18,000</td><td>Rs 1.89 million</td></tr>
+            <tr><td>MBBS, 5 years</td><td>About Rs 90,000</td><td>About Rs 9.45 million</td></tr>
+            <tr><td>BDS, 4 years</td><td>About Rs 72,000</td><td>About Rs 7.56 million</td></tr>
+          </tbody>
+        </table></div>
+        <p>The totals are the yearly figure times the years, before any yearly rise and without hostel, transport or examination fees.</p>
+
         <h2>Government medical colleges</h2>
         <p>The yearly fee of a public medical college in Punjab is about Rs 18,000, the figure reported with the UHS merit list of December 2025. Hostel and mess are charged separately. Other provinces set their own fees.</p>
         <p>That is why government seats fill first and their merit is highest. See the <a href="/guides/medical-colleges-in-pakistan">list of medical colleges with closing merit</a>.</p>
@@ -319,17 +359,6 @@ export const guides: Guide[] = [
 
         <h2>What the cap leaves out</h2>
         <p>Under PMDC&apos;s agreement with the private colleges, reported in February 2026, the cap is on tuition. Examination fee, university and PMDC registration fee, hostel and transport are charged on top. Ask for these in writing before you pay.</p>
-
-        <h2>The cost of the whole degree</h2>
-        <div className="pub-scroll"><table className="pub-table">
-          <thead><tr><th></th><th>Government (Punjab)</th><th>Private, at the 2025-26 cap</th></tr></thead>
-          <tbody>
-            <tr><td>Tuition a year</td><td>About Rs 18,000</td><td>Rs 1.89 million</td></tr>
-            <tr><td>MBBS, 5 years</td><td>About Rs 90,000</td><td>About Rs 9.45 million</td></tr>
-            <tr><td>BDS, 4 years</td><td>About Rs 72,000</td><td>About Rs 7.56 million</td></tr>
-          </tbody>
-        </table></div>
-        <p>The totals are the yearly figure times the years, before any yearly rise and without hostel, transport or examination fees.</p>
 
         <h2>How to pay less</h2>
         <ol>
@@ -849,6 +878,224 @@ export const guides: Guide[] = [
           <li><a href="/mdcat/percentage-calculator">MDCAT percentage calculator</a>: your score as a percentage.</li>
           <li><a href="/mdcat/aggregate-calculator">Aggregate calculator</a>: your merit for every university.</li>
         </ul>
+      </>
+    ),
+  },
+  {
+    slug: "top-medical-colleges-in-pakistan",
+    title: "Top Medical Colleges in Pakistan 2026: Ranked by Merit",
+    description: `The top government medical colleges in Pakistan ranked by 2026 closing merit: all ${merit.colleges.length} in Punjab and ${meritKmu.colleges.length} in Khyber Pakhtunkhwa, the top 10 in each, and how private colleges compare.`,
+    answer: `By 2026 closing merit, the top medical college in Pakistan is ${topAll[0]!.name}, ${topAll[0]!.city}, which closed at ${topAll[0]!.merit.toFixed(2)}%. In Punjab the top three are ${merit.colleges.slice(0, 3).map((c) => c[0]).join(", ")}.`,
+    updated: "2026-12-10",
+    facts: [
+      { b: `${topAll[0]!.merit.toFixed(2)}%`, s: "highest closing merit, 2026" },
+      { b: `${lowest.toFixed(2)}%`, s: "last Punjab public seat" },
+      { b: String(merit.colleges.length + meritKmu.colleges.length), s: "colleges ranked" },
+      { b: String(privateCount), s: "private colleges, ranked by their own lists" },
+    ],
+    body: (
+      <>
+        <h2>Top 10 government medical colleges in Pakistan</h2>
+        <p>Ranked by the closing merit for MBBS on open merit: the aggregate of the last student admitted. Punjab is the UHS first list of {merit.listed.now}; Khyber Pakhtunkhwa is KMU {meritKmu.now.round} of {meritKmu.now.session} ({meritKmu.now.date}).</p>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Rank</th><th>College</th><th>Province</th><th>Closing merit</th></tr></thead>
+          <tbody>
+            {topAll.slice(0, 10).map((c, i) => <tr key={c.name}><td>{i + 1}</td><td>{collegeHref(c.name) ? <a href={collegeHref(c.name)}>{c.name}</a> : c.name}, {c.city}</td><td>{c.province}</td><td>{c.merit.toFixed(2)}%</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>The two provinces sit different papers, so a point in Punjab and a point in Khyber Pakhtunkhwa are not exactly the same. You can only apply in the province of your domicile, so compare colleges within it.</p>
+
+        <h2>Top 10 medical colleges in Punjab</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Rank</th><th>College</th><th>City</th><th>2026</th><th>2025</th></tr></thead>
+          <tbody>
+            {merit.colleges.slice(0, 10).map(([name, city, now, before], i) => <tr key={name}><td>{i + 1}</td><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td><td>{city}</td><td>{now.toFixed(2)}%</td><td>{before === null ? "New" : `${before.toFixed(2)}%`}</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>All {merit.colleges.length} Punjab public colleges are on the <a href="/mdcat/merit-list/uhs">UHS merit list page</a>.</p>
+
+        <h2>Top medical colleges in Khyber Pakhtunkhwa</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
+          <tbody>
+            {meritKmu.colleges.map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>BDS and last year&apos;s figures are on the <a href="/mdcat/merit-list/kmu">KMU merit list page</a>.</p>
+
+        <h2>Sindh, Balochistan and the NUMS colleges</h2>
+        <p>Sindh&apos;s medical universities and BUMHS in Balochistan publish merit lists by candidate, not a closing merit for each college, so they cannot be ranked the same way. The army and CMH colleges admit through NUMS on its own test: see <a href="/nums-mdcat/colleges">NUMS colleges</a>.</p>
+
+        <h2>Private medical colleges</h2>
+        <p>There is no single ranking of private colleges. Each one publishes its own merit list after the public lists close, and their merit runs lower than government seats. Pakistan has {privateCount} private colleges with {privateSeats.toLocaleString("en-GB")} MBBS seats a year; they are listed by city in the <a href="/guides/medical-colleges-in-pakistan">full list of medical colleges</a>. Fees are in the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
+
+        <h2>What a ranking by merit tells you</h2>
+        <ul>
+          <li><b>It measures demand.</b> Older colleges in big cities fill first because students list them first.</li>
+          <li><b>The gaps are small.</b> The 10th college in Punjab closed {(highest - merit.colleges[9]![2]).toFixed(2)} points below the 1st. One more correct MDCAT answer adds about {(mdcat.weights.mdcat / mdcat.mcqs).toFixed(2)} to your aggregate.</li>
+          <li><b>It moves every year.</b> See the <a href="/guides/mdcat-expected-merit-2027">expected merit for 2027</a> and work out your own with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-expected-merit-2027",
+    title: `MDCAT Expected Merit ${site.season}: UHS and KMU Closing Merit`,
+    description: `What MDCAT ${site.season} merit is likely to be, from the last two years of UHS and KMU closing merit: the range for a government seat and the MDCAT marks it takes.`,
+    answer: `If ${site.season} follows the last two years, a public MBBS seat in Punjab will close between about ${Math.min(lowest, lowestBefore).toFixed(1)}% and ${Math.max(highest, highestBefore).toFixed(1)}%. This is an estimate from past lists; UHS and KMU publish the real figures with each list.`,
+    updated: "2026-12-10",
+    facts: [
+      { b: `${highest.toFixed(2)}%`, s: `top Punjab college, 2026` },
+      { b: `${lowest.toFixed(2)}%`, s: "last Punjab seat, 2026" },
+      { b: `${closedLower} of ${compared}`, s: "Punjab colleges lower than 2025" },
+      { b: String(needAt90), s: `MDCAT marks for ${lowest.toFixed(1)}% at 90% FSc and matric` },
+    ],
+    body: (
+      <>
+        <h2>The expected range for {site.season}</h2>
+        <p>Closing merit has stayed within about a point of the year before at every Punjab college. On that pattern, the last open merit seat in Punjab should close near {lowest.toFixed(1)}% and the top college near {highest.toFixed(1)}% in {site.season}. The paper&apos;s difficulty moves every college up or down together, so a harder paper means lower merit everywhere.</p>
+        <blockquote>This is an estimate, not a forecast anyone can promise. Plan to beat last year&apos;s figure by a point, not to match it.</blockquote>
+
+        <h2>Punjab: 2025 and 2026 side by side</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>College</th><th>2025</th><th>2026</th><th>Change</th></tr></thead>
+          <tbody>
+            {merit.colleges.map(([name, , now, before]) => <tr key={name}><td>{name}</td><td>{before === null ? "Not listed" : `${before.toFixed(2)}%`}</td><td>{now.toFixed(2)}%</td><td>{before === null ? "" : `${now - before >= 0 ? "+" : ""}${(now - before).toFixed(2)}`}</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>First lists of {merit.listed.before} and {merit.listed.now}. Later lists close a little lower: the second 2026 list went down to {merit.lists[1]!.lowest!.toFixed(2)}%.</p>
+
+        <h2>Khyber Pakhtunkhwa</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>College</th><th>{meritKmu.session}</th><th>{meritKmu.now.session}</th></tr></thead>
+          <tbody>
+            {meritKmu.colleges.map(([name, , now, before]) => <tr key={name}><td>{name}</td><td>{before === null ? "Not checked" : `${before.toFixed(2)}%`}</td><td>{now.toFixed(2)}%</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>{meritKmu.session}: final round. {meritKmu.now.session}: {meritKmu.now.round}, which closes higher than the final round. KMU merit rose at every college where both years are known.</p>
+
+        <h2>The MDCAT marks that reach it</h2>
+        <p>With 90% in both FSc and matric, reaching {lowest.toFixed(2)}% takes {needAt90} out of {mdcat.mcqs} in the MDCAT. Put in your own marks with the <a href="/mdcat/marks-needed">marks needed calculator</a>, and see where you would stand with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+
+        <h2>When the real figures come</h2>
+        <p>The MDCAT result comes a few days after the test, and UHS&apos;s first selection list follows about two months later (18 November in 2026). This page will show the {site.season} figures the day UHS and KMU publish them.</p>
+      </>
+    ),
+  },
+  {
+    slug: "how-to-register-for-mdcat",
+    title: `How to Register for MDCAT ${site.season}: Steps, Fee and Dates`,
+    description: `How MDCAT registration works on PMDC's portal: the steps, the fee (Rs 9,000 in 2026, Rs 13,000 late), choosing your test city, and when ${site.season} registration is expected.`,
+    answer: `You register online on PMDC's MDCAT portal, linked from pmdc.pk. In 2026 registration ran from 22 June to 8 July for Rs 9,000, and to 13 July with a late fee of Rs 13,000. PMDC has not announced the ${site.season} dates yet.`,
+    updated: "2026-12-10",
+    facts: [
+      { b: "Rs 9,000", s: "fee in 2026" },
+      { b: "Rs 13,000", s: "late fee in 2026" },
+      { b: "22 days", s: "to register in 2026, late fee included" },
+      { b: "1 city", s: "chosen once, cannot change" },
+    ],
+    steps: [
+      { t: "Get ready early", s: "CNIC or B-form, photo, results", to: 2 },
+      { t: "Register on the portal", s: "One account, one city", to: 3 },
+      { t: "Pay before the deadline", s: "Late fee after it", to: 4 },
+    ],
+    body: (
+      <>
+        <h2>MDCAT {site.season} registration: what is known</h2>
+        <p>{next.status} {next.talk} If the test moves next to the FSc exams, registration will open earlier than the June window of 2026. Check <a href="/mdcat/2027">MDCAT {site.season}</a> for the dates the day PMDC issues them.</p>
+
+        <h2>What to have ready</h2>
+        <ul>
+          <li>Your CNIC, or B-form if you do not have a CNIC yet.</li>
+          <li>A recent passport-size photo with a plain background, as a picture file.</li>
+          <li>Your matric marks, and your FSc marks or roll number if the result is not out.</li>
+          <li>Your domicile: you sit the paper of your own province or region.</li>
+          <li>A working mobile number and email address that you check every day.</li>
+        </ul>
+        <p>PMDC&apos;s notice lists the exact documents each year, so read it before you start.</p>
+
+        <h2>How to register, step by step</h2>
+        <ol>
+          <li>Open PMDC&apos;s MDCAT registration portal from <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> and make an account with your own CNIC or B-form number.</li>
+          <li>Fill in your personal details, education and domicile exactly as on your documents. PMDC does not accept incomplete applications.</li>
+          <li>Choose one test city. In 2026 a student could only sit in the province or region of domicile, Sindh-domiciled students could also choose Islamabad, and the city could not be changed later.</li>
+          <li>Pay the fee by the method the portal gives, keep the receipt, and check that the portal shows the payment.</li>
+          <li>Download your roll number slip when it is issued before the test, and check your name, photo and centre.</li>
+        </ol>
+
+        <h2>Fee and dates in 2026</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th></th><th>Centres in Pakistan</th><th>Riyadh</th></tr></thead>
+          <tbody>
+            <tr><td>Registration, 22 June to 8 July</td><td>Rs 9,000</td><td>Rs 45,000</td></tr>
+            <tr><td>Late, to 13 July</td><td>Rs 13,000</td><td>Rs 55,000</td></tr>
+          </tbody>
+        </table></div>
+        <p>The fee is not refundable. The test was first set for 16 August and held on {mdcat.held2026}. Each province&apos;s paper was set by its admitting university: UHS in Punjab, KMU in Khyber Pakhtunkhwa, Sukkur IBA in Sindh, BUMHS in Balochistan and SZABMU for Islamabad, AJK and Gilgit-Baltistan.</p>
+
+        <h2>NUMS and AKU register separately</h2>
+        <p>NUMS runs its own test and portal: in 2026 its registration opened on 18 May and its test was on 23 August. AKU has its own application too. If you want all three, keep each deadline. See <a href="/nums-mdcat">NUMS MDCAT</a> and the <a href="/guides/mdcat-vs-nums-vs-aku">three tests compared</a>.</p>
+
+        <h2>After you register</h2>
+        <p>Registration is the easy part. Use the weeks before the test for timed papers: the <a href="/mdcat/full-mock-test">free full-length mock</a>, the <a href="/mdcat/past-papers">past papers with answers</a> and the <a href="/guides/mdcat-eligibility-criteria">eligibility rules</a>.</p>
+      </>
+    ),
+  },
+  {
+    slug: "mdcat-and-fsc-together",
+    title: `MDCAT ${site.season} with FSc: How to Prepare for Both`,
+    description: `A plan to prepare for MDCAT ${site.season} and the FSc exams together, in case the test moves next to the board exams: what to study each month and how to split your day.`,
+    answer: `Prepare for both from one study plan: read each FSc chapter, then do MCQs on it the same day. Finish Biology and Chemistry by March, switch to board-style writing before the FSc exams, and keep 30 MCQs a day so you can sit the MDCAT soon after.`,
+    updated: "2026-12-10",
+    facts: [
+      { b: `${mdcat.weights.hssc}% + ${mdcat.weights.mdcat}%`, s: "FSc and MDCAT in your aggregate" },
+      { b: "70%", s: "of the paper is Biology and Chemistry" },
+      { b: "30", s: "MCQs a day through the board exams" },
+      { b: "Not set", s: `MDCAT ${site.season} date` },
+    ],
+    steps: [
+      { t: "Dec to Feb", s: "Biology and Chemistry with MCQs", to: 2 },
+      { t: "Mar to boards", s: "Physics, then board writing", to: 3 },
+      { t: "After the boards", s: "Full mocks only", to: 4 },
+    ],
+    question: "BIO-0999",
+    body: (
+      <>
+        <h2>Why plan for both now</h2>
+        <p>{next.talk} If that happens, there will be no summer between the board exams and the MDCAT, so the MDCAT has to be ready before the boards. If it does not, the same plan leaves you ahead. Your FSc marks are {mdcat.weights.hssc}% of your aggregate and the MDCAT {mdcat.weights.mdcat}%, so neither can be traded for the other.</p>
+
+        <h2>December to February: Biology and Chemistry</h2>
+        <ul>
+          <li>Read the FSc chapter, then do 30 to 40 MCQs on it the same day. The MDCAT is set from the same books.</li>
+          <li>Start with the chapters the paper tests most. In the {data.paper.year} UHS paper: Biology {heavy("Biology", 3)}; Chemistry {heavy("Chemistry", 3)}.</li>
+          <li>Keep one page of facts you forget, for both exams.</li>
+        </ul>
+
+        <h2>March to the board exams: Physics, then writing</h2>
+        <ul>
+          <li>Physics chapters with MCQs, in March. Its numericals serve both exams.</li>
+          <li>From three weeks before the boards, write long answers and past board papers. Keep 30 MCQs a day so recall stays fast.</li>
+          <li>English and Logical Reasoning need 15 minutes a day, not a separate month.</li>
+        </ul>
+
+        <h2>After the board exams: timed papers only</h2>
+        <ol>
+          <li>Sit a full <a href="/mdcat/full-mock-test">{mdcat.mcqs}-MCQ mock</a> the day after your last board paper.</li>
+          <li>Fix the two weakest chapters it shows, then sit another.</li>
+          <li>Work through <a href="/mdcat/past-papers">past papers</a> in timed mode until the test.</li>
+        </ol>
+
+        <h2>A day during FSc classes</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Time</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td>After college, 1 hour</td><td>Today&apos;s FSc chapter from the textbook</td></tr>
+            <tr><td>Evening, 1 hour</td><td>MCQs on that chapter, then the explanations of every wrong answer</td></tr>
+            <tr><td>15 minutes</td><td>English or Logical Reasoning</td></tr>
+            <tr><td>Sunday</td><td>A timed mixed set on everything covered so far</td></tr>
+          </tbody>
+        </table></div>
+        <p>More: <a href="/guides/mdcat-preparation-during-fsc">MDCAT preparation during FSc</a>, <a href="/fsc-pre-medical">FSc pre-medical subjects and marks</a> and the <a href="/guides/how-to-prepare-for-mdcat">full MDCAT study plan</a>.</p>
       </>
     ),
   },

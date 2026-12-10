@@ -19,8 +19,8 @@ const size = round((data.banks.fsc1 ?? 0) + (data.banks.fsc2 ?? 0));
 const w = mdcat.weights;
 
 export const metadata = pageMeta({
-  title: "FSc Pre-Medical: Total Marks, Subjects and Fields After",
-  description: `FSc pre-medical has 1,100 total marks, 550 a year: Biology, Chemistry, Physics, English and Urdu in both years. Marks for MBBS and fields after FSc.`,
+  title: "FSc Pre-Medical Subjects and Total Marks (1st and 2nd Year)",
+  description: `FSc pre-medical subjects are Biology, Chemistry, Physics, English and Urdu in both years, with Islamiat and Pakistan Studies. Total marks 1,100, 550 a year, and fields after FSc.`,
   path: "/fsc-pre-medical",
   updated,
 });
@@ -55,7 +55,7 @@ export default function FscPreMedical() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>FSc pre-medical<br /><span>subjects, marks and what comes after</span></h1>
+        <h1>FSc pre-medical subjects<br /><span>total marks and what comes after</span></h1>
         <p className="lede">
           FSc pre-medical is the two-year intermediate course with <b>Biology, Chemistry and Physics</b>. It is the route to MBBS and BDS, and your FSc result is <b>{w.hssc}% of your medical aggregate</b>.
         </p>
@@ -71,7 +71,7 @@ export default function FscPreMedical() {
         <a href="/mdcat/aggregate-calculator"><b>{w.hssc}%</b><span>of your aggregate, work it out</span></a>
       </div>
 
-      <h2>Subjects and marks</h2>
+      <h2>Subjects and total marks, 1st and 2nd year</h2>
       <table className="pub-table">
         <thead><tr><th>Subject</th><th className="n">1st year</th><th className="n">2nd year</th></tr></thead>
         <tbody>{marks.map(([s, a, b]) => <tr key={s}><td>{s}</td><td className="n">{a}</td><td className="n">{b}</td></tr>)}</tbody>

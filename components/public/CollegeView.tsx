@@ -84,7 +84,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
       <p className="note">
         More: <a href={c.province}>MDCAT in {c.region}</a>
         {c.place && <>, <a href={`/medical-colleges/${c.place.slug}`}>all medical colleges in {c.place.name}</a></>}
-        , <a href="/mdcat/past-papers">MDCAT past papers</a> and the <a href="/mdcat/mock-test">free mock test</a>.
+        , <a href="/mdcat">chapter-wise MDCAT MCQs</a>, <a href="/mdcat/past-papers">MDCAT past papers</a> and the <a href="/mdcat/full-mock-test">free full-length mock</a>.
       </p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld({ "@context": "https://schema.org", "@type": "CollegeOrUniversity", name: c.name, address: { "@type": "PostalAddress", addressLocality: c.city, addressRegion: c.region, addressCountry: "PK" } })} />
