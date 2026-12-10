@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Figure } from "@/components/test/Figure";
 import type { PublicQuestion } from "@/lib/public";
+import { Blocks, isBlocks } from "@/lib/blocks";
 import { rich } from "@/lib/rich";
 
 const letters = ["A", "B", "C", "D", "E"];
@@ -154,7 +155,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
               </ol>
               <div className="why">
                 <p className="ans"><b>{mine === undefined ? "Not answered." : mine === q.answer ? "Correct." : "Wrong."} Answer: {letters[q.answer]}.</b> {rich(q.options[q.answer])}</p>
-                <p>{rich(q.why)}</p>
+                {isBlocks(q.why) ? <Blocks text={q.why} /> : <p>{rich(q.why)}</p>}
               </div>
             </article>
           );

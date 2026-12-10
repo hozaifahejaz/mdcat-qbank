@@ -20,7 +20,7 @@ import { isBlocks } from "@/lib/blocks";
 import Explanation from "@/components/test/Explanation";
 import type { Subject } from "@/lib/dashboard-data";
 import { day, letters } from "@/lib/format";
-import { DUPLICATE_LIMIT, type QuestionFields, type StageId, checklist, missingFields, optionCount, stageLabel, stages } from "@/lib/qc";
+import { DUPLICATE_LIMIT, type QuestionFields, type StageId, checklist, keyGivesAway, missingFields, optionCount, stageLabel, stages } from "@/lib/qc";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
 
@@ -408,6 +408,7 @@ function Editor({ user, q, spread, onChanged }: {
               <h3 className="panel-title">Automatic checks</h3>
               <ul className="checks">
                 <Check ok={missing.length === 0} label="Every template field filled" detail={missing.length ? `Missing ${missing.join(", ")}` : undefined} />
+                <Check ok={!keyGivesAway(f)} label="Answer no longer than the other options" detail={keyGivesAway(f) ? "The answer is much longer than every other option, so it gives itself away." : undefined} />
                 {q?.duplicate !== null && q?.duplicate !== undefined
                   ? <Check ok={q.duplicate < DUPLICATE_LIMIT} label="Not a duplicate" detail={q.duplicateOf ? `Closest match: ${q.duplicateOf}, ${q.duplicate}% the same words` : "Nothing similar in the bank"} />
                   : <Check ok={null} label="Not a duplicate" detail="Checked against the bank when you submit" />}
