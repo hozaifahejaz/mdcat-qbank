@@ -15,6 +15,10 @@ export function script(s: string | null | undefined): { dir?: "rtl"; lang?: "ur"
   return first && URDU.test(first) ? { dir: "rtl", lang: "ur", "data-ur": "" } : { "data-ur": "" };
 }
 export const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: tz });
+/* "1 Jan 2026": a short date that keeps its year. */
+export const dayYear = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: tz });
+/* "11 Dec, 9:40 pm": a day and the time of day, so several tests on one day can be told apart. */
+export const dayTime = (iso: string) => `${day(iso)}, ${new Date(iso).toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz }).replace(/\s?([ap])\.?m\.?$/i, " $1m").toLowerCase()}`;
 export const fullDay = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: tz });
 export const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
 

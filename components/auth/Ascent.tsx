@@ -68,7 +68,11 @@ export default function Ascent({ mode = "signin" }: { mode?: Mode }) {
     setHello(greeting(new Date().getHours()));
     try { const m = localStorage.getItem(LAST); if (m === "google" || m === "email") setLast(m); } catch {}
     const params = new URLSearchParams(window.location.search);
-    if (params.get("error")) setError(signInError(params.get("error")!));
+    if (params.get("error")) {
+      setError(signInError(params.get("error")!));
+      // Google was pressed but the sign-in didn't happen, so it isn't "last used".
+      try { if (localStorage.getItem(LAST) === "google") { localStorage.removeItem(LAST); setLast(null); } } catch {}
+    }
     setConfig(lastAuthConfig());
     getAuthConfig().then(setConfig);
     // Already signed in: straight on to the page, which makes this the active device, so only once really opened.
@@ -195,13 +199,13 @@ export default function Ascent({ mode = "signin" }: { mode?: Mode }) {
         {up && (
           <label className="x5-field">
             <span>Full name</span>
-            <input ref={nameRef} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); setError(""); }} placeholder="Ayesha Khan" required />
+            <input ref={nameRef} autoComplete="name" maxLength={80} value={name} onChange={(e) => { setName(e.target.value); setError(""); }} placeholder="Ayesha Khan" required />
             <i className={`x5-tick${nameOk ? " on" : ""}`} aria-hidden="true" />
           </label>
         )}
         <label className="x5-field">
           <span>Email</span>
-          <input ref={emailRef} type="email" inputMode="email" autoComplete="email" value={email}
+          <input ref={emailRef} type="email" inputMode="email" autoComplete="email" maxLength={254} value={email}
             onChange={(e) => { setEmail(e.target.value); setError(""); }} placeholder="you@example.com" required />
           <i className={`x5-tick${looksLikeEmail(email) ? " on" : ""}`} aria-hidden="true" />
         </label>
@@ -211,7 +215,7 @@ export default function Ascent({ mode = "signin" }: { mode?: Mode }) {
             {up ? <span className={`x5-need${pwOk ? " ok" : ""}`}>{pwOk ? "Good to go" : "8 or more characters"}</span> : <a href="/forgot-password">Forgot?</a>}
           </div>
           <div className="x5-pw">
-            <input id="x5-pw" ref={pwRef} type={show ? "text" : "password"} autoComplete={up ? "new-password" : "current-password"} minLength={up ? 8 : undefined} value={password}
+            <input id="x5-pw" ref={pwRef} maxLength={200} type={show ? "text" : "password"} autoComplete={up ? "new-password" : "current-password"} minLength={up ? 8 : undefined} value={password}
               onChange={(e) => { setPassword(e.target.value); setError(""); }} required />
             <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"}>{show ? "Hide" : "Show"}</button>
           </div>

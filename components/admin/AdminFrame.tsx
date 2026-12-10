@@ -32,7 +32,7 @@ function adminNav(user: AccountUser): Nav {
       ],
     }] : []),
   ];
-  return { kind: "admin", home: "/admin", groups, tabs: admin ? ["/admin", "/admin/questions", "/admin/users", "/admin/visitors"] : ["/admin", "/admin/questions"] };
+  return { kind: "admin", home: "/admin", groups, tabs: admin ? ["/admin", "/admin/questions", "/admin/payments", "/admin/tickets"] : ["/admin", "/admin/questions"] };
 }
 
 const AdminContext = createContext<{ user: AccountUser; setActive: (href: string) => void } | null>(null);
@@ -71,7 +71,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <AdminContext value={ctx}>
-      <AppFrame user={user} active={active} nav={adminNav(user)}><Fragment key={turn}>{children}</Fragment><AskHost /></AppFrame>
+      <AppFrame user={user} active={active} title={active === "/admin/waitlist" ? "Waitlist" : undefined} nav={adminNav(user)}><Fragment key={turn}>{children}</Fragment><AskHost /></AppFrame>
     </AdminContext>
   );
 }

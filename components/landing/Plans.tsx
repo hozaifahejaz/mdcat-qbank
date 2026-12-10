@@ -14,15 +14,18 @@ const Check = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-export default function Plans({ href }: { href: { free: string; month: string; three: string } }) {
+/* plan: the plan of a student who is signed in (pricing page), so their own plan is named and the buttons go straight
+   on instead of through sign-up. */
+export default function Plans({ href, plan }: { href: { free: string; month: string; three: string }; plan?: string | null }) {
+  const yours = (p: string) => plan === p && <small className="hm-yours">Your plan</small>;
   return (
     <>
       <div className="hm-plans">
         <div className="hm-plan">
-          <h3>Free</h3>
+          <h3>Free{yours("free")}</h3>
           <div className="hm-price"><small>Rs.</small>0</div>
           <p>Try it first.</p>
-          <a className="x3-btn hm-ghost" href={href.free}>Start free</a>
+          <a className="x3-btn hm-ghost" href={href.free}>{plan ? "Open the app" : "Start free"}</a>
           <ul>
             <li><Check />100 free questions</li>
             <li><Check />One mini mock</li>
@@ -30,10 +33,10 @@ export default function Plans({ href }: { href: { free: string; month: string; t
           </ul>
         </div>
         <div className="hm-plan">
-          <h3>1 month</h3>
+          <h3>1 month{yours("monthly")}</h3>
           <div className="hm-price"><small>Rs.</small>{rs(page.price.month)}</div>
           <p>A last push before the paper.</p>
-          <a className="x3-btn x3-dark" href={href.month}>Get 1 month</a>
+          <a className="x3-btn x3-dark" href={href.month}>{plan === "monthly" ? "Renew 1 month" : "Get 1 month"}</a>
           <ul>
             <li><Check />Every bank and mock</li>
             <li><Check />30 days of full access</li>
@@ -41,10 +44,10 @@ export default function Plans({ href }: { href: { free: string; month: string; t
           </ul>
         </div>
         <div className="hm-plan best">
-          <h3>3 months</h3>
+          <h3>3 months{yours("season")}</h3>
           <div className="hm-price"><small>Rs.</small>{rs(page.price.three)}</div>
           <p>Rs. {rs(Math.round(page.price.three / 3))} a month{save > 0 ? `, ${save}% less` : ""}.</p>
-          <a className="x3-btn x3-blue" href={href.three}>Get 3 months</a>
+          <a className="x3-btn x3-blue" href={href.three}>{plan === "season" ? "Renew 3 months" : "Get 3 months"}</a>
           <ul>
             {page.perks.map((p) => <li key={p}><Check />{p}</li>)}
           </ul>

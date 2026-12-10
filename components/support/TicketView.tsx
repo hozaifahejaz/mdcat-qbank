@@ -64,7 +64,7 @@ export default function TicketView() {
       <form className="support-form" onSubmit={submit} noValidate>
         <label className="fld">
           <span>{ticket.status === "closed" ? "Still need help? Writing here opens the ticket again." : "Add to the conversation"}</span>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} maxLength={MESSAGE_MAX} disabled={busy} />
+          <textarea className="msg-box short" value={text} onChange={(e) => setText(e.target.value)} rows={4} maxLength={MESSAGE_MAX} disabled={busy} />
         </label>
         {error && <p className="note-bad" role="alert">{error}</p>}
         {note && <p className="note-good" role="status">{note}</p>}

@@ -101,7 +101,7 @@ export default function ContactForm() {
           </label>
           <label className="fld span2">
             <span>Message</span>
-            <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={MESSAGE_MAX} required disabled={busy}
+            <textarea className="msg-box" value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={MESSAGE_MAX} required disabled={busy}
               placeholder={topic === "question" ? "Which question (the ID under it, like BIO-0123) and what looks wrong?" : topic === "payment" ? "When you paid, how you paid, and what went wrong." : "How can we help?"} />
           </label>
           {/* Left empty by people; hidden from them and from screen readers. */}

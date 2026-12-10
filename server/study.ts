@@ -1,6 +1,6 @@
 import { normalisePhone } from "../lib/phone";
 import { type Bank, REASONING, bankById } from "../lib/banks";
-import { MOCKS, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes } from "../lib/site";
+import { MOCKS, apartMocks, mockCount, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes } from "../lib/site";
 import { REPORT_HIDE, bankCounts, chaptersOf, subjectTotals } from "./counts";
 import { uuid } from "./crypto";
 import { requireActiveSession } from "./devices";
@@ -353,7 +353,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       chapters: rows,
       // Past papers are MDCAT papers, so they come with MDCAT.
       papers: mayUse(me.banks, "mdcat") ? counts.papers.map((p) => ({ year: p.year, count: p.n })) : [],
-      mocks: MOCKS,
+      mocks: bank in mockFormats ? mockCount(mockFormat(bank), (s) => rows.filter((r) => r.subject === s).reduce((n, r) => n + r.total, 0)) : MOCKS,
       // The NUMS mock draws on the NUMS bank's own chapters; every other bank shows the MDCAT mocks.
       mockReady: bank !== "mdcat" && bank in mockFormats
         ? mockFormat(bank).split.every((p) => rows.filter((r) => r.subject === p.subject).reduce((n, r) => n + r.total, 0) >= p.count)
@@ -552,7 +552,10 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       } else {
         const of = (s: string) => pool.filter((r) => r.subject === s).map((r) => r.id);
         const salt = format.id === "mdcat" ? 0 : format.id === "nums" ? 5000 : format.id === "aku" ? 9000 : 13000 + Object.keys(mockFormats).indexOf(format.id) * 1000;
-        const drawn = format.split.map((p, k) => shuffle(of(p.subject), seeded(mockNo! * 101 + k + salt)).slice(0, p.count));
+        // Doctors' mocks: one fixed order per subject, each mock the next run of it, so no two mocks share a question.
+        const drawn = format.split.map((p, k) => apartMocks(format)
+          ? shuffle(of(p.subject), seeded(k + salt)).slice((mockNo! - 1) * p.count, mockNo! * p.count)
+          : shuffle(of(p.subject), seeded(mockNo! * 101 + k + salt)).slice(0, p.count));
         if (drawn.some((d, k) => d.length < format.split[k]!.count)) throw fail(409, "not_ready", "Full mocks open once the bank has enough questions in every subject.");
         // A paper with a marked-down first part (AKU) opens with each subject's share of it, then the rest.
         const lead = format.split.map((p) => ("first" in p ? p.first : 0));
@@ -583,6 +586,12 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     } else {
       const results = found[0] as { id: string; subject: string }[];
       ids = asked.length ? asked.filter((id) => results.some((r) => r.id === id)) : results.map((r) => r.id);
+      // A set from the whole bank is named by what is in it ("Biology + Chemistry"), so Results can tell sets apart.
+      if (title.endsWith("Mixed practice")) {
+        const inSet = new Set(results.filter((r) => ids.includes(r.id)).map((r) => r.subject));
+        const named = subjects.filter((x) => inSet.has(x));
+        if (named.length && named.length <= 3) title = title.replace("Mixed practice", named.join(" + ")).slice(0, 120);
+      }
     }
     if (!ids.length) throw fail(409, "empty", me.paid ? "No questions match that yet. Try more chapters, or All questions." : "No free questions match that yet. Try more chapters, or upgrade for the whole bank.");
 
@@ -796,6 +805,17 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (!a) throw fail(404, "not_found", "We couldn't find that test.");
     if (!a.finished_at) throw fail(409, "open", "Finish this test to see the answers.", { attempt: a.id });
     return json(readReview(res));
+  },
+
+  /* Sets and tests started and not yet ended, newest first: Results lists them under "In progress". */
+  "GET /api/study/open": async (c) => {
+    const me = await student(c, false);
+    const [open] = await afterClosing(c.db, me.id, () => [
+      c.db.prepare(`SELECT a.id, a.kind, a.mode, a.title, a.started_at, a.total, (SELECT count(*) FROM answers x WHERE x.attempt_id = a.id AND x.answer IS NOT NULL) AS done
+        FROM attempts a WHERE a.user_id = ? AND a.finished_at IS NULL AND a.total > 0 AND a.retry = 0 ORDER BY a.started_at DESC LIMIT 20`).bind(me.id),
+    ]);
+    return json({ open: (open!.results as { id: string; kind: string; mode: string; title: string; started_at: number; total: number; done: number }[])
+      .map((a) => ({ id: a.id, kind: a.kind, mode: a.mode, title: a.title, date: new Date(a.started_at).toISOString(), total: a.total, done: a.done })) });
   },
 
   "GET /api/study/history": async (c) => {

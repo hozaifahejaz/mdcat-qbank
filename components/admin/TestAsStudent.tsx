@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
 import { ExamOptions, type Picked, fromSaved, nothingPicked } from "@/components/exams/ExamPicker";
 import { setTest } from "@/lib/admin";
@@ -40,6 +40,11 @@ export default function TestAsStudent({ user }: { user: AccountUser }) {
       setBusy(false);
     }
   }
+
+  // "Stop" on the bar shown on student pages comes here with ?stop=1: one tap ends the test.
+  useEffect(() => {
+    if (on && new URLSearchParams(window.location.search).get("stop") === "1") run({ off: true }, "/admin/test");
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="dgrid acct">

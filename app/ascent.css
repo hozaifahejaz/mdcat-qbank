@@ -160,7 +160,8 @@
   .x5 { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; }
   .x5-scene { position: relative; height: auto; padding: 0 16px; }
   .x5-w { display: none; }
-  .x5-b { display: block; height: auto; aspect-ratio: 16 / 10; max-height: 320px; border-radius: 20px; }
+  /* Never cropped: at most 512 x 320, keeping the drawing's own 16:10, so the summit and the markhor stay in the band. */
+  .x5-b { display: block; height: auto; aspect-ratio: 16 / 10; width: min(100%, 512px); margin-inline: auto; border-radius: 20px; }
   .x5-side { order: -1; display: contents; }
   .x5-top { order: -1; padding: 16px 16px 12px; }
   .x5-main { padding: 24px 16px 32px; max-width: 440px; }
@@ -168,6 +169,10 @@
 }
 @media (max-width: 520px) {
   .x5-main { gap: 18px; padding-top: 22px; }
+}
+/* Short phone screens (a 320 x 568 phone): the band goes, so the form and its button fit the first screen. */
+@media (max-width: 900px) and (max-height: 600px) {
+  .x5-b { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

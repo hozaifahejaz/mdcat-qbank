@@ -64,7 +64,7 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
             <li><a href="/refunds">Refunds</a></li>
           </ul>
         </div>
-        <p className="x3-fine">{medical ? "Not affiliated with PMDC, NUMS, AKU, FBISE or any university. Logos belong to their owners." : "Not affiliated with any exam body or university."} © {new Date().getFullYear()} {site.name}</p>
+        <p className="x3-fine">{medical ? "Not affiliated with PMDC, NUMS, AKU, FBISE or any university. Logos belong to their owners." : area === "doctors" ? "Not affiliated with UHS, CPSP or any university." : "Not affiliated with any exam body or university."} © {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
   );

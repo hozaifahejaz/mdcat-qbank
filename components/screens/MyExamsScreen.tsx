@@ -52,7 +52,7 @@ function MyExams({ user }: { user: AccountUser }) {
   const soon = shownAreas.filter((a) => !a.open).map((a) => a.name);
   return (
     <div className="dgrid acct">
-      <PageHead title="Account" />
+      <PageHead title="My exams" />
       <AccountTabs active="/account/exams" />
 
       <section className="dcard panel wel-step">

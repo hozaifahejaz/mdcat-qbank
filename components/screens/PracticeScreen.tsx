@@ -5,6 +5,7 @@ import { seen } from "@/lib/cache";
 import AppShell, { PageHead } from "@/components/app/AppShell";
 import Icon from "@/components/app/Icon";
 import { type Bank, toneOf } from "@/lib/banks";
+import { bankArea } from "@/lib/exams";
 import { myBank, myBanks, myFirstBank, useMyBanks } from "@/lib/my-banks";
 import { ExamMark, SubjectMark } from "@/components/Marks";
 import { band, judged, pct } from "@/lib/format";
@@ -93,6 +94,15 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const isBook = bank.id === "fsc1" || bank.id === "fsc2";
   const noun = isBook ? "book" : "subject";
+  // The tab of the bank on screen is always in view, even in a long row of banks (the owner has twelve).
+  const tabsRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = tabsRef.current;
+    const t = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !t || nav.scrollWidth <= nav.clientWidth) return;
+    const a = nav.getBoundingClientRect(), r = t.getBoundingClientRect();
+    if (r.left < a.left || r.right > a.right) nav.scrollLeft += r.left - a.left - (a.width - r.width) / 2;
+  }, [bank.id, banks.length]);
 
   // Before the paint: a switch of bank draws the new bank with its own numbers in the same frame (the copy kept from
   // the last look; the fresh one follows), never the old bank's numbers or a blank in between.
@@ -190,12 +200,12 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
 
   return (
     <div className="dgrid setup-page">
-      <PageHead title="Create a test" />
+      <PageHead title="Create a test" sub={banks.length > 1 ? bank.name : undefined} />
       {catalog && !catalog.paid && freeAll > 0 && freeDone >= freeAll && (
         <section className="dcard panel freeout" aria-labelledby="freeout-h">
           <h2 id="freeout-h">You&apos;ve finished your free questions</h2>
           <p className="muted">
-            {freeRight} of {nf(freeAll)} right so far ({pct(freeRight, freeAll)}%). A paid plan opens every question in this bank, every full mock and every past paper.
+            {freeRight} of {nf(freeAll)} right so far ({pct(freeRight, freeAll)}%). A paid plan opens every question in this bank, every full mock{bankArea(bank.id) === "doctors" ? "" : " and every past paper"}.
           </p>
           <div className="hello-ctas">
             <a className="dpill dark" href="/pricing">See plans</a>
@@ -204,7 +214,7 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
         </section>
       )}
 
-      <nav className="ptabs" aria-label="Question bank">
+      <nav ref={tabsRef} className={`ptabs${banks.length > 5 ? " many" : ""}`} aria-label="Question bank">
         {banks.map((b) => (
           <a key={b.id} className="tab" href={`/practice?bank=${b.id}`} aria-current={b.id === bank.id ? "page" : undefined}
             onClick={(e) => tab(e, b)} onPointerEnter={() => b.id !== bank.id && warmBank(b.id)} onTouchStart={() => b.id !== bank.id && warmBank(b.id)}><ExamMark id={b.id} size={16} /><span className="tab-full">{b.name}</span><span className="tab-short" aria-hidden="true">{b.short}</span></a>
@@ -305,7 +315,9 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
           <div className="chips big">
             {counts.map((c) => <button key={c} type="button" className="chip" aria-pressed={count === c} onClick={() => setCount(c)}>{c}</button>)}
           </div>
-          {catalog && !catalog.paid && locked > 0 && <p className="muted small">Free plan: {nf(pool)} of {qs(pool + locked)} here are open to you, and you have answered {nf(freeDone)} of your {nf(freeAll)} free questions. <a className="link" href="/pricing">A paid plan opens them all.</a></p>}
+          {catalog && !catalog.paid && locked > 0 && (freeAll > 0
+            ? <p className="muted small">Free plan: {nf(pool)} of {qs(pool + locked)} here are open to you, and you have answered {nf(freeDone)} of your {nf(freeAll)} free questions. <a className="link" href="/pricing">A paid plan opens them all.</a></p>
+            : <p className="muted small">Free questions for this exam are coming. <a className="link" href="/pricing">A paid plan opens the whole bank.</a></p>)}
         </section>
 
       <div className="setup-go">

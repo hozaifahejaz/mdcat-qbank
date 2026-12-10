@@ -124,7 +124,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
           <h1 id="home-h">{greeting()}{name ? `, ${name.split(/\s+/)[0]}` : ""}</h1>
           {!exam || exam.id === "mdcat"
             ? <p className="muted"><b>{daysUntil(examDate)} days</b> to MDCAT {examDate.slice(0, 4)}, expected {fullDay(examDate)}</p>
-            : <p className="muted">Preparing for <b>{exam.name}</b>{data.examYear && !exam.group ? ` ${data.examYear}` : ""}</p>}
+            : <p className="muted">Preparing for <b>{exam.name}</b>{data.examYear && !exam.group && exam.area !== "doctors" ? ` ${data.examYear}` : ""}</p>}
         </div>
         <div className="home-tools">
           <ExamLabel bank={data.bank} onBank={onBank} />
@@ -156,7 +156,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
       )}
 
       {!brandNew && <>
-      {!hasQuestions(data) && <p className="demo"><i />Questions coming soon. Your stats fill in as you practice.</p>}
+      {!hasQuestions(data) && <p className="demo"><i />{free ? "Free questions for this exam are coming. A paid plan opens the whole bank." : "Questions coming soon. Your stats fill in as you practice."}</p>}
 
       <section className="kpis" aria-label="Your numbers">
         <div className="kpi">
@@ -174,7 +174,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
           <h2><span className="kpi-ic" style={{ color: "var(--warn)" }}><Icon name="mock" /></span>Latest mock</h2>
           <strong>{lastMock ? <>{lastMock.score}<small>/{lastMock.total}</small></> : "–"}</strong>
           <p className="muted">
-            {change !== null ? <><b className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : ""}{change}</b><span className="kpi-long"> on the mock before</span><span className="kpi-short"> vs last</span></> : lastMock ? "Your first full mock" : "Sit one to see your score"}
+            {change !== null ? <><b className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : ""}{change}</b><span className="kpi-long"> on the mock before</span><span className="kpi-short"> vs last</span></> : lastMock ? "Your first full mock" : free ? <>Full mocks come <a className="link" href="/pricing">with a paid plan</a></> : "Sit one to see your score"}
           </p>
         </div>
         ) : (
@@ -195,7 +195,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
       </section>
 
 
-      <Subjects data={data} onBank={onBank} />
+      <Subjects data={data} onBank={onBank} free={free} />
 
       <section className="box" aria-labelledby="recent-h">
         <div className="panel-h">

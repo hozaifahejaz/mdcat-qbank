@@ -3,10 +3,18 @@ import { banksFor, cleanExams, examById } from "../../lib/exams";
 import { everyBank } from "../../lib/banks";
 import { planPrices, premedPrices } from "../../lib/prices";
 import { doctorHome, optionCount } from "../../lib/qc";
-import { mockFormat, mockFormats } from "../../lib/site";
+import { MOCKS, mockCount, mockFormat, mockFormats } from "../../lib/site";
 import { chosen, testing } from "../users";
 
 describe("doctors area", () => {
+  it("gives a doctors' paper only as many mocks as its pool fills without repeats", () => {
+    const pool: Record<string, number> = { Medicine: 480 };
+    expect(mockCount(mockFormats.pmed, (s) => pool[s] ?? 0)).toBe(4);
+    expect(mockCount(mockFormats.psurg, () => 0)).toBe(0);
+    expect(mockCount(mockFormats.bsc, () => 5000)).toBe(MOCKS);
+    expect(mockCount(mockFormats.mdcat, () => 0)).toBe(MOCKS);
+  });
+
   it("keeps doctor exams away from students while the area is off", () => {
     expect(cleanExams("doctors", ["pget-med"])).toEqual([]);
     expect(chosen({ area: "doctors", exams: "pget-med" }).area).toBe("medical");

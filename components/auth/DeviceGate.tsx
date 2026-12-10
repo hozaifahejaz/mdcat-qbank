@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { site } from "@/lib/site";
 import { ApiError } from "@/lib/api";
 import { type Device, checkDevice, claimDevice, friendlyError, signOut } from "@/lib/auth";
 import DeviceLimit from "@/components/auth/DeviceLimit";
@@ -37,6 +39,20 @@ export function admitted() {
    over it swaps the page for a lock screen with "Use it here". A tab that was let in a moment ago shows the next
    page straight away and checks behind it, so moving around never waits. The server enforces the same rule on data
    (requireActiveSession in server/routes.ts), so this screen is the friendly half, not the only guard. */
+/* What the first load says while it waits, in the saved page file too, so a slow connection never shows a bare spinner. */
+function Waiting({ className }: { className?: string }) {
+  const path = usePathname() ?? "";
+  const what = path === "/dashboard" ? "your dashboard" : path === "/test" ? "your test" : path.startsWith("/account") ? "your account" : path.startsWith("/admin") ? "the admin panel" : site.name;
+  return (
+    <div className={`center-state${className ? ` ${className}` : ""}`} role="status" aria-live="polite">
+      <div className="gate-loading">
+        <div className="spinner" aria-hidden="true" />
+        <p className="muted">Loading {what}…</p>
+      </div>
+    </div>
+  );
+}
+
 export default function DeviceGate({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<State>({ kind: "opening" });
 
@@ -94,7 +110,7 @@ export default function DeviceGate({ children }: { children: React.ReactNode }) 
   if (state.kind === "active" || state.kind === "opening") {
     return (
       <>
-        {state.kind === "opening" && <div className="center-state gate-wait" role="status"><div className="spinner" aria-label="Loading" /></div>}
+        {state.kind === "opening" && <Waiting className="gate-wait" />}
         <div className={state.kind === "opening" ? "gate-body" : "gate-in"}>{children}</div>
       </>
     );
@@ -128,11 +144,7 @@ export default function DeviceGate({ children }: { children: React.ReactNode }) 
       </div>
     );
   }
-  return (
-    <div className="center-state" role="status" aria-live="polite">
-      <div className="spinner" aria-label="Loading" />
-    </div>
-  );
+  return <Waiting />;
 }
 
 function Locked({ label, onTakeOver }: { label: string | null; onTakeOver: () => void }) {

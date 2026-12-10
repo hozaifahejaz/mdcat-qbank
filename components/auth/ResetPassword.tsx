@@ -11,6 +11,7 @@ import AfterSignIn from "@/components/auth/AfterSignIn";
 export default function ResetPassword() {
   const [token, setToken] = useState<string | null>(null);
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -65,13 +66,16 @@ export default function ResetPassword() {
           </>
         ) : (
           <form className="stack" onSubmit={submit} noValidate>
-            <label className="field">
-              <span>New password</span>
-              <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
-            </label>
+            <div className="field">
+              <label htmlFor="new-pw" style={{ fontSize: "0.8125rem", fontWeight: 600 }}>New password</label>
+              <div className="pw">
+                <input id="new-pw" className="input" type={show ? "text" : "password"} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} maxLength={200} />
+                <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide passwords" : "Show passwords"}>{show ? "Hide" : "Show"}</button>
+              </div>
+            </div>
             <label className="field">
               <span>Type it again</span>
-              <input className="input" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={8} />
+              <input className="input" type={show ? "text" : "password"} autoComplete="new-password" maxLength={200} value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={8} />
             </label>
             {error && <p className="note bad" role="alert">{error}</p>}
             <button className="pill pill-dark block" disabled={busy || !token || !password}>{busy ? "Saving…" : "Save and continue"}</button>

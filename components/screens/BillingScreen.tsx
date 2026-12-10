@@ -84,7 +84,7 @@ function Billing({ user }: { user: AccountUser }) {
           <p className="plan-name">{planNames[user.plan]}</p>
           <p className="muted">
             {paid
-              ? (user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. Nothing is charged automatically. Renew for {renewOff}% less.</> : "Every question bank, mock and past paper, with no end date.")
+              ? (user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. Nothing is charged automatically.</> : "Every question bank, mock and past paper, with no end date.")
               : "100 free questions, one mini mock and every answer explained."}
           </p>
           <div className="hello-ctas">

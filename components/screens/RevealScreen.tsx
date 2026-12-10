@@ -13,11 +13,16 @@ export default function RevealScreen() {
   const [found, setFound] = useState<null | "reading" | "none" | { id: string; confidence: number }>(null);
   const out = useRef<HTMLCanvasElement>(null);
 
+  const [bad, setBad] = useState("");
   function load(file?: File) {
     if (!file) return;
+    setBad("");
+    // Only a picture can be read; anything else (a PDF, a document) says so instead of leaving the last result up.
+    if (!file.type.startsWith("image/")) { setImg(null); setFound(null); return setBad("That file isn't a picture. Choose a screenshot (PNG or JPEG)."); }
     const url = URL.createObjectURL(file);
     const im = new Image();
     im.onload = () => { setImg(im); setFound("reading"); };
+    im.onerror = () => { setImg(null); setFound(null); setBad("That picture couldn't be opened. Try saving it as PNG or JPEG."); };
     im.src = url;
   }
 
@@ -75,6 +80,7 @@ export default function RevealScreen() {
           <input className="sr" type="file" accept="image/*" onChange={(e) => load(e.target.files?.[0])} />
           <span className="drop"><b>{img ? "Choose another image" : "Choose an image"}</b><span className="muted small">or drop it here</span></span>
         </label>
+        {bad && <p className="note-bad" role="alert">{bad}</p>}
         {found && (
           <div className={found === "reading" ? "note-chip" : found === "none" ? "note-warn" : "note-good"} role="status">
             {found === "reading" ? "Reading the code…"

@@ -7,6 +7,7 @@ import AuthFrame from "@/components/auth/AuthFrame";
 import NotConfigured from "@/components/auth/NotConfigured";
 import { site, supportHref } from "@/lib/site";
 import Turnstile from "@/components/auth/Turnstile";
+import { getCurrentUser } from "@/lib/user";
 
 /* Email a reset link. The reply is the same whether or not the email has an account, so this page
    can't be used to find out who has signed up. */
@@ -20,7 +21,12 @@ export default function ForgotPassword() {
   const [captchaReset, setCaptchaReset] = useState(0);
   const siteKey = config?.turnstileSiteKey ?? "";
 
-  useEffect(() => { setConfig(lastAuthConfig()); getAuthConfig().then(setConfig); }, []);
+  useEffect(() => {
+    setConfig(lastAuthConfig());
+    getAuthConfig().then(setConfig);
+    // Already signed in: the password is changed on the account page, as /signin and /signup move on too.
+    getCurrentUser().then((u) => { if (u) window.location.replace("/account"); });
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -64,12 +70,15 @@ export default function ForgotPassword() {
           <p className="lede">Enter the email you signed up with and we&apos;ll send you a link to choose a new password.</p>
         </div>
         {sent ? (
-          <p className="note good" role="status">If <b>{email.trim()}</b> has an account, a reset link is on its way. It can take a minute, and check your spam folder.</p>
+          <>
+            <p className="note good" role="status">If <b>{email.trim()}</b> has an account, a reset link is on its way. It can take a minute, and check your spam folder.</p>
+            <p className="fine">Nothing came? <button type="button" className="linkish" onClick={() => { setSent(false); setError(""); }}>Send it again or use another email</button></p>
+          </>
         ) : (
           <form className="stack" onSubmit={submit} noValidate>
             <label className="field">
               <span>Email</span>
-              <input className="input" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+              <input className="input" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
             </label>
             <Turnstile siteKey={siteKey} onToken={setCaptcha} resetKey={captchaReset} />
             {error && <p className="note bad" role="alert">{error}</p>}

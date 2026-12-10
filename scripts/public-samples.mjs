@@ -5,8 +5,8 @@
    file is committed, which keeps the site build free of any database.
 
    What goes public: for each MDCAT chapter, its free-set questions (up to five), topped up to fifteen with easy or
-   moderate questions that need no figure, one per topic first. For the AKU test, three questions from each
-   Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, every question (the whole paper is free to solve on its page) and
+   moderate questions that need no figure, one per topic first, then on three chapters a few figure questions
+   (FIGURES). For the AKU test, three questions from each Mathematics chapter and each science's reasoning chapter (the `aku` block). For the 2026 paper, every question (the whole paper is free to solve on its page) and
    the count of questions per chapter. For each topic page (lib/topic-match.json), up to fifteen more questions on that
    topic that no chapter page shows, and how many past paper questions were on it. Everything else stays behind sign-in.
 
@@ -41,6 +41,17 @@ function spread(rows, n, shown = []) {
   return pick;
 }
 
+/* A few figure questions, added after the other samples on the chapters where the paper prints diagrams, so the
+   public pages show what the bank's drawings look like. Picked by hand for clear figures. */
+const FIGURES = {
+  "Logical Reasoning/Patterns and sequences": ["LR-1017", "LR-1025", "LR-1035"],
+  "Chemistry/Organic chemistry": ["CHE-2017", "CHE-2029", "CHE-2031"],
+  "Physics/Force and motion": ["PHY-2001", "PHY-2007"],
+};
+const figured = (subject, chapter) => (FIGURES[`${subject}/${chapter}`] ?? [])
+  .map((id) => all(`SELECT ${cols}, s.figure FROM served s WHERE s.id = ?`, id)[0]).filter(Boolean)
+  .map((r) => ({ ...shape(r), figure: r.figure }));
+
 const chapters = {};
 for (const c of all(`SELECT s.subject, s.chapter, count(*) AS total FROM served s WHERE ${inMdcat} GROUP BY 1, 2 ORDER BY 1, 2`)) {
   const free = all(`SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 1 AND ${notSet} ORDER BY s.id LIMIT 5`, c.subject, c.chapter);
@@ -48,7 +59,7 @@ for (const c of all(`SELECT s.subject, s.chapter, count(*) AS total FROM served 
     `SELECT ${cols} FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? AND s.free = 0 AND ${plain} AND ${notSet} ORDER BY s.id`,
     c.subject, c.chapter);
   const more = spread(rest, PER - free.length, free.map((q) => q.topic));
-  (chapters[c.subject] ??= {})[c.chapter] = { total: c.total, samples: [...free, ...more].map(shape) };
+  (chapters[c.subject] ??= {})[c.chapter] = { total: c.total, samples: [...[...free, ...more].map(shape), ...figured(c.subject, c.chapter)] };
 }
 
 /* One past paper: how many questions each chapter gave, and every question (the whole paper is public and free to

@@ -24,7 +24,7 @@
 
 /* Form bits */
 .fld { display: grid; gap: 6px; min-width: 0; }
-.fld > span:first-child { font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.fld > span:first-child, .fld > label:first-child { font-size: .8125rem; font-weight: 600; color: var(--muted); }
 .dash input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), .dash select, .dash textarea {
   font: inherit; font-size: .9375rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 10px 12px; width: 100%; box-sizing: border-box; min-width: 0;
@@ -39,7 +39,7 @@
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font: inherit; font-size: .8125rem; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 0; background: var(--bg); cursor: pointer; display: inline-flex; gap: 6px; }
 .chip[aria-pressed="true"] { background: var(--pill); color: var(--on-pill); }
-.chip[aria-pressed="true"] .muted { color: inherit; opacity: .7; }
+.chip[aria-pressed="true"] .muted { color: inherit; opacity: .92; }
 .note-chip { font-size: .875rem; background: var(--sky); padding: 8px 12px; border-radius: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .note-good, .note-bad, .note-warn { font-size: .875rem; padding: 10px 12px; border-radius: 12px; margin: 0; }
 .note-good { background: color-mix(in srgb, var(--good) 11%, var(--card)); }
@@ -54,7 +54,7 @@
 .tab { font: inherit; font-weight: 600; font-size: .9375rem; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 11px; border: 0; background: var(--card); box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
 .tab i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
 .tab[aria-selected="true"], .tab[aria-current="page"] { background: var(--pill); color: var(--on-pill); }
-.tab[aria-selected="true"] .muted { color: inherit; opacity: .7; }
+.tab[aria-selected="true"] .muted { color: inherit; opacity: .92; }
 
 /* Segmented choice (mode, plan) */
 .seg { display: grid; gap: 8px; }
@@ -367,7 +367,8 @@ ul.legend .cell.flag::after { top: 4px; right: 4px; width: 8px; height: 8px; }
 .pp li .muted { font-size: .8125rem; }
 .pp-score { font-variant-numeric: tabular-nums; }
 .pp-act { display: flex; gap: 14px; align-items: center; justify-content: flex-end; }
-@media (max-width: 560px) { .pp li { grid-template-columns: minmax(0, 1fr) auto; } .pp-score, .pp li > .small { display: none; } }
+/* Phones: the score and date go on a second line under the title, beside Review and Retake. */
+@media (max-width: 560px) { .pp li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .pp-score, .pp li > .small { grid-column: 1; grid-row: 2; font-size: .8125rem; } .pp-act { grid-column: 2; grid-row: 1 / span 2; gap: 10px; } .pp li b { white-space: normal; } }
 
 /* Mistakes */
 .mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -451,7 +452,7 @@ ul.legend .cell.flag::after { top: 4px; right: 4px; width: 8px; height: 8px; }
 .stab { font: inherit; font-size: .875rem; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 10px; border: 0; background: var(--card); box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
 .stab span { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .stab[aria-pressed="true"] { background: var(--pill); color: var(--on-pill); }
-.stab[aria-pressed="true"] span { background: color-mix(in srgb, var(--on-pill) 18%, transparent); }
+.stab[aria-pressed="true"] span { background: color-mix(in srgb, var(--on-pill) 18%, transparent); color: inherit !important; }
 .stab.rep span { color: var(--bad); }
 .admin-cols { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; padding-top: 16px; align-items: start; }
 @media (max-width: 1080px) { .admin-cols { grid-template-columns: minmax(0, 1fr); } }
@@ -527,6 +528,8 @@ ul.legend .cell.flag::after { top: 4px; right: 4px; width: 8px; height: 8px; }
 .q-head .stage-tabs { padding: 2px; flex: 1; min-width: 0; }
 .ov { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+/* The tall bank card spans two rows, so the next card (Accounts) sits under the short To do list, not below both. */
+@media (min-width: 901px) { .ov > .ov-bank { grid-row: span 2; } }
 .todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .todo a { display: block; padding: 10px 14px; border-radius: 12px; background: var(--bg); font-size: .9375rem; }
 @media (hover: hover) { .todo a:hover { background: var(--blue-soft); } }
@@ -799,6 +802,8 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Bank tabs on Create a test: short names where the row would otherwise be cut off. */
 .ptabs .tab-short { display: none; }
 @media (max-width: 1180px) { .ptabs .tab-full { display: none; } .ptabs .tab-short { display: inline; } }
+/* More banks than one row holds (staff see every bank): the row wraps on a wide screen instead of hiding some. */
+@media (min-width: 761px) { .ptabs.many { flex-wrap: wrap; } }
 
 /* Dashboard head: the greeting on the left, the exam switch and Suggestions together on the right. */
 .home-head > div:first-child { flex: 1 1 320px; min-width: 0; }
@@ -872,8 +877,9 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .xblocks p { margin: 0; }
 .xblocks .xh { margin: 6px 0 0; font-size: 1em; font-weight: 700; }
 .xlist { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
-.xkey { padding: 10px 14px; border-radius: 12px; background: var(--sky); color: var(--ink); display: grid; gap: 2px; }
-.xkey b { font-size: .8125em; letter-spacing: .02em; }
+.xkey { padding: 12px 16px; border-radius: 12px; background: var(--sky); color: var(--ink); display: grid; gap: 4px; box-shadow: inset 3px 0 0 var(--blue, #2563eb); }
+.xkey-label { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.xkey p { margin: 0; }
 .xtable { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line);
   background:
     linear-gradient(to right, var(--card) 40%, transparent) left center / 28px 100% no-repeat local,
@@ -883,17 +889,46 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     var(--card); }
 .xtable table { border-collapse: collapse; width: 100%; font-size: .9375em; line-height: 1.45; }
 .xtable th, .xtable td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.xtable th { background: var(--bg); font-weight: 700; }
+.xtable th + th, .xtable td + td { border-left: 1px solid var(--line); }
+.xtable th { background: color-mix(in srgb, var(--ink) 6%, var(--card)); font-size: .875em; font-weight: 700; }
+.xtable tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.xtable td:first-child { font-weight: 600; }
 .xtable tr:last-child td { border-bottom: 0; }
-.xflow { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; gap: 22px; }
-.xflow > li { position: relative; max-width: 100%; }
-.xflow > li + li::before { content: ""; position: absolute; left: 50%; top: -18px; height: 14px; border-left: 2px solid var(--muted); }
-.xflow > li + li::after { content: ""; position: absolute; left: calc(50% - 5px); top: -8px; border: 5px solid transparent; border-top-color: var(--muted); border-bottom: 0; }
-.xf-step { padding: 8px 14px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; }
-.xf-ask { display: grid; gap: 10px; justify-items: center; width: 100%; }
-.xf-q { padding: 8px 14px; border-radius: 10px; background: var(--lemon); color: var(--ink); text-align: center; font-weight: 600; }
-.xf-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; }
-.xf-way { padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; gap: 2px; text-align: center; }
+.xtable tr.xnote td { font-weight: 400; background: color-mix(in srgb, var(--ink) 3%, transparent); }
+@media (max-width: 480px) {
+  .xtable th, .xtable td { padding: 7px 8px; }
+  /* Five or more columns: each row a small card, every value under its column's name. */
+  .xtable.xwide { background: none; box-shadow: none; overflow: visible; }
+  .xtable.xwide thead { display: none; }
+  .xtable.xwide table, .xtable.xwide tbody, .xtable.xwide tr, .xtable.xwide td { display: block; width: auto; }
+  .xtable.xwide tr { margin-bottom: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .xtable.xwide tbody tr:nth-child(even) td { background: none; }
+  .xtable.xwide td { border: 0; border-bottom: 1px solid var(--line); }
+  .xtable.xwide td + td { border-left: 0; }
+  .xtable.xwide td:last-child { border-bottom: 0; }
+  .xtable.xwide td[data-th]:not(:first-child)::before { content: attr(data-th); display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
+}
+/* Flowcharts: a column of equal-width steps joined by arrows down the left, branches hanging inside their step. */
+.xflow { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; max-width: 560px; }
+.xflow > li { position: relative; }
+.xflow > li + li::before { content: ""; position: absolute; left: 26px; top: -19px; height: 13px; border-left: 2px solid var(--muted); }
+.xflow > li + li::after { content: ""; position: absolute; left: 22px; top: -8px; border: 5px solid transparent; border-top-color: var(--muted); border-bottom: 0; }
+.xf-step { padding: 10px 14px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
+.xf-step.has-n { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; }
+.xf-step.has-n > .xf-sub { grid-column: 2; }
+.xf-step.xf-head > span { font-weight: 700; }
+.xf-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 6px; background: var(--bg); font-size: .8125em; margin-right: 6px; }
+.xf-sub { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: .9375em; }
+.xf-sub .xf-sub { margin-top: 4px; }
+.xf-sub > li.xf-to { list-style: none; position: relative; }
+.xf-sub > li.xf-to::before { content: "\2192"; position: absolute; left: -1.1em; color: var(--muted); }
+.xf-sub > li.xf-num { list-style: none; margin-left: -1.2em; }
+.xf-pre { margin: 0; padding: 12px; overflow-x: auto; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); font: .8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.xf-ask { display: grid; gap: 10px; }
+.xf-q { padding: 10px 14px; border-radius: 10px; background: var(--lemon); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 18%, transparent); }
+.xf-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .xf-ways { grid-template-columns: 1fr; } }
+.xf-way { padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; gap: 2px; }
 .xf-way b { font-size: .8125em; color: var(--muted); }
 
 /* Save state beside the question counter in timed tests: a quiet tick, or how many answers are still waiting. */
@@ -907,6 +942,17 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .setup-go-txt b { overflow-wrap: anywhere; }
 .neg-note { margin: 0 0 8px; font-size: .8125rem; font-weight: 600; color: var(--warn); }
 .cell.shut { opacity: .45; cursor: default; }
+/* One-way mock (FCPS Part 1): a skipped question waiting for its one return keeps full colour and a warm ring. */
+.cell.skipped { opacity: 1; box-shadow: inset 0 0 0 2px var(--warn); }
+.pal-note { margin: 0; font-size: .75rem; }
+.pnoback { font-size: .75rem; line-height: 1.3; justify-self: start; max-width: 15em; }
+/* Phones: an unanswered option keeps no space for the tick (it appears with the answer), so five options with
+   two-line text fit on one screen more often. */
+@media (max-width: 520px) {
+  button.opt { grid-template-columns: 20px auto minmax(0, 1fr); gap: 8px; min-height: 44px; padding: 8px 8px 8px 6px; }
+  button.opt .omark { display: none; }
+  .opts:has(> li:nth-child(5)) { gap: 0; }
+}
 .cell.neg { box-shadow: inset 0 -3px 0 var(--warn); }
 
 /* Receipts on phones: each payment a small block, so nothing is cut off at the edge. */
@@ -923,9 +969,54 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Small links in the app get a finger-sized target without looking any bigger. */
 .link.quiet, .pal-h .link, .rv-acts .link { padding-block: 10px; margin-block: -10px; display: inline-block; }
 /* Phones zoom the page when a field under 16 px is tapped. */
-@media (max-width: 760px) { input, select, textarea { font-size: max(16px, 1em); } }
+@media (max-width: 760px), (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em); } }
 
 /* A data table inside a stem (lib/blocks.tsx StemText): set apart from the question text and kept at text weight. */
 .stem-table { display: block; margin: 10px 0; white-space: normal; font-size: .875em; font-weight: 400; }
 /* A long reading passage in a stem: set apart in smaller, lighter text, with the question itself below it. */
 .stem .passage { display: block; margin-bottom: 12px; padding-left: 12px; border-left: 3px solid var(--line); font-size: 1rem; font-weight: 400; }
+
+/* Navigator: the numbers scroll inside the sheet, the key and the End button stay pinned at its foot. */
+.palette { overflow: hidden; grid-template-rows: auto minmax(0, 1fr) auto; }
+.pal-body { overflow-y: auto; min-height: 0; display: grid; gap: 14px; align-content: start; overscroll-behavior: contain; }
+.pal-foot { display: grid; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* "Not answered" in the key: an outline, so the sample doesn't vanish into the sheet. */
+ul.legend .cell { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muted) 55%, transparent); }
+/* A dialog taller than a small phone scrolls inside the screen, so its buttons can always be reached. */
+.dlg { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+/* Question text at a reading width on wide screens, in the player and in review lists. */
+.stem, .rq { max-width: 75ch; }
+/* An opened review row keeps the line breaks of a passage or a list of statements. */
+.ritem details[open] .rq { white-space: pre-line; }
+.ritem sub, .ritem sup { font-size: max(12px, .75em); }
+.rflag { display: none; color: var(--warn); margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 520px) { .rflag { display: inline; } }
+.rbody > .dpill { justify-self: start; }
+/* Very wide screens: the player starts one text size up, so the question doesn't look lost on the page. */
+@media (min-width: 1900px) { .qsize-0 .stem { font-size: 1.25rem; } .qsize-0 .opt { font-size: 1.125rem; } }
+/* Results: sets still in progress, each with Continue and End. */
+.open-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.open-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 12px 0; }
+.open-list li + li { border-top: 1px solid var(--line); }
+.open-t { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.open-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Small phones: a narrower gutter before the option text, so long options keep a usable column. */
+@media (max-width: 380px) { .opt { grid-template-columns: 16px 18px auto minmax(0, 1fr); gap: 6px; padding-right: 6px; } .opt .omark { width: 16px; } .opt .oradio { width: 18px; height: 18px; } }
+/* Small text that sat just under 4.5:1: the initials in dark mode and the amber "Skipped" label in light mode. */
+:root[data-theme="dark"] .avatar { background: #2f55f0; }
+:root:not([data-theme="dark"]) .rstat.skipped { color: color-mix(in srgb, var(--warn) 82%, #000); }
+/* Touch screens: text links in lists and small buttons get a finger-sized target. */
+@media (pointer: coarse) {
+  .recent td .link, .pp-act .link, .link.rlist-all, .hello-ctas .link { padding-block: 10px; margin-block: -10px; display: inline-block; }
+  .dash .dpill.small { min-height: 40px; }
+}
+/* While a dialog or the Navigator dims the page, the coded blocks are taken away: under a scrim they could be seen.
+   The text mark on the question itself stays. */
+body:has(.dlg-scrim) .wm-code, body:has(.pscrim) .wm-code { visibility: hidden; }
+/* Admin tickets on phones: the ticket text takes the full width, its status on a line underneath. */
+@media (max-width: 640px) {
+  table.tk-table thead { display: none; }
+  table.tk-table, table.tk-table tbody, table.tk-table tr, table.tk-table td { display: block; width: auto; }
+  table.tk-table td:first-child { min-width: 0; }
+  table.tk-table td + td { border-top: 0; padding-top: 0; }
+}
