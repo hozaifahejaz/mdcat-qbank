@@ -69,6 +69,11 @@ function Billing({ user }: { user: AccountUser }) {
       <PageHead title="Plan and billing" />
       <AccountTabs active="/account/billing" />
       {back && <p className={back === "failed" ? "note-bad" : "note-good"} role="status">{backWords[back]}</p>}
+      {!back && receipts?.some((r) => r.status === "pending") && (
+        <p className="note-good" role="status">
+          Your payment sent on {day(receipts.find((r) => r.status === "pending")!.date)} is being checked. Your plan opens as soon as it is approved, usually within a few hours.
+        </p>
+      )}
 
       <div className="cols even">
         <section className={`dcard panel plan${paid ? "" : " free"}`} aria-labelledby="plan-h">
@@ -103,14 +108,14 @@ function Billing({ user }: { user: AccountUser }) {
           <p className="muted">No payments yet.</p>
         ) : (
           <div className="table-scroll">
-            <table className="recent">
+            <table className="recent rcpts">
               <thead>
                 <tr><th scope="col">Receipt</th><th scope="col">Item</th><th scope="col">Paid with</th><th scope="col">Date</th><th scope="col" className="num">Amount</th><th scope="col">Status</th><th scope="col"><span className="sr">Download</span></th></tr>
               </thead>
               <tbody>
                 {(receipts ?? []).map((r) => (
                   <tr key={r.id}>
-                    <th scope="row"><code>{r.id}</code></th>
+                    <th scope="row">MP-{r.id.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase()}</th>
                     <td>{r.item}</td>
                     <td>{paidWith[r.method] ?? r.method}</td>
                     <td>{day(r.date)}</td>

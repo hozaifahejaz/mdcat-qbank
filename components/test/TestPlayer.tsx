@@ -1,6 +1,6 @@
 "use client";
 
-import { Figure } from "@/components/test/Figure";
+import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { go as leave } from "@/components/Nav";
 import Explanation, { AnsweredOptions, ResultStrip } from "@/components/test/Explanation";
@@ -9,10 +9,11 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
 import { clock, letters, script } from "@/lib/format";
-import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, setBookmark } from "@/lib/study";
+import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, savePosition, setBookmark } from "@/lib/study";
 import type { Question } from "@/lib/bank";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
+import { NEG_MARK } from "@/lib/site";
 
 const SIZE_KEY = "q-text-size";
 const sizeNames = ["Normal", "Large", "Larger"];
@@ -29,13 +30,26 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const { mode, title, items } = attempt;
   const n = items.length;
   const tutor = mode === "tutor";
-  const [i, setI] = useState(() => Math.max(0, items.findIndex((x) => x.answer === null && !x.checked)));
+  const [i, setI] = useState(() => {
+    // A one-way mock reopens on the first question not yet left behind, or the skipped one being answered.
+    const p = attempt.position;
+    if (attempt.noBack && attempt.mode !== "tutor" && p?.behind?.length) {
+      const back = new Set(p.behind), ret = new Set(p.returned ?? []);
+      const ahead = items.findIndex((_, k) => !back.has(k));
+      if (ahead >= 0) return ahead;
+      const open = items.findIndex((x, k) => x.answer === null && !ret.has(k));
+      return open >= 0 ? open : items.length - 1;
+    }
+    return Math.max(0, items.findIndex((x) => x.answer === null && !x.checked));
+  });
   // FCPS Part 1 mocks (attempt.noBack): Next can't be undone. Questions left behind are shut, except one left
   // unanswered, which comes back once after the last question. A page reload counts everything before the first
   // unanswered question as left behind.
   const oneWay = !!attempt.noBack && mode !== "tutor";
-  const [behind, setBehind] = useState<Set<number>>(() => new Set(oneWay ? items.map((_, k) => k).filter((k) => k < Math.max(0, items.findIndex((x) => x.answer === null && !x.checked))) : []));
-  const [returned, setReturned] = useState<Set<number>>(() => new Set());
+  // The place is kept on the server (savePosition), so a reload carries on exactly where the candidate was.
+  const kept = attempt.position;
+  const [behind, setBehind] = useState<Set<number>>(() => new Set(!oneWay ? [] : kept?.behind ?? items.map((_, k) => k).filter((k) => k < Math.max(0, items.findIndex((x) => x.answer === null && !x.checked)))));
+  const [returned, setReturned] = useState<Set<number>>(() => new Set(oneWay ? kept?.returned ?? [] : []));
   const [answers, setAnswers] = useState<(number | null)[]>(() => items.map((x) => x.answer));
   const [flagged, setFlagged] = useState<boolean[]>(() => items.map((x) => x.flagged));
   const [reveals, setReveals] = useState<(Question | null)[]>(() => items.map((x) => x.reveal));
@@ -66,7 +80,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const chosen = answers[i] ?? null;
   const reveal = tutor ? reveals[i] : null;
   const answered = tutor ? reveals.filter(Boolean).length : answers.filter((a) => a !== null).length;
-  const modeName = mode === "mock" ? "Mock" : tutor ? (left === null ? "Tutor" : "Timed tutor") : left === null ? "Test" : "Timed test";
+  const modeName = attempt.kind === "past-paper" ? "Past paper" : mode === "mock" ? "Mock" : tutor ? (left === null ? "Tutor" : "Timed tutor") : left === null ? "Test" : "Timed test";
 
   /* Adds the time since the question came up to its total, and starts counting again from now. */
   const tally = (k: number, counts: boolean) => {
@@ -77,6 +91,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   };
 
   const leaving = useRef(false);
+  const flushRef = useRef<() => Promise<boolean>>(async () => true);
+  const timeUp = useRef(false);
   // Answers still being locked in behind a result that is already on screen.
   const locks = useRef(new Set<Promise<void>>());
   const submit = useCallback(async () => {
@@ -85,13 +101,19 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     setBusy(true);
     try {
       await Promise.allSettled([...locks.current]);
+      // Every answer must be on the server before the test is marked. With the clock run out the server marks it
+      // anyway, so then it goes ahead with what it has.
+      if (!(await flushRef.current()) && !timeUp.current) {
+        const k = unsaved.current.size;
+        throw new Error(`${k} answer${k === 1 ? " hasn't" : "s haven't"} reached us yet. Check your connection and press End test again. Nothing is lost.`);
+      }
       const done = await finishTest(attempt.id);
       // Nothing was checked, so there's no result to show.
       leave(done.empty ? "/practice" : `/review?id=${encodeURIComponent(attempt.id)}`);
     } catch (e) {
       leaving.current = false;
       setBusy(false);
-      setProblem(friendlyError(e));
+      setProblem(e instanceof Error && !(e instanceof ApiError) ? e.message : friendlyError(e));
     }
   }, [attempt.id]);
 
@@ -99,27 +121,83 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
-  useEffect(() => { if (left !== null && left <= 0) submit(); }, [left, submit]);
+  useEffect(() => { if (left !== null && left <= 0) { timeUp.current = true; submit(); } }, [left, submit]);
+
+  /* Answers and flags that haven't reached the server yet, the latest per question. A save that fails on a dropped
+     connection stays here and is sent again every few seconds, as soon as the browser is back online, and before the
+     test ends, so nothing picked offline is lost. Kept on this device too, so a reload while offline keeps them. */
+  type Unsaved = { answer: number | null; flag: boolean; secs: number; seq: number; flagOnly: boolean };
+  const store = `unsaved:${attempt.id}`;
+  const unsaved = useRef(new Map<number, Unsaved>());
+  const inflight = useRef(new Set<number>());
+  const seq = useRef(0);
+  const [waiting, setWaiting] = useState<number[]>([]);
+  const sync = () => {
+    setWaiting([...unsaved.current.keys()].sort((a, b) => a - b));
+    try {
+      if (unsaved.current.size) localStorage.setItem(store, JSON.stringify([...unsaved.current]));
+      else localStorage.removeItem(store);
+    } catch {}
+  };
+  const send = (k: number): Promise<boolean> => {
+    const u = unsaved.current.get(k);
+    if (!u) return Promise.resolve(true);
+    if (inflight.current.has(k)) return Promise.resolve(false);
+    inflight.current.add(k);
+    pending.current++;
+    const mine = u.seq;
+    return saveAnswer(attempt.id, items[k]!.idx, u.answer, u.flag, u.secs, u.flagOnly)
+      .then(() => true, (e) => {
+        if (e instanceof ApiError && (e.code === "time_up" || e.code === "finished")) {
+          if (!leaving.current) { leaving.current = true; leave(`/review?id=${encodeURIComponent(attempt.id)}`); }
+          return true;
+        }
+        // Already checked, or refused outright: sending it again can't help.
+        if (e instanceof ApiError && (e.code === "locked" || (e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429))) return true;
+        return false;
+      })
+      .then((done) => {
+        inflight.current.delete(k);
+        pending.current--;
+        const now = unsaved.current.get(k);
+        if (done && now?.seq === mine) unsaved.current.delete(k);
+        sync();
+        // A newer pick came in while this one was on its way: send that too.
+        if (done && now && now.seq !== mine) return send(k);
+        return done;
+      });
+  };
+  const flush = async () => (await Promise.all([...unsaved.current.keys()].map(send))).every(Boolean);
+  flushRef.current = flush;
+  const save = (k: number, answer: number | null, flag: boolean, flagOnly = false) => {
+    unsaved.current.set(k, { answer, flag, secs: tally(k, !reveals[k]), seq: ++seq.current, flagOnly });
+    sync();
+    void send(k);
+  };
+  // Picks made offline before a reload come back from this device and are sent again.
+  useEffect(() => {
+    let kept: [number, Unsaved][] = [];
+    try { kept = JSON.parse(localStorage.getItem(store) || "[]"); } catch {}
+    if (!Array.isArray(kept) || !kept.length) return;
+    for (const [k, u] of kept) if (items[k] && !items[k]!.checked) unsaved.current.set(k, { ...u, seq: ++seq.current });
+    setAnswers((a) => a.map((x, k) => { const u = unsaved.current.get(k); return u && !u.flagOnly ? u.answer : x; }));
+    setFlagged((f) => f.map((x, k) => unsaved.current.get(k)?.flag ?? x));
+    sync();
+    void flush();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const retry = () => { if (unsaved.current.size) void flush(); };
+    const t = setInterval(retry, 5000);
+    window.addEventListener("online", retry);
+    return () => { clearInterval(t); window.removeEventListener("online", retry); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Only unsaved answers need a warning; everything else is already on the server.
   useEffect(() => {
-    const warn = (e: BeforeUnloadEvent) => { if (pending.current > 0 && !leaving.current) e.preventDefault(); };
+    const warn = (e: BeforeUnloadEvent) => { if ((pending.current > 0 || unsaved.current.size > 0) && !leaving.current) e.preventDefault(); };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
-
-  const save = (k: number, answer: number | null, flag: boolean) => {
-    pending.current++;
-    saveAnswer(attempt.id, items[k]!.idx, answer, flag, tally(k, !reveals[k]))
-      .then(() => setProblem(""))
-      .catch((e) => {
-        if (e instanceof ApiError && (e.code === "time_up" || e.code === "finished")) {
-          leaving.current = true;
-          leave(`/review?id=${encodeURIComponent(attempt.id)}`);
-        } else if (!(e instanceof ApiError && e.code === "locked")) setProblem(`Your last answer didn't save. ${friendlyError(e)}`);
-      })
-      .finally(() => { pending.current--; });
-  };
 
   const out = struck[i] ?? [];
   const strike = (o: number) => {
@@ -152,7 +230,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const toggleFlag = () => {
     const f = !flagged[i];
     setFlagged((x) => x.map((v, k) => (k === i ? f : v)));
-    if (!reveal) save(i, answers[i] ?? null, f);
+    // After the answer is shown only the flag changes; the answer itself is locked.
+    save(i, answers[i] ?? null, f, !!reveal);
   };
   /* Tutor sets: the result of the question on screen is fetched while the student reads it, so Submit shows it
      without waiting on the network. Held in memory only, and never asked for in a timed test or a mock. */
@@ -230,8 +309,14 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const go = (k: number) => {
     if (oneWay) {
       if (k !== ahead()) return;
-      setBehind((b) => new Set(b).add(i));
-      if (behind.has(k)) setReturned((r) => new Set(r).add(k));
+      const nb = new Set(behind).add(i);
+      const nr = new Set(returned);
+      if (behind.has(k)) nr.add(k);
+      setBehind(nb);
+      setReturned(nr);
+      // Shut for good: everything left behind that is answered or has had its one return, except where we're going.
+      const closed = [...nb].filter((x) => x !== k && (answers[x] !== null || nr.has(x)));
+      savePosition(attempt.id, { behind: [...nb], returned: [...nr], closed }).catch(() => {});
     }
     tally(i, !reveals[i]);
     setI(Math.max(0, Math.min(n - 1, k)));
@@ -260,7 +345,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
       else if (e.key === "Enter") {
         // Enter submits and then moves on, even with an option still focused from a click. Other focused controls keep their own Enter.
         const t = e.target as HTMLElement;
-        if (sheet || (t.closest("button, a") && !t.closest(".opt, .pfoot, .qsubmit"))) return;
+        if (sheet || (t.closest("button, a") && !t.closest(".opt, .pnext, .qsubmit"))) return;
         e.preventDefault();
         if (busy) return;
         if (canSubmit) check();
@@ -318,7 +403,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             <span>Exit</span>
           </button>
           <div className="ptitle">
-            <b>{i + 1} <span className="muted">of {n}</span></b>
+            <b>{i + 1} <span className="muted">of {n}</span>{!tutor && <span className={`psaved${waiting.length ? " wait" : ""}`} title={waiting.length ? "Waiting to save" : "All answers saved"} aria-label={waiting.length ? `${waiting.length} waiting to save` : "All answers saved"}>{waiting.length ? `${waiting.length} unsaved` : "✓"}</span>}</b>
             <span className="muted hide-xs">{modeName} · {title}</span>
           </div>
           <div className="ptop-end">
@@ -341,22 +426,30 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
       <main className="pbody dwrap">
         {note && i === 0 && <p className="note-chip">{note}</p>}
-        {problem && <p className="note-bad" role="alert">{problem}</p>}
+        {problem && !dialog && <p className="note-bad" role="alert">{problem}</p>}
+        {waiting.length > 0 && (
+          <p className="note-bad" role="status">
+            {waiting.length === 1 ? `Your answer to question ${waiting[0]! + 1} is waiting to save.` : `${waiting.length} answers are waiting to save (questions ${waiting.slice(0, 6).map((k) => k + 1).join(", ")}${waiting.length > 6 ? "…" : ""}).`}{" "}
+            It stays picked here and is sent as soon as the connection is back.
+          </p>
+        )}
         <Protected user={user}>
           <article key={i} className="qpage" aria-labelledby="stem">
             <div className="qhead">
               <h1 className="qno">Question {i + 1}</h1>
               <span className="qacts">
-                <button type="button" className={`qact${flagged[i] ? " on" : ""}`} aria-pressed={flagged[i]} title="Flag this question to come back to it in this test" onClick={toggleFlag}>
+                {!oneWay && <button type="button" className={`qact${flagged[i] ? " on" : ""}`} aria-pressed={flagged[i]} title="Flag this question to come back to it in this test" onClick={(e) => { toggleFlag(); if (e.detail > 0) e.currentTarget.blur(); }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill={flagged[i] ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>
                   <span>{flagged[i] ? "Flagged" : "Flag"}</span>
-                </button>
-                <button type="button" className={`qact${marked ? " on" : ""}`} aria-pressed={marked} title={marked ? "Remove this bookmark" : "Bookmark this question to find it again under My mistakes"} onClick={toggleMark}>
+                </button>}
+                <button type="button" className={`qact${marked ? " on" : ""}`} aria-pressed={marked} title={marked ? "Remove this bookmark" : "Bookmark this question to find it again under My mistakes"} onClick={(e) => { toggleMark(); if (e.detail > 0) e.currentTarget.blur(); }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill={marked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
                   <span>{marked ? "Bookmarked" : "Bookmark"}</span>
                 </button>
               </span>
             </div>
+            {!tutor && (attempt.negFirst ?? 0) > item.idx && <p className="neg-note">Minus {NEG_MARK} if wrong</p>}
+            {oneWay && behind.has(i) && <p className="neg-note">Skipped question, back once. After Next it closes.</p>}
             <p id="stem" className="stem" {...script(q.stem)}>{rich(q.stem)}</p>
             <Figure svg={q.figure} />
 
@@ -397,7 +490,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
             {!reveal && (
               <p className="qfoot">
-                <span className="kbd-hint muted hide-sm">A to D to pick · Enter to {tutor ? "submit" : "move on"} · right-click to cross out</span>
+                <span className="kbd-hint muted hide-sm">{q.options.length > 4 ? "A to E" : "A to D"} or 1 to {q.options.length} to pick · Enter to {tutor ? "submit" : "move on"} · arrows to move · right-click to cross out</span>
                 <span className="kbd-hint muted show-sm">Hold an option to cross it out</span>
                 <button type="button" className="link quiet" onClick={() => setDialog("report")}>Report a problem</button>
               </p>
@@ -419,8 +512,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                 <button
                   key={k}
                   type="button"
-                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}`}
-                  aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}`}
+                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}${oneWay && k !== i ? " shut" : ""}${(attempt.negFirst ?? 0) > items[k]!.idx && !tutor ? " neg" : ""}`}
+                  aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
                   aria-current={k === i || undefined}
                   disabled={oneWay && k !== i}
                   onClick={() => go(k)}
@@ -439,6 +532,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         ) : (
           <ul className="legend">
             <li><i className="cell done" />Answered</li>
+            {(attempt.negFirst ?? 0) > 0 && <li><i className="cell neg" />Minus {NEG_MARK} if wrong</li>}
             <li><i className="cell" />Not answered</li>
             <li><i className="cell flag" />Flagged</li>
           </ul>
@@ -472,8 +566,9 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>. {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : "There's no negative marking, so an answer on every question can only help."}
+            <b>{flagged.filter(Boolean).length} flagged</b>.{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null}{(attempt.negFirst ?? 0) > 0 && !tutor ? <> Each wrong answer in Q1 to Q{attempt.negFirst} loses {NEG_MARK}.</> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : attempt.kind === "mini-mock" ? "This is your one mini mock: it can't be sat again once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
+          {problem && <p className="note-bad" role="alert">{problem}</p>}
           <div className="dlg-actions">
             <button type="button" className="dpill light" onClick={() => setDialog(null)}>Keep going</button>
             <button type="button" className="dpill dark" disabled={busy} onClick={submit}>{busy ? "Ending…" : "End test"}</button>
@@ -497,14 +592,33 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 }
 
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
+  // Focus moves into the dialog (to its first button, which is always the safe one), stays there while it is open,
+  // and goes back to the button that opened it when it closes.
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    const all = () => [...(box.current?.querySelectorAll<HTMLElement>("button, a[href], input, textarea, select") ?? [])].filter((x) => !x.hasAttribute("disabled"));
+    (box.current?.querySelector<HTMLElement>(".dlg-actions button, .dlg-actions a, input, button") ?? box.current)?.focus();
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const f = all();
+      if (!f.length) return;
+      const first = f[0]!, last = f[f.length - 1]!;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!box.current?.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trap);
+    return () => { document.removeEventListener("keydown", trap); before?.focus?.(); };
+  }, []);
   return (
     <div className="dlg-scrim" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="dlg dcard" role="dialog" aria-modal="true" aria-labelledby="dlg-h">
+      <div ref={box} tabIndex={-1} className="dlg dcard" role="dialog" aria-modal="true" aria-labelledby="dlg-h">
         <h2 id="dlg-h">{title}</h2>
         {children}
       </div>

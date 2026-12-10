@@ -23,7 +23,7 @@ export function hit(db: D1Database, key: string, windowMs: number) {
 export function overLimit(row: Counter | null | undefined, limit: number, windowMs: number): void {
   if (row && row.count > limit) {
     const wait = Math.max(1, Math.ceil((row.window_start + windowMs - Date.now()) / 1000));
-    throw fail(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retry_after: wait });
+    throw fail(429, "rate_limited", `Too many tries. Please try again in ${waitWords(wait)}.`, { retry_after: wait });
   }
 }
 
@@ -36,7 +36,7 @@ export function peeked(row: Counter | null | undefined, limit: number, windowMs:
   const now = Date.now();
   if (row && row.window_start >= now - windowMs && row.count >= limit) {
     const wait = Math.max(1, Math.ceil((row.window_start + windowMs - now) / 1000));
-    throw fail(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retry_after: wait });
+    throw fail(429, "rate_limited", `Too many tries. Please try again in ${waitWords(wait)}.`, { retry_after: wait });
   }
 }
 
@@ -76,4 +76,12 @@ export function spend(db: D1Database, key: string, n: number, windowMs: number) 
          window_start = CASE WHEN window_start < ?3 THEN ?2 ELSE window_start END`,
     )
     .bind(key, now, now - windowMs, n);
+}
+
+/* "about 12 minutes", "a minute", "about 2 hours": how long until a limit lets the next try through. */
+export function waitWords(seconds: number): string {
+  if (seconds <= 60) return "a minute";
+  const m = Math.ceil(seconds / 60);
+  if (m < 90) return `${m} minutes`;
+  return `about ${Math.round(m / 60)} hours`;
 }

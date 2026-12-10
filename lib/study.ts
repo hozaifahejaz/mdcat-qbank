@@ -39,14 +39,16 @@ export type StartOptions = {
   /* Practice sets: which questions to draw from, and the two switches (explanations as you go, and a clock). */
   filters?: Filter[]; tutor?: boolean; timed?: boolean;
   ids?: string[]; mock?: number; paper?: number; title?: string;
+  /* A one-question "Try it again" from My mistakes: no limit, and kept out of Results. */
+  retry?: boolean;
 };
 
 export type Item = { idx: number; q: Asked; answer: number | null; flagged: boolean; checked: boolean; bookmarked: boolean; seconds: number | null; reveal: Question | null; stats: Stats | null };
 /* noBack: an FCPS Part 1 mock, where Next can't be undone and a skipped question comes back once (lib/site.ts). */
-export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[]; noBack?: boolean };
+export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[]; noBack?: boolean; negFirst?: number; position?: { behind?: number[]; returned?: number[] } | null };
 
-export type Scored = { q: Question; chosen: number | null; flagged: boolean; bookmarked: boolean; seconds: number | null; stats: Stats | null };
-export type Review = { attempt: TestResult & { mode: Mode; seconds: number }; withdrawn: number; unanswered?: number; items: Scored[] };
+export type Scored = { idx?: number; q: Question; chosen: number | null; flagged: boolean; bookmarked: boolean; seconds: number | null; stats: Stats | null };
+export type Review = { attempt: TestResult & { mode: Mode; seconds: number; negFirst?: number }; withdrawn: number; unanswered?: number; items: Scored[] };
 export type Mistake = { q: Question; chosen: number; date: string; tries: number };
 
 /* Questions available for a chapter (or a subject, several subjects, or the whole bank) to this student. */
@@ -89,7 +91,9 @@ const fetchAttempt = (id: string) => api<OpenAttempt | { finished: true; id: str
 /* A copy fetched a moment ago, when its link was pointed at, is used as it is; anything saved since asks again. */
 export const getOpenAttempt = (id: string) => cached(`attempt:${id}`, () => fetchAttempt(id));
 export const warmAttempt = (id: string) => warm(`attempt:${id}`, () => fetchAttempt(id));
-export const saveAnswer = (id: string, idx: number, answer: number | null, flagged: boolean, seconds?: number) => api("/api/study/answer", { body: { id, idx, answer, flagged, seconds } });
+export const saveAnswer = (id: string, idx: number, answer: number | null, flagged: boolean, seconds?: number, flagOnly = false) =>
+  api("/api/study/answer", { body: { id, idx, answer, flagged, seconds, ...(flagOnly ? { flagOnly: true } : {}) } });
+export const savePosition = (id: string, p: { behind: number[]; returned: number[]; closed: number[] }) => api("/api/study/position", { body: { id, ...p } });
 export const checkAnswer = (id: string, idx: number, answer: number, seconds?: number) => api<{ answer: number; reveal: Question; stats: Stats | null }>("/api/study/check", { body: { id, idx, answer, seconds } });
 /* Tutor sets: the result of the question on screen, fetched while it is being read, so Submit can show it at once
    (peekAnswer) and only has to lock the answer in behind it (lockAnswer). Kept in memory only. */
@@ -157,6 +161,7 @@ export function testHref(o: StartOptions): string {
   if (o.mock) p.set("mock", String(o.mock));
   if (o.paper) p.set("paper", String(o.paper));
   if (o.title) p.set("title", o.title);
+  if (o.retry) p.set("retry", "1");
   return `/test?${p}`;
 }
 
@@ -182,5 +187,6 @@ export function readTestHref(search: string): StartOptions {
     mock: Number(p.get("mock")) || undefined,
     paper: Number(p.get("paper")) || undefined,
     title: p.get("title") ?? undefined,
+    retry: p.get("retry") === "1" || undefined,
   };
 }

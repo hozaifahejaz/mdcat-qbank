@@ -53,7 +53,7 @@ async function ownTicket(c: Ctx, t: unknown, id: unknown): Promise<Row> {
     const s = await getSession(c.db, c.request);
     if (s) row = await c.db.prepare("SELECT * FROM tickets WHERE id = ? AND user_id = ?").bind(Number(id) || 0, s.user_id).first<Row>();
   }
-  if (!row) throw fail(404, "not_found", "We couldn't find that ticket. Open the link from your email again.");
+  if (!row) throw fail(404, "not_found", "We couldn't find that ticket. Open the link you saved when you sent it, or send a new message from the contact page.");
   return row;
 }
 

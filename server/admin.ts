@@ -695,6 +695,8 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare("SELECT count(*) AS n FROM users WHERE role = 'student' AND created_at > ?").bind(now - 30 * DAY),
       c.db.prepare("SELECT count(DISTINCT a.user_id) AS n FROM attempts a JOIN users u ON u.id = a.user_id WHERE u.role = 'student' AND u.created_at > ?").bind(now - 30 * DAY),
       c.db.prepare("SELECT count(DISTINCT user_id) AS n FROM payments WHERE status = 'paid' AND created_at > ?").bind(now - 30 * DAY),
+      // Bank transfers waiting for a decision: the one job here that earns money, so it leads the To do list.
+      c.db.prepare("SELECT count(*) AS n, coalesce(sum(amount), 0) AS amount FROM transfers WHERE status = 'pending'"),
     ]);
     const [res, more, visits, growth] = await Promise.all([base, extra, isAdmin ? visitSummary(c.db) : null, isAdmin ? keptActivity(c.db).catch(() => null) : null]);
     const n = (i: number) => (res[i]!.results[0] as { n: number } | undefined)?.n ?? 0;
@@ -707,6 +709,7 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     let activity: unknown[] = [];
     let watch: unknown[] = [];
     let tickets = 0;
+    let transfers = { n: 0, amount: 0 };
     let funnel: { visitors: number; signupPage: number; accounts: number; tested: number; paid: number } | null = null;
     if (more) {
       const t = more[0]!.results[0] as { total: number; week: number | null; staff: number | null };
@@ -720,8 +723,9 @@ const overviewRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       tickets = (more[5]!.results[0] as { n: number } | undefined)?.n ?? 0;
       const at = (i: number) => (more[i]!.results[0] as { n: number } | undefined)?.n ?? 0;
       funnel = { visitors: at(6), signupPage: at(7), accounts: at(8), tested: at(9), paid: at(10) };
+      transfers = (more[11]!.results[0] as { n: number; amount: number } | undefined) ?? transfers;
     }
-    return json({ byStage, liveBySubject, sentBackToMe: n(2), waitingBlind: n(3), openReports: me.role === "writer" ? 0 : n(4), waitlist, tickets, users, visits, activity, watch, funnel, growth: growth?.days ?? null });
+    return json({ byStage, liveBySubject, sentBackToMe: n(2), waitingBlind: n(3), openReports: me.role === "writer" ? 0 : n(4), waitlist, tickets, transfers, users, visits, activity, watch, funnel, growth: growth?.days ?? null });
   },
 };
 

@@ -21,7 +21,7 @@ export function collegeMeta(c: CollegePage) {
       : [`${c.name}, ${c.city}: Admission, Seats and Fee`, `${c.name}, ${c.city}: Admission and Fee`, `${c.name}, ${c.city}: Admission`, `${c.name}: Admission and Fee`, `${c.name}`]).find((t) => t.length <= 60) ?? c.name,
     description: m
       ? `${c.name}, ${c.city}: MBBS closed at ${pct(m.now)} on open merit (${m.nowLabel})${m.before ? `, against ${pct(m.before)} a year earlier` : ""}. Teaching hospitals, marks you need and how ${c.body ?? "admission"} works.`
-      : `${c.name} is a ${kind} medical college in ${where(c)}${c.seats ? ` with ${c.seats} MBBS seats a year` : ""}. ${kind === "private" ? "The PMDC fee cap, teaching" : "Teaching"} hospitals, who admits to it and the merit to aim for.`,
+      : `${c.name} is a ${kind} medical college in ${where(c)}${c.seats ? ` with ${c.seats} MBBS seats a year` : ""}. ${c.body === "AKU" ? "How AKU selects, its teaching hospital and fee." : `${kind === "private" ? "The PMDC fee cap, teaching" : "Teaching"} hospitals, who admits to it and the merit to aim for.`}`,
     path: collegePath(c),
     updated,
   });
@@ -48,15 +48,21 @@ export default function CollegeView({ c }: { c: CollegePage }) {
   });
   const others = near.length ? near : collegePages.filter((x) => x !== c && x.province === c.province).slice(0, 8);
   const trail = [{ name: "Home", href: "/" }, { name: "Medical colleges", href: "/medical-colleges" }, { name: c.name, href: collegePath(c) }];
-  const admits = c.body
+  // AKU runs its own selection and publishes no aggregate weights: its test shortlists, then interviews decide
+  // (AKU's MBBS admission information, aku.edu).
+  const aku = c.body === "AKU";
+  const admits = aku
+    ? "AKU selects its own students: its admission test shortlists candidates, who are then interviewed, and the final decision weighs the interviews, references and the MDCAT result. AKU asks for at least 70% in HSSC (FSc) or the equivalent. Check aku.edu for this year's dates."
+    : c.body
     ? `${c.body} admits to it on the aggregate: ${c.body === "NUMS" ? "the NUMS test" : c.body === "AKU" ? "AKU's own test" : "MDCAT"} ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}% and matric ${mdcat.weights.ssc}%.`
     : `It admits on the aggregate PMDC sets (MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%); check the college's own admission notice for how to apply.`;
   const faqs = [
     ...(m ? [{ q: `What is the closing merit of ${c.name}?`, a: `MBBS on open merit closed at ${pct(m.now)} (${m.nowLabel}).${m.before ? ` A year earlier it closed at ${pct(m.before)}.` : ""} Later lists close a little lower as seats move.` }] : []),
     ...(m ? [{ q: `How many MDCAT marks do I need for ${c.name}?`, a: at <= mdcat.mcqs ? `With ${fp}% in both FSc and matric, about ${at} out of ${mdcat.mcqs} reaches this year's closing merit. The table on this page gives other FSc marks.` : `With ${fp}% in FSc and matric even full marks would not reach this year's closing merit; higher FSc marks are needed.` }] : []),
-    { q: `How do I get admission to ${c.name}?`, a: `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, with at least ${entry.hssc}% in FSc pre-medical or equivalent. ${admits}` },
+    { q: `How do I get admission to ${c.name}?`, a: aku ? `Apply to AKU directly and sit its admission test. ${admits}` : `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, with at least ${entry.hssc}% in FSc pre-medical or equivalent. ${admits}` },
     ...(hospitals.length ? [{ q: `Which hospital is attached to ${c.name}?`, a: `PMDC lists ${list(hospitals)} as its teaching ${hospitals.length > 1 ? "hospitals" : "hospital"}.` }] : []),
-    ...(priv && c.body !== "UHS" ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
+    ...(aku ? [{ q: `What is the fee at ${c.name}?`, a: "AKU sets its own fee and publishes it with its admission information each year, along with its financial aid. Check aku.edu for the current figure." }] : []),
+    ...(priv && c.body !== "UHS" && !aku ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
     ...(priv && c.body === "UHS" ? [{ q: `What is the fee at ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
     ...(m ? [{ q: `Where does ${c.name} rank on merit?`, a: `It closed ${ordinal(m.rank)} highest of ${m.of} ${priv ? "private" : "public"} MBBS colleges on the ${m.list.replace(" private", "")} list.` }] : []),
   ];

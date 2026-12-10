@@ -140,7 +140,12 @@
 .weak li .muted { font-size: 0.8125rem; }
 
 /* Recent tests */
-.table-scroll { overflow-x: auto; margin-inline: -4px; }
+.table-scroll { overflow-x: auto; margin-inline: -4px;
+  background:
+    linear-gradient(to right, var(--card) 40%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .16), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .16), transparent) right center / 12px 100% no-repeat scroll; }
 .recent { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 560px; }
 .recent th, .recent td { text-align: left; padding: 11px 4px; border-top: 1px solid var(--line); white-space: nowrap; }
 .recent thead th { border-top: 0; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 0; }
@@ -641,7 +646,7 @@
 
 /* Across the top of every student page while an admin is testing as a student (components/app/AppShell.tsx). */
 .test-bar { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 4px 14px; flex-wrap: wrap; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: var(--pill); color: var(--on-pill); font-size: .8125rem; box-shadow: var(--shadow); }
-@media (max-width: 760px) { .test-bar { left: 12px; right: 12px; bottom: auto; top: calc(62px + env(safe-area-inset-top)); justify-content: space-between; } }
+@media (max-width: 760px) { .test-bar { left: 12px; right: 12px; top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; } body:has(.player) .test-bar, body:has(.tabbar) .test-bar { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 .test-bar a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* In a test the bar sits above the Next button, not on it. */

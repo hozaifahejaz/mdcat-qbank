@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
-import { type Transfer, decideTransfer, getTransferProof, getTransfers } from "@/lib/admin";
+import { type Transfer, decideTransfer, getTransferProof, getTransfers, undoTransfer } from "@/lib/admin";
 import { friendlyError } from "@/lib/auth";
 import { money, paidWith, plans } from "@/lib/billing";
 import { day, fullDay } from "@/lib/format";
@@ -65,7 +65,9 @@ function Row({ t, onDone }: { t: Transfer; onDone: () => void }) {
         <span className="muted small">{paidWith[t.via] ?? t.via} · sent {fullDay(new Date(t.created_at).toISOString())}</span>
       </div>
       <div className="xfer-who">
-        <span><b>{t.name || "No name"}</b> · {t.email ?? t.phone ?? t.user_id}</span>
+        <span><b>{t.gone ? "Deleted account" : t.name || "No name"}</b>{!t.gone && <> · {t.email ?? t.phone ?? t.user_id}</>}</span>
+        {(t.twins ?? 0) > 0 && <span className="note-warn small">Another upload from this student for the same amount within a day. Check it isn&apos;t the same payment twice.</span>}
+        {t.status !== "pending" && t.decided_at && <span className="muted small">{t.status === "approved" ? "Approved" : "Turned down"} {fullDay(new Date(t.decided_at).toISOString())}, {new Date(t.decided_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" })}{t.decided_name ? ` by ${t.decided_name}` : ""}.</span>}
         {t.reference && <span className="muted small">Reference: {t.reference}</span>}
         <span className="muted small">{running ? `Has a plan until ${day(new Date(t.plan_expires_at!).toISOString())}; approving adds ${plans[t.plan].days} days to it.` : `Approving opens ${plans[t.plan].days} days from today.`}</span>
         {t.status === "rejected" && t.note && <span className="muted small">Reason given: {t.note}</span>}
@@ -74,9 +76,14 @@ function Row({ t, onDone }: { t: Transfer; onDone: () => void }) {
         ? <a className="xfer-proof" href={proof} target="_blank" rel="noreferrer">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={proof} alt="Payment screenshot" /></a>
         : <div className="xfer-acts"><button type="button" className="dpill light small" disabled={busy === "proof"} onClick={show}>{busy === "proof" ? "Opening…" : "View screenshot"}</button></div>}
       {err && <p className="note-bad" role="alert">{err}</p>}
+      {t.status === "approved" && t.decided_at && Date.now() - t.decided_at < 15 * 60_000 && (
+        <div className="xfer-acts">
+          <button type="button" className="dpill light small" disabled={!!busy} onClick={() => { setBusy("undo"); undoTransfer(t.id).then(onDone, (e) => { setErr(friendlyError(e)); setBusy(""); }); }}>{busy === "undo" ? "Undoing…" : "Undo approval"}</button>
+        </div>
+      )}
       {t.status === "pending" && !no && !sure && (
         <div className="xfer-acts">
-          <button type="button" className="dpill dark small" onClick={() => { setSure(true); if (!proof) show(); }}>Approve</button>
+          <button type="button" className="dpill dark small" disabled={!!t.gone} onClick={() => { setSure(true); if (!proof) show(); }}>Approve</button>
           <button type="button" className="dpill light small" onClick={() => setNo(true)}>Not accepted</button>
         </div>
       )}

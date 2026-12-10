@@ -53,7 +53,7 @@ function Checkout({ user }: { user: AccountUser }) {
   const plans = plansFor(user);
   const included = paidItemsFor(user);
   const [planId, setPlanId] = useState<PlanId>("season");
-  const [ways, setWays] = useState<{ card: boolean; transfer: boolean } | null>(null);
+  const [ways, setWays] = useState<{ card: boolean; transfer: boolean; failed?: boolean } | null>(null);
   const [method, setMethod] = useState<Method>("card");
   const [info, setInfo] = useState<TransferInfo | null>(null);
   const [via, setVia] = useState<Via>("bank");
@@ -66,12 +66,17 @@ function Checkout({ user }: { user: AccountUser }) {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
     if (p === "monthly" || p === "season") setPlanId(p);
-    payConfig().then((c) => {
+    load();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  function load(fresh = false) {
+    setWays(null);
+    setError("");
+    payConfig(fresh).then((c) => {
       setWays(c);
       if (!c.card && c.transfer) setMethod("transfer");
       if (c.transfer) getTransferInfo().then(setInfo, (e) => setError(friendlyError(e)));
     });
-  }, []);
+  }
 
   const plan = plans[planId];
   // Buying while a paid plan is running is a renewal, at the renewal discount.
@@ -137,10 +142,27 @@ function Checkout({ user }: { user: AccountUser }) {
           <h1>Checkout</h1>
         </div>
       </section>
-      {ways && !open && <p className="demo"><i />Payments aren&apos;t open yet. Nothing can be bought or charged.</p>}
+      {ways?.failed && (
+        <div className="note-bad" role="alert">
+          We couldn&apos;t load the ways to pay. Check your connection and try again.{" "}
+          <button type="button" className="link" onClick={() => load(true)}>Try again</button>
+        </div>
+      )}
+      {ways && !ways.failed && !open && (
+        <p className="demo"><i /><span>Payments are paused for a short while. <a className="link" href={supportHref}>Message support</a> and we&apos;ll open your plan by hand.</span></p>
+      )}
 
       <div className="cols">
-        <section className="dcard panel" aria-labelledby="pay-h">
+        {(!ways || open) && <section className="dcard panel" aria-labelledby="pay-h">
+          {/* On phones the order card comes last, so the plan is picked here first. */}
+          <div className="plan-top seg" role="radiogroup" aria-label="Plan">
+            {(Object.keys(plans) as PlanId[]).map((id) => (
+              <button key={id} type="button" role="radio" aria-checked={planId === id} onClick={() => setPlanId(id)}>
+                <span className="seg-row"><b>{plans[id].name}</b></span>
+                <span>{money(renewing ? renewPrice(plans[id].price) : plans[id].price)} {plans[id].per}</span>
+              </button>
+            ))}
+          </div>
           <h2 id="pay-h" className="panel-title">How would you like to pay?</h2>
           {!ways && <div className="sk" style={{ height: 160 }} />}
           <div className="paylist" role="radiogroup" aria-labelledby="pay-h">
@@ -209,7 +231,7 @@ function Checkout({ user }: { user: AccountUser }) {
               );
             })}
           </div>
-        </section>
+        </section>}
 
         <aside className="dcard panel summary" aria-labelledby="sum-h">
           <h2 id="sum-h" className="panel-title">Your order</h2>
@@ -243,6 +265,9 @@ function Checkout({ user }: { user: AccountUser }) {
             </div>
           )}
           {error && <p className="note-bad" role="alert">{error}</p>}
+          <p className="muted small">
+            By paying you agree to the <a className="link" href="/terms">terms</a> and <a className="link" href="/refunds">refund policy</a>.
+          </p>
           <p className="muted small">
             {plan.blurb}. Signed in as {user.phone ? formatPhone(user.phone) : user.email}.
           </p>

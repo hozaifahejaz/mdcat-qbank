@@ -42,7 +42,7 @@ export type Served = {
 export type AttemptRow = {
   id: string; user_id: string; kind: Kind; mode: Mode; title: string; question_ids: string; mock_no: number | null;
   paper: number | null; started_at: number; deadline_at: number | null; finished_at: number | null; seconds: number | null;
-  score: number | null; total: number; neg_first?: number;
+  score: number | null; total: number; neg_first?: number; retry?: number; position?: string | null;
 };
 type AnswerRow = { idx: number; question_id: string; answer: number | null; flagged: number; checked: number; seconds: number | null };
 
@@ -123,8 +123,14 @@ export async function finish(db: D1Database, a: AttemptRow, at: number) {
     ]);
     return false;
   }
-  await db.prepare("UPDATE attempts SET finished_at = ?, seconds = ?, score = ?, total = ? WHERE id = ? AND finished_at IS NULL")
-    .bind(end, Math.round((end - a.started_at) / 1000), (r?.right ?? 0) - NEG_MARK * (r?.docked ?? 0), total, a.id).run();
+  await db.batch([
+    db.prepare("UPDATE attempts SET finished_at = ?, seconds = ?, score = ?, total = ? WHERE id = ? AND finished_at IS NULL")
+      .bind(end, Math.round((end - a.started_at) / 1000), (r?.right ?? 0) - NEG_MARK * (r?.docked ?? 0), total, a.id),
+    // The day's allowance counts questions as they are handed out; the ones left unanswered when the test ends are
+    // given back, so ending a long set early doesn't use up the day. Only within the same day's window.
+    db.prepare(`UPDATE rate_limits SET count = max(0, count - (SELECT count(*) FROM answers WHERE attempt_id = ?2 AND (answer IS NULL OR (?3 = 1 AND checked = 0))))
+      WHERE key = ?1 AND window_start <= ?4 AND ?5 = 0`).bind(`given:${a.user_id}`, a.id, a.mode === "tutor" ? 1 : 0, a.started_at, a.retry ? 1 : 0),
+  ]);
   return true;
 }
 
@@ -261,6 +267,10 @@ function sitting(a: AttemptRow, rows: AnswerRow[], qs: Map<string, Served>, save
     id: a.id, kind: a.kind, mode: a.mode, title: a.title, startedAt: a.started_at, deadlineAt: a.deadline_at, now: Date.now(),
     // An FCPS Part 1 mock plays like the CPSP test: no going back (lib/site.ts noBack). Its title names its format.
     noBack: a.kind === "mock" && Object.values(mockFormats).some((f) => "noBack" in f && f.noBack && a.title.startsWith(`${f.name} `)),
+    // AKU: wrong answers among the first questions lose marks.
+    negFirst: a.neg_first ?? 0,
+    // A one-way mock's place: the questions left behind and the skipped ones already brought back (migration 0300).
+    position: a.position ? parse<{ behind?: number[]; returned?: number[] }>(a.position, {}) : null,
     items: rows.filter((r) => qs.has(r.question_id)).map((r) => {
       const q = qs.get(r.question_id)!;
       return { idx: r.idx, q: ask(q), answer: r.answer, flagged: !!r.flagged, checked: !!r.checked, bookmarked: saved.has(q.id), seconds: r.seconds, reveal: a.mode === "tutor" && r.checked ? full(q) : null, stats: (a.mode === "tutor" && r.checked && stats.get(q.id)) || null };
@@ -298,11 +308,11 @@ function readReview(res: D1Result[]) {
   const saved = idSet(res[2]!.results);
   const stats = readStats(res[4]!.results);
   return {
-    attempt: { ...result(a), mode: a.mode, seconds: a.seconds ?? 0 },
+    attempt: { ...result(a), mode: a.mode, seconds: a.seconds ?? 0, negFirst: a.neg_first ?? 0 },
     // Questions taken down since the test was sat. They still count in the saved score but can't be shown.
     withdrawn: rows.filter((r) => !qs.has(r.question_id)).length,
     unanswered: (res[5]?.results[0] as { n: number } | undefined)?.n ?? 0,
-    items: rows.filter((r) => qs.has(r.question_id)).map((r) => ({ q: full(qs.get(r.question_id)!), chosen: r.answer, flagged: !!r.flagged, bookmarked: saved.has(r.question_id), seconds: r.seconds, stats: stats.get(r.question_id) ?? null })),
+    items: rows.filter((r) => qs.has(r.question_id)).map((r) => ({ idx: r.idx, q: full(qs.get(r.question_id)!), chosen: r.answer, flagged: !!r.flagged, bookmarked: saved.has(r.question_id), seconds: r.seconds, stats: stats.get(r.question_id) ?? null })),
   };
 }
 
@@ -507,12 +517,16 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare("SELECT id, title FROM attempts WHERE user_id = ? AND finished_at IS NULL AND mode != 'tutor' ORDER BY started_at DESC").bind(me.id),
       usedStmt(c.db, `given:${me.id}`),
       usedStmt(c.db, `start:${me.id}`),
+      // A "Try it again" from My mistakes: one question this student has answered before.
+      c.db.prepare("SELECT 1 AS seen FROM answers WHERE user_id = ? AND question_id = ? AND counted_at IS NOT NULL LIMIT 1").bind(me.id, b.retry === true && asked.length === 1 ? asked[0]! : ""),
     ];
     const pre = await c.db.batch([...lead, ...picks]);
     const found = pre.slice(lead.length).map((r) => r.results);
     // Only a test that actually starts is counted (with the test itself, below), so a selection with no questions
     // in it, or a mock that isn't open to this plan, doesn't use up the hour's starts.
-    if (!me.staff) peeked(pre[4]!.results[0] as { count: number; window_start: number } | undefined, STARTS_PER_HOUR, HOUR);
+    // Retries of a question already seen don't use up the hour's starts or the day's new questions.
+    const retry = custom && b.retry === true && asked.length === 1 && pre[5]!.results.length > 0;
+    if (!me.staff && !retry) peeked(pre[4]!.results[0] as { count: number; window_start: number } | undefined, STARTS_PER_HOUR, HOUR);
     const expired = pre[0]!.results as AttemptRow[];
     const stale = pre[1]!.results as Stale[];
     // A test closed just now frees its questions, so a practice set is picked again without them shut out. Rare.
@@ -574,7 +588,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
 
     const id = uuid();
     const now = Date.now();
-    if (!me.staff) {
+    if (!me.staff && !retry) {
       // Counted when the questions are handed out, so a set that is opened and thrown away still counts.
       const left = DAILY_QUESTIONS - usedOf(pre[3]!.results[0] as { count: number; window_start: number } | undefined, DAY);
       if (ids.length > left) {
@@ -587,7 +601,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     // requests sent together would all have read the same numbers. So the start and its questions are taken from
     // their allowances here, each in one statement that refuses once the allowance is used up.
     const refuse = async (back: D1PreparedStatement[], e: Error) => { if (back.length) await c.db.batch(back); throw e; };
-    if (!me.staff) {
+    if (!me.staff && !retry) {
       const [day, hour] = await c.db.batch([reserve(c.db, `given:${me.id}`, ids.length, DAILY_QUESTIONS, DAY), reserve(c.db, `start:${me.id}`, 1, STARTS_PER_HOUR, HOUR)]);
       const back = [...(took(day) ? [giveBack(c.db, `given:${me.id}`, ids.length)] : []), ...(took(hour) ? [giveBack(c.db, `start:${me.id}`, 1)] : [])];
       if (!took(hour)) await refuse(back, fail(429, "rate_limited", "Too many tries. Please wait a little and try again."));
@@ -603,15 +617,15 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const deadline = !clock ? null : kind === "mock" ? now + format.minutes * 60 * 1000 : kind === "past-paper" && year ? now + paperMinutes(year) * 60 * 1000 : now + ids.length * 60 * 1000;
     // The same trip that saves the test also reads its questions, so the player opens without asking again.
     const made = await c.db.batch([
-      c.db.prepare(`INSERT INTO attempts (id, user_id, kind, mode, title, question_ids, mock_no, paper, started_at, deadline_at, total, neg_first)
-        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12 WHERE 1 = 1${only}${once}`).bind(id, me.id, kind, mode, title, JSON.stringify(ids), mockNo, year, now, deadline, ids.length, kind === "mock" ? format.negFirst : 0),
+      c.db.prepare(`INSERT INTO attempts (id, user_id, kind, mode, title, question_ids, mock_no, paper, started_at, deadline_at, total, neg_first, retry)
+        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13 WHERE 1 = 1${only}${once}`).bind(id, me.id, kind, mode, title, JSON.stringify(ids), mockNo, year, now, deadline, ids.length, kind === "mock" ? format.negFirst : 0, retry ? 1 : 0),
       c.db.prepare("INSERT INTO answers (attempt_id, idx, user_id, question_id) SELECT ?1, key, ?2, value FROM json_each(?3) WHERE EXISTS (SELECT 1 FROM attempts WHERE id = ?1)").bind(id, me.id, JSON.stringify(ids)),
       c.db.prepare("SELECT * FROM served WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(ids)),
       c.db.prepare("SELECT question_id FROM bookmarks WHERE user_id = ?").bind(me.id),
       ...(keepMock ? [keepMock] : []),
     ]);
     if (!made[0]!.meta.changes) {
-      await refuse(me.staff ? [] : [giveBack(c.db, `given:${me.id}`, ids.length), giveBack(c.db, `start:${me.id}`, 1)],
+      await refuse(me.staff || retry ? [] : [giveBack(c.db, `given:${me.id}`, ids.length), giveBack(c.db, `start:${me.id}`, 1)],
         once ? fail(402, "needs_pass", "You've used your free mini mock. A paid plan opens every full mock.")
           : fail(409, "open_test", "You still have a timed test running. Finish or submit it before starting another."));
     }
@@ -648,16 +662,39 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const id = str(b.id, 64);
     const idx = Number(b.idx);
     const answer = b.answer === null ? null : Number.isInteger(b.answer) && (b.answer as number) >= 0 && (b.answer as number) <= 4 ? (b.answer as number) : undefined;
+    // A flag set after a practice answer is shown changes only the flag: the answer is already locked in.
+    const flagOnly = b.flagOnly === true;
     // The save only lands on this student's own open test that is still inside its clock; the same trip reads the test.
     const [own, saved] = await c.db.batch([
       c.db.prepare("SELECT * FROM attempts WHERE id = ?1 AND user_id = ?2").bind(id, me.id),
+      flagOnly ? c.db.prepare(`UPDATE answers SET flagged = ?3 WHERE idx = ?4
+          AND attempt_id = (SELECT id FROM attempts WHERE id = ?1 AND user_id = ?2 AND finished_at IS NULL AND (deadline_at IS NULL OR deadline_at + ${GRACE} >= ?5))`)
+        .bind(id, me.id, b.flagged ? 1 : 0, Number.isInteger(idx) ? idx : -1, Date.now()) :
       c.db.prepare(`UPDATE answers SET answer = ?3, flagged = ?4, seconds = coalesce(?5, seconds) WHERE idx = ?6 AND checked = 0 AND ?7 = 1
-          AND attempt_id = (SELECT id FROM attempts WHERE id = ?1 AND user_id = ?2 AND finished_at IS NULL AND (deadline_at IS NULL OR deadline_at + ${GRACE} >= ?8))`)
+          AND attempt_id = (SELECT id FROM attempts WHERE id = ?1 AND user_id = ?2 AND finished_at IS NULL AND (deadline_at IS NULL OR deadline_at + ${GRACE} >= ?8)
+            AND ?6 NOT IN (SELECT value FROM json_each(coalesce(json_extract(position, '$.closed'), '[]'))))`)
         .bind(id, me.id, answer ?? null, b.flagged ? 1 : 0, secs(b.seconds), Number.isInteger(idx) ? idx : -1, Number.isInteger(idx) && answer !== undefined ? 1 : 0, Date.now()),
     ]);
     await stillOpen(c.db, own!.results[0] as AttemptRow | undefined);
-    if (!Number.isInteger(idx) || answer === undefined) throw fail(400, "bad_answer", "That answer didn't save. Please try again.");
+    if (!Number.isInteger(idx) || (answer === undefined && !flagOnly)) throw fail(400, "bad_answer", "That answer didn't save. Please try again.");
     if (!saved!.meta.changes) throw fail(409, "locked", "This answer is already checked.");
+    return json({ ok: true });
+  },
+
+  /* A one-way mock (FCPS Part 1) keeps its place on the server: which questions are left behind, which skipped ones
+     have had their one return, and which are shut for good. Shut questions only ever grow, and the answer route
+     refuses a change to one. */
+  "POST /api/study/position": async (c) => {
+    const me = await student(c, true);
+    const b = await body(c.request);
+    const id = str(b.id, 64);
+    const ints = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x) && x >= 0 && x < 1000).slice(0, 1000) : []);
+    const a = await stillOpen(c.db, (await c.db.prepare("SELECT * FROM attempts WHERE id = ?1 AND user_id = ?2").bind(id, me.id).first<AttemptRow>()) ?? undefined);
+    if (a.kind !== "mock") throw fail(400, "bad_position", "Only a mock keeps a place.");
+    const old = parse<{ behind?: number[]; returned?: number[]; closed?: number[] }>(a.position ?? "{}", {});
+    const merge = (x: number[] = [], y: number[]) => [...new Set([...x, ...y])].sort((m, n) => m - n);
+    const pos = { behind: merge(old.behind, ints(b.behind)), returned: merge(old.returned, ints(b.returned)), closed: merge(old.closed, ints(b.closed)) };
+    await c.db.prepare("UPDATE attempts SET position = ? WHERE id = ? AND user_id = ? AND finished_at IS NULL").bind(JSON.stringify(pos), a.id, me.id).run();
     return json({ ok: true });
   },
 
@@ -764,7 +801,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
   "GET /api/study/history": async (c) => {
     const me = await student(c, false);
     const [tests] = await afterClosing(c.db, me.id, () => [
-      c.db.prepare("SELECT * FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL AND total > 0 ORDER BY finished_at DESC LIMIT 300").bind(me.id),
+      c.db.prepare("SELECT * FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL AND total > 0 AND retry = 0 ORDER BY finished_at DESC LIMIT 300").bind(me.id),
     ]);
     return json({ tests: (tests!.results as AttemptRow[]).map(result) });
   },
@@ -781,7 +818,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const own = (bank: string | null, withPrefs: boolean) => afterClosing(c.db, me.id, () => [
       c.db.prepare(`SELECT date((a.counted_at + ${PKT}) / 1000, 'unixepoch') AS d, count(*) AS n, sum(CASE WHEN a.answer = s.answer THEN 1 ELSE 0 END) AS c
         FROM answers a JOIN served s ON s.id = a.question_id WHERE a.user_id = ? AND a.counted_at >= ? AND a.answer IS NOT NULL GROUP BY d`).bind(me.id, since),
-      c.db.prepare("SELECT * FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL AND total > 0 ORDER BY finished_at DESC LIMIT 10").bind(me.id),
+      c.db.prepare("SELECT * FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL AND total > 0 AND retry = 0 ORDER BY finished_at DESC LIMIT 10").bind(me.id),
       c.db.prepare(`SELECT a.*, (SELECT count(*) FROM answers x WHERE x.attempt_id = a.id AND x.answer IS NOT NULL) AS done
         FROM attempts a WHERE a.user_id = ? AND a.finished_at IS NULL ORDER BY a.started_at DESC LIMIT 1`).bind(me.id),
       c.db.prepare("SELECT count(*) AS n FROM bookmarks WHERE user_id = ?").bind(me.id),

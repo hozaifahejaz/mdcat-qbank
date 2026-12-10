@@ -52,7 +52,7 @@ export default function Plans({ href }: { href: { free: string; month: string; t
       </div>
       {site.payments ? (
         <div className="hm-ways">
-          <p>Pay by card, bank transfer, Raast, JazzCash or Easypaisa</p>
+          <p>Pay by card or bank transfer (from any bank app, Raast, JazzCash or Easypaisa)</p>
           <div>{ways.map((b) => <PayLogo key={b} brand={b} />)}</div>
         </div>
       ) : <p className="hm-pay">Payments open soon. The free questions are open now.</p>}

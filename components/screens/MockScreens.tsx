@@ -229,11 +229,13 @@ function MockIntro() {
             : <li>Move freely between questions and flag any to come back to.</li>}
           <li>Answers and explanations open when you submit.</li>
           <li>If you switch devices, the test picks up where you left off.</li>
-          {mini && <li>Free accounts get one mini mock.</li>}
+          {mini && <li>Free accounts get one mini mock, so sit it when you have 30 quiet minutes.</li>}
           {!mini && format.negFirst > 0 && <li>Questions 1 to {format.negFirst} are Science Achievement (Biology, Chemistry, Physics): a wrong answer takes off {NEG_MARK} marks. Questions {format.negFirst + 1} to {countOf(format)} are Science and Mathematics Reasoning, with no negative marking. Attempt them in any order.</li>}
         </ul>
         {!catalog ? <button type="button" className="dpill dark block" disabled>Loading…</button>
           : !mini && !catalog.paid ? <a className="dpill dark block" href="/pricing">Full mocks come with a paid plan</a>
+          : mini && !catalog.paid && catalog.miniUsed && !catalog.miniOpen ? <a className="dpill dark block" href="/pricing">You&apos;ve sat your free mini mock. See plans</a>
+          : mini && catalog.miniOpen ? <a className="dpill dark block" href={`/test?id=${encodeURIComponent(catalog.miniOpen)}`}>Resume the mini mock</a>
           : ready ? <a className="dpill dark block" href={testHref(mini ? { kind: "mini-mock" } : { kind: "mock", mock: n, bank })}>Start {mini ? "the mini mock" : "mock"}</a>
           : <button type="button" className="dpill dark block" disabled>Mocks open soon</button>}
         </div>

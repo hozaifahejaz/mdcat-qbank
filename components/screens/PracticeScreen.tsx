@@ -113,6 +113,9 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
     if (p.get("mode") === "timed") { setTutor(false); setTimed(true); }
     const t = p.get("topic");
     if (t) setTopic(t);
+    // A weak topic or chapter is weak because it has been worked through, so its link opens on every question, not
+    // only unused ones (which would often be none).
+    if (t || p.get("all") === "1") setPicked([]);
     return () => { live = false; };
   }, [bank]);
 
@@ -130,6 +133,8 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
   // For a free account: the whole free set in this bank and how much of it is already answered.
   const freeAll = catalog?.chapters.reduce((n, c) => n + c.open, 0) ?? 0;
   const freeDone = Math.min(freeAll, catalog?.chapters.reduce((n, c) => n + c.answered, 0) ?? 0);
+  const freeRight = catalog?.chapters.reduce((n, c) => n + c.correct, 0) ?? 0;
+  const qs = (k: number) => `${nf(k)} question${k === 1 ? "" : "s"}`;
 
   function toggleSubject(s: string) {
     setTopic(null);
@@ -186,6 +191,18 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
   return (
     <div className="dgrid setup-page">
       <PageHead title="Create a test" />
+      {catalog && !catalog.paid && freeAll > 0 && freeDone >= freeAll && (
+        <section className="dcard panel freeout" aria-labelledby="freeout-h">
+          <h2 id="freeout-h">You&apos;ve finished your free questions</h2>
+          <p className="muted">
+            {freeRight} of {nf(freeAll)} right so far ({pct(freeRight, freeAll)}%). A paid plan opens every question in this bank, every full mock and every past paper.
+          </p>
+          <div className="hello-ctas">
+            <a className="dpill dark" href="/pricing">See plans</a>
+            <button type="button" className="dpill light" onClick={() => setPicked([])}>Redo free questions</button>
+          </div>
+        </section>
+      )}
 
       <nav className="ptabs" aria-label="Question bank">
         {banks.map((b) => (
@@ -288,16 +305,17 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
           <div className="chips big">
             {counts.map((c) => <button key={c} type="button" className="chip" aria-pressed={count === c} onClick={() => setCount(c)}>{c}</button>)}
           </div>
-          {catalog && !catalog.paid && locked > 0 && <p className="muted small">Free plan: {nf(pool)} of {nf(pool + locked)} questions here are open to you, and you have answered {nf(freeDone)} of your {nf(freeAll)} free questions. <a className="link" href="/pricing">A paid plan opens them all.</a></p>}
+          {catalog && !catalog.paid && locked > 0 && <p className="muted small">Free plan: {nf(pool)} of {qs(pool + locked)} here are open to you, and you have answered {nf(freeDone)} of your {nf(freeAll)} free questions. <a className="link" href="/pricing">A paid plan opens them all.</a></p>}
         </section>
 
       <div className="setup-go">
         <span className="setup-go-txt">
-          <b>{!catalog ? "…" : match ? (start < match ? `${start} of ${nf(match)} questions` : `${nf(match)} questions`) : pool ? "No questions match" : locked ? "With a paid plan" : "Coming soon"}</b>
+          <b>{!catalog ? "…" : match ? (start < match ? `${start} of ${qs(match)}` : qs(match)) : pool ? "None match" : locked ? "With a paid plan" : "Not open yet"}</b>
           <span className="muted">{summary}</span>
         </span>
         {!catalog ? <button type="button" className="dpill dark" disabled>Loading…</button>
-          : match ? <a className="dpill dark" href={href}><span className="hide-m">Start {start} questions</span><span className="show-m">Start</span></a>
+          : match ? <a className="dpill dark" href={href}><span className="hide-m">Start {qs(start)}</span><span className="show-m">Start</span></a>
+          : pool && !catalog.paid && freeDone >= freeAll ? <a className="dpill dark" href="/pricing">See plans</a>
           : pool ? <button type="button" className="dpill dark" onClick={() => setPicked([])}>Use all questions</button>
           : locked ? <a className="dpill dark" href="/pricing">Upgrade</a>
           : <button type="button" className="dpill dark" disabled>Coming soon</button>}

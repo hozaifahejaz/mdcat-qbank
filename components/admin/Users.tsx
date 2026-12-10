@@ -53,7 +53,7 @@ export default function Users({ user: me }: { user: AccountUser }) {
     if (p.get("id")) setSel(p.get("id"));
     if (p.get("q")) setQ(p.get("q")!);
   }, []);
-  useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), 3000); return () => clearTimeout(t); } }, [toast]);
+  useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), toast.includes("password is") ? 30000 : 3000); return () => clearTimeout(t); } }, [toast]);
 
   return (
     <div className="dgrid">
@@ -97,13 +97,21 @@ export default function Users({ user: me }: { user: AccountUser }) {
           {users && more && <div><button type="button" className="dpill light small" disabled={loadingMore} onClick={loadMore}>{loadingMore ? "Loading…" : "Show more accounts"}</button></div>}
         </section>
 
-        {sel === "new" && <AddAccount meOwner={meOwner} onClose={() => setSel(null)} onCreated={(u) => { setToast(`Account created for ${u.name}. Send them the password yourself.`); setSel(u.id); load(); }} />}
+        {sel === "new" && <AddAccount meOwner={meOwner} onClose={() => setSel(null)} onCreated={(u, pw) => { navigator.clipboard?.writeText(pw).catch(() => {}); setToast(`Account created for ${u.name}. Their password is ${pw} (copied). Send it to them yourself.`); setSel(u.id); load(); }} />}
         {sel && sel !== "new" && <Detail key={sel} id={sel} me={me} onClose={() => setSel(null)} onChanged={(m) => { setToast(m); load(); }} />}
       </div>
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
 }
+
+/* How long each plan runs when it is opened by hand: 1 month 30 days, 3 months 90, full access a year. */
+const planDays = (p: AdminUser["plan"]) => (p === "monthly" ? 30 : p === "season" ? 90 : 365);
+/* A new end date for a plan chosen by hand: from today, or from the end of the same plan still running. */
+const endFrom = (u: AdminUser, p: AdminUser["plan"]) => {
+  const running = planActive(u) && u.plan === p && u.planExpiresAt ? new Date(u.planExpiresAt).getTime() : 0;
+  return isoDay(new Date(Math.max(Date.now(), running || 0) + (running ? 0 : planDays(p) * 864e5)));
+};
 
 function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; onClose: () => void; onChanged: (message: string) => void }) {
   const [d, setD] = useState<UserDetail | null>(null);
@@ -117,7 +125,7 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
     setD(x);
     setR(x.user.role);
     setP(planActive(x.user) ? x.user.plan : "free");
-    setUntil(x.user.planExpiresAt ? isoDay(new Date(x.user.planExpiresAt)) : isoDay(new Date(Date.now() + 365 * 864e5)));
+    setUntil(x.user.planExpiresAt ? isoDay(new Date(x.user.planExpiresAt)) : isoDay(new Date(Date.now() + planDays(planActive(x.user) ? x.user.plan : "season") * 864e5)));
   }, (e) => setErr(friendlyError(e))), [id]);
   useEffect(() => { load(); }, [load]);
 
@@ -166,13 +174,22 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
         <div className="form-grid">
           <label className="fld">
             <span>Plan</span>
-            <select value={plan} onChange={(e) => setP(e.target.value as AdminUser["plan"])} disabled={busy}>
+            <select value={plan} onChange={(e) => { const p = e.target.value as AdminUser["plan"]; setP(p); if (p !== "free") setUntil(endFrom(u, p)); }} disabled={busy}>
               {(Object.keys(planNames) as AdminUser["plan"][]).map((p) => <option key={p} value={p}>{planNames[p]}</option>)}
             </select>
           </label>
           {plan !== "free" && <label className="fld"><span>Ends on</span><input type="date" value={until} min={isoDay(new Date())} onChange={(e) => setUntil(e.target.value)} disabled={busy} /></label>}
         </div>
-        <div><button type="button" className="dpill dark small" disabled={busy || !planChanged} onClick={() => act(() => setPlan(u.id, plan, plan === "free" ? null : `${until}T23:59:59+05:00`), "Plan updated.")}>Save plan</button></div>
+        {plan !== "free" && <p className="muted small">Ends on {fullDay(`${until}T12:00:00+05:00`)}, {Math.max(0, Math.round((new Date(`${until}T23:59:59+05:00`).getTime() - Date.now()) / 864e5))} days from today.</p>}
+        <div className="role-row">
+          <button type="button" className="dpill dark small" disabled={busy || !planChanged}
+            onClick={() => act(() => setPlan(u.id, plan, plan === "free" ? null : `${until}T23:59:59+05:00`), "Plan updated.",
+              plan === "free" ? `End ${u.name || "this account"}'s plan now? They go back to the free plan.` : `Give ${u.name || "this account"} the ${planNames[plan].toLowerCase()} until ${fullDay(`${until}T12:00:00+05:00`)}?`)}>Save plan</button>
+          {planActive(u) && u.plan !== "bundle" && <>
+            <button type="button" className="dpill light small" disabled={busy} onClick={() => { const d = isoDay(new Date(Math.max(Date.now(), u.planExpiresAt ? new Date(u.planExpiresAt).getTime() : 0) + 30 * 864e5)); act(() => setPlan(u.id, u.plan, `${d}T23:59:59+05:00`), "30 days added.", `Add 30 days? The plan will end on ${fullDay(`${d}T12:00:00+05:00`)}.`); }}>Add 30 days</button>
+            <button type="button" className="dpill light small" disabled={busy} onClick={() => { const d = isoDay(new Date(Math.max(Date.now(), u.planExpiresAt ? new Date(u.planExpiresAt).getTime() : 0) + 90 * 864e5)); act(() => setPlan(u.id, u.plan, `${d}T23:59:59+05:00`), "90 days added.", `Add 90 days? The plan will end on ${fullDay(`${d}T12:00:00+05:00`)}.`); }}>Add 90 days</button>
+          </>}
+        </div>
       </div>
 
       <div className="usec">
@@ -228,7 +245,7 @@ function makePassword() {
 }
 
 /* Make an account by hand. It can sign in straight away with the email and password set here. */
-function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose: () => void; onCreated: (u: AdminUser) => void }) {
+function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose: () => void; onCreated: (u: AdminUser, password: string) => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState(makePassword);
@@ -240,7 +257,7 @@ function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose
     e.preventDefault();
     if (role === "admin" && !(await ask(`Make ${name || "this account"} an admin? Admins can change plans, roles and every question.`, "Make admin"))) return;
     setBusy(true); setErr("");
-    try { onCreated((await createAccount({ name, email, password, role })).user); } catch (x) { setErr(friendlyError(x)); setBusy(false); }
+    try { onCreated((await createAccount({ name, email, password, role })).user, password); } catch (x) { setErr(friendlyError(x)); setBusy(false); }
   };
 
   return (

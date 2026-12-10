@@ -21,7 +21,7 @@ import { type AccountUser, getCurrentUser, lastUser } from "@/lib/user";
 
 function greeting() {
   const h = Number(new Date().toLocaleString("en-GB", { hour: "numeric", hour12: false, timeZone: tz }));
-  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  return h < 5 ? "Hello" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }
 
 function sumChapters(s: SubjectStat) {
@@ -174,7 +174,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
           <h2><span className="kpi-ic" style={{ color: "var(--warn)" }}><Icon name="mock" /></span>Latest mock</h2>
           <strong>{lastMock ? <>{lastMock.score}<small>/{lastMock.total}</small></> : "–"}</strong>
           <p className="muted">
-            {change !== null ? <><b className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : ""}{change}</b><span className="kpi-long"> on the mock before</span><span className="kpi-short"> vs last</span></> : "Sit one to see your score"}
+            {change !== null ? <><b className={change >= 0 ? "up" : "down"}>{change >= 0 ? "+" : ""}{change}</b><span className="kpi-long"> on the mock before</span><span className="kpi-short"> vs last</span></> : lastMock ? "Your first full mock" : "Sit one to see your score"}
           </p>
         </div>
         ) : (

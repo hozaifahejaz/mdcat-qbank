@@ -1,6 +1,6 @@
 "use client";
 
-import { Figure } from "@/components/test/Figure";
+import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
 import { useEffect, useState } from "react";
 import AppShell from "@/components/app/AppShell";
 import { go } from "@/components/Nav";
@@ -11,7 +11,7 @@ import { friendlyError } from "@/lib/auth";
 import { type Question, subjects } from "@/lib/bank";
 import { type Review as Data, type Scored, setBookmark, testHref, watchReview } from "@/lib/study";
 import { band, clock, day, kindNames, letters, pct, script } from "@/lib/format";
-import { mockFormats, paper } from "@/lib/site";
+import { NEG_MARK, mockFormats, paper } from "@/lib/site";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
 
@@ -64,8 +64,17 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
   const right = rows.filter((r) => r.status === "correct").length;
   const wrong = rows.filter((r) => r.status === "wrong").length;
   const skipped = rows.filter((r) => r.status === "skipped").length;
-  const p = pct(right, rows.length);
-  const per = Math.round(attempt.seconds / Math.max(1, rows.length));
+  // AKU mocks take marks off for a wrong answer in their first part, so the headline is the marked score the server
+  // stored, the same number every other screen shows, with a line on what was taken off.
+  const neg = attempt.negFirst ?? 0;
+  const negWrong = neg ? rows.filter((r, k) => (r.idx ?? k) < neg && r.status === "wrong").length : 0;
+  const negRight = neg ? rows.filter((r, k) => (r.idx ?? k) < neg && r.status === "correct").length : 0;
+  const shownScore = neg ? attempt.score : right;
+  const p = pct(Math.max(0, shownScore), rows.length);
+  // Time is what was spent on the questions themselves, not the hours the test sat open in between.
+  const answeredRows = rows.filter((r) => r.chosen !== null);
+  const spentSecs = rows.reduce((t, r) => t + (r.seconds ?? 0), 0) || attempt.seconds;
+  const per = answeredRows.length ? Math.round(spentSecs / answeredRows.length) : 0;
   const toggleSave = (id: string) => {
     const on = !saved.has(id);
     setSaved((m) => { const c = new Set(m); if (on) c.add(id); else c.delete(id); return c; });
@@ -89,9 +98,14 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
           {/* The dot sticks to the word before it, so a wrapped title never starts a line with "·". */}
           <h1>{attempt.title.replace(/ · /g, "\u00a0· ")}</h1>
           <div className="big-score">
-            <strong>{right}<small>/{rows.length}</small></strong>
+            <strong>{Number.isInteger(shownScore) ? shownScore : shownScore.toFixed(2).replace(/0$/, "")}<small>/{rows.length}</small></strong>
             <span className={`acc ${band(p).cls}`}>{p}% · {band(p).word}</span>
           </div>
+          {neg > 0 && (
+            <p className="muted small">
+              {negRight} right and {negWrong} wrong in Q1 to Q{neg}, where a wrong answer loses {NEG_MARK}: {negWrong ? `${(negWrong * NEG_MARK).toString()} taken off` : "nothing taken off"}.
+            </p>
+          )}
           <div className="hello-ctas">
             {retry.length > 0 && <a className="dpill dark" href={testHref({ kind: "practice", ids: retry, title: `Retry: ${attempt.title}` })}>Retry {retry.length} wrong{skipped > 0 ? " and skipped" : ""}</a>}
             <a className="dpill light" href="/history">All results</a>
@@ -101,7 +115,7 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
           <div><dt>Correct</dt><dd className="up">{right}</dd></div>
           <div><dt>Wrong</dt><dd className="down">{wrong}</dd></div>
           <div><dt>Skipped</dt><dd>{skipped}</dd></div>
-          <div><dt>Time</dt><dd>{clock(attempt.seconds)}</dd></div>
+          <div><dt>Time</dt><dd>{clock(Math.round(spentSecs))}</dd></div>
           <div><dt>Per question</dt><dd>{per}s</dd></div>
         </dl>
       </section>

@@ -5,7 +5,7 @@ import { api } from "@/lib/api";
 import { fresh } from "@/lib/cache";
 import { type Device, formatPhone, friendlyError, myDevices, removeDevice, signOut } from "@/lib/auth";
 import { planNames } from "@/lib/format";
-import { type AccountUser, knowUser } from "@/lib/user";
+import { type AccountUser, forgetUser, getCurrentUser, knowUser } from "@/lib/user";
 import AppShell, { AccountTabs, PageHead } from "@/components/app/AppShell";
 import DeviceList from "@/components/auth/DeviceList";
 
@@ -25,6 +25,8 @@ function AccountBody({ me }: { me: AccountUser }) {
   const [busyId, setBusyId] = useState("");
   const [askId, setAskId] = useState("");
   const [pw, setPw] = useState({ current: "", next: "", note: "", bad: "", busy: false });
+  // The plan may have opened a moment ago (a card payment, an approved transfer): ask the server, not the copy kept.
+  useEffect(() => { forgetUser(); getCurrentUser().then((u) => { if (u && u.id === me.id) setUser((x) => ({ ...x, plan: u.plan, planExpiresAt: u.planExpiresAt })); }); }, [me.id]);
 
   useEffect(() => {
     // The list as last seen shows at once; the fresh one follows.
@@ -113,7 +115,7 @@ function AccountBody({ me }: { me: AccountUser }) {
       <section className="dcard panel">
         <div>
           <h2 className="panel-title">Devices</h2>
-          <p className="muted">Up to two devices, one in use at a time. Removing a device frees its slot; you can do that once every 30 days.</p>
+          <p className="muted">The devices you use with this account. Removing one is possible once every 30 days.</p>
         </div>
         {devices ? (
           <DeviceList
