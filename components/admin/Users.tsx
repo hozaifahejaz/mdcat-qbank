@@ -53,7 +53,7 @@ export default function Users({ user: me }: { user: AccountUser }) {
     if (p.get("id")) setSel(p.get("id"));
     if (p.get("q")) setQ(p.get("q")!);
   }, []);
-  useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), 3000); return () => clearTimeout(t); } }, [toast]);
+  useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), toast.includes("password is") ? 30000 : 3000); return () => clearTimeout(t); } }, [toast]);
 
   return (
     <div className="dgrid">
@@ -97,7 +97,7 @@ export default function Users({ user: me }: { user: AccountUser }) {
           {users && more && <div><button type="button" className="dpill light small" disabled={loadingMore} onClick={loadMore}>{loadingMore ? "Loading…" : "Show more accounts"}</button></div>}
         </section>
 
-        {sel === "new" && <AddAccount meOwner={meOwner} onClose={() => setSel(null)} onCreated={(u) => { setToast(`Account created for ${u.name}. Send them the password yourself.`); setSel(u.id); load(); }} />}
+        {sel === "new" && <AddAccount meOwner={meOwner} onClose={() => setSel(null)} onCreated={(u, pw) => { navigator.clipboard?.writeText(pw).catch(() => {}); setToast(`Account created for ${u.name}. Their password is ${pw} (copied). Send it to them yourself.`); setSel(u.id); load(); }} />}
         {sel && sel !== "new" && <Detail key={sel} id={sel} me={me} onClose={() => setSel(null)} onChanged={(m) => { setToast(m); load(); }} />}
       </div>
       {toast && <div className="toast" role="status">{toast}</div>}
@@ -245,7 +245,7 @@ function makePassword() {
 }
 
 /* Make an account by hand. It can sign in straight away with the email and password set here. */
-function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose: () => void; onCreated: (u: AdminUser) => void }) {
+function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose: () => void; onCreated: (u: AdminUser, password: string) => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState(makePassword);
@@ -257,7 +257,7 @@ function AddAccount({ meOwner, onClose, onCreated }: { meOwner: boolean; onClose
     e.preventDefault();
     if (role === "admin" && !(await ask(`Make ${name || "this account"} an admin? Admins can change plans, roles and every question.`, "Make admin"))) return;
     setBusy(true); setErr("");
-    try { onCreated((await createAccount({ name, email, password, role })).user); } catch (x) { setErr(friendlyError(x)); setBusy(false); }
+    try { onCreated((await createAccount({ name, email, password, role })).user, password); } catch (x) { setErr(friendlyError(x)); setBusy(false); }
   };
 
   return (

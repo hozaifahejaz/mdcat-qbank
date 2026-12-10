@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/components/admin/Ask";
 import { useCallback, useEffect, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
@@ -52,6 +53,7 @@ function Group({ id, reports, open, onDone }: { id: string; reports: Report[]; o
   const [err, setErr] = useState("");
   const first = reports[0]!;
   const close = async (status: "fixed" | "dismissed") => {
+    if (!(await ask(`${status === "fixed" ? "Close" : "Dismiss"} every open report on ${id}?`, status === "fixed" ? "Mark fixed" : "Dismiss"))) return;
     setBusy(true); setErr("");
     try {
       await resolveReports(id, status, note.trim());

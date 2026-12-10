@@ -40,6 +40,8 @@ export type Overview = {
   waitlist: number;
   /* Open support tickets whose last message is from the person (admins only). */
   tickets?: number;
+  /* Bank transfers waiting for approval (admins only). */
+  transfers?: { n: number; amount: number };
   users: { total: number; newThisWeek: number; staff: number; paid: Record<string, number> } | null;
   visits: { today: number; week: number; now: number } | null;
   activity: LogEntry[];
@@ -189,6 +191,9 @@ export const actionNames: Record<string, string> = {
   "user.plan": "Plan changed",
   "user.reset_devices": "Devices reset",
   "user.signout": "Signed out everywhere",
+  "payment.approve": "Payment approved",
+  "payment.reject": "Payment not accepted",
+  "payment.undo": "Payment approval undone",
   "ticket.reply": "Answered a support ticket",
   "ticket.reply_close": "Answered and closed a support ticket",
   "ticket.close": "Closed a support ticket",
@@ -202,7 +207,9 @@ export type Transfer = {
   id: string; user_id: string; plan: "season" | "monthly"; amount: number; via: string; reference: string;
   status: "pending" | "approved" | "rejected"; note: string; created_at: number; decided_at: number | null;
   name: string | null; email: string | null; phone: string | null; user_plan: string; plan_expires_at: number | null;
+  gone?: number; decided_name?: string | null; twins?: number;
 };
+export const undoTransfer = (id: string) => api("/api/admin/transfers/undo", { body: { id } });
 export const getTransfers = (status: string) => api<{ transfers: Transfer[]; counts: Record<string, number> }>(`/api/admin/transfers?status=${status}`);
 export const getTransferProof = (id: string) => api<{ proof: string }>(`/api/admin/transfers/proof?id=${encodeURIComponent(id)}`).then((r) => r.proof);
 export const decideTransfer = (id: string, approve: boolean, note: string) => api<{ ok: true }>("/api/admin/transfers/decide", { body: { id, approve, note } });

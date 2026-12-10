@@ -1,6 +1,9 @@
 "use client";
 
 import { ask } from "@/components/admin/Ask";
+
+/* Whether the open question has edits that aren't saved yet. */
+const editorDirty = { current: false };
 import { Figure } from "@/components/test/Figure";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PageHead } from "@/components/app/AppShell";
@@ -118,6 +121,8 @@ export default function Questions({ user }: { user: AccountUser }) {
   const togglePick = (id: string) => setPicked((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const bulk = async (change: Parameters<typeof bulkQuestions>[1], say: string) => {
     if (!picked.size || bulkBusy) return;
+    // Bulk changes reach students at once (above all the free set), so each one is confirmed with its count.
+    if (!(await ask(`${picked.size} question${picked.size === 1 ? "" : "s"} will be ${say}. Go ahead?`, "Yes, change them"))) return;
     setBulkBusy(true);
     try {
       const r = await bulkQuestions([...picked], change);
@@ -139,7 +144,7 @@ export default function Questions({ user }: { user: AccountUser }) {
   return (
     <div className="dgrid">
       <PageHead title="Questions" sub="Write questions and take each one through the quality check before students see it.">
-        <button type="button" className="dpill dark small" onClick={() => setSel("new")}>New question</button>
+        <button type="button" className="dpill dark small" onClick={async () => { if (editorDirty.current && !(await ask("Your changes to this question aren't saved. Leave without saving?", "Leave"))) return; setSel("new"); }}>New question</button>
       </PageHead>
       <div className="q-head">
         <nav className="stage-tabs" aria-label="Stage">
@@ -178,7 +183,7 @@ export default function Questions({ user }: { user: AccountUser }) {
                 <option value="any">Past papers only</option>
               </select>
             </div>
-            {page && <p className="muted small queue-n">{page.total.toLocaleString("en-GB")} match{page.total === 1 ? "es" : ""}{isAdmin && list.length > 0 && <> · <button type="button" className="linkish" onClick={() => setPicked(picked.size === list.length ? new Set() : new Set(list.map((q) => q.id)))}>{picked.size === list.length ? "Untick all" : `Tick the ${list.length} shown`}</button></>}</p>}
+            {page && <p className="muted small queue-n">{page.total.toLocaleString("en-GB")} question{page.total === 1 ? "" : "s"}{isAdmin && list.length > 0 && <> · <button type="button" className="linkish" onClick={() => setPicked(picked.size === list.length ? new Set() : new Set(list.map((q) => q.id)))}>{picked.size === list.length ? "Untick all" : `Tick the ${list.length} shown`}</button></>}</p>}
           </div>
           {isAdmin && picked.size > 0 && (
             <div className="bulk" role="group" aria-label="Change the ticked questions">
@@ -203,7 +208,7 @@ export default function Questions({ user }: { user: AccountUser }) {
             {list.map((q) => (
               <li key={q.id} className={isAdmin ? "qpick" : undefined}>
                 {isAdmin && <input type="checkbox" checked={picked.has(q.id)} onChange={() => togglePick(q.id)} aria-label={`Tick ${q.id}`} />}
-                <button type="button" className="qrow" aria-current={q.id === sel || undefined} onClick={() => setSel(q.id)}>
+                <button type="button" className="qrow" aria-current={q.id === sel || undefined} onClick={async () => { if (q.id !== sel && editorDirty.current && !(await ask("Your changes to this question aren't saved. Leave without saving?", "Leave"))) return; setSel(q.id); }}>
                   <span className="qrow-top">
                     <code>{q.id}</code>
                     <span className={`stage s-${q.stage}`}>{stageLabel(q.stage)}</span>
@@ -226,7 +231,7 @@ export default function Questions({ user }: { user: AccountUser }) {
           : page && !page.counts.all ? (
             <section className="dcard panel">
               <Empty title="No questions yet" text="Write the first one. Each question goes through the automatic checks, a blind solve by someone else, the textbook checklist and an admin's sign-off before students see it.">
-                <button type="button" className="dpill dark small" onClick={() => setSel("new")}>New question</button>
+                <button type="button" className="dpill dark small" onClick={async () => { if (editorDirty.current && !(await ask("Your changes to this question aren't saved. Leave without saving?", "Leave"))) return; setSel("new"); }}>New question</button>
               </Empty>
             </section>
           )
@@ -261,6 +266,13 @@ function Editor({ user, q, spread, onChanged }: {
   const canEdit = !q?.keyHidden && (staffReviewer || (mine && stage === "draft"));
   const dirty = JSON.stringify(f) !== JSON.stringify(start);
   const missing = missingFields(f);
+  // Unsaved work is guarded: the list asks before switching away (editorDirty), and the browser before a reload.
+  useEffect(() => {
+    editorDirty.current = dirty && canEdit;
+    const warn = (e: BeforeUnloadEvent) => { if (editorDirty.current) e.preventDefault(); };
+    window.addEventListener("beforeunload", warn);
+    return () => { window.removeEventListener("beforeunload", warn); editorDirty.current = false; };
+  }, [dirty, canEdit]);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true); setErr("");
@@ -459,7 +471,7 @@ function Editor({ user, q, spread, onChanged }: {
             </>
           ) : (
             <>
-              {canEdit && <button type="button" className="dpill light small" disabled={busy || (!!q && !dirty)} onClick={save}>{q ? "Save" : "Save draft"}</button>}
+              {canEdit && <button type="button" className="dpill light small" disabled={busy || (!!q && !dirty) || (!q && !f.stem.trim())} onClick={save}>{q ? "Save" : "Save draft"}</button>}
               {q && stage === "draft" && !q.liveCopy && (user.role === "admin" || mine) && <button type="button" className="dpill light small danger" disabled={busy} onClick={remove}>Delete</button>}
               {q?.liveCopy && staffReviewer && <button type="button" className="dpill light small" disabled={busy} onClick={discard}>Discard edit</button>}
               <span className="grow" />

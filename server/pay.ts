@@ -306,8 +306,12 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const [list, counts] = await db.batch([
       db.prepare(
         `SELECT t.id, t.user_id, t.plan, t.amount, t.via, t.reference, t.status, t.note, t.created_at, t.decided_at,
-                u.name, u.email, u.phone, u.plan AS user_plan, u.plan_expires_at
-         FROM transfers t LEFT JOIN users u ON u.id = t.user_id WHERE t.status = ? ORDER BY t.created_at ${want === "pending" ? "ASC" : "DESC"} LIMIT 100`,
+                u.name, u.email, u.phone, u.plan AS user_plan, u.plan_expires_at, u.id IS NULL AS gone, d.name AS decided_name,
+                -- Another upload from the same student for the same amount within a day: possibly the same money twice.
+                (SELECT count(*) FROM transfers x WHERE x.user_id = t.user_id AND x.id != t.id AND x.amount = t.amount
+                   AND x.status != 'rejected' AND abs(x.created_at - t.created_at) < 86400000) AS twins
+         FROM transfers t LEFT JOIN users u ON u.id = t.user_id LEFT JOIN users d ON d.id = t.decided_by
+         WHERE t.status = ? ORDER BY t.user_id, t.created_at ${want === "pending" ? "ASC" : "DESC"} LIMIT 100`,
       ).bind(want),
       db.prepare("SELECT status, count(*) AS n FROM transfers GROUP BY status"),
     ]);
@@ -322,6 +326,29 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     return json({ proof: row.proof });
   },
 
+  /* Undo an approval made in the last 15 minutes: the days it added come off again and the payment goes back to
+     waiting. For a slip of the finger, not for refunds. */
+  "POST /api/admin/transfers/undo": async ({ request, db }) => {
+    const me = await requireRole({ db, request }, ["admin"]);
+    const b = await body(request);
+    const t = await db.prepare("SELECT id, user_id, plan, amount, status, decided_at FROM transfers WHERE id = ?").bind(str(b.id, 64)).first<{ id: string; user_id: string; plan: PlanId; amount: number; status: string; decided_at: number | null }>();
+    if (!t) throw fail(404, "not_found", "That payment wasn't found.");
+    const now = Date.now();
+    if (t.status !== "approved" || !t.decided_at || now - t.decided_at > 15 * 60_000) throw fail(409, "too_late", "Only an approval from the last 15 minutes can be undone.");
+    const cut = plans[t.plan].days * DAY;
+    await db.batch([
+      db.prepare(`UPDATE users SET
+          plan = CASE WHEN plan_expires_at - ?1 <= ?2 THEN 'free' ELSE plan END,
+          plan_expires_at = CASE WHEN plan_expires_at - ?1 <= ?2 THEN NULL ELSE plan_expires_at - ?1 END
+        WHERE id = ?3 AND plan_expires_at IS NOT NULL`).bind(cut, now, t.user_id),
+      db.prepare("DELETE FROM payments WHERE id = ?").bind(t.id),
+      db.prepare("UPDATE transfers SET status = 'pending', decided_at = NULL, decided_by = NULL WHERE id = ?").bind(t.id),
+      db.prepare("INSERT INTO admin_log (actor_id, action, target, detail, created_at) VALUES (?, 'payment.undo', ?, ?, ?)").bind(me.id, t.user_id, `${plans[t.plan].name} · Rs. ${t.amount}`, now),
+    ]);
+    forgetReusedSessions();
+    return json({ ok: true });
+  },
+
   /* Approve (the plan opens, extended from its end date if one is running) or turn down with a reason. Once only. */
   "POST /api/admin/transfers/decide": async ({ env, request, db, origin }) => {
     const me = await requireRole({ db, request }, ["admin"]);
@@ -330,6 +357,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (!t) throw fail(404, "not_found", "That payment wasn't found.");
     if (t.status !== "pending") throw fail(409, "decided", "This payment has already been decided.");
     const approve = b.approve === true;
+    if (approve && !(await userById(db, t.user_id))) throw fail(409, "gone", "This account has been deleted, so there is no plan to open.");
     const note = str(b.note, 300);
     if (!approve && note.length < 3) throw fail(400, "bad_note", "Write a short reason the student will see.");
     const now = Date.now();
