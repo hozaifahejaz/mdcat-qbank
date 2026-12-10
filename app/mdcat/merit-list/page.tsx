@@ -1,5 +1,5 @@
 import Shell from "@/components/public/Shell";
-import { faqData, ld, merit, meritKmu } from "@/lib/public";
+import { faqData, ld, merit, meritKmu, meritPrivate } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 
 const meritChecked = { date: "2026-12-06", text: "6 December 2026" };
@@ -32,6 +32,7 @@ export default function MeritLists() {
   const rows = [
     { href: "/mdcat/merit-list/uhs", body: "UHS", region: "Punjab", list: `First list, ${merit.listed.now}`, top: uhsTop[2], low: uhsLow[2], n: merit.colleges.length },
     { href: "/mdcat/merit-list/kmu", body: "KMU", region: "Khyber Pakhtunkhwa", list: `Round 1, ${meritKmu.now.date}`, top: kmuTop[2], low: kmuLow[2], n: meritKmu.colleges.length },
+    { href: "/mdcat/merit-list/uhs-private", body: "UHS private", region: "Punjab private", list: `First list, ${meritPrivate.listed}`, top: meritPrivate.colleges[0]![2], low: meritPrivate.colleges.at(-1)![2], n: meritPrivate.colleges.length },
   ];
   return (
     <Shell trail={trail}>
@@ -50,7 +51,7 @@ export default function MeritLists() {
           <tr><td>NUMS colleges<small>No college-wise closing merit published</small></td><td className="n"></td><td className="n"></td></tr>
         </tbody>
       </table>
-      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> or the <a href="/mdcat/merit-list/kmu">KMU merit list</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. See the <a href="/mdcat/marks-needed">MDCAT marks needed</a> with your own FSc and matric, or read how the test works in <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
+      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> the <a href="/mdcat/merit-list/kmu">KMU merit list</a> or the <a href="/mdcat/merit-list/uhs-private">UHS private merit list</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. See the <a href="/mdcat/marks-needed">MDCAT marks needed</a> with your own FSc and matric, or read how the test works in <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">

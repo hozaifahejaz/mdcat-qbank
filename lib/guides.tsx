@@ -259,7 +259,7 @@ export const guides: Guide[] = [
     body: (
       <>
         <h2>Top government medical colleges in Punjab by merit</h2>
-        <p>Students rank colleges by the merit they close at. This is the aggregate of the last student admitted to MBBS on open merit in the UHS first list of {merit.listed.now}.</p>
+        <p>Students rank colleges by the merit they close at. This is the aggregate of the last student admitted to MBBS on open merit in the UHS first list of {merit.listed.now}. Every government and private MBBS college, with its teaching hospitals, has its own page in the <a href="/medical-colleges">medical colleges list</a>.</p>
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
           <tbody>
