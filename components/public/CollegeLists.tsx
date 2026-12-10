@@ -37,7 +37,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>{sector ? `${word[0]!.toUpperCase()}${word.slice(1)} medical colleges` : "Medical colleges"} in Pakistan<br /><span>{all.length} colleges, by province</span></h1>
+        <h1>{sector ? `${word[0]!.toUpperCase()}${word.slice(1)} medical colleges` : "Medical colleges"} in Pakistan{" "}<br /><span>{all.length} colleges, by province</span></h1>
         <p className="lede">Every {word ? `${word} ` : ""}MBBS college on PMDC&apos;s list, with closing merit where published, teaching hospitals and seats.</p>
         <p className="asof">PMDC&apos;s list of recognised colleges, with merit from the 2026-27 lists. Checked 10 December 2026.</p>
       </header>
@@ -48,6 +48,13 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
 
       {sector !== "private" && <Top list={topGov} title="Top government colleges by merit" />}
       {sector !== "public" && <Top list={topPriv} title="Top private colleges in Punjab by merit" />}
+
+      {!sector && (
+        <>
+          <h2>How admission works</h2>
+          <p className="note">Every medical and dental college admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. You need at least 65% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS). Each province&apos;s admitting university, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, fills the government colleges in order of aggregate; private colleges use the same aggregate and fill after them, so government merit closes highest. Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+        </>
+      )}
 
       {provinces.map((p) => {
         const list = all.filter((c) => c.province === p).sort((a, b) => (a.kind === b.kind ? byMerit(a, b) : a.kind === "public" ? -1 : 1));

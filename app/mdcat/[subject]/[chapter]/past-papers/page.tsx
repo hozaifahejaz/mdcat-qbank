@@ -64,7 +64,7 @@ export default async function ChapterPapers({ params }: { params: Params }) {
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>{c.name} past papers<br /><span>MDCAT {s.name}, {n} solved MCQs</span></h1>
+        <h1>{c.name} past papers{" "}<br /><span>MDCAT {s.name}, {n} solved MCQs</span></h1>
         <p className="lede">Every {c.name.toLowerCase()} question from {list.length} MDCAT {list.length === 1 ? "paper" : "papers"}, {from} to {to}, each with a full explanation.</p>
       </header>
 

@@ -40,7 +40,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>MDCAT {s.name} MCQs<br /><span>by chapter</span></h1>
+        <h1>MDCAT {s.name} MCQs{" "}<br /><span>by chapter</span></h1>
       </header>
 
       <div className="pub-stats three">

@@ -91,7 +91,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
               <li key={j}>
                 <button type="button" className={j === mine ? "on" : ""} aria-pressed={j === mine}
                   onClick={() => { setPicked({ ...picked, [at]: j }); }}>
-                  <b>{letters[j]}</b><span>{rich(o)}</span>
+                  <b>{letters[j]}</b>{" "}<span>{rich(o)}</span>
                 </button>
               </li>
             ))}
@@ -141,13 +141,13 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
           const mine = picked[i];
           return (
             <article key={q.id} className="pq x3-card">
-              <h3><span>Q{i + 1}</span><span>{rich(q.stem)}</span></h3>
+              <h3><span data-nosnippet>Q{i + 1}</span>{" "}<span>{rich(q.stem)}</span></h3>
               <Figure svg={q.figure} />
               <ol className="pick">
                 {q.options.map((o, j) => (
                   <li key={j}>
                     <button type="button" className={j === q.answer ? "right" : j === mine ? "wrong" : ""} disabled>
-                      <b>{letters[j]}</b><span>{rich(o)}</span>
+                      <b>{letters[j]}</b>{" "}<span>{rich(o)}</span>
                     </button>
                   </li>
                 ))}

@@ -37,7 +37,7 @@ export default function MostRepeated() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT most repeated MCQs<br /><span>the chapters tested most, by subject</span></h1>
+        <h1>MDCAT most repeated MCQs{" "}<br /><span>the chapters tested most, by subject</span></h1>
         <p className="lede">
           Questions change every year, but the heavy chapters stay heavy. These are the chapters the <b>UHS MDCAT {p.year} paper</b> drew the most questions from, with free MCQs from each.
         </p>

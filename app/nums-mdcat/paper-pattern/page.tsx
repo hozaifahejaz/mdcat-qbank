@@ -27,7 +27,7 @@ export default function NumsPattern() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>NUMS MDCAT paper pattern<br /><span>MCQs, time and passing marks</span></h1>
+        <h1>NUMS MDCAT paper pattern{" "}<br /><span>MCQs, time and passing marks</span></h1>
         <p className="lede">
           The NUMS MDCAT is <b>{nums.mcqs} MCQs in {nums.time}</b> with no negative marking, followed by a psychological test of 50 items.
         </p>

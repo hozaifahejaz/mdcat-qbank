@@ -66,7 +66,7 @@ export function ToolHero({ kicker, title, accent, sub, children }: {
   return (
     <header className="tl-hero">
       <p className="tl-kicker">{kicker}</p>
-      <h1>{title}<span>{accent}</span></h1>
+      <h1>{title}{" "}<span>{accent}</span></h1>
       <p className="tl-sub">{sub}</p>
       {children && <div className="tl-acts">{children}</div>}
     </header>

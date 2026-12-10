@@ -37,7 +37,7 @@ export default function MeritLists() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MBBS merit lists 2026<br /><span>closing merit in Pakistan&apos;s public colleges</span></h1>
+        <h1>MBBS merit lists 2026{" "}<br /><span>closing merit in Pakistan&apos;s public colleges</span></h1>
         <p className="lede">Public MBBS seats in Punjab closed at <b>{fmt(uhsLow[2])}</b> and in Khyber Pakhtunkhwa at <b>{fmt(kmuLow[2])}</b> on open merit.</p>
         <p className="asof">From the universities&apos; 2026-27 lists. Checked {meritChecked.text}.</p>
       </header>

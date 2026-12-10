@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const t = await find(params);
   if (!t) return {};
   return pageMeta({
-    title: `${t.name} MCQs with answers | MDCAT ${t.subject.name}`,
-    description: `Free MDCAT ${t.name.toLowerCase()} MCQs (${t.aka.map(lower).join(", ")}) with answers and explanations. ${t.inPapers} questions on this topic came in ${span}.`,
+    title: [`${t.name} MCQs with answers | MDCAT ${t.subject.name}`, `${t.name} MCQs | MDCAT ${t.subject.name}`, `${t.name} MCQs for MDCAT`].find((x) => x.length <= 60) ?? `${t.name} MCQs`,
+    description: `${t.inPapers} ${lower(t.name)} questions came in ${span}. Solve ${t.samples.length} free MDCAT MCQs on ${t.aka.map(lower).join(", ")}, each with a full explanation.`,
     path: topicPath(t),
   });
 }
@@ -58,8 +58,8 @@ export default async function TopicPage({ params }: { params: Params }) {
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>{t.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
-        <div className="pub-acts">
+        <h1>{t.name} MCQs{" "}<br /><span>for MDCAT {s.name}</span></h1>
+        <div className="pub-acts" data-nosnippet>
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this topic free</a>
         </div>
       </header>

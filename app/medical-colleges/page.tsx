@@ -6,8 +6,8 @@ import "../public.css";
 
 const gov = collegePages.filter((c) => c.kind === "public").length;
 export const metadata = pageMeta({
-  title: "Medical Colleges in Pakistan: All Government and Private",
-  description: `All ${collegePages.length} MBBS colleges in Pakistan on PMDC's list, ${gov} government and ${collegePages.length - gov} private, by province and city, with closing merit, teaching hospitals and seats.`,
+  title: "Medical Colleges in Pakistan 2026: List, Merit and Top 10",
+  description: `All ${collegePages.length} MBBS colleges in Pakistan on PMDC's list, ${gov} government and ${collegePages.length - gov} private: the top 10 by 2026 closing merit, then every college by province and city.`,
   path: "/medical-colleges",
   updated: "2026-12-10",
 });

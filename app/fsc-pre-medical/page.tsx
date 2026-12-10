@@ -55,11 +55,11 @@ export default function FscPreMedical() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>FSc pre-medical subjects<br /><span>total marks and what comes after</span></h1>
+        <h1>FSc pre-medical subjects{" "}<br /><span>total marks and what comes after</span></h1>
         <p className="lede">
           FSc pre-medical is the two-year intermediate course with <b>Biology, Chemistry and Physics</b>. It is the route to MBBS and BDS, and your FSc result is <b>{w.hssc}% of your medical aggregate</b>.
         </p>
-        <div className="pub-acts">
+        <div className="pub-acts" data-nosnippet>
           <a className="x3-btn x3-blue" href="/signup">Practice FSc MCQs free</a>
         </div>
       </header>
@@ -91,7 +91,7 @@ export default function FscPreMedical() {
           </div>
         ))}
       </div>
-      <p className="note">For MBBS and BDS, see <a href="/mdcat">the MDCAT</a>, the <a href="/guides/medical-colleges-in-pakistan">medical colleges and their merit</a> and the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee</a>.</p>
+      <p className="note">For MBBS and BDS, see <a href="/mdcat">the MDCAT</a>, the <a href="/medical-colleges">medical colleges and their merit</a> and the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee</a>.</p>
 
       {[fsc1, fsc2].map((bank, i) => (
         <section key={bank.id}>

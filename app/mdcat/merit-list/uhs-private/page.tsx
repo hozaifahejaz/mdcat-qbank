@@ -32,7 +32,7 @@ export default function UhsPrivate() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>UHS private merit list 2026<br /><span>Punjab&apos;s private medical colleges</span></h1>
+        <h1>UHS private merit list 2026{" "}<br /><span>Punjab&apos;s private medical colleges</span></h1>
         <p className="lede">MBBS on open merit at Punjab&apos;s <b>{p.colleges.length} private colleges</b> closed between <b>{fmt(low[2])}</b> and <b>{fmt(top[2])}</b> in the first list.</p>
         <p className="asof">UHS private first selection list, {p.listed}.</p>
       </header>

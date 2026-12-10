@@ -245,81 +245,6 @@ export const guides: Guide[] = [
     ),
   },
   {
-    slug: "medical-colleges-in-pakistan",
-    title: "Medical Colleges in Pakistan 2026: List, Merit and Top 10",
-    description: `The top 10 government medical colleges by 2026 closing merit, then all ${publicCount} government and ${privateCount} private medical colleges in Pakistan by province and city, with MBBS seats.`,
-    answer: `PMDC's lists carry ${publicCount} government and ${privateCount} private medical colleges. Government colleges cost far less and fill first, so their merit is highest: the last open merit seat in Punjab closed at ${merit.colleges.at(-1)![2].toFixed(2)}% in 2026.`,
-    updated: "2026-12-01",
-    facts: [
-      { b: String(publicCount), s: "government colleges" },
-      { b: String(privateCount), s: "private colleges" },
-      { b: `${merit.colleges[0]![2].toFixed(2)}%`, s: "highest closing merit, 2026" },
-      { b: privateSeats.toLocaleString("en-GB"), s: "private MBBS seats a year" },
-    ],
-    body: (
-      <>
-        <h2>Top government medical colleges in Punjab by merit</h2>
-        <p>Students rank colleges by the merit they close at. This is the aggregate of the last student admitted to MBBS on open merit in the UHS first list of {merit.listed.now}. Every government and private MBBS college, with its teaching hospitals, has its own page in the <a href="/medical-colleges">medical colleges list</a>.</p>
-        <div className="pub-scroll"><table className="pub-table">
-          <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
-          <tbody>
-            {merit.colleges.slice(0, 10).map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{collegeHref(name) ? <a href={collegeHref(name)}>{name}</a> : name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
-          </tbody>
-        </table></div>
-        <p>All {merit.colleges.length} colleges on that list, with last year&apos;s merit beside them, are on the <a href="/mdcat/merit-list/uhs">UHS merit list page</a>, and every province together is on <a href="/guides/top-medical-colleges-in-pakistan">top medical colleges in Pakistan by merit</a>.</p>
-
-        <h2>How admission works</h2>
-        <p>Every medical and dental college in Pakistan admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. You need at least {entry.hssc}% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS) to be eligible at all. Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
-        <p>Government colleges are filled by the admitting university of each province, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, in order of aggregate. Private colleges use the same aggregate and are filled after them.</p>
-
-        <h2>Top government medical colleges in Khyber Pakhtunkhwa by merit</h2>
-        <p>KMU fills the public colleges of Khyber Pakhtunkhwa. These are the closing merits for MBBS on open merit in {meritKmu.now.round} of the {meritKmu.now.session} session ({meritKmu.now.date}).</p>
-        <div className="pub-scroll"><table className="pub-table">
-          <thead><tr><th>Rank</th><th>College</th><th>City</th><th>Closing merit</th></tr></thead>
-          <tbody>
-            {meritKmu.colleges.map(([name, city, now], i) => <tr key={name}><td>{i + 1}</td><td>{name}</td><td>{city}</td><td>{now.toFixed(2)}%</td></tr>)}
-          </tbody>
-        </table></div>
-        <p>Last year&apos;s figures and BDS are on the <a href="/mdcat/merit-list/kmu">KMU merit list page</a>; work out where you stand with the <a href="/mdcat/aggregate-calculator/kmu">KMU aggregate calculator</a>. Sindh&apos;s universities publish merit lists by candidate rather than a closing merit for each college.</p>
-
-        <h2>Government medical colleges by province</h2>
-        {publicColleges.map((r) => (
-          <div key={r.region} className="gd-group">
-            <h3>{r.region}<span>{r.list.length}</span></h3>
-            <ul className="gd-names">{r.list.map(([name, city]) => <li key={name}><b>{name}</b><small>{city}</small></li>)}</ul>
-          </div>
-        ))}
-        <p>Punjab&apos;s 2026 merit list also carries two newer colleges, in Mianwali and Mandi Bahauddin.</p>
-        <p>By city: {places.map((p, i) => <span key={p.slug}>{i > 0 && ", "}<a href={`/medical-colleges/${p.slug}`}>{p.name}</a></span>)}.</p>
-
-        <h2>Private medical colleges by city</h2>
-        <p>With MBBS seats a year, as PMDC lists them.</p>
-        {privateColleges.map((c) => (
-          <div key={c.city} className="gd-group">
-            <h3>{c.city}<span>{c.list.length}</span></h3>
-            <ul className="gd-names">{c.list.map(([name, seats]) => <li key={name}><b>{name}</b><small>{seats} seats</small></li>)}</ul>
-          </div>
-        ))}
-
-        <h2>Government or private</h2>
-        <ul>
-          <li><b>Fee.</b> A government college in Punjab costs about Rs 18,000 a year. A private college may charge up to PMDC&apos;s cap, about Rs 1.9 million a year. See the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</li>
-          <li><b>Merit.</b> Government seats close above 93% in Punjab. Private colleges close lower, and each publishes its own list.</li>
-          <li><b>Hospital.</b> Older government colleges are attached to the largest teaching hospitals. For a private college, look at its own teaching hospital before you pay.</li>
-        </ul>
-        <blockquote>One more correct answer in the MDCAT adds about {(mdcat.weights.mdcat / mdcat.mcqs).toFixed(2)} to your aggregate. Colleges in Punjab are separated by less than that.</blockquote>
-
-        <h2>Before you choose</h2>
-        <ol>
-          <li>Confirm the college is recognised on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> on the day you apply. Recognition and seats can change.</li>
-          <li>Compare your aggregate with last year&apos;s closing merit of each college, then list every college you would accept in order.</li>
-          <li>Ask a private college for its full yearly fee in writing, with hostel and transport.</li>
-        </ol>
-        <p>Lists are from PMDC and merit from UHS, read on 1 December 2026.</p>
-      </>
-    ),
-  },
-  {
     slug: "mbbs-fee-in-pakistan",
     title: "MBBS Fee in Pakistan 2026: Govt Rs 18,000, Private Rs 1.89m",
     description: "MBBS fee in government medical colleges is about Rs 18,000 a year in Punjab; private colleges charge up to PMDC's cap of Rs 1.89 million. 5-year totals and what the cap leaves out.",
@@ -346,7 +271,7 @@ export const guides: Guide[] = [
 
         <h2>Government medical colleges</h2>
         <p>The yearly fee of a public medical college in Punjab is about Rs 18,000, the figure reported with the UHS merit list of December 2025. Hostel and mess are charged separately. Other provinces set their own fees.</p>
-        <p>That is why government seats fill first and their merit is highest. See the <a href="/guides/medical-colleges-in-pakistan">list of medical colleges with closing merit</a>.</p>
+        <p>That is why government seats fill first and their merit is highest. See the <a href="/medical-colleges">list of medical colleges with closing merit</a>.</p>
 
         <h2>Private medical colleges: the PMDC cap</h2>
         <ul>
@@ -423,7 +348,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "mdcat-preparation-in-15-days",
-    title: "How to prepare for MDCAT in 15 days: what to do and what to skip",
+    title: "How to prepare for MDCAT in 15 days: what to do first",
     description: "A 15 day MDCAT plan for the last two weeks: the chapters worth your time, a mock every third day and what to leave alone.",
     answer: "With 15 days, stop reading whole books. Do MCQs from the most tested chapters for ten days, sit a full timed mock every third day, and use the last two days only for review.",
     updated: "2026-12-01",
@@ -657,7 +582,7 @@ export const guides: Guide[] = [
           <li>Government aur private college ki fees ka farq dekhein: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</li>
           <li>Agar merit thora kam hai to MDCAT dobara dena bhi aik raasta hai. Result {entry.validYears} saal tak valid rehta hai.</li>
         </ol>
-        <p>Mazeed: <a href="/fsc-pre-medical">FSc pre-medical ke subjects aur marks</a> aur <a href="/guides/medical-colleges-in-pakistan">medical colleges ki list</a>.</p>
+        <p>Mazeed: <a href="/fsc-pre-medical">FSc pre-medical ke subjects aur marks</a> aur <a href="/medical-colleges">medical colleges ki list</a>.</p>
       </>
     ),
   },
@@ -766,13 +691,13 @@ export const guides: Guide[] = [
           <li><b>Government:</b> tuition taqreeban Rs 90,000 (paanch saal), hostel aur kitabein alag.</li>
           <li><b>Private:</b> sirf tuition Rs 9 million ya us se zyada (paanch saal, Rs 1.8 million se 1.89 million saal ke hisaab se).</li>
         </ul>
-        <p>Tafseel English mein: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>. Colleges ki list aur merit: <a href="/guides/medical-colleges-in-pakistan">medical colleges in Pakistan</a>. Government seat ke liye MDCAT mein kitne marks chahiye: <a href="/guides/mdcat-mein-kitne-marks-chahiye">yahan dekhein</a>.</p>
+        <p>Tafseel English mein: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>. Colleges ki list aur merit: <a href="/medical-colleges">medical colleges in Pakistan</a>. Government seat ke liye MDCAT mein kitne marks chahiye: <a href="/guides/mdcat-mein-kitne-marks-chahiye">yahan dekhein</a>.</p>
       </>
     ),
   },
   {
     slug: "careers-after-fsc-pre-medical",
-    title: "Careers after FSc pre-medical: MBBS, BDS and fields without MDCAT",
+    title: "Careers after FSc pre-medical: MBBS, BDS and more",
     description: `What to do after FSc pre-medical: MBBS and BDS through the MDCAT, and degrees that need no MDCAT, such as Pharm-D, DPT, DVM, nursing, allied health and BS sciences.`,
     answer: `MBBS and BDS need the MDCAT and at least ${entry.hssc}% in FSc pre-medical. Without the MDCAT you can study Pharm-D, DPT, DVM, BS Nursing, allied health sciences or a BS in a life science, each on that university's own merit or test.`,
     updated: "2026-12-07",
@@ -927,7 +852,7 @@ export const guides: Guide[] = [
         <p>Sindh&apos;s medical universities and BUMHS in Balochistan publish merit lists by candidate, not a closing merit for each college, so they cannot be ranked the same way. The army and CMH colleges admit through NUMS on its own test: see <a href="/nums-mdcat/colleges">NUMS colleges</a>.</p>
 
         <h2>Private medical colleges</h2>
-        <p>There is no single ranking of private colleges. Each one publishes its own merit list after the public lists close, and their merit runs lower than government seats. Pakistan has {privateCount} private colleges with {privateSeats.toLocaleString("en-GB")} MBBS seats a year; they are listed by city in the <a href="/guides/medical-colleges-in-pakistan">full list of medical colleges</a>. Fees are in the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
+        <p>There is no single ranking of private colleges. Each one publishes its own merit list after the public lists close, and their merit runs lower than government seats. Pakistan has {privateCount} private colleges with {privateSeats.toLocaleString("en-GB")} MBBS seats a year; they are listed by city in the <a href="/medical-colleges">full list of medical colleges</a>. Fees are in the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
 
         <h2>What a ranking by merit tells you</h2>
         <ul>

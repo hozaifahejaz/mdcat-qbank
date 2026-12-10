@@ -37,7 +37,7 @@ export default function AkuPattern() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>AKU entry test pattern<br /><span>sections, syllabus and maths</span></h1>
+        <h1>AKU entry test pattern{" "}<br /><span>sections, syllabus and maths</span></h1>
         <p className="lede">
           The Aga Khan University MBBS test is <b>{all} MCQs in {hoursText(aku.minutes)}</b>, in two sections. Only the first has negative marking.
         </p>

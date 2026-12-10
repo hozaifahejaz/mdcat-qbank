@@ -29,7 +29,7 @@ export default function NumsColleges() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>NUMS medical colleges<br /><span>list, admission and fee</span></h1>
+        <h1>NUMS medical colleges{" "}<br /><span>list, admission and fee</span></h1>
         <p className="lede"><b>{numsColleges.length} medical colleges</b> admit on the NUMS MDCAT: Army Medical College and the colleges affiliated with NUMS.</p>
         <p className="asof">From NUMS&apos;s 2026-27 selection lists and admission policy. Checked 7 December 2026.</p>
       </header>

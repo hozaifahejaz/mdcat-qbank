@@ -16,9 +16,10 @@ import "./home.css";
    in one joined block with the ways to pay under it, one section for the coming apps, and the FAQ. Styles for the
    list, pricing and apps are in home.css under .hm (2026-12-01). */
 export const metadata: Metadata = {
-  title: { absolute: `MDCAT MCQs, Past Papers and Mocks | ${site.name}` },
+  title: { absolute: `${site.name}: MDCAT MCQs, Past Papers and Mocks` },
   description: "MDCAT preparation: chapter-wise MCQs with full explanations, solved past papers 2008 to 2026, timed mocks and merit calculators. NUMS and AKU too.",
   alternates: { canonical: "/" },
+  robots: { "max-image-preview": "large", "max-snippet": -1 },
 };
 
 const faqs = medicalFaqs();
@@ -59,10 +60,10 @@ const who = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "EducationalOrganization", "@id": `${site.url}/#org`, name: site.name, url: site.url, logo: abs("/icons/icon-512.png"), email: site.supportEmail, areaServed: "PK",
+      "@type": "EducationalOrganization", "@id": `${site.url}/#org`, name: site.name, alternateName: "MarkhorPrep", url: `${site.url}/`, logo: abs("/icons/icon-512.png"), email: site.supportEmail, areaServed: "PK",
       description: `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`,
     },
-    { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, url: site.url, inLanguage: "en", publisher: { "@id": `${site.url}/#org` } },
+    { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, alternateName: ["MarkhorPrep", "Markhor Prep MDCAT", "markhorprep.com"], url: `${site.url}/`, inLanguage: "en", publisher: { "@id": `${site.url}/#org` } },
   ],
 };
 
@@ -74,13 +75,13 @@ export default function Home() {
       <header className="hm-hero">
         <div className="x3-wrap hm-herowrap">
           <p className="hm-kicker">Question bank for MDCAT, NUMS and AKU</p>
-          <h1>I&apos;m preparing for<br /><span>MDCAT</span></h1>
+          <h1>I&apos;m preparing for{" "}<br /><span>MDCAT</span></h1>
           <p className="hm-lede">Original MCQs with a full explanation on every one, and timed mocks built like the real paper.</p>
           <div className="hm-ctas">
             <a className="x3-btn x3-blue x3-big" href={startHref("medical")}>Start free</a>
             <a className="x3-btn hm-ghost x3-big" href="#exams">See the tests</a>
           </div>
-          <small className="hm-proof">100 questions free. No card needed.</small>
+          <small className="hm-proof"><span data-nosnippet>100 questions free. No card needed.</span></small>
           <ul className="hm-stats">
             <li><b>{bankSize}</b><span>MCQs</span></li>
             <li><b>6</b><span>subjects</span></li>

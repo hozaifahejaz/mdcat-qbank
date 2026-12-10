@@ -47,7 +47,7 @@ export default function Stats() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT 2026 in numbers<br /><span>candidates, seats and merit</span></h1>
+        <h1>MDCAT 2026 in numbers{" "}<br /><span>candidates, seats and merit</span></h1>
         <p className="lede">The 2026 test was held on <b>{mdcat.held2026}</b>: {mdcat.mcqs} MCQs in {mdcat.hours} hours, no negative marking, {mdcat.pass.mbbs}% to pass for MBBS.</p>
         <p className="asof">From the universities&apos; results and 2026-27 merit lists. Checked 10 December 2026.</p>
       </header>

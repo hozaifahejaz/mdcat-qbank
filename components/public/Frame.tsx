@@ -13,7 +13,7 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
   const medical = !area || area === "medical";
   return (
     <footer className="x3-foot">
-      <div className="x3-wrap">
+      <div className="x3-wrap" data-nosnippet>
         <div className={area ? (medical ? "x3-footin wide" : "x3-footin") : tracks.length > 1 ? "x3-footin wider" : "x3-footin wide"}>
           <div>
             <Logo href={home} size={22} />
@@ -84,7 +84,7 @@ const navLinks = [
 export function PublicNav({ inside = false, start = "/signup", home = "/" }: { inside?: boolean; start?: string; home?: string }) {
   return (
     <nav className="x3-nav">
-      <div className="x3-wrap x3-navin">
+      <div className="x3-wrap x3-navin" data-nosnippet>
         <Logo href={home} size={22} />
         <ul>
           {navLinks.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}

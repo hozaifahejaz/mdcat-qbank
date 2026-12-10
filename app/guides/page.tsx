@@ -19,7 +19,7 @@ export default function Guides() {
     <GuideFrame trail={trail}>
       <header className="hm-hero gd-hero">
         <div className="x3-wrap hm-herowrap">
-          <h1>MDCAT preparation guides<br /><span>Plans and methods that work</span></h1>
+          <h1>MDCAT preparation guides{" "}<br /><span>Plans and methods that work</span></h1>
           <p className="hm-lede">Short reads on planning your preparation and getting more out of every MCQ.</p>
         </div>
         <Waves />

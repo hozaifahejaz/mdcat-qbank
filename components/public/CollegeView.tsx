@@ -8,6 +8,8 @@ import { pageMeta } from "@/lib/public-meta";
    colleges near it on merit or in the same city. */
 const updated = "2026-12-10";
 const pct = (n: number) => `${n.toFixed(2)}%`;
+/* "Islamabad, Islamabad" reads as a slip: name the province only when it differs from the city. */
+const where = (c: CollegePage) => (c.city === c.province ? c.city : `${c.city}, ${c.province}`);
 const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 export function collegeMeta(c: CollegePage) {
@@ -15,11 +17,11 @@ export function collegeMeta(c: CollegePage) {
   const kind = c.kind === "private" ? "private" : "government";
   return pageMeta({
     title: (m
-      ? [`${c.name} Merit 2026: Closing Merit and Admission`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
-      : [`${c.name}: Admission, Hospitals and Seats`, `${c.name}, ${c.city}: Admission`, `${c.name}`]).find((t) => t.length <= 60) ?? c.name,
+      ? [`${c.name} Merit 2026: Closing Merit and Admission`, `${c.name}, ${c.city}: Merit 2026`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
+      : [`${c.name}, ${c.city}: Admission, Seats and Fee`, `${c.name}, ${c.city}: Admission and Fee`, `${c.name}, ${c.city}: Admission`, `${c.name}: Admission and Fee`, `${c.name}`]).find((t) => t.length <= 60) ?? c.name,
     description: m
       ? `${c.name}, ${c.city}: MBBS closed at ${pct(m.now)} on open merit (${m.nowLabel})${m.before ? `, against ${pct(m.before)} a year earlier` : ""}. Teaching hospitals, marks you need and how ${c.body ?? "admission"} works.`
-      : `${c.name} is a ${kind} medical college in ${c.city}, ${c.province}${c.seats ? ` with ${c.seats} MBBS seats a year` : ""}. Teaching hospitals, who admits to it and what MDCAT score you need.`,
+      : `${c.name} is a ${kind} medical college in ${where(c)}${c.seats ? ` with ${c.seats} MBBS seats a year` : ""}. ${kind === "private" ? "The PMDC fee cap, teaching" : "Teaching"} hospitals, who admits to it and the merit to aim for.`,
     path: collegePath(c),
     updated,
   });
@@ -37,6 +39,14 @@ export default function CollegeView({ c }: { c: CollegePage }) {
   const i = same.indexOf(c);
   const near = m ? same.slice(Math.max(0, i - 3), i + 4).filter((x) => x !== c) : collegePages.filter((x) => x !== c && x.city === c.city).slice(0, 8);
   const hospitals = [...c.own, ...c.aff];
+  /* A college with no published closing merit of its own: the range its province's lists closed at, so the page still
+     says what score to aim for. Only lists already on the site are used. */
+  const refs = m ? [] : [...new Set(collegePages.filter((x) => x.province === c.province && x.merit).map((x) => x.merit!.list))].map((l) => {
+    const xs = collegePages.filter((x) => x.merit?.list === l).map((x) => x.merit!.now);
+    const first = collegePages.find((x) => x.merit?.list === l)!.merit!;
+    return { list: l, label: first.nowLabel, path: first.meritPath, hi: Math.max(...xs), lo: Math.min(...xs), n: xs.length };
+  });
+  const others = near.length ? near : collegePages.filter((x) => x !== c && x.province === c.province).slice(0, 8);
   const trail = [{ name: "Home", href: "/" }, { name: "Medical colleges", href: "/medical-colleges" }, { name: c.name, href: collegePath(c) }];
   const admits = c.body
     ? `${c.body} admits to it on the aggregate: ${c.body === "NUMS" ? "the NUMS test" : c.body === "AKU" ? "AKU's own test" : "MDCAT"} ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}% and matric ${mdcat.weights.ssc}%.`
@@ -46,14 +56,15 @@ export default function CollegeView({ c }: { c: CollegePage }) {
     ...(m ? [{ q: `How many MDCAT marks do I need for ${c.name}?`, a: at <= mdcat.mcqs ? `With ${fp}% in both FSc and matric, about ${at} out of ${mdcat.mcqs} reaches this year's closing merit. The table on this page gives other FSc marks.` : `With ${fp}% in FSc and matric even full marks would not reach this year's closing merit; higher FSc marks are needed.` }] : []),
     { q: `How do I get admission to ${c.name}?`, a: `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, with at least ${entry.hssc}% in FSc pre-medical or equivalent. ${admits}` },
     ...(hospitals.length ? [{ q: `Which hospital is attached to ${c.name}?`, a: `PMDC lists ${list(hospitals)} as its teaching ${hospitals.length > 1 ? "hospitals" : "hospital"}.` }] : []),
+    ...(priv && c.body !== "UHS" ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
     ...(priv && c.body === "UHS" ? [{ q: `What is the fee at ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
     ...(m ? [{ q: `Where does ${c.name} rank on merit?`, a: `It closed ${ordinal(m.rank)} highest of ${m.of} ${priv ? "private" : "public"} MBBS colleges on the ${m.list.replace(" private", "")} list.` }] : []),
   ];
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>{c.name}<br /><span>{m ? "merit and admission" : "admission and hospitals"}</span></h1>
-        <p className="lede">A {kindWord} medical college in <b>{c.city}</b>, {c.province}.{c.body ? ` ${c.body} admits to it.` : ""}</p>
+        <h1>{c.name}{" "}<br /><span>{m ? "merit and admission" : "admission and hospitals"}</span></h1>
+        <p className="lede">A {kindWord} medical college in <b>{c.city}</b>{c.city !== c.province && <>, {c.province}</>}.{c.body ? ` ${c.body} admits to it.` : ""}</p>
         <p className="asof">{m ? `${m.nowLabel}. ` : ""}PMDC&apos;s list of recognised colleges.</p>
       </header>
 
@@ -122,13 +133,38 @@ export default function CollegeView({ c }: { c: CollegePage }) {
       <h2>Admission</h2>
       <p className="note">{admits} You need at least {entry.hssc}% in FSc pre-medical or an <a href="/ibcc-equivalence-calculator">IBCC equivalent</a> and {mdcat.pass.mbbs}% in the MDCAT for MBBS.{c.web && <> College website: <a href={c.web} rel="noopener nofollow">{c.web.replace(/^https?:\/\/(www\.)?/, "")}</a>.</>}</p>
 
-      {near.length > 0 && (
+      {refs.length > 0 && (
         <>
-          <h2>{m ? "Colleges near it on merit" : `Other colleges in ${c.city}`}</h2>
+          <h2>Merit to aim for</h2>
+          <p className="note">No college-wise closing merit has been published for {c.name}. These are the ranges the {c.province} lists closed at, as a guide.</p>
+          <table className="pub-table">
+            <thead><tr><th>List</th><th className="n">Highest</th><th className="n">Lowest</th></tr></thead>
+            <tbody>
+              {refs.map((r) => <tr key={r.list}><td><a href={r.path}>{r.label}</a> ({r.n} colleges)</td><td className="n">{pct(r.hi)}</td><td className="n">{pct(r.lo)}</td></tr>)}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      {priv ? (
+        <>
+          <h2>Fee</h2>
+          <p className="note">PMDC caps the yearly tuition of private medical colleges at Rs 1.8 million, Rs 1.89 million for the 2025-26 session after the 5% rise it allowed; a college may charge more only with PMDC&apos;s approval. Hostel, transport and exam fees are extra. Check {c.name}&apos;s own fee notice for its figure, and the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> for what the cap leaves out.</p>
+        </>
+      ) : c.province === "Punjab" ? (
+        <>
+          <h2>Fee</h2>
+          <p className="note">Government medical colleges in Punjab charge about Rs 18,000 a year for MBBS. See the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> for the full picture.</p>
+        </>
+      ) : null}
+
+      {others.length > 0 && (
+        <>
+          <h2>{m ? "Colleges near it on merit" : near.length ? `Other colleges in ${c.city}` : `Other colleges in ${c.province}`}</h2>
           <table className="pub-table">
             <thead><tr><th>College</th><th>City</th>{m && <th className="n">Closing merit</th>}</tr></thead>
             <tbody>
-              {near.map((x) => <tr key={x.slug}><td><a href={collegePath(x)}>{x.name}</a></td><td>{x.city}</td>{m && <td className="n">{x.merit ? pct(x.merit.now) : ""}</td>}</tr>)}
+              {others.map((x) => <tr key={x.slug}><td><a href={collegePath(x)}>{x.name}</a></td><td>{x.city}</td>{m && <td className="n">{x.merit ? pct(x.merit.now) : ""}</td>}</tr>)}
             </tbody>
           </table>
         </>

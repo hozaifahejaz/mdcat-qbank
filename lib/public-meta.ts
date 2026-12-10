@@ -4,13 +4,16 @@ import { shareImage } from "@/lib/share-image";
 import { site } from "@/lib/site";
 
 /* Search results cut a title near 60 characters and a description near 155. A long title drops the site's name (the
-   address already shows it) and a long description stops at its last whole sentence that fits. */
+   address already shows it) and a long description stops at its last whole sentence, or failing that its last whole clause, that fits. */
 const fitTitle = (title: string) => (`${title} | ${site.name}`.length <= 60 ? `${title} | ${site.name}` : title);
-export function fitDescription(d: string, max = 155) {
+export function fitDescription(d: string, max = 158) {
   if (d.length <= max) return d;
   const cut = d.slice(0, max + 1);
   const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "));
   if (stop >= 70) return cut.slice(0, stop + 1);
+  /* No whole sentence fits: end at the last full clause with a full stop, which reads finished, rather than "…". */
+  const clause = Math.max(cut.lastIndexOf(", "), cut.lastIndexOf("; "), cut.lastIndexOf(": "));
+  if (clause >= 100) return `${cut.slice(0, clause).replace(/ (and|or|with|the|a|an)$/, "")}.`;
   return `${cut.slice(0, cut.lastIndexOf(" ", max - 1)).replace(/[,;:]$/, "")}…`;
 }
 
@@ -23,6 +26,8 @@ export function pageMeta({ title, description, path, updated = checked }: { titl
     title: full,
     description: fitDescription(description),
     alternates: { canonical: path },
+    /* Lets Google show the share picture large (bigger result thumbnails, Discover) and any length of snippet. */
+    robots: { "max-image-preview": "large", "max-snippet": -1 },
     openGraph: { type: "article", siteName: site.name, title: full, description, url: path, images },
     twitter,
     other: { "last-modified": updated },

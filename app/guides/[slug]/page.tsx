@@ -65,7 +65,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <header className="hm-hero gd-hero">
           <div className="x3-wrap hm-herowrap">
             <p className="gd-meta"><a href="/guides">Guides</a><i aria-hidden="true" />{readMinutes(g.body)} min read</p>
-            <h1>{big}{small && <><br /><span>{small}</span></>}</h1>
+            <h1>{big}{small && <>{" "}<br /><span>{small}</span></>}</h1>
             <p className="gd-date">Updated {day(g.updated)}</p>
           </div>
           <Waves />

@@ -5,3 +5,6 @@
 # The doctors' exam pages, while the doctors area is off (lib/on-site.ts). Remove both lines when it opens.
 /pget / 302
 /fcps-part-1 / 302
+
+# The colleges guide merged into the full list of colleges (December 2026).
+/guides/medical-colleges-in-pakistan /medical-colleges 301
