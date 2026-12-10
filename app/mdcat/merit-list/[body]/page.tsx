@@ -22,7 +22,7 @@ const profiles = [[90, 95], [95, 98]] as const;
 const bodies = {
   uhs: {
     name: "UHS", region: "Punjab", calc: "/mdcat/aggregate-calculator/uhs", place: "/medical-colleges/lahore", placeName: "Lahore",
-    title: "UHS Merit List 2026: Closing Merit of Every Punjab Medical College",
+    title: "UHS Merit List 2026: Closing Merit of Every Punjab College",
     nowLabel: "2026", beforeLabel: "2025",
     source: `UHS first selection list for MBBS on open merit, ${merit.listed.now}, beside the first list of ${merit.listed.before}.`,
     rows: merit.colleges.map(([name, city, now, before]) => ({ name, city, now, before })) as Row[],
@@ -82,7 +82,7 @@ export default async function MeritList({ params }: { params: Promise<{ body: st
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>{b.name} merit list {b.nowLabel}<br /><span>closing merit of every public college</span></h1>
+        <h1>{b.name} merit list {b.nowLabel}{" "}<br /><span>closing merit of every public college</span></h1>
         <p className="lede">
           MBBS on open merit in {b.region} closed between <b>{fmt(low.now)}</b> and <b>{fmt(top.now)}</b> ({top.name}).
         </p>

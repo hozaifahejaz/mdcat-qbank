@@ -33,7 +33,7 @@ export default function MdcatPattern() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT paper pattern<br /><span>marks distribution and total marks</span></h1>
+        <h1>MDCAT paper pattern{" "}<br /><span>marks distribution and total marks</span></h1>
         <p className="lede">
           The MDCAT is <b>{mdcat.mcqs} MCQs in {mdcat.hours} hours</b>, one mark each, with no negative marking.
         </p>

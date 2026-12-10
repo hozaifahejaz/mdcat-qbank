@@ -33,7 +33,7 @@ export default function FcpsPart1() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>FCPS Part 1<br /><span>pattern, subjects and 2027 dates</span></h1>
+        <h1>FCPS Part 1{" "}<br /><span>pattern, subjects and 2027 dates</span></h1>
         <p className="lede">CPSP sets a <b>different Part 1 for each subject</b>. Every one is <b>two papers of 100 single-best MCQs</b>, five options each, in <b>2 hours a paper</b>, on computer.</p>
         <p className="asof">From the CPSP notice for the January 2027 sitting and cpsp.edu.pk. Checked {CHECKED}.</p>
       </header>

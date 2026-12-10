@@ -79,7 +79,7 @@ export default async function Place({ params }: { params: Params }) {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>Medical colleges in {place.name}<br /><span>government and private</span></h1>
+        <h1>Medical colleges in {place.name}{" "}<br /><span>government and private</span></h1>
         <p className="lede">{place.name} has <b>{total} MBBS colleges</b> on PMDC&apos;s list: {government.length} government and {privates.length} private.</p>
         <p className="asof">PMDC&apos;s list of recognised colleges, with merit from the 2026-27 lists. Checked 10 December 2026.</p>
       </header>

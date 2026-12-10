@@ -1,4 +1,4 @@
-/* Medical colleges for the guide at /guides/medical-colleges-in-pakistan.
+/* Medical colleges for the college list at /medical-colleges and the guides.
    Public colleges: PMDC's "List of Medical & Dental Colleges with Attached Teaching Hospital(s)" (file dated
    7 November 2025), items 123 to 172. Private colleges and their MBBS seats: PMDC's private medical colleges page
    (pmdc.pk/Colleges/PrivateMedicalColleges), read on 1 December 2026. A college's recognition can change, so the

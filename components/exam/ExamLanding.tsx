@@ -45,13 +45,13 @@ export default function ExamLanding({ d }: { d: ExamPageData }) {
 
       <header className="hm-hero">
         <div className="x3-wrap hm-herowrap">
-          <h1>{d.h1[0]}<br /><span>{d.h1[1]}</span></h1>
+          <h1>{d.h1[0]}{" "}<br /><span>{d.h1[1]}</span></h1>
           <p className="hm-lede">{d.lede}</p>
           <div className="hm-ctas">
             <a className="x3-btn x3-blue x3-big" href={start()}>Start free</a>
             <a className="x3-btn hm-ghost x3-big" href={d.second.href}>{d.second.label}</a>
           </div>
-          <small className="hm-proof">100 questions free. No card needed.</small>
+          <small className="hm-proof"><span data-nosnippet>100 questions free. No card needed.</span></small>
           <ul className="hm-stats">
             {d.stats.map((s) => <li key={s.s}><b>{s.b}</b><span>{s.s}</span></li>)}
           </ul>

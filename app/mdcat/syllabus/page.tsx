@@ -38,7 +38,7 @@ export default function Syllabus() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT syllabus {next.year}<br /><span>and the paper pattern</span></h1>
+        <h1>MDCAT syllabus {next.year}{" "}<br /><span>and the paper pattern</span></h1>
         <p className="lede">
           The MDCAT is <b>{mdcat.mcqs} MCQs in {mdcat.hours} hours</b> on paper, in English, with one mark per question and no negative marking.
           It covers five subjects: {subjects.map((s) => `${s.name} (${s.count})`).join(", ")}.

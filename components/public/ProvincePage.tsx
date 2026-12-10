@@ -44,7 +44,7 @@ export default function ProvincePage({ slug }: { slug: string }) {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>MDCAT {p.short} {next.year}<br /><span>who holds it, colleges and merit</span></h1>
+        <h1>MDCAT {p.short} {next.year}{" "}<br /><span>who holds it, colleges and merit</span></h1>
         <p className="lede">In {p.name} the MDCAT is held by <b>{p.body}</b>, on PMDC&apos;s syllabus: {mdcat.mcqs} MCQs in {mdcat.hours} hours.</p>
         <p className="asof">{next.status}</p>
       </header>

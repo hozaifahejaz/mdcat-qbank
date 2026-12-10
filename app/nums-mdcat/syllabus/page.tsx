@@ -21,7 +21,7 @@ const diff = [
 ];
 
 export const metadata = pageMeta({
-  title: "NUMS Syllabus 2027: NUMS MDCAT Units for Biology, Chemistry, Physics",
+  title: "NUMS MDCAT Syllabus 2027: Every Unit, Subject by Subject",
   description: `The NUMS MDCAT syllabus unit by unit for Biology, Chemistry, Physics and English, marks per subject, and what differs from the MDCAT syllabus. With ${size} MCQs sorted by NUMS units.`,
   path: "/nums-mdcat/syllabus",
 });
@@ -39,7 +39,7 @@ export default function NumsSyllabus() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>NUMS syllabus<br /><span>every unit, subject by subject</span></h1>
+        <h1>NUMS syllabus{" "}<br /><span>every unit, subject by subject</span></h1>
         <p className="lede">
           The NUMS MDCAT covers <b>four subjects in {nums.mcqs} MCQs</b>: {nums.split.map(([s, n]) => `${s} (${n})`).join(", ")}. There is no Logical Reasoning.
         </p>

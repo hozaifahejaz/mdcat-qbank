@@ -33,7 +33,7 @@ export default function Pget() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>PGET Punjab<br /><span>pattern, Paper I and Paper II</span></h1>
+        <h1>PGET Punjab{" "}<br /><span>pattern, Paper I and Paper II</span></h1>
         <p className="lede">The UHS postgraduate entry test is <b>two papers of 100 MCQs</b>, <b>2 hours each</b>: Paper I on the basic medical sciences, Paper II on your speciality.</p>
         <p className="asof">From the UHS notification of 7 September 2026 and the UHS table of specifications. Checked {CHECKED}.</p>
       </header>

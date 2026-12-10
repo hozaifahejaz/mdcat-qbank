@@ -11,7 +11,7 @@ const w = mdcat.weights;
 const rows = [70, 75, 80, 85, 90, 95];
 
 export const metadata = pageMeta({
-  title: "FSc Percentage Calculator: Marks to Percentage for MBBS Admission",
+  title: "FSc Percentage Calculator: Marks to Percentage for MBBS",
   description: `Turn your FSc marks into a percentage, see if you meet the ${entry.hssc}% needed for MBBS and BDS, and how much your FSc result adds to your medical aggregate.`,
   path: "/fsc-percentage-calculator",
   updated: "2026-12-01",

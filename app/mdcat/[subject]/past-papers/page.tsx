@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   const list = inPapers(s.name);
   const n = list.reduce((t, p) => t + p.samples.filter((q) => q.subject === s.name).length, 0);
   return pageMeta({
-    title: `MDCAT ${s.name} Past Papers: Chapter-wise MCQs with Answers`,
+    title: [`MDCAT ${s.name} Past Papers: Chapter-wise MCQs with Answers`, `MDCAT ${s.name} Past Papers: Chapter-wise, with Answers`, `MDCAT ${s.name} Past Papers, Chapter-wise`].find((x) => x.length <= 60)!,
     description: `${n.toLocaleString("en-GB")} ${s.name} MCQs from ${list.length} UHS MDCAT papers (${list.at(-1)!.year} to ${list[0]!.year}), solved with full explanations and sorted by chapter, with the chapters tested most.`,
     path: `/mdcat/${s.slug}/past-papers`,
   });
@@ -55,7 +55,7 @@ export default async function SubjectPapers({ params }: { params: Promise<{ subj
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>MDCAT {s.name} past papers<br /><span>chapter-wise, with answers</span></h1>
+        <h1>MDCAT {s.name} past papers{" "}<br /><span>chapter-wise, with answers</span></h1>
         <p className="lede">
           <b>{all.toLocaleString("en-GB")} {s.name} MCQs</b> from {list.length} UHS MDCAT papers, {list.at(-1)!.year} to {list[0]!.year}, each solved with a full explanation.
         </p>

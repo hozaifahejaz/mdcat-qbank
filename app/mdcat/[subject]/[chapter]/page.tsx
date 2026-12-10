@@ -30,13 +30,25 @@ const paperLine = (n: number, subject: string) =>
 
 const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a.at(-1)}` : a[0] ?? "");
 
+/* The search description: the counts a student weighs before clicking (how often the chapter came in the solved UHS
+   papers, how many questions are free here, the bank's size), so Google shows it instead of copying the first question. */
+function chapterDescription(subject: string, chapter: string, free: number, total: number, aka: string[]) {
+  const years = papers.map((p) => p.chapters[subject]?.find((x) => x.chapter === chapter)?.n ?? 0).filter((n) => n > 0);
+  const asked = years.reduce((t, n) => t + n, 0);
+  const name = /^[A-Z][a-z]/.test(chapter) ? chapter[0]!.toLowerCase() + chapter.slice(1) : chapter;
+  const past = asked ? `${asked} ${name} ${asked === 1 ? "question" : "questions"} came in ${years.length} UHS MDCAT papers, ${papers.at(-1)!.year} to ${papers[0]!.year}. ` : "";
+  const also = aka.length ? ` Covers ${list(aka.slice(0, 2))}.` : "";
+  const d = `${past}Solve ${free} free with full explanations, then ${total} in the full bank.`;
+  return (d + also).length <= 160 ? d + also : d;
+}
+
 export async function generateMetadata({ params }: { params: Params }) {
   const f = await find(params);
   if (!f) return {};
   const aka = f.c.aka;
   return pageMeta({
     title: [`${f.c.name} MCQs: ${aka.slice(0, 2).join(", ")} | MDCAT ${f.s.name}`, `${f.c.name} MCQs: ${aka[0]} | MDCAT ${f.s.name}`, `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`, `${f.c.name} MCQs | MDCAT ${f.s.name}`, `${f.c.name} MCQs for MDCAT`].filter((t, i) => i > 1 || aka.length > i).find((t) => t.length <= 60) ?? `${f.c.name} MCQs for MDCAT`,
-    description: `Free ${f.c.name.toLowerCase()} MCQs for MDCAT with answers and explanations${noteFor(f.s.name, f.c.slug) ? ", plus short notes" : ""}${aka.length ? `, covering ${list(aka)}` : ""}. ${paperLine(f.inPaper, f.s.name)} ${f.c.total} questions on this chapter in the full bank.`.replace(/  +/g, " "),
+    description: chapterDescription(f.s.name, f.c.name, f.c.samples.length, f.c.total, aka),
     path: `/mdcat/${f.s.slug}/${f.c.slug}`,
   });
 }
@@ -74,8 +86,8 @@ export default async function Chapter({ params }: { params: Params }) {
     <Shell trail={trail}>
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
-        <h1>{c.name} MCQs<br /><span>for MDCAT {s.name}</span></h1>
-        <div className="pub-acts">
+        <h1>{c.name} MCQs{" "}<br /><span>for MDCAT {s.name}</span></h1>
+        <div className="pub-acts" data-nosnippet>
           <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
         </div>
       </header>

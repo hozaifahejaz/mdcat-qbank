@@ -5,7 +5,8 @@ import type { PublicQuestion } from "@/lib/public";
    subjects. not 4 players. and an option to do the whole paper mixed"). Every question is in the page once, in
    paper order; the tabs above the number strip pick a subject, or the whole paper with the subjects shuffled
    together. Answers carry over between tabs. Without script the questions simply show one under another. */
-/* `exam` (minutes) adds a timed mode: the questions in paper order against the clock, answers hidden until the end
+/* With one group (a single subject's page) there are no subject tabs and the questions stay in paper order.
+   `exam` (minutes) adds a timed mode: the questions in paper order against the clock, answers hidden until the end
    or until time runs out, then scored like the real thing. `print` adds a print button and an answer key that only
    appears on paper. */
 export default function PaperDeck({ groups, title, more, all: allName = "Whole paper", exam, print }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string }; all?: string; exam?: number; print?: boolean }) {
@@ -16,7 +17,7 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
       <div className="qz-top">
         <div className="pd-tabs" role="tablist" aria-label="Choose what to solve">
           <button type="button" role="tab" data-pd-tab="" aria-selected="true">{allName}<span>{n}</span></button>
-          {groups.map((g) => <button key={g.name} type="button" role="tab" data-pd-tab={g.name} aria-selected="false">{g.name}<span>{g.qs.length}</span></button>)}
+          {groups.length > 1 && groups.map((g) => <button key={g.name} type="button" role="tab" data-pd-tab={g.name} aria-selected="false">{g.name}<span>{g.qs.length}</span></button>)}
         </div>
         {(exam || print) && (
           <div className="pd-tools">
@@ -66,8 +67,8 @@ function btns(c){return [].slice.call(cards[c].querySelectorAll("ol.pick button"
 function mark(i){var c=L[i];go[i].className=done[c]?(ok[c]?"right":"wrong"):(ex&&sel[c]!=null?"ans":"")}
 function build(){nav.innerHTML="";go=L.map(function(c,i){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.dataset.qzGo=i;b.setAttribute("aria-label","Question "+(i+1));b.textContent=i+1;li.appendChild(b);nav.appendChild(li);return b});L.forEach(function(c,i){mark(i)})}
 function set(m){mode=m;tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.pdTab===m?"true":"false")});
-L=cards.map(function(c,k){return k}).filter(function(k){return !m||subs[k]===m});if(!m)mix(L);
-ttl.textContent=m?m+" \\u00b7 "+base:base+", mixed";of.textContent="of "+L.length+" right";r.classList.remove("over");fin.hidden=true;build();show(0)}
+L=cards.map(function(c,k){return k}).filter(function(k){return !m||subs[k]===m});if(!m&&tabs.length>1)mix(L);
+ttl.textContent=m?m+" \\u00b7 "+base:tabs.length>1?base+", mixed":base;of.textContent="of "+L.length+" right";r.classList.remove("over");fin.hidden=true;build();show(0)}
 function show(i){cur=i;var c=L[i];cards.forEach(function(x,k){x.classList.toggle("on",k===c)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
 count.textContent="Question "+(i+1)+" of "+L.length;prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
 if(ex){main.disabled=false;main.textContent=i<L.length-1?"Next question":"Finish the paper";hint.textContent=sel[c]!=null?"Answer saved.":"Pick an answer, or move on."}

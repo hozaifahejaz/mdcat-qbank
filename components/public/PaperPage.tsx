@@ -35,11 +35,11 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>{w.body} MDCAT {p.year} past paper<br /><span>solved, with full explanations</span></h1>
+        <h1>{w.body} MDCAT {p.year} past paper{" "}<br /><span>solved, with full explanations</span></h1>
         <p className="lede">
           Solve <b>all {p.total} questions of the {w.body} MDCAT {p.year} paper</b>, the one sat in {w.region}, free on this page. Every answer is explained in full.
         </p>
-        <div className="pub-acts">
+        <div className="pub-acts" data-nosnippet>
           <a className="x3-btn x3-blue" href="#solve">Solve the paper</a>
           <a className="x3-btn x3-line" href={start}>Start free</a>
         </div>
@@ -51,6 +51,8 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
 
       <h2 id="solve" className="pp-anchor">Solve the paper</h2>
       <PaperDeck exam={minutes(p)} print groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
+
+      <p className="note">Or solve one section on its own: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`${w.path}/${s.slug}`}>{s.name}</a></span>)}.</p>
 
       <h2>Questions per chapter</h2>
       <div className="pub-cols">

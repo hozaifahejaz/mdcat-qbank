@@ -41,7 +41,7 @@ export default function AkuSamples() {
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>AKU entry test sample questions<br /><span>with answers and explanations</span></h1>
+        <h1>AKU entry test sample questions{" "}<br /><span>with answers and explanations</span></h1>
         <p className="lede">
           <b>{count} free questions</b> for the Aga Khan University MBBS test: mathematics reasoning topic by topic, then science reasoning.
         </p>

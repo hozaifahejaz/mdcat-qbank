@@ -15,7 +15,7 @@ const aku = mockFormats.aku;
 const all = aku.split.reduce((n, p) => n + p.count, 0);
 
 export const metadata = pageMeta({
-  title: "AKU Test Preparation: MCQs for the Aga Khan University MBBS Test",
+  title: "AKU Test Preparation: MCQs for the Aga Khan MBBS Test",
   description: `Practice MCQs for the Aga Khan University admission test: ${size} questions in Biology, Chemistry, Physics and Mathematics reasoning, each with a full explanation.`,
   path: "/aku-test",
 });

@@ -66,7 +66,7 @@ export default function Mdcat() {
           { t: "Most repeated MCQs", s: "The chapters tested most, with free questions", href: "/mdcat/most-repeated-mcqs" },
           { t: "Percentage calculator", s: "Marks to percentage and pass marks", href: "/mdcat/percentage-calculator" },
           { t: "FSc pre-medical", s: "Subjects, marks and what comes after", href: "/fsc-pre-medical" },
-          { t: "Medical colleges", s: "Public and private colleges, merit and fees", href: "/guides/medical-colleges-in-pakistan" },
+          { t: "Medical colleges", s: "Public and private colleges, merit and fees", href: "/medical-colleges" },
           { t: "Guides", s: "Study plans and how to practice well", href: "/guides" },
         ]} />
       ),
