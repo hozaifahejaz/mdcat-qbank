@@ -44,7 +44,7 @@
       "stem": "The guidelines for classifying viruses are set by the",
       "options": [
        "International Committee on Taxonomy of Viruses (ICTV)",
-       "World Health Organization (WHO) in Geneva",
+       "World Health Organization (WHO) at its Geneva headquarters",
        "International Union for Conservation of Nature",
        "Pakistan Medical and Dental Council (PMDC)"
       ],
@@ -206,7 +206,7 @@
       "stem": "In the T4 bacteriophage, attachment to the bacterial wall is helped by",
       "options": [
        "six tail fibres attached to the end plate",
-       "glycoprotein spikes on an envelope",
+       "glycoprotein spikes projecting from an envelope",
        "the hexagonal head holding the DNA",
        "the enzyme reverse transcriptase"
       ],
@@ -243,7 +243,7 @@
       "options": [
        "make bacteria resistant to all viruses",
        "digest the bacterial DNA completely",
-       "produce antibiotics against bacteria",
+       "produce antibiotics against harmful bacteria",
        "can carry a gene of interest into bacteria"
       ],
       "answer": 3,
@@ -300,7 +300,7 @@
       "topic": "ATP",
       "stem": "Fritz Lipmann's contribution in 1941 was to propose that ATP",
       "options": [
-       "is made only in chloroplasts of plants",
+       "is made only in the chloroplasts of green plants",
        "contains deoxyribose as its sugar",
        "stores genetic information like DNA",
        "is the cell's main energy-transfer molecule"
@@ -427,7 +427,7 @@
       "stem": "Before amino acids are used as respiratory fuel, they are",
       "options": [
        "converted to glycerol and fatty acids",
-       "converted directly to glucose in the cytosol",
+       "converted straight into glucose in the cytoplasm",
        "deaminated, then fed into respiratory pathways",
        "stored as fat in adipose tissue"
       ],
@@ -435,7 +435,7 @@
       "why": "Proteins are first digested into amino acids. Most amino acids are used to build the cell's own proteins. Those used as fuel are first deaminated (the amino group is removed), and the rest of the molecule is converted to pyruvic acid, acetyl CoA or Krebs cycle acids, which then release energy as ATP.",
       "wrong": {
        "0": "Glycerol and fatty acids come from the hydrolysis of fats, not from amino acids.",
-       "1": "Amino acids are not converted directly to glucose in the cytosol before respiration. They enter at pyruvic acid, acetyl CoA or the Krebs cycle.",
+       "1": "Amino acids are not converted straight into glucose before respiration. They enter at pyruvic acid, acetyl CoA or the Krebs cycle.",
        "3": "Storing amino acids as fat is not how they are used as respiratory fuel. They are deaminated and fed into respiration."
       }
      },
@@ -553,7 +553,7 @@
       "stem": "Which statement about ATP is correct?",
       "options": [
        "It is made during energy-consuming processes",
-       "It stores energy only in the bond between adenine and ribose",
+       "It stores energy only in the bond between adenine and the ribose sugar",
        "It is broken down only during photosynthesis",
        "It forms when energy is released and splits when energy is used"
       ],
@@ -685,7 +685,7 @@
       "options": [
        "water is added to break a bond",
        "one loses an -OH and the other an -H",
-       "both monomers lose -OH groups",
+       "both monomers lose -OH groups as water",
        "a phosphate group is released"
       ],
       "answer": 1,
@@ -722,7 +722,7 @@
        "soluble in water but insoluble in organic solvents",
        "insoluble in water but soluble in solvents like ether",
        "always polymers built from glycerol units",
-       "made only of amino acids joined by peptide bonds"
+       "made only of amino acids joined together by peptide bonds"
       ],
       "answer": 1,
       "why": "Lipids are a loosely defined group of non-polar molecules. Because they are non-polar, they do not dissolve in water, which is polar. They do dissolve in organic solvents such as ether and alcohol.",
@@ -828,7 +828,7 @@
       "stem": "The two properties of water that make it a good solvent are",
       "options": [
        "its low specific heat and low density",
-       "its covalent bonds and non-polar nature",
+       "its strong covalent bonds and non-polar nature",
        "its polarity and hydrogen-bonding ability",
        "its ionic bonds and high melting point"
       ],
@@ -961,7 +961,7 @@
        "each is cut with a different DNA ligase",
        "both are heated to 98 °C and then cooled",
        "both are cut with the same restriction enzyme",
-       "only the plasmid is cut, by any enzyme"
+       "only the plasmid is cut, by any restriction enzyme"
       ],
       "answer": 2,
       "why": "Each restriction enzyme leaves its own type of sticky ends. If the source DNA and the plasmid are cut with the same restriction endonuclease, their sticky ends are complementary. DNA ligase can then join the gene into the plasmid.",
@@ -978,7 +978,7 @@
       "options": [
        "only bacteria that took up the plasmid survive",
        "only bacteria without plasmids survive",
-       "all the bacteria survive and turn blue",
+       "all the bacteria survive and form blue colonies",
        "all bacteria die, with or without plasmids"
       ],
       "answer": 0,
@@ -1030,7 +1030,7 @@
       "topic": "Transgenic animals",
       "stem": "Transgenic goats have been made to produce",
       "options": [
-       "human insulin in their blood for diabetics",
+       "human insulin in their blood for injection into diabetics",
        "strong spider-web-like silk proteins in their milk",
        "Bt toxin in their skin to kill insects",
        "chymosin in their saliva for cheese making"
@@ -1105,7 +1105,7 @@
        "An enzyme that cuts DNA at a particular base sequence",
        "A double-stranded plasmid that carries a new gene into cells",
        "A short, labelled single strand of DNA complementary to the target",
-       "An antibody that binds to the faulty protein made by the allele"
+       "An antibody that binds specifically to the faulty protein made by the allele"
       ],
       "answer": 2,
       "why": "A probe is a short single-stranded piece of DNA (or RNA) labelled with a radioactive or fluorescent tag. It binds by base pairing to a complementary sequence, showing whether the disease allele is present.",
@@ -1510,7 +1510,7 @@
       "options": [
        "It must be able to replicate before cell division",
        "It must never change over time, even by mutation",
-       "It must be found only in the cytoplasm of cells",
+       "It must be found only in the cytoplasm of eukaryotic cells",
        "It must be made of amino acids, like proteins"
       ],
       "answer": 0,
@@ -1653,7 +1653,7 @@
       "stem": "In transcription, the coding (sense) strand of DNA is the strand that",
       "options": [
        "is read by RNA polymerase and transcribed into mRNA",
-       "is complementary to the mRNA base sequence",
+       "is complementary in base sequence to the mRNA it produces",
        "is not transcribed and matches the mRNA, with T for U",
        "is removed from the gene during splicing"
       ],
@@ -2095,7 +2095,7 @@
       "stem": "If substrate is unlimited, increasing the enzyme concentration will",
       "options": [
        "decrease the rate of reaction",
-       "have no effect at any concentration",
+       "have no effect at any enzyme concentration",
        "denature the enzyme molecules",
        "increase the rate in direct proportion"
       ],
@@ -2204,7 +2204,7 @@
       "options": [
        "weak forces such as hydrogen bonds",
        "permanent covalent bonds",
-       "peptide bonds with the enzyme",
+       "peptide bonds formed with the enzyme",
        "ionic bonds with metal ions only"
       ],
       "answer": 0,
@@ -2699,7 +2699,7 @@
       "stem": "An advantage of being a poikilotherm is that the animal",
       "options": [
        "keeps a constant body temperature in all climates",
-       "has a very high metabolic rate in all conditions",
+       "has a very high metabolic rate in all conditions, so it grows fast",
        "needs much less food, so it survives where food is scarce",
        "can live entirely without a nervous system"
       ],
@@ -2717,7 +2717,7 @@
       "stem": "Which response occurs when human body temperature rises above 37 °C?",
       "options": [
        "The thyroid may reduce thyroxine secretion, lowering metabolic rate",
-       "Skin capillaries constrict to reduce blood flow to the skin",
+       "Skin capillaries constrict to reduce the flow of warm blood to the skin",
        "Skeletal muscles shiver rapidly to produce extra heat",
        "Hair erector muscles contract to trap a layer of air"
       ],
@@ -2884,14 +2884,14 @@
       "stem": "Lips help in phonation and retain food during chewing. They are made of",
       "options": [
        "skeletal muscle rich in blood vessels and nerve endings",
-       "smooth muscle with few sensory nerve endings",
+       "smooth muscle under involuntary control, with few nerve endings",
        "elastic cartilage covered by a mucosa",
        "cardiac muscle with intercalated discs"
       ],
       "answer": 0,
       "why": "The lips are made of highly vascularised skeletal muscle tissue with many sensory nerve endings. Being skeletal muscle, they can be moved voluntarily, which lets them hold food in the mouth during chewing and shape sounds during speech (phonation).",
       "wrong": {
-       "1": "The lips are skeletal muscle under voluntary control, with many sensory nerve endings.",
+       "1": "The lips are skeletal muscle under voluntary control, with many sensory nerve endings, not involuntary smooth muscle.",
        "2": "The lips contain no cartilage. Their bulk is skeletal muscle.",
        "3": "Cardiac muscle, with its intercalated discs, is found only in the wall of the heart."
       }
@@ -2919,7 +2919,7 @@
       "topic": "Oesophagus",
       "stem": "The cardiac (lower oesophageal) sphincter",
       "options": [
-       "releases chyme into the duodenum in spurts",
+       "releases acidic chyme into the duodenum in small spurts",
        "lets food into the stomach and stops backflow",
        "closes the trachea during swallowing",
        "controls defecation at the anus"
@@ -2956,7 +2956,7 @@
       "stem": "The muscularis externa of the stomach consists of",
       "options": [
        "only a single layer of circular muscle",
-       "skeletal muscle fibres under voluntary control",
+       "skeletal muscle fibres under voluntary control, in two layers",
        "connective tissue with blood vessels",
        "outer longitudinal, middle circular, inner oblique"
       ],
@@ -2964,7 +2964,7 @@
       "why": "The muscularis externa of the stomach has three layers of smooth muscle: outer longitudinal, middle circular and inner oblique. The extra oblique layer lets the stomach contract strongly in several directions and churn food.",
       "wrong": {
        "0": "Circular muscle is only the middle layer. Longitudinal and oblique layers are also present.",
-       "1": "The stomach wall contains smooth (involuntary) muscle, not skeletal muscle fibres.",
+       "1": "The stomach wall contains three layers of smooth (involuntary) muscle, not skeletal muscle fibres.",
        "2": "Connective tissue carrying blood vessels, lymphatics and nerves is the submucosa, a separate layer."
       }
      },
@@ -2994,7 +2994,7 @@
        "hydrochloric acid",
        "enterokinase of the duodenum",
        "bile salts from the liver",
-       "pepsin from the stomach"
+       "pepsin carried in from the stomach"
       ],
       "answer": 1,
       "why": "Trypsinogen is secreted by the pancreas in an inactive form. Enterokinase, an enzyme secreted by the walls of the duodenum, converts it into active trypsin, which digests proteins into polypeptides.",
@@ -3069,7 +3069,7 @@
       "stem": "Suppressor T cells cannot stop the cytotoxic attack at first because",
       "options": [
        "they are made only in the liver, far away",
-       "they cannot recognize antigens of any kind",
+       "they cannot recognize antigens of any kind on infected cells",
        "they multiply more slowly and start in low numbers",
        "they are destroyed by perforins at first"
       ],
@@ -3327,7 +3327,7 @@
       "options": [
        "Genes on different chromosomes assort independently",
        "Genes close together on one chromosome are inherited together",
-       "Alleles of one gene segregate into different gametes",
+       "Alleles of one gene segregate into different gametes during meiosis",
        "Fertilization combines male and female gametes at random"
       ],
       "answer": 1,
@@ -3399,7 +3399,7 @@
       "options": [
        "produces offspring all with the same trait on selfing",
        "always shows the recessive form of the trait",
-       "produces offspring in a 3:1 ratio on selfing",
+       "produces offspring in a 3:1 ratio when it is self-fertilized",
        "cannot be self-fertilized in any generation"
       ],
       "answer": 0,
@@ -3507,7 +3507,7 @@
       "options": [
        "the scientist Rhodes, who first described it",
        "the Rhesus monkey, in which its antigen was first found",
-       "the red colour of haemoglobin in the blood",
+       "the red colour of the haemoglobin found in red blood cells",
        "the Rhine river region, where it was first seen"
       ],
       "answer": 1,
@@ -3621,7 +3621,7 @@
        "matures only at puberty and differs greatly between sexes",
        "is fully functional from birth in both sexes",
        "is the same in structure in males and females",
-       "is controlled only by the nervous system, not hormones"
+       "is controlled only by the nervous system, not by any hormones"
       ],
       "answer": 0,
       "why": "Most organ systems, such as the digestive or urinary system, are nearly the same in males and females and work from birth. The reproductive system is different in two ways: it is quite different in the two sexes, and it becomes functional only at puberty.",
@@ -3834,7 +3834,7 @@
       "topic": "Male system",
       "stem": "The ejaculatory duct is formed by the union of the",
       "options": [
-       "two vasa deferentia joining each other",
+       "two vasa deferentia joining each other behind the bladder",
        "urethra and the duct of the prostate gland",
        "epididymis and the tubules of the rete testis",
        "vas deferens and the duct of a seminal vesicle"
@@ -4153,7 +4153,7 @@
       "stem": "Methanoic acid differs from ethanoic acid in that it",
       "options": [
        "does not react with NaHCO₃ to give CO₂",
-       "has no acidic hydrogen in its –COOH group",
+       "has no acidic hydrogen atom in its –COOH group",
        "cannot form esters with alcohols",
        "gives a silver mirror with Tollens' reagent"
       ],
@@ -4189,7 +4189,7 @@
       "stem": "During the distillation of ethanal from the oxidation of ethanol, the temperature is kept",
       "options": [
        "below the b.p. of both ethanal and ethanol",
-       "above the b.p. of both ethanol and ethanal",
+       "above the b.p. of both ethanol and ethanal, near 100 °C",
        "above the b.p. of ethanal but below that of ethanol",
        "at the b.p. of ethanoic acid, about 118 °C"
       ],
@@ -4517,7 +4517,7 @@
       "topic": "SN2",
       "stem": "In an S_{N}2 reaction, the nucleophile attacks",
       "options": [
-       "from the same side as the leaving group.",
+       "from the same side as the leaving halogen.",
        "the halogen atom directly.",
        "only after a carbocation has formed.",
        "from the side opposite the leaving group."
@@ -4553,7 +4553,7 @@
       "topic": "Elimination",
       "stem": "In β-elimination from a halogenoalkane, the atoms removed are",
       "options": [
-       "two halogen atoms from the same carbon.",
+       "two halogen atoms from adjacent carbon atoms.",
        "the halogen and a hydrogen on the β-carbon.",
        "two hydrogens from the α-carbon.",
        "a hydrogen and an oxygen atom."
@@ -4561,7 +4561,7 @@
       "answer": 1,
       "why": "The carbon carrying the halogen is the α-carbon, and its neighbour is the β-carbon. In β-elimination a base removes a hydrogen from the β-carbon while the halogen leaves from the α-carbon. The electrons left behind form a C=C double bond between these two carbons.",
       "wrong": {
-       "0": "Only one halogen is removed, together with one hydrogen. Removing two halogens from one carbon is not β-elimination.",
+       "0": "Only one halogen is removed, together with one hydrogen. Removing two halogens is dehalogenation, not the β-elimination of HX.",
        "2": "The hydrogen comes from the β-carbon, next to the C–X carbon, not from the α-carbon.",
        "3": "The halogenoalkane loses H and X, which together form HX. No oxygen is removed from it."
       }
@@ -5175,7 +5175,7 @@
       "topic": "Bond energy",
       "stem": "Bond energy is defined as",
       "options": [
-       "the energy released when one bond forms in a single molecule.",
+       "the energy released when one bond forms between two atoms in a single molecule.",
        "the energy needed to remove an electron from a gaseous atom.",
        "the distance between the nuclei of two bonded atoms.",
        "the average energy needed to break one mole of a particular type of bond."
@@ -5196,7 +5196,7 @@
        "chlorine is more electronegative than fluorine.",
        "the C–Cl bond is more polar than the C–F bond.",
        "the chlorine atom is much larger than the fluorine atom.",
-       "C–F is an ionic bond, so the atoms are held closer."
+       "C–F is an ionic bond, so the two atoms are held much closer."
       ],
       "answer": 2,
       "why": "Bond length depends on the size of the bonded atoms: larger atoms give longer bonds. Chlorine has an extra electron shell compared with fluorine, so it is much larger. So the C–Cl bond (about 180 pm) is longer than the C–F bond (135 pm).",
@@ -5363,7 +5363,7 @@
        "CaCO₃ does not decompose on heating.",
        "CaO is a gas and escapes from the container.",
        "CO₂ escapes, so the reverse reaction cannot occur.",
-       "the reaction is irreversible at all temperatures."
+       "the reaction is irreversible at all temperatures and pressures."
       ],
       "answer": 2,
       "why": "Equilibrium can only be set up in a closed vessel from which no reactant or product can escape. In an open container the CO₂ gas escapes into the air, so it cannot react back with CaO. The reverse reaction is prevented and the CaCO₃ simply keeps decomposing.",
@@ -5397,7 +5397,7 @@
       "stem": "The law of mass action, proposed by Guldberg and Waage, states that the rate of a reaction is directly proportional to the",
       "options": [
        "masses of the products.",
-       "molar masses of the reactants.",
+       "molar masses of all the reactants.",
        "volume of the container.",
        "active masses of the reactants."
       ],
@@ -5504,7 +5504,7 @@
       "topic": "Effect of concentration",
       "stem": "For BiCl₃ + H₂O ⇌ BiOCl + 2HCl, a solution has become cloudy with white BiOCl. Adding concentrated HCl to it",
       "options": [
-       "makes it cloudier, because the equilibrium shifts forward.",
+       "makes it cloudier, as more BiOCl forms and the equilibrium shifts forward.",
        "makes the precipitate dissolve, as the equilibrium shifts back.",
        "has no effect, because HCl is already a product.",
        "increases the value of K_{c} for the reaction."
@@ -5691,7 +5691,7 @@
       "options": [
        "the metal does not react with its ions in solution.",
        "metal ions in solution do not conduct electricity.",
-       "electrodes carry no charge in a solution of their ions.",
+       "electrodes carry no net charge when dipped in a solution of their ions.",
        "a meter can only measure a difference between two electrodes."
       ],
       "answer": 3,
@@ -5763,7 +5763,7 @@
       "options": [
        "at the negative terminal, the zinc electrode.",
        "at both electrodes to an equal extent.",
-       "in the salt bridge between the half-cells.",
+       "in the salt bridge, where ions pass between the half-cells.",
        "at the positive terminal, the hydrogen electrode."
       ],
       "answer": 3,
@@ -5983,7 +5983,7 @@
       "stem": "Avogadro's law states that",
       "options": [
        "equal masses of all gases occupy equal volumes at STP.",
-       "all gases have the same density at the same temperature and pressure.",
+       "all gases have the same density as one another at the same temperature and pressure.",
        "the volume of a gas is inversely proportional to its pressure.",
        "equal volumes of gases under the same conditions hold equal numbers of molecules."
       ],
@@ -6185,7 +6185,7 @@
       "topic": "Bond fission",
       "stem": "Homolytic fission of a covalent bond",
       "options": [
-       "gives ions, because one atom keeps both electrons.",
+       "gives ions, because one atom keeps both shared electrons.",
        "occurs only in polar bonds.",
        "gives each atom one electron, forming free radicals.",
        "forms a carbocation and a carbanion together."
@@ -6353,7 +6353,7 @@
       "stem": "Duralumin is used for aircraft bodies because it is",
       "options": [
        "light, strong and corrosion-resistant",
-       "dense, very hard and heat-resistant",
+       "dense, very hard and highly heat-resistant",
        "cheap and very easily welded",
        "a good heat and electrical insulator"
       ],
@@ -6389,7 +6389,7 @@
       "stem": "Gold and platinum are found in the free (native) state because they are",
       "options": [
        "unreactive and seldom form compounds",
-       "too reactive to form stable ores",
+       "too reactive to form stable ores in rocks",
        "always found as sulfides",
        "liquids at room temperature"
       ],
@@ -6553,7 +6553,7 @@
        "rise to the top of the column",
        "are cracked into smaller molecules",
        "condense near the bottom of the column",
-       "remain as gases and leave at the top"
+       "stay as gases and leave with the refinery gases"
       ],
       "answer": 2,
       "why": "Crude oil vapour enters a column that is hot at the bottom and cooler towards the top. Hydrocarbons with high boiling points (large molecules) condense as soon as they reach a level cooler than their boiling point, which is near the bottom. Low-boiling fractions rise higher before condensing.",
@@ -6607,7 +6607,7 @@
        "remove sulfur compounds from petrol and diesel",
        "turn straight-chain alkanes into branched or aromatic ones",
        "break large alkanes into smaller alkanes and alkenes",
-       "join small alkenes into polymers such as poly(ethene)"
+       "join small alkene molecules into polymers such as poly(ethene)"
       ],
       "answer": 1,
       "why": "Straight-chain alkanes burn unevenly in engines, causing knocking. Reforming rearranges them into branched or cyclic (aromatic) hydrocarbons with higher octane numbers, which burn more smoothly. It also supplies benzene, toluene and xylene for industry.",
@@ -6738,7 +6738,7 @@
        "hexane-1,6-diamine and hexanedioic acid",
        "ethane-1,2-diol and benzene-1,4-dicarboxylic acid",
        "caprolactam, by ring-opening polymerization",
-       "ethane-1,2-diol and hexanedioic acid"
+       "ethane-1,2-diol and hexanedioic acid (adipic acid)"
       ],
       "answer": 1,
       "why": "Terylene (PET) is a polyester. Its monomers are ethane-1,2-diol, HOCH₂CH₂OH, and benzene-1,4-dicarboxylic acid (terephthalic acid). Each –OH of the diol reacts with a –COOH of the acid to form an ester link, and a water molecule is lost each time.",
@@ -6826,7 +6826,7 @@
       "stem": "Microplastics are",
       "options": [
        "tiny fragments of broken-down non-degradable plastics",
-       "biodegradable starch beads added to plastics",
+       "biodegradable starch beads added to plastics as fillers",
        "single monomer molecules released from PVC",
        "natural polymers such as cellulose in soil"
       ],
@@ -6845,7 +6845,7 @@
       "options": [
        "Ultra-high molecular weight polyethylene",
        "Poly(methyl methacrylate) (PMMA)",
-       "Collagen, a natural fibrous protein",
+       "Collagen, a natural fibrous structural protein",
        "Plasticized poly(vinyl chloride) (PVC)"
       ],
       "answer": 0,
@@ -6881,7 +6881,7 @@
       "options": [
        "they are used up in each reaction they catalyse",
        "only a substrate of matching shape fits the active site",
-       "they raise the activation energy of each reaction",
+       "they raise the activation energy of each reaction they catalyse",
        "they are carbohydrates with many –OH groups"
       ],
       "answer": 1,
@@ -7085,7 +7085,7 @@
        "the reaction goes through free radicals such as CH₃•.",
        "chlorine acts only as a catalyst.",
        "methane undergoes addition reactions.",
-       "the reaction goes through ionic intermediates."
+       "the reaction goes through ionic intermediates such as CH₃⁺."
       ],
       "answer": 0,
       "why": "In a termination step two free radicals join together. When two methyl radicals meet, they form ethane: CH₃• + CH₃• → C₂H₆. This happens only rarely, but finding traces of ethane supports the idea that methyl radicals are formed, so the reaction is a free radical one.",
@@ -7489,7 +7489,7 @@
        "Na⁺ gains a proton when it forms, which increases its nuclear charge.",
        "Na⁺ has lost its whole outer shell, so its electrons lie nearer the nucleus.",
        "the remaining electrons repel each other more strongly in Na⁺.",
-       "the nuclear charge of Na⁺ is larger than that of Na, so it pulls harder."
+       "the nuclear charge of Na⁺ is larger than that of Na, so it pulls its electrons harder."
       ],
       "answer": 1,
       "why": "Sodium is 2, 8, 1, and forming Na⁺ removes its single 3s electron, so the whole third shell is lost. The same nuclear charge of +11 now acts on only 10 electrons and pulls them closer. So Na⁺ is much smaller than the Na atom.",
@@ -7692,7 +7692,7 @@
        "are always 1 for every reactant.",
        "are always equal to the coefficients a and b.",
        "are found by experiment and need not equal a and b.",
-       "can be found only from the balanced equation."
+       "can be found only from the balanced chemical equation."
       ],
       "answer": 2,
       "why": "In a rate equation, the exponents x and y give the order with respect to each reactant. They must be found from experimental data. They may or may not equal the coefficients a and b in the balanced equation, and they can be 0, whole numbers or fractions.",
@@ -7727,7 +7727,7 @@
       "options": [
        "the reaction is zero order with respect to H⁺.",
        "H⁺ is not a reactant in this reaction.",
-       "[H⁺] is always 1 mol dm⁻³ in such reactions.",
+       "[H⁺] is always fixed at 1 mol dm⁻³ in such reactions.",
        "H⁺ is a product of the reaction."
       ],
       "answer": 0,
@@ -7929,7 +7929,7 @@
       "stem": "The three isomers of pentane have the same molecular mass. Which has the highest boiling point, and why?",
       "options": [
        "2,2-Dimethylpropane, because it is the most compact.",
-       "2-Methylbutane, because its branching adds more contact points.",
+       "2-Methylbutane, because its branching adds more contact points between molecules.",
        "n-Pentane, because its straight chain has the largest surface area.",
        "All have the same boiling point, as their masses are equal."
       ],
@@ -7982,7 +7982,7 @@
       "topic": "Properties of water: ice",
       "stem": "Fish can survive under frozen lakes in winter mainly because",
       "options": [
-       "ice is denser than water and sinks to the bottom.",
+       "ice is denser than water and sinks, leaving warm water on top.",
        "ice is less dense, floats and insulates the water below.",
        "water has a low heat capacity.",
        "ice conducts heat well and warms the water."
@@ -7990,7 +7990,7 @@
       "answer": 1,
       "why": "When water freezes, hydrogen bonds hold the molecules in an open, cage-like structure with empty spaces. Ice therefore occupies about 9% more space than the same mass of liquid water, so it is less dense and floats. The floating ice layer insulates the water below, which stays liquid, so fish survive.",
       "wrong": {
-       "0": "Ice is less dense than liquid water, which is why it floats instead of sinking.",
+       "0": "Ice is less dense than liquid water, which is why it floats instead of sinking to the bottom.",
        "2": "Water has a high heat capacity, not a low one, and that is not the main reason here.",
        "3": "The floating ice layer is a poor conductor. It acts as an insulating blanket over the water."
       }
@@ -8003,7 +8003,7 @@
        "it has a high specific heat capacity.",
        "it has a low boiling point.",
        "it is a non-polar molecule.",
-       "it has weak London forces only."
+       "its molecules have only weak London forces."
       ],
       "answer": 0,
       "why": "Water has a high specific heat capacity, 4.18 J g⁻¹ °C⁻¹. Much of the heat supplied goes into breaking its strong hydrogen bonds rather than raising its temperature. So water can absorb or release a lot of heat with only a small temperature change.",
@@ -8037,7 +8037,7 @@
       "stem": "What happens to the viscosity of a liquid when its temperature is raised?",
       "options": [
        "It decreases, as molecules overcome attractions.",
-       "It increases because molecules move faster.",
+       "It increases, because the molecules move faster.",
        "It stays constant, as forces do not change.",
        "It becomes zero at the boiling point."
       ],
@@ -8167,7 +8167,7 @@
       "topic": "Bond energy",
       "stem": "The C–C bond energy is 376 kJ mol⁻¹ in ethane, 356 kJ mol⁻¹ in propane and 352 kJ mol⁻¹ in butane. The best explanation is that",
       "options": [
-       "these values are average bond energies.",
+       "these are average bond energies taken over many compounds.",
        "C–C bonds in larger molecules are double bonds.",
        "a bond's energy depends on the rest of the molecule.",
        "bond energies decrease as molar mass decreases."
@@ -8241,14 +8241,14 @@
       "options": [
        "depends on the number of steps in the route.",
        "is independent of the route from reactants to products.",
-       "is always equal to the activation energy.",
+       "is always equal to the activation energy of the slowest step.",
        "is zero for a reaction carried out in several steps."
       ],
       "answer": 1,
       "why": "Hess's law states that the total enthalpy change of a reaction is the same whichever route is taken, as long as the initial and final conditions are the same. So a reaction done in one step or in several steps has the same overall ΔH. This follows from the conservation of energy.",
       "wrong": {
        "0": "The route, including how many steps it has, does not change the total ΔH.",
-       "2": "Activation energy depends on the pathway taken, but ΔH does not. The two are not equal.",
+       "2": "Activation energy depends on the pathway taken, but ΔH does not. ΔH is not equal to the activation energy of any step.",
        "3": "The enthalpy changes of the steps add up to the overall ΔH. The total is not zero."
       }
      },
@@ -8277,14 +8277,14 @@
       "options": [
        "a single direct calorimetric experiment.",
        "the Born–Haber cycle, based on Hess's law.",
-       "the boiling point of the compound.",
+       "the melting point and boiling point of the compound.",
        "the Gibbs free energy equation."
       ],
       "answer": 1,
       "why": "Lattice energy is the energy released when gaseous ions come together to form one mole of an ionic solid. This process cannot be carried out directly in a calorimeter. Instead it is calculated with the Born–Haber cycle, which applies Hess's law to other measurable steps such as atomization, ionization energy and electron affinity.",
       "wrong": {
        "0": "Forming a crystal from separate gaseous ions cannot be carried out as a single experiment in a calorimeter.",
-       "2": "The boiling point of a compound does not give its lattice energy.",
+       "2": "Melting and boiling points only hint at how strong the bonding is. They do not give the value of the lattice energy.",
        "3": "The Gibbs free energy equation, ΔG = ΔH − TΔS, predicts spontaneity. It is not used to find lattice energy."
       }
      },
@@ -8296,7 +8296,7 @@
        "the heat content of a system.",
        "a measure of the disorder of a system.",
        "the energy needed to start a reaction.",
-       "the energy released when a bond forms."
+       "the energy released when a new bond forms."
       ],
       "answer": 1,
       "why": "Entropy, S, is a measure of the number of ways energy can be distributed within a system. A system with more possible arrangements of its particles and energy is more random or disordered, so entropy can also be thought of as a measure of disorder.",
@@ -8442,7 +8442,7 @@
       "topic": "Complexes and ligands",
       "stem": "A ligand is a species that",
       "options": [
-       "accepts a lone pair from a metal ion.",
+       "accepts a lone pair from a central metal ion.",
        "is always a negatively charged ion.",
        "donates a lone pair to a central metal ion.",
        "is always a metal atom or ion."
@@ -8481,7 +8481,7 @@
        "three lower (dxy, dxz, dyz) and two higher (dx²−y², dz²) orbitals",
        "two lower (dx²−y², dz²) and three higher (dxy, dxz, dyz) orbitals",
        "five orbitals that all stay at equal energy",
-       "one lower (dz²) and four higher orbitals"
+       "one lower (dz²) and four higher (dxy, dxz, dyz, dx²−y²) orbitals"
       ],
       "answer": 0,
       "why": "In an octahedral complex the six ligands approach along the x, y and z axes. The dx²−y² and dz² orbitals point straight at the ligands, so they are repelled most and rise in energy. dxy, dxz and dyz point between the axes and stay lower. So the split is three lower and two higher.",
@@ -8681,7 +8681,7 @@
       "topic": "Basicity of ammonia",
       "stem": "Aqueous ammonia is a weak base because",
       "options": [
-       "it has no lone pair on nitrogen.",
+       "it has no lone pair on its nitrogen atom.",
        "it reacts completely with water.",
        "it donates protons to water.",
        "it ionizes only slightly in water."
@@ -8808,7 +8808,7 @@
       "stem": "Which statement correctly compares nitrification and denitrification?",
       "options": [
        "Nitrification is aerobic; denitrification is anaerobic.",
-       "Both occur only under anaerobic conditions in soil.",
+       "Both occur only under anaerobic conditions in waterlogged soil.",
        "Nitrification converts NO₃⁻ into N₂ gas.",
        "Denitrification converts NH₄⁺ into NO₃⁻ ions."
       ],
@@ -8828,7 +8828,7 @@
        "S=S bonds are weak, so sulfur prefers S–S single bonds.",
        "sulfur is a metal and forms metallic bonds.",
        "sulfur has no lone pairs to form π bonds.",
-       "sulfur atoms are too small to form double bonds."
+       "sulfur atoms are too small to form stable π bonds with each other."
       ],
       "answer": 0,
       "why": "Sulphur is a larger atom than oxygen, so its p orbitals overlap poorly sideways and S=S double bonds are weak. Instead, each sulphur atom forms two single bonds to other sulphur atoms. This catenation builds rings and chains, such as the crown-shaped S₈ molecule.",
@@ -8957,7 +8957,7 @@
       "stem": "When calcium reacts with cold water, a white precipitate appears because",
       "options": [
        "calcium hydroxide is sparingly soluble.",
-       "calcium oxide does not dissolve.",
+       "calcium oxide does not dissolve in water.",
        "calcium carbonate forms.",
        "hydrogen gas is a white solid."
       ],
@@ -10424,7 +10424,7 @@
       "stem": "Which of these best describes a clause?",
       "options": [
        "A group of words with its own subject and finite verb",
-       "A group of words with no subject or finite verb",
+       "A group of words with no subject or finite verb of its own",
        "A single word that names a person or thing",
        "A complete paragraph on one main idea"
       ],
@@ -11322,7 +11322,7 @@
       "options": [
        "the speaker trails off or leaves words out",
        "a list of items is about to follow",
-       "a direct quotation is about to begin",
+       "a direct quotation from someone is about to begin",
        "something belongs to someone else"
       ],
       "answer": 0,
@@ -11436,7 +11436,7 @@
        "Only late at night, after midnight",
        "Only at noon, in the hottest hours",
        "Mainly by day, early morning and late afternoon",
-       "Throughout the night, like the malaria mosquito"
+       "Throughout the night, just like the malaria mosquito"
       ],
       "answer": 2,
       "why": "The passage states that the Aedes mosquito \"bites mostly during the day, especially in the early morning and late afternoon\". It also contrasts this with the malaria mosquito. So the answer is during the day, especially early morning and late afternoon.",
@@ -13345,7 +13345,7 @@
        "It wrongly assumes that pens cannot be green",
        "It treats something that occurs with success as its cause",
        "It claims the student never does well in tests",
-       "It uses far too many tests as its evidence"
+       "It uses far too many different tests as evidence for its claim"
       ],
       "answer": 1,
       "why": "The student sees two things happening together, the green pen and good marks, and assumes one causes the other. That is the flaw: things that occur together are not necessarily cause and effect. Good preparation is a far more likely cause of the marks.",
@@ -13361,7 +13361,7 @@
       "stem": "A gas cylinder exploded in a kitchen, and investigators found the gas valve was slightly open overnight.\nWhat is the most reasonable explanation of the explosion?",
       "options": [
        "Leaked gas built up and was ignited by a spark or flame",
-       "The cylinder was painted the wrong colour outside",
+       "The cylinder's outside was painted the wrong colour by the maker",
        "The kitchen was cleaned too often with soap",
        "The explosion caused the valve to open"
       ],
@@ -13381,7 +13381,7 @@
        "\"I am simply not intelligent enough to ever become a doctor.\"",
        "\"I will find my weak sections and make a study plan for next time.\"",
        "\"Luck alone decides results, so effort makes no difference at all.\"",
-       "\"The test was unfair only to me, so preparing again is pointless.\""
+       "\"The test was unfair only to me, so preparing again would be pointless.\""
       ],
       "answer": 1,
       "why": "Constructive reasoning looks for the real causes of a result and acts on them. Finding the weak sections and making a study plan uses evidence from the first attempt to improve the next one. The other responses either give up or blame things the student cannot change.",
@@ -13635,7 +13635,7 @@
       "topic": "Gathering information",
       "stem": "A principal hears that food from the college canteen made some students ill. What should the principal do FIRST?",
       "options": [
-       "Close the canteen permanently at once",
+       "Close the canteen permanently at once and hire a new caterer",
        "Find out how many fell ill, what they ate and when",
        "Dismiss the canteen cook immediately",
        "Ignore it until parents start to complain"
@@ -13643,7 +13643,7 @@
       "answer": 1,
       "why": "Before taking any serious action, the principal needs the facts: how many students fell ill, what they ate and when. This shows whether the canteen is really the cause and how serious the problem is. Every other step depends on this information.",
       "wrong": {
-       "0": "Closing the canteen permanently before knowing the facts is premature and may punish the wrong party.",
+       "0": "Closing the canteen and replacing the caterer before knowing the facts is premature and may punish the wrong party.",
        "2": "Dismissing the cook without evidence is unfair, and the cause may lie elsewhere.",
        "3": "Ignoring a possible health risk until parents complain is irresponsible."
       }
@@ -13983,7 +13983,7 @@
       "stem": "\"Drinking green tea lowers blood pressure.\"\nWhich finding would most STRENGTHEN this claim?",
       "options": [
        "In a randomised trial, the green-tea group had lower blood pressure",
-       "Green tea has been popular in China for thousands of years",
+       "Green tea has been popular in China and Japan for thousands of years",
        "Some people who drink green tea also exercise daily",
        "Green tea costs more than black tea in most shops"
       ],
@@ -14037,7 +14037,7 @@
       "stem": "Which is the BEST reason to believe that the Earth is roughly a sphere?",
       "options": [
        "Most people today believe it, so it must be true",
-       "A famous person said so in a well-known science book",
+       "A famous person said so in a well-known science book long ago",
        "School globes in every classroom show it as round",
        "Ships vanish hull-first; Earth's shadow on the Moon is round"
       ],
@@ -14329,7 +14329,7 @@
       "topic": "Syllogisms",
       "stem": "Some A are B. Some B are C.\nWhich conclusion must be true?",
       "options": [
-       "Some A are also C",
+       "At least one A is also C",
        "All A are also C",
        "No A is ever C",
        "No conclusion follows"
@@ -15071,7 +15071,7 @@
       "options": [
        "the largest value the current reaches in a cycle",
        "the average value of the current over a full cycle",
-       "the value of the current at the zero-crossing point",
+       "the value of the current at the zero-crossing point of each cycle",
        "the direct current that gives the same heating in a resistor"
       ],
       "answer": 3,
@@ -15399,7 +15399,7 @@
       "stem": "A body moves in a circle at constant speed. The force that keeps it on the circle:",
       "options": [
        "acts along the velocity and increases the speed",
-       "acts outward, away from the centre of the circle",
+       "acts outward, away from the centre, balancing the motion",
        "acts towards the centre, changing only the direction",
        "is zero, because the speed stays constant"
       ],
@@ -15416,7 +15416,7 @@
       "topic": "Examples of centripetal force",
       "stem": "For a coin resting on a rotating turntable without sliding, the centripetal force is provided by:",
       "options": [
-       "the weight of the coin acting downward",
+       "the weight of the coin acting vertically downward",
        "the normal force of the turntable",
        "friction between the coin and the turntable",
        "an outward centrifugal force on the coin"
@@ -15453,7 +15453,7 @@
       "stem": "In a laboratory centrifuge, what happens to the particles in a spinning sample tube?",
       "options": [
        "All particles spread out evenly through the tube.",
-       "The lighter particles move outward to the bottom of the tube.",
+       "The lighter particles move outward and collect at the bottom of the tube.",
        "Denser particles collect at the bottom and lighter ones at the top.",
        "The particles move in straight lines out of the tube."
       ],
@@ -15548,7 +15548,7 @@
       "stem": "Carbon fibres embedded in a concrete bridge carry a small current. Over time, the measured resistance of the fibre network increases. This suggests that:",
       "options": [
        "the bridge is becoming stronger over time",
-       "the temperature of the bridge has risen",
+       "the bridge has warmed up, raising the carbon's resistance",
        "the fibres have become better conductors",
        "the concrete is cracking and the fibres separating"
       ],
@@ -15556,7 +15556,7 @@
       "why": "Carbon fibres embedded in the concrete slab form a conducting network. If its resistance stays steady over time, the bridge is keeping its structural strength. A rising resistance means the concrete is deteriorating or the fibres are being damaged, for example by cracks pulling them apart.",
       "wrong": {
        "0": "A stronger bridge would leave the fibre network intact, so its resistance would stay the same, not increase.",
-       "1": "Carbon has a negative temperature coefficient, so a rise in temperature would make its resistance fall slightly, not rise.",
+       "1": "Carbon has a negative temperature coefficient, so warming would make its resistance fall slightly, not rise.",
        "2": "If the fibres became better conductors, the network's resistance would fall, not rise."
       }
      },
@@ -15583,7 +15583,7 @@
       "topic": "Electric current",
       "stem": "A bulb lights almost at once when switched on, even though the drift velocity of electrons is very small. This is because:",
       "options": [
-       "electrons from the switch travel to the bulb at the speed of light",
+       "electrons from the switch travel to the bulb at nearly the speed of light",
        "the bulb stores electrons and releases them when switched on",
        "all the free electrons in the circuit start drifting at the same moment",
        "the drift velocity becomes very large at the moment of switching"
@@ -15966,7 +15966,7 @@
       "topic": "Seismometer",
       "stem": "In an electromagnetic seismometer, an emf is induced during an earthquake because:",
       "options": [
-       "the earthquake produces electric charges in the rock",
+       "the earthquake squeezes the rock and produces electric charges in it",
        "the magnet lags by inertia while the coil moves, changing the flux",
        "the spring generates a current when it is stretched",
        "the coil heats up and so produces a voltage across it"
@@ -16315,7 +16315,7 @@
       "options": [
        "parallel to the direction of the magnetic field",
        "parallel to the conductor, along the current",
-       "along the bisector of the conductor and the field",
+       "along the bisector of the angle between the conductor and the field",
        "perpendicular to both the conductor and the magnetic field"
       ],
       "answer": 3,
@@ -16482,7 +16482,7 @@
       "options": [
        "It charges at the peaks and discharges through the load in between.",
        "It blocks the DC part of the output from reaching the load.",
-       "It reverses the negative half-cycles so that all are positive.",
+       "It reverses the negative half-cycles so that all of them are positive.",
        "It raises the ripple frequency so the ripple cannot be seen."
       ],
       "answer": 0,
@@ -16516,7 +16516,7 @@
       "topic": "Rectification",
       "stem": "A PN junction diode can be used for rectification because it",
       "options": [
-       "conducts equally well in both directions of current",
+       "conducts equally well whichever way round the voltage is applied",
        "increases the frequency of the AC supply",
        "stores large amounts of charge like a capacitor",
        "conducts when forward biased but hardly when reverse biased"
@@ -16607,7 +16607,7 @@
       "stem": "A diode is tested with an ohmmeter, first one way round and then the other. A working diode shows:",
       "options": [
        "The same low resistance both ways",
-       "The same very high resistance both ways",
+       "The same very high resistance whichever way it is connected",
        "A low resistance one way and a very high one the other way",
        "A resistance that keeps changing between zero and infinity"
       ],
@@ -16701,7 +16701,7 @@
       "topic": "Electric potential difference",
       "stem": "The electric potential difference between two points is defined as",
       "options": [
-       "the force per unit charge acting between the two points",
+       "the force per unit charge acting on a charge between the two points",
        "the work done per unit charge moved between the two points",
        "the charge stored per unit volt between the two points",
        "the work done per unit time between the two points"
@@ -16757,7 +16757,7 @@
       "options": [
        "a current of 1 A flows into it for 1 s",
        "it stores 1 J of energy when charged to 1 V",
-       "its plates, each of area 1 m², are 1 m apart",
+       "its plates, each of area 1 m², are 1 m apart in a vacuum",
        "1 C on one plate gives a potential difference of 1 V"
       ],
       "answer": 3,
@@ -16942,7 +16942,7 @@
       "options": [
        "the particles move in eddies and whirlpools along the pipe",
        "neighbouring streamlines cross each other at many points",
-       "the velocity at each point keeps changing abruptly with time",
+       "the velocity at each point keeps changing abruptly in size and direction",
        "each particle follows the path of those that passed that point earlier"
       ],
       "answer": 3,
@@ -17067,7 +17067,7 @@
       "stem": "The lift on an aeroplane wing arises mainly because:",
       "options": [
        "air moves faster over the wing, so the pressure above is lower",
-       "air flows faster under the wing, giving more pressure on top",
+       "air flows faster under the wing, giving more pressure on its top",
        "the wing is lighter than the air it displaces",
        "the engines push the wing directly upward"
       ],
@@ -17157,7 +17157,7 @@
       "stem": "In steady (streamline) flow of a fluid:",
       "options": [
        "Every particle passing a point has the same velocity",
-       "The velocity at a point keeps changing at random",
+       "The velocity at a point keeps changing at random with time",
        "Streamlines cross each other and form eddies",
        "The fluid must be at rest, with no motion"
       ],
@@ -17177,14 +17177,14 @@
        "It occurs only at very low flow speeds.",
        "The fluid moves in smooth parallel layers.",
        "It is irregular, with eddies, and sets in at high speed.",
-       "It never occurs in blood vessels of the body."
+       "It never occurs in blood vessels, even where an artery is narrowed."
       ],
       "answer": 2,
       "why": "Turbulent flow is irregular and full of eddies, with the fluid mixing in a disorderly way. It sets in when the flow speed rises above a critical value; below that the flow is laminar (streamline). Most practical flows, such as rivers and air around moving cars, are turbulent.",
       "wrong": {
        "0": "Low speeds favour smooth laminar flow. Turbulence appears at high speeds.",
        "1": "Smooth parallel layers describe laminar (streamline) flow, not turbulent flow.",
-       "3": "Turbulence can occur in blood vessels, for example where an artery is narrowed."
+       "3": "Turbulence can occur in blood vessels, and a narrowed artery is exactly where it is most likely."
       }
      }
     ]
@@ -17361,7 +17361,7 @@
       "options": [
        "any system, even if a large external force acts",
        "only elastic collisions, where no energy is lost",
-       "only bodies that start at rest, as in explosions",
+       "only bodies that start at rest, as in explosions and recoil",
        "an isolated system, on which no external force acts"
       ],
       "answer": 3,
@@ -17397,14 +17397,14 @@
       "options": [
        "The two balls stick together after the collision.",
        "The relative speed of approach equals that of separation.",
-       "Each ball keeps exactly its own original kinetic energy.",
+       "Each ball keeps exactly its own original kinetic energy and speed.",
        "The lighter ball always comes to rest after impact."
       ],
       "answer": 1,
       "why": "Combining conservation of momentum and conservation of kinetic energy for a one-dimensional elastic collision gives v₁ − v₂ = −(v₁′ − v₂′). So the balls separate with the same relative speed at which they approached; only the direction of the relative velocity is reversed.",
       "wrong": {
        "0": "Balls that stick together undergo a perfectly inelastic collision, in which kinetic energy is lost.",
-       "2": "Kinetic energy can pass from one ball to the other. Only the total kinetic energy is conserved.",
+       "2": "Kinetic energy and speed can pass from one ball to the other. Only the total kinetic energy is conserved.",
        "3": "Which ball stops, if any, depends on the masses and velocities. A lighter ball hitting a heavier one rebounds."
       }
      },
@@ -17449,7 +17449,7 @@
       "topic": "Rocket propulsion",
       "stem": "A rocket gains momentum because:",
       "options": [
-       "the expelled gases push on the air behind the rocket",
+       "the expelled gases push on the air behind the rocket's nozzle",
        "its fuel becomes lighter, which pulls it upward",
        "it gains momentum opposite to that of the gases it expels",
        "gravity grows weaker as it rises higher"
@@ -17893,7 +17893,7 @@
       "topic": "Internal energy",
       "stem": "The internal energy of a substance is:",
       "options": [
-       "the kinetic energy of the whole body moving",
+       "the kinetic energy of the whole body as it moves from place to place",
        "the total kinetic and potential energy of its molecules",
        "only the potential energy of its molecules",
        "the heat it contains at its present temperature"
@@ -17983,7 +17983,7 @@
       "topic": "Heat engine",
       "stem": "A heat engine works by:",
       "options": [
-       "converting all the heat it absorbs from a hot source into work",
+       "converting all the heat it absorbs from a hot source into work, rejecting none of it",
        "using work to take heat from a cold body and deliver it to a hot body",
        "turning part of a hot source's heat into work, rejecting the rest to a cold sink",
        "creating heat from the work done on it by its surroundings"
@@ -18003,7 +18003,7 @@
       "options": [
        "convert a given amount of work completely into heat",
        "transfer heat from a hot body to a cold body",
-       "build any heat engine that works between two reservoirs",
+       "build any heat engine that works between a hot and a cold reservoir",
        "convert heat from a single reservoir entirely into work in a cycle"
       ],
       "answer": 3,
@@ -18134,7 +18134,7 @@
       "options": [
        "along A, the first vector",
        "along B, the second vector",
-       "along A + B, in the plane of A and B",
+       "along A + B, lying in the plane of A and B",
        "perpendicular to the plane of A and B"
       ],
       "answer": 3,
@@ -18700,7 +18700,7 @@
       "topic": "Conservative forces",
       "stem": "A force is called conservative if:",
       "options": [
-       "it always does positive work, whatever the path",
+       "it always does positive work on a body, whatever the path",
        "it conserves the kinetic energy of the body",
        "it acts only on bodies that stay at rest",
        "its work between two points does not depend on the path"
@@ -18809,7 +18809,7 @@
       "stem": "Escape velocity is the:",
       "options": [
        "minimum speed needed to escape the Earth's gravity",
-       "velocity of a satellite in a low circular orbit",
+       "speed of a satellite in a low circular orbit round the Earth",
        "maximum speed of a body falling through air",
        "speed of the Earth in its orbit around the Sun"
       ],
@@ -18862,7 +18862,7 @@
       "topic": "Energy losses",
       "stem": "The energy 'lost' by a working machine is mostly:",
       "options": [
-       "Destroyed by friction between moving parts",
+       "Destroyed by friction between the machine's moving parts",
        "Stored in the machine as extra potential energy",
        "Turned back into the input energy",
        "Changed into heat that spreads into the surroundings"
@@ -90840,7 +90840,7 @@
      "topic": "Motility",
      "stem": "Peristalsis is",
      "options": [
-      "back-and-forth mixing of food in one place",
+      "back-and-forth mixing of food in one place in the intestine",
       "reverse movement of food causing vomiting",
       "voluntary contraction of skeletal muscle",
       "rhythmic smooth-muscle waves that push food along"
@@ -91082,7 +91082,7 @@
       "breakdown of glucose in mitochondria",
       "gas exchange between the body and its environment",
       "transport of oxygen within body cells",
-      "production of ATP by glycolysis in cells"
+      "production of ATP by glycolysis in the cytoplasm of cells"
      ],
      "answer": 1,
      "why": "External respiration happens at the level of the body system. It is the uptake of oxygen from the environment and the release of carbon dioxide into it, through breathing and gas exchange between the lungs and blood capillaries.",
@@ -91135,7 +91135,7 @@
      "options": [
       "carries out gas exchange with blood",
       "stores oxygen for the lungs",
-      "produces surfactant for the alveoli",
+      "produces surfactant that lines the alveoli",
       "lets the lungs move without friction"
      ],
      "answer": 3,
@@ -91171,7 +91171,7 @@
      "options": [
       "most oxygen is bound to haemoglobin",
       "plasma has extra oxygen pumps",
-      "oxygen dissolves well in water",
+      "oxygen dissolves very well in water",
       "white cells also carry oxygen"
      ],
      "answer": 0,
@@ -91188,7 +91188,7 @@
      "stem": "Carbon dioxide moves from tissues into blood because",
      "options": [
       "it is actively pumped into blood",
-      "its partial pressure is lower in tissues",
+      "its partial pressure is lower in the tissues",
       "haemoglobin pulls it out of cells",
       "its partial pressure is higher in tissues"
      ],
@@ -91206,7 +91206,7 @@
      "stem": "A haemoglobin molecule consists of",
      "options": [
       "one polypeptide chain and one haem group",
-      "four alpha chains and two haem groups",
+      "four alpha chains, each one holding two haem groups",
       "two chains and two haem groups",
       "two alpha and two beta chains, four haem groups"
      ],
@@ -91214,7 +91214,7 @@
      "why": "A haemoglobin molecule has four globin polypeptide chains, two alpha and two beta. Each chain holds one haem group in a pocket, so there are four haem groups, and each can carry one O₂ molecule.",
      "wrong": {
       "0": "One polypeptide chain with one haem group describes myoglobin, the oxygen store of muscle.",
-      "1": "Haemoglobin has two alpha and two beta chains, not four alpha chains, and it has four haem groups.",
+      "1": "Haemoglobin has two alpha and two beta chains, not four alpha chains, and each chain holds one haem group, giving four in all.",
       "2": "Haemoglobin has four chains and four haem groups, not two of each."
      }
     },
@@ -91243,7 +91243,7 @@
      "options": [
       "their haemoglobin cannot carry oxygen to the tissues",
       "their diaphragm has not yet formed in the chest",
-      "their trachea lacks the cartilage rings that hold it open",
+      "their trachea still lacks the C-shaped cartilage rings that hold it open",
       "their lungs lack enough surfactant, so the alveoli tend to collapse"
      ],
      "answer": 3,
@@ -91295,7 +91295,7 @@
      "topic": "Control of breathing",
      "stem": "During exercise the rate and depth of breathing increase mainly because chemoreceptors detect",
      "options": [
-      "a rise in the oxygen level of the blood",
+      "a rise in the oxygen level of the arterial blood",
       "a rise in carbon dioxide (and H⁺) in the blood",
       "a fall in arterial blood pressure",
       "a fall in core body temperature"
@@ -91316,7 +91316,7 @@
       "carbaminohaemoglobin in red cells",
       "hydrogen carbonate ions in the plasma",
       "CO₂ dissolved in the plasma",
-      "carbonic acid inside red blood cells"
+      "carbonic acid molecules inside red blood cells"
      ],
      "answer": 1,
      "why": "About 70% of CO₂ is carried as hydrogen carbonate ions. In red blood cells, the enzyme carbonic anhydrase quickly combines CO₂ with water to form carbonic acid, which splits into H⁺ and HCO₃⁻. The HCO₃⁻ ions move out into the plasma and are carried to the lungs.",
@@ -91446,7 +91446,7 @@
      "options": [
       "tunica intima of endothelium",
       "tunica media of muscle and elastic fibres",
-      "tunica externa of connective tissue",
+      "tunica externa of connective and elastic tissue",
       "lumen at the centre of the vessel"
      ],
      "answer": 1,
@@ -91498,7 +91498,7 @@
      "topic": "Heart sounds",
      "stem": "The first heart sound (“lub”) is caused by",
      "options": [
-      "closure of the semilunar valves at the end of ventricular systole",
+      "closure of the semilunar valves at the end of ventricular systole, as pressure falls",
       "closure of the atrioventricular valves at the start of ventricular systole",
       "opening of the atrioventricular valves during diastole",
       "contraction of the atria at the end of diastole"
@@ -91534,7 +91534,7 @@
      "topic": "Capillary exchange",
      "stem": "People with very low plasma protein levels, as in severe malnutrition, develop oedema (tissue swelling). The main reason is that",
      "options": [
-      "blood pressure at the arterial end of capillaries becomes zero",
+      "arterial-end capillary blood pressure falls to zero, stopping filtration",
       "lymph vessels secrete extra fluid into the tissues",
       "red blood cells leak out of capillaries into the tissues",
       "lower plasma osmotic pressure lets less fluid return at the venous end"
@@ -91542,7 +91542,7 @@
      "answer": 3,
      "why": "At the arterial end of a capillary, blood pressure pushes fluid out into the tissues. At the venous end, the osmotic pull of plasma proteins draws most of it back. With very low plasma protein, this pull is weak, so less fluid returns and more stays in the tissues than the lymph vessels can drain. The tissues swell.",
      "wrong": {
-      "0": "Low plasma protein does not stop the heart from producing blood pressure at the arterial end of capillaries.",
+      "0": "Low plasma protein does not stop the heart producing blood pressure at the arterial end, and fluid is still filtered out there.",
       "1": "Lymph vessels drain excess tissue fluid back to the blood. They do not secrete fluid.",
       "2": "Red blood cells stay inside the vessels. Oedema is a build-up of fluid, not of cells."
      }
@@ -91552,7 +91552,7 @@
      "topic": "Conduction of the heartbeat",
      "stem": "The impulse from the sinoatrial node is delayed by about 0.1 s at the atrioventricular node. This delay is important because it",
      "options": [
-      "allows the semilunar valves to open before the atria contract",
+      "allows the semilunar valves to open fully before the atria begin to contract",
       "gives the SA node time to recharge before the next beat",
       "stops the ventricles from ever contracting together",
       "lets the atria finish emptying into the ventricles before they contract"
@@ -91572,7 +91572,7 @@
      "options": [
       "lines the inside of the heart chambers",
       "shields the heart and stops excessive dilation",
-      "produces most of the pericardial fluid",
+      "produces most of the fluid in the pericardial cavity",
       "conducts impulses to the ventricles"
      ],
      "answer": 1,
@@ -91687,7 +91687,7 @@
       "fuse with macrophages to form large cells",
       "become surrounded by the matrix they secrete",
       "lose their nuclei and stop secreting matrix",
-      "move into cartilage and begin to calcify it"
+      "move into cartilage and begin to calcify its matrix"
      ],
      "answer": 1,
      "why": "Osteoblasts are bone-forming cells that secrete the unmineralized ground substance of bone. As they work, they become trapped and surrounded by the matrix they have made, and they then become osteocytes, mature bone cells.",
@@ -91867,7 +91867,7 @@
       "only collagen fibres arranged in parallel bundles",
       "rigid calcium phosphate crystals and flexible collagen fibres",
       "calcium carbonate crystals without any organic fibres",
-      "elastin fibres and proteoglycans without mineral salts"
+      "elastin fibres and proteoglycans with no deposited mineral salts"
      ],
      "answer": 1,
      "why": "Bone matrix contains needle-shaped crystals of calcium phosphate and collagen fibres. The crystals are brittle but rigid, giving strength, while collagen is flexible but weak. Together they make bone both strong and flexible.",
@@ -91961,7 +91961,7 @@
      "stem": "Receptors are described as transducers because they",
      "options": [
       "carry impulses from the CNS to muscles and glands",
-      "store neurotransmitters in vesicles at the axon terminal",
+      "store neurotransmitters in vesicles and release them at the axon terminal",
       "convert one energy form into another, such as light into impulses",
       "connect sensory neurons to motor neurons in the spinal cord"
      ],
@@ -91969,7 +91969,7 @@
      "why": "A transducer is something that changes one form of energy into another. Receptors do this: rod and cone cells of the retina convert light energy into the electrochemical energy of a nerve impulse. The impulse then travels in a sensory neuron.",
      "wrong": {
       "0": "Carrying impulses from the CNS to muscles is the job of motor neurons, not receptors.",
-      "1": "Neurotransmitters are stored in synaptic vesicles at axon terminals. This is not what makes receptors transducers.",
+      "1": "Storing and releasing neurotransmitters at axon terminals is a feature of neurons at synapses. This is not what makes receptors transducers.",
       "3": "Inter-neurons in the brain and spinal cord link sensory neurons to motor neurons."
      }
     },
@@ -92269,7 +92269,7 @@
      "topic": "Chemical nature",
      "stem": "Peptide and protein hormones such as insulin act by binding to receptors on the cell surface because they",
      "options": [
-      "are lipid-soluble and pass easily into the nucleus",
+      "are lipid-soluble and diffuse through the membrane into the nucleus",
       "are made from cholesterol, like other lipids",
       "are water-soluble and cannot pass through the cell membrane",
       "are too small to be detected inside cells"
@@ -92325,7 +92325,7 @@
      "options": [
       "Mostly T4 is made, and it is converted into the more active T3",
       "Mostly T3 is made, and it is converted into the more active T4",
-      "T4 lowers the basal metabolic rate of body cells",
+      "T4 lowers the basal metabolic rate and slows cellular respiration",
       "T3 and T4 slow down the heart rate and breathing"
      ],
      "answer": 0,
@@ -92434,7 +92434,7 @@
       "positive feedback, in which the response increases the stimulus",
       "negative feedback, in which the product stops the process",
       "a reflex arc that works without any hormones",
-      "antagonism between two hormones with opposite effects"
+      "antagonism between two hormones with opposite effects on the uterus"
      ],
      "answer": 0,
      "why": "In positive feedback, the response speeds up the controlling system. During childbirth, uterine contractions signal the hypothalamus, which causes oxytocin release. Oxytocin makes the contractions stronger, which causes more oxytocin release, and the loop continues until the baby is born.",
@@ -92450,7 +92450,7 @@
      "stem": "In iodine deficiency, the thyroid gland enlarges (goitre). The best explanation is that",
      "options": [
       "low thyroxine removes negative feedback, so more TSH is released",
-      "excess thyroxine stimulates the thyroid to grow larger",
+      "excess thyroxine directly stimulates the thyroid cells to grow larger",
       "iodine itself directly causes thyroid cells to divide",
       "TSH secretion stops completely and the gland swells"
      ],
@@ -92487,7 +92487,7 @@
      "options": [
       "it is destroyed before reaching other cells",
       "other cells lack a nucleus to respond to it",
-      "it is released only into tissue near its target",
+      "it is released only into the tissue fluid near its target cells",
       "only its target cells have specific receptors for it"
      ],
      "answer": 3,
@@ -92708,7 +92708,7 @@
      "options": [
       "pumping water actively out of the tubule using ATP",
       "keeping a high NaCl concentration in the fluid around them",
-      "making the ascending limb permeable to water",
+      "making the ascending limb permeable to water so it leaves freely",
       "lowering the salt concentration of the medulla"
      ],
      "answer": 1,
@@ -92966,7 +92966,7 @@
      "stem": "Alkenes are more reactive than alkanes because",
      "options": [
       "their π electrons are less firmly held and exposed.",
-      "alkenes contain more hydrogen atoms per carbon.",
+      "alkenes contain more hydrogen atoms per carbon atom.",
       "their σ bonds are weaker than their π bonds.",
       "alkenes are ionic compounds."
      ],
@@ -93366,7 +93366,7 @@
      "stem": "The pressure exerted by a gas is due to",
      "options": [
       "the weight of the gas molecules.",
-      "attractive forces between gas molecules.",
+      "attractive forces acting between the gas molecules.",
       "molecules colliding with the container walls.",
       "the volume occupied by the molecules."
      ],
@@ -94043,7 +94043,7 @@
      "stem": "The half-life of a radioactive substance is the time taken for",
      "options": [
       "all of its nuclei to decay completely",
-      "the mass number of its nuclei to halve",
+      "the mass number of each of its nuclei to fall by half",
       "half of a single nucleus to decay",
       "its activity to fall to half its starting value"
      ],
@@ -94207,7 +94207,7 @@
       "Z and A stay the same as it drops to a lower energy state",
       "its atomic number falls by 2 as it loses charge",
       "its mass number falls by 4 as it loses nucleons",
-      "it changes into a different element with a new Z"
+      "it changes into a different element with a new atomic number Z"
      ],
      "answer": 0,
      "why": "After an α or β decay the nucleus is often left in an excited state. It drops to a lower energy state by emitting a gamma photon, an electromagnetic wave with no charge and no mass. So Z and A stay the same and the element does not change.",
@@ -94259,9 +94259,9 @@
      "stem": "Which statement about what affects the rate of radioactive decay is correct?",
      "options": [
       "Heating a radioactive sample speeds up its decay greatly.",
-      "Decay is spontaneous, unaffected by temperature, pressure or chemical state.",
+      "Decay is spontaneous, unaffected by temperature, pressure or bonding.",
       "The decay rate increases greatly at high pressure.",
-      "A radioactive element stops decaying when it forms a compound."
+      "A radioactive element stops decaying once it forms a chemical compound."
      ],
      "answer": 1,
      "why": "Radioactive decay is a nuclear process. It happens spontaneously, and the rate depends only on the nuclide and the number of nuclei present. Temperature, pressure and chemical bonding affect the electrons around the nucleus, not the nucleus itself, so they do not change the decay rate.",
@@ -94385,7 +94385,7 @@
      "stem": "The ability of an antibody to bind one specific antigen is determined by",
      "options": [
       "the variable regions at the tips of its heavy and light chains",
-      "the constant regions at the base of its heavy chains",
+      "the constant regions at the base of its heavy chains, in the stem of the Y",
       "the disulphide bonds holding the chains together",
       "the flexible hinge region between its arms"
      ],
@@ -94402,7 +94402,7 @@
      "topic": "Antibody production",
      "stem": "Plasma cells contain an unusually large amount of rough endoplasmic reticulum because they",
      "options": [
-      "engulf and digest large numbers of bacteria",
+      "engulf and digest large numbers of bacteria daily",
       "secrete large quantities of antibody protein",
       "store lipids for use as an energy reserve",
       "divide very rapidly by repeated mitosis"
@@ -94588,7 +94588,7 @@
      "options": [
       "It makes ATP directly, without any respiration",
       "It enters glycolysis whole, without being broken down",
-      "It is a highly oxidised compound with few C-H bonds",
+      "It is a highly oxidised compound with few C-H bonds to break",
       "Its long chains give many acetyl groups that yield much ATP"
      ],
      "answer": 3,
@@ -94605,7 +94605,7 @@
      "stem": "Why can cells not use the energy of food directly as it is released?",
      "options": [
       "Glucose cannot be broken down in cells",
-      "Too little energy is released to be useful",
+      "Too little energy is released at each step to be useful",
       "Glucose stores no energy in its bonds",
       "Too much energy is released at once, lost as heat"
      ],
@@ -94613,7 +94613,7 @@
      "why": "Oxidising one mole of glucose releases about 2,870 kJ. If this were released in one step, most of it would be lost as heat and could even damage the cell. Instead respiration breaks glucose down in many small steps, catalysed by enzymes, and the energy from each step is trapped in ATP (about 30 kJ per mole of ATP). ATP is the cell's energy currency: small, ready packets of energy that can be spent wherever work has to be done.",
      "wrong": {
       "0": "Cells break glucose down in respiration all the time.",
-      "1": "Glucose releases a large amount of energy, not too little.",
+      "1": "Glucose releases a large amount of energy. The small amounts released at each step are useful because they are trapped in ATP.",
       "2": "Glucose is rich in chemical energy stored in its bonds."
      }
     },
@@ -94841,7 +94841,7 @@
       "Electron transport and oxygen use stop completely",
       "Electrons still flow, but little ATP is made and more heat is lost",
       "ATP production rises because protons move faster",
-      "Oxygen use stops but ATP synthesis carries on normally"
+      "Oxygen use stops completely, but ATP synthesis carries on normally"
      ],
      "answer": 1,
      "why": "ATP synthase makes ATP when H⁺ ions flow back into the matrix through it. If the inner membrane leaks H⁺, the ions return without passing through ATP synthase, and the proton gradient collapses. Electron transport and oxygen use carry on, but little ATP is made and the energy is lost as heat. This is called uncoupling.",
@@ -95051,7 +95051,7 @@
      "stem": "In the Meselson–Stahl experiment, bacteria grown for many generations in ¹⁵N were moved to ¹⁴N medium. After two rounds of replication, the DNA would be",
      "options": [
       "all hybrid (¹⁵N/¹⁴N), with no light DNA",
-      "one quarter heavy and three quarters light",
+      "one quarter heavy (¹⁵N/¹⁵N) and three quarters light",
       "all light (¹⁴N/¹⁴N), with no hybrid DNA",
       "half hybrid (¹⁵N/¹⁴N) and half light (¹⁴N/¹⁴N)"
      ],
@@ -95226,7 +95226,7 @@
      "options": [
       "different genes are switched on in different cell types",
       "each cell type has different chromosomes",
-      "some cells have lost most of their DNA over time",
+      "some cells have lost most of their DNA as they became specialized",
       "only liver cells actually express their genes"
      ],
      "answer": 0,
@@ -95351,7 +95351,7 @@
      "stem": "Because the genetic code is universal,",
      "options": [
       "every organism has exactly the same set of genes",
-      "each codon codes for several different amino acids",
+      "each codon codes for several amino acids, depending on the species",
       "mitochondria have no DNA or genetic code of their own",
       "a gene moved into another organism is still read correctly"
      ],
@@ -95359,7 +95359,7 @@
      "why": "Because the code is universal, a codon has the same meaning in almost every organism. For example, AGA specifies arginine in bacteria and in humans. So a gene moved from one organism into another is still read correctly, which makes genetic engineering possible.",
      "wrong": {
       "0": "Organisms share the same code, not the same genes. Different species have very different genes.",
-      "1": "Each codon codes for only one amino acid. Universality is about the same meanings across organisms.",
+      "1": "Each codon codes for only one amino acid, and its meaning is the same in almost all species. That sameness is what universality means.",
       "2": "Mitochondria do have their own DNA, and it uses a slightly different code. That is an exception, not a result."
      }
     },
@@ -95544,7 +95544,7 @@
      "options": [
       "forming free radicals that can break phosphodiester bonds",
       "joining adjacent pyrimidines with covalent bonds",
-      "removing amino groups from adenine and cytosine",
+      "removing amino groups from adenine and cytosine so they mis-pair",
       "inserting transposons into the middle of genes"
      ],
      "answer": 0,
@@ -95670,7 +95670,7 @@
      "options": [
       "vitamin C, such as citrus fruits",
       "carbohydrates only, such as rice and bread",
-      "iodine, such as iodized salt and seafood",
+      "iodine, such as iodized salt, fish and seafood",
       "phenylalanine, such as meat, dairy and eggs"
      ],
      "answer": 3,
@@ -95688,7 +95688,7 @@
      "options": [
       "a transposon inserts into a gene and inactivates it",
       "two chromosomes fail to separate during meiosis",
-      "a gene is copied twice on the same chromosome",
+      "a gene is copied twice in a row on the same chromosome",
       "a stop codon is removed from the end of a gene"
      ],
      "answer": 0,
@@ -96267,7 +96267,7 @@
       "produce only one type of sperm, carrying X",
       "have two X chromosomes in every cell",
       "produce two types of sperm, with X or with Y",
-      "produce two types of eggs, with Z or with W"
+      "produce two types of eggs, with the Z or with the W"
      ],
      "answer": 2,
      "why": "Heterogametic means producing two kinds of gametes for sex chromosomes. A male (XY) makes sperm of which half carry X and half carry Y. A female (XX) makes only X-carrying eggs, so the type of sperm decides the sex of the child.",
@@ -96353,7 +96353,7 @@
      "stem": "Jaundice in a baby with erythroblastosis foetalis is caused by build-up of",
      "options": [
       "excess oxygen dissolved in the plasma",
-      "fibrin clots formed in the liver vessels",
+      "fibrin clots formed in the liver and bile vessels",
       "bilirubin from the breakdown of red blood cells",
       "uric acid crystals in the skin and joints"
      ],
@@ -96425,7 +96425,7 @@
      "stem": "Unlike anti-Rh antibodies, anti-A and anti-B antibodies of the ABO system",
      "options": [
       "form from embryonic life without exposure to antigens",
-      "form only after a mismatched blood transfusion",
+      "form only after exposure to a mismatched blood transfusion",
       "are found only in the plasma of pregnant women",
       "are produced only by people of blood group AB"
      ],
@@ -96515,7 +96515,7 @@
      "stem": "If an Rh-negative person receives Rh-positive blood,",
      "options": [
       "nothing happens, even on any later transfusion",
-      "the person becomes Rh-positive for the rest of life",
+      "the person's own red cells start carrying the Rh antigen for life",
       "the person starts making anti-Rh antibodies that stay for life",
       "the person starts producing anti-A antibodies"
      ],
@@ -96523,7 +96523,7 @@
      "why": "Rh-negative people do not naturally have anti-Rh antibodies. If an Rh-negative person receives Rh-positive blood, the immune system starts making anti-Rh antibodies, which destroy the donated red cells. These antibodies stay in the body for life, so a later Rh-positive transfusion is dangerous.",
      "wrong": {
       "0": "After the first exposure, anti-Rh antibodies remain for life, so later Rh-positive transfusions can be attacked.",
-      "1": "A transfusion cannot change the person's genotype. The person stays dd and Rh-negative.",
+      "1": "A transfusion cannot change the person's genotype. The person stays dd, and their own red cells never carry the Rh antigen.",
       "3": "Anti-A antibodies depend on the ABO group and are present from early life. Rh exposure produces anti-Rh antibodies."
      }
     },
@@ -96611,7 +96611,7 @@
      "stem": "When a primary oocyte completes meiosis I, it forms",
      "options": [
       "a large secondary oocyte and a small polar body",
-      "two equal secondary oocytes of the same size",
+      "two secondary oocytes that share the cytoplasm equally",
       "four equal haploid ova at the same time",
       "one ovum and three polar bodies at once"
      ],
@@ -96978,7 +96978,7 @@
      "stem": "The 'cis' face of a Golgi stack is located",
      "options": [
       "near the endoplasmic reticulum",
-      "near the plasma membrane",
+      "near the plasma membrane surface",
       "inside the nuclear envelope",
       "within the large vacuole"
      ],
@@ -96996,7 +96996,7 @@
      "stem": "If a lysosome bursts, the cell usually remains uninjured because",
      "options": [
       "the enzymes are destroyed at once by free ribosomes",
-      "the enzymes cannot leave the lysosome membrane",
+      "the enzymes stay bound to the inner face of the lysosome membrane",
       "the enzymes need acid pH, but the cytosol is nearly neutral",
       "the cytosol contains no macromolecules to digest"
      ],
@@ -97015,7 +97015,7 @@
      "options": [
       "root hair cells of young roots",
       "lipid-rich seeds like castor beans",
-      "guard cells of the leaf epidermis",
+      "guard cells of the leaf lower epidermis",
       "xylem vessels of the stem"
      ],
      "answer": 1,
@@ -97068,7 +97068,7 @@
      "stem": "Microtubules are hollow cylinders whose subunits contain",
      "options": [
       "actin and myosin",
-      "vimentin and lamin",
+      "vimentin and nuclear lamin",
       "flagellin and pilin",
       "alpha- and beta-tubulin"
      ],
@@ -97304,7 +97304,7 @@
      "topic": "Photovoltaic cells",
      "stem": "In a photovoltaic cell, the PN junction",
      "options": [
-      "stores light energy as chemical energy.",
+      "stores the absorbed light energy as chemical energy.",
       "separates light-generated electrons and holes.",
       "converts electricity into light.",
       "produces heat from sunlight."
@@ -97342,7 +97342,7 @@
      "options": [
       "It reacts with hydrogen to form a hydride",
       "It is an inert surface for H⁺/H₂ that conducts electrons",
-      "It acts as a salt bridge between the half-cells",
+      "It acts as a salt bridge, letting ions pass between the half-cells",
       "It supplies the voltage of the cell by itself"
      ],
      "answer": 1,
@@ -97596,7 +97596,7 @@
       "double bonds are ignored completely.",
       "a double bond counts as one region of electron density.",
       "sulfur has one lone pair as well as three bonds.",
-      "double bonds repel less than single bonds."
+      "double bonds repel less than single bonds, so they spread out."
      ],
      "answer": 1,
      "why": "In the VSEPR model, the two electron pairs of a double bond (or three of a triple bond) are treated as one region of electron density. SO₃ therefore has three regions around sulfur and no lone pair. Three regions spread out to 120° in a plane, giving a trigonal planar shape.",
@@ -97613,14 +97613,14 @@
      "options": [
       "Linear, 180°",
       "V-shaped, less than 120°",
-      "Trigonal planar, 120°",
+      "Trigonal planar, exactly 120°",
       "Tetrahedral, 109.5°"
      ],
      "answer": 1,
      "why": "Tin has four valence electrons. Two are used to bond with the two chlorine atoms and two remain as a lone pair, so there are three electron regions arranged trigonally. Counting only the atoms, SnCl₂ is V-shaped, and the lone pair squeezes the Cl–Sn–Cl angle to less than 120°.",
      "wrong": {
       "0": "A linear shape needs two regions and no lone pair, as in BeCl₂. Tin also has a lone pair.",
-      "2": "A trigonal planar shape needs three bond pairs. SnCl₂ has two bond pairs and one lone pair.",
+      "2": "A trigonal planar shape with 120° angles needs three bond pairs. SnCl₂ has two bond pairs and one lone pair.",
       "3": "A tetrahedral shape needs four electron pairs around the central atom. Tin has only three regions."
      }
     },
@@ -97701,7 +97701,7 @@
      "topic": "VSEPR: AB₅ type",
      "stem": "Which bond angles are found in the trigonal bipyramidal PCl₅ molecule?",
      "options": [
-      "Only 109.5°",
+      "109.5° and 90°",
       "120° and 90°",
       "Only 90°",
       "180° only"
@@ -97709,7 +97709,7 @@
      "answer": 1,
      "why": "PCl₅ has five bond pairs around phosphorus, arranged as a trigonal bipyramid. The three equatorial (planar) bonds are at 120° to each other, and each of the two axial bonds is at 90° to the plane. The two axial bonds are at 180° to each other.",
      "wrong": {
-      "0": "109.5° is the tetrahedral angle, found in molecules with four bond pairs such as CH₄.",
+      "0": "109.5° is the tetrahedral angle, found in molecules with four bond pairs such as CH₄. It does not occur in PCl₅.",
       "2": "All angles of 90° describe an octahedral molecule such as SF₆, which has six bond pairs.",
       "3": "Only the two axial bonds are at 180° to each other. The other angles are 120° and 90°."
      }
@@ -98048,7 +98048,7 @@
       "evaporation has stopped completely.",
       "condensation has stopped completely.",
       "evaporation and condensation rates are equal.",
-      "all the liquid has evaporated into vapour."
+      "all the liquid has evaporated and only vapour remains."
      ],
      "answer": 2,
      "why": "In a closed container, liquid molecules keep evaporating while vapour molecules keep condensing. At first evaporation is faster, but the condensation rate rises as vapour builds up. When the two rates become equal, a dynamic equilibrium is reached and the vapour pressure stays constant at that temperature.",
@@ -98384,7 +98384,7 @@
      "topic": "Combination of capacitors",
      "stem": "When capacitors are connected in parallel across a battery, which quantity is the same for each capacitor?",
      "options": [
-      "The charge stored on its plates",
+      "The charge stored on each of its plates",
       "The energy stored in it",
       "The capacitance of each one",
       "The potential difference across it"
@@ -98567,7 +98567,7 @@
       "decreases as the radius of the sphere increases",
       "increases as more charge is placed on it",
       "increases with its radius, whatever the charge on it",
-      "is the same for all spheres, whatever their size"
+      "is the same for all spheres, whatever their size or charge"
      ],
      "answer": 2,
      "why": "The capacitance of an isolated sphere is C = 4πε₀ε_{r}R, which depends only on its radius and the surrounding medium. A larger sphere can hold more charge at the same surface potential. Adding charge raises V in proportion, so Q/V, the capacitance, stays the same.",
@@ -98653,7 +98653,7 @@
      "stem": "For two identical positive point charges, the point midway between them is:",
      "options": [
       "the point where the field is strongest",
-      "a point where field lines cross each other",
+      "a point where field lines from the two charges cross",
       "a point where the potential is zero",
       "a neutral point where the electric field is zero"
      ],
@@ -98708,7 +98708,7 @@
      "options": [
       "its metal body acts as a Faraday cage around the passengers",
       "the rubber tyres make the car a perfect insulator",
-      "the glass windows absorb the charge from the lightning",
+      "the glass windows absorb the charge from the lightning strike",
       "lightning never strikes objects that are moving"
      ],
      "answer": 0,
@@ -98832,7 +98832,7 @@
      "topic": "Field of an infinite sheet",
      "stem": "The electric field near a very large (infinite) plane sheet carrying uniform surface charge density σ",
      "options": [
-      "decreases as 1/r² from the sheet",
+      "decreases as 1/r² away from the sheet",
       "is σ/2ε₀, independent of distance",
       "is zero at all points outside",
       "increases with distance from it"
@@ -99070,7 +99070,7 @@
      "topic": "Newton's formula for the speed of sound",
      "stem": "Newton's formula v = √(P/ρ) gave about 280 m s⁻¹ for sound in air at 0 °C, well below the measured 332 m s⁻¹. His mistake was to assume that",
      "options": [
-      "air is incompressible, like a liquid",
+      "air is incompressible, like a liquid such as water",
       "compressions and rarefactions are isothermal",
       "sound is a transverse wave in air",
       "the density of air is negligibly small"
@@ -99143,7 +99143,7 @@
      "stem": "Doppler echocardiography and Doppler ultrasound are used in medicine to",
      "options": [
       "measure blood flow and detect faulty heart valves",
-      "measure body temperature without contact",
+      "measure body temperature without touching the skin",
       "take X-ray images of bones and teeth",
       "measure the sugar level in the blood"
      ],
@@ -99267,7 +99267,7 @@
      "topic": "Photons",
      "stem": "In the particle model of light, a photon is:",
      "options": [
-      "A particle with mass and charge",
+      "A particle with a small rest mass and no charge",
       "A packet of energy with no rest mass or charge",
       "A continuous wave of electromagnetic energy",
       "A particle that travels slower than light"
@@ -99275,7 +99275,7 @@
      "answer": 1,
      "why": "A photon is a quantum of electromagnetic energy, E = h f. It has no electric charge and no rest mass; it can exist only while moving at the speed of light, c, in a vacuum. Even so, it carries momentum, p = h / wavelength, which is why light can exert pressure. Its energy comes in discrete packets, not as a continuous stream.",
      "wrong": {
-      "0": "A photon has no rest mass and no charge.",
+      "0": "A photon has no rest mass at all; it exists only while moving at the speed of light.",
       "2": "The particle model treats light as packets, not a continuous wave.",
       "3": "Photons travel at the speed of light in a vacuum."
      }
@@ -99393,7 +99393,7 @@
      "topic": "Photoelectric effect",
      "stem": "Light of constant intensity but increasing frequency (above the threshold) is shone on a metal. The stopping potential",
      "options": [
-      "decreases, as fewer electrons are emitted each second",
+      "decreases, as fewer electrons are emitted from the metal each second",
       "increases, as the photoelectrons have more kinetic energy",
       "stays the same, as the intensity is constant",
       "becomes zero once the frequency is high enough"
@@ -99429,7 +99429,7 @@
      "topic": "Photoelectric effect",
      "stem": "Which observation of the photoelectric effect could NOT be explained by the classical wave theory of light?",
      "options": [
-      "More intense light gives a larger photocurrent.",
+      "More intense light gives a larger photocurrent from the metal.",
       "Light carries energy from the source to the metal.",
       "Light travels in straight lines in a uniform medium.",
       "The maximum kinetic energy does not depend on intensity."
@@ -99881,7 +99881,7 @@
      "options": [
       "oxides of metals such as manganese, nickel and cobalt",
       "pure metals such as copper, silver and gold",
-      "cadmium sulphide deposited on an insulating plate",
+      "cadmium sulphide deposited in a pattern on an insulating plate",
       "carbon fibres set in a block of concrete"
      ],
      "answer": 0,
@@ -99952,7 +99952,7 @@
      "stem": "Why is a battery with a high internal resistance unsuitable for driving a heavy load that needs a large current?",
      "options": [
       "A large I r is lost inside, so the terminal voltage drops",
-      "Its terminal voltage rises too high under load",
+      "Its terminal voltage rises above the emf under a heavy load",
       "Its emf becomes infinite as the current rises",
       "It gives a constant current whatever the load"
      ],
@@ -100551,7 +100551,7 @@
      "options": [
       "Replaces faulty genes in affected cells",
       "Binds a matching sequence so it can be detected",
-      "Cuts genetic material at exact sites",
+      "Cuts genetic material at exact recognition sites",
       "Stirs up an immune response against germs"
      ],
      "answer": 1,
@@ -100627,7 +100627,7 @@
      "options": [
       "It makes ATP directly, without any respiration",
       "It enters glycolysis whole, without being broken down",
-      "It is a highly oxidised compound with few C-H bonds",
+      "It is a highly oxidised compound with few C-H bonds to break",
       "Its long chains give many acetyl groups that yield much ATP"
      ],
      "answer": 3,
@@ -101101,7 +101101,7 @@
      "stem": "Why can cells not use the energy of food directly as it is released?",
      "options": [
       "Glucose cannot be broken down in cells",
-      "Too little energy is released to be useful",
+      "Too little energy is released at each step to be useful",
       "Glucose stores no energy in its bonds",
       "Too much energy is released at once, lost as heat"
      ],
@@ -101109,7 +101109,7 @@
      "why": "Oxidising one mole of glucose releases about 2,870 kJ. If this were released in one step, most of it would be lost as heat and could even damage the cell. Instead respiration breaks glucose down in many small steps, catalysed by enzymes, and the energy from each step is trapped in ATP (about 30 kJ per mole of ATP). ATP is the cell's energy currency: small, ready packets of energy that can be spent wherever work has to be done.",
      "wrong": {
       "0": "Cells break glucose down in respiration all the time.",
-      "1": "Glucose releases a large amount of energy, not too little.",
+      "1": "Glucose releases a large amount of energy. The small amounts released at each step are useful because they are trapped in ATP.",
       "2": "Glucose is rich in chemical energy stored in its bonds."
      }
     },
@@ -101595,7 +101595,7 @@
      "stem": "A carrier mother (XH Xh) and a normal father (XH Y) have children. What is expected?",
      "options": [
       "All sons affected and all daughters normal",
-      "All daughters carriers and all sons normal",
+      "All daughters carriers and all sons normal, like the father",
       "Half the sons affected, half the daughters carriers",
       "No child affected and no child a carrier"
      ],
@@ -102583,7 +102583,7 @@
      "stem": "For a gas-phase equilibrium with fewer gas molecules on the right than on the left, which way does the equilibrium shift when the pressure is increased?",
      "options": [
       "It does not shift in either direction",
-      "To the left, the side with more moles of gas",
+      "To the left, which has the greater number of gas moles",
       "To the right, the side with fewer moles of gas",
       "To whichever side is the exothermic one"
      ],
@@ -104146,7 +104146,7 @@
       "At the centromere (kinetochore)",
       "On the histone proteins",
       "At the nucleolus organiser",
-      "At the telomeres at each end"
+      "At the telomeres at both of its ends"
      ],
      "answer": 0,
      "why": "The centromere is the narrow region holding the two sister chromatids together. A protein structure on it, the kinetochore, is where spindle microtubules attach, so the chromatids can be pulled to opposite poles in anaphase. Telomeres are the protective ends of chromosomes.",
@@ -104297,7 +104297,7 @@
      "options": [
       "Is reduced to an inactive form",
       "Becomes permanently inert",
-      "Turns into substrate molecules",
+      "Turns into more substrate molecules",
       "Can be reused for another reaction"
      ],
      "answer": 3,
@@ -104733,7 +104733,7 @@
      "stem": "Carnivorous plants trap and digest small animals. The products of digestion mainly add to the plant's supply of:",
      "options": [
       "Carbohydrates such as glucose",
-      "Lipids such as fats and oils",
+      "Lipids such as fats, oils and phospholipids",
       "Nitrogen compounds such as nitrates",
       "Water for transpiration"
      ],
@@ -105020,7 +105020,7 @@
       "Inheritance of acquired characteristics",
       "Random mutation of genes",
       "Natural selection of variants",
-      "Survival of the fittest individuals"
+      "Survival of the fittest in each generation"
      ],
      "answer": 0,
      "why": "Lamarck proposed that organs used often grow stronger and unused organs weaken, and that these changes acquired during life are passed to offspring. Experiments such as cutting the tails off mice for generations showed acquired changes are not inherited, so the theory was rejected. Natural selection and survival of the fittest are Darwin's ideas.",
@@ -105036,7 +105036,7 @@
      "topic": "Vestigial organs",
      "stem": "The small hind-leg bones found inside a whale's body are best described as:",
      "options": [
-      "Analogous to the fins of fishes",
+      "Analogous to the paired fins of fishes",
       "Fossils of an extinct ancestor",
       "Homologous to the wings of a bat",
       "Vestigial remnants of ancestral legs"
@@ -106119,7 +106119,7 @@
      "topic": "Basicity of amines",
      "stem": "n-Propylamine (pK_{b} about 3.3) and ammonia (pK_{b} 4.75) are compared. n-Propylamine is:",
      "options": [
-      "A weaker base, because the propyl group withdraws electrons",
+      "A weaker base, because the propyl group withdraws electrons from nitrogen",
       "Equally basic, because both have a lone pair on nitrogen",
       "A stronger base, because the propyl group pushes electrons onto nitrogen",
       "Not basic at all, as its lone pair is delocalized"
@@ -106252,7 +106252,7 @@
      "topic": "Centripetal force",
      "stem": "A car turns on a flat, unbanked road. Which force provides the centripetal force it needs?",
      "options": [
-      "The weight of the car acting downward",
+      "The weight of the car acting vertically downward",
       "The normal reaction of the road",
       "Air resistance acting on the car",
       "Friction between the tyres and the road"
@@ -106481,7 +106481,7 @@
      "stem": "A spaceship rotates to create artificial gravity. Why do astronauts inside feel pressed against the outer wall?",
      "options": [
       "Gravity from the Earth pulls them outward to the wall",
-      "A centrifugal force pushes them outward through space",
+      "A centrifugal force pushes them outward through space to the wall",
       "Their weight increases as the ship turns faster",
       "The wall pushes them inward, supplying the centripetal force"
      ],
@@ -106692,7 +106692,7 @@
       "Kinetic energy of the gas molecules",
       "Volume of the gas in the cylinder",
       "Number of molecules in the gas",
-      "Work done by the gas on the piston"
+      "Work done by the gas on the fixed piston"
      ],
      "answer": 0,
      "why": "With the piston fixed the volume cannot change, so the gas does no work (W = PΔV = 0). By the first law all the heat goes into internal energy, which for an ideal gas is the kinetic energy of its molecules. The molecules move faster, so the temperature and pressure rise. This is heating at constant volume.",
@@ -106996,7 +106996,7 @@
       "Along the axis and nearly uniform",
       "Circular around the axis",
       "Zero, as the turns cancel out",
-      "Directed out through the sides"
+      "Directed out through the coil's sides"
      ],
      "answer": 0,
      "why": "The fields of all the turns of a long solenoid add up inside it to give a strong field directed along the axis. Away from the ends this field is nearly uniform, with B = μ_{0}nI, where n is the number of turns per metre. Outside, the field is weak. The field lines run through the solenoid like those of a bar magnet.",
@@ -107565,7 +107565,7 @@
      "options": [
       "Lack of time and motivation keeps people from exercising",
       "Most people actually dislike taking exercise",
-      "Gyms are too expensive for most people to join",
+      "Gyms charge fees that are too high for most people to pay",
       "People exercise more when their days are busy"
      ],
      "answer": 0,
@@ -109050,7 +109050,7 @@
      "options": [
       "More diffusion of neurotransmitters",
       "Saltatory conduction of the nerve impulse",
-      "Formation of new synapses on the axon",
+      "Formation of new synapses along the bare axon",
       "Production of new neurons"
      ],
      "answer": 1,
@@ -109087,7 +109087,7 @@
      "stem": "Why are the walls of the atria thinner than those of the ventricles?",
      "options": [
       "The atria hold a smaller volume of blood",
-      "The atria lie above the ventricles in the heart",
+      "The atria lie above the ventricles and so need less muscle",
       "They pump blood only a short way, into the ventricles",
       "Blood is drawn into the atria by osmosis"
      ],
@@ -109095,7 +109095,7 @@
      "why": "The thickness of a heart chamber's wall matches the force it must produce. The atria only push blood into the ventricles right below them, and most ventricular filling happens passively, so little force is needed. The ventricles must pump blood around the lungs or the whole body, so their walls are thick; the left ventricle, which serves the whole body, is the thickest of all.",
      "wrong": {
       "0": "Volume is not the reason; wall thickness matches the force each chamber must produce.",
-      "1": "Position alone does not explain wall thickness.",
+      "1": "Position alone does not explain wall thickness, which matches the force each chamber must produce.",
       "3": "Blood flows into the atria because of pressure differences, not osmosis."
      }
     },
@@ -109125,7 +109125,7 @@
      "stem": "Which of these is a CAUSE of chronic kidney (renal) failure, rather than one of its effects?",
      "options": [
       "Long-standing nephritis and repeated infections",
-      "Bone pain and fractures from weak bones",
+      "Bone pain and fractures from poorly mineralised bones",
       "Poor concentration and mental confusion",
       "Muscle cramps from salt imbalance"
      ],
@@ -109485,7 +109485,7 @@
      "topic": "Properties of water",
      "stem": "Why is ice less dense than liquid water?",
      "options": [
-      "Ionic bonds form between the molecules as it freezes",
+      "Ionic bonds form between the molecules as it freezes solid",
       "Hydrogen bonds hold molecules in an open, spaced lattice",
       "The molecules gain kinetic energy on freezing",
       "The molecules lose their polarity on freezing"
@@ -109982,7 +109982,7 @@
       "That it has three C=C double bonds",
       "That it is a non-polar molecule",
       "That it has a permanent dipole",
-      "That it is a non-planar molecule"
+      "That it is a non-planar, puckered molecule"
      ],
      "answer": 0,
      "why": "Kekule proposed that benzene is a six-membered ring of alternating single and double bonds. The addition of three Cl₂ (or three H2) molecules seemed to support this: each 'double bond' adds one molecule. Later evidence (all six C-C bonds equal in length, and benzene's extra stability) showed that the pi electrons are actually delocalised round the ring, but the reaction was historically taken as evidence for three double bonds.",
@@ -110209,7 +110209,7 @@
      "options": [
       "It reacts with hydrogen to form a hydride",
       "It is an inert surface for H⁺/H₂ that conducts electrons",
-      "It acts as a salt bridge between the half-cells",
+      "It acts as a salt bridge, letting ions pass between the half-cells",
       "It supplies the voltage of the cell by itself"
      ],
      "answer": 1,
@@ -110493,7 +110493,7 @@
      "stem": "A conducting ring is placed near a coil, and the current in the coil is increasing. Which way does the current induced in the ring flow?",
      "options": [
       "Along the magnetic field lines of the coil",
-      "So as to increase the magnetic flux through the ring",
+      "So as to add to the increasing magnetic flux through the ring",
       "So as to oppose the increase in flux through the ring",
       "In no definite direction; it is random"
      ],
@@ -110514,7 +110514,7 @@
       "By circular motion of the particles",
       "By particles oscillating about their mean positions",
       "By rotation of the particles about their axes",
-      "By the particles moving along with the wave"
+      "By the particles moving along with the wave from place to place"
      ],
      "answer": 1,
      "why": "In a mechanical wave the particles of the medium do not travel with the wave. Each particle oscillates back and forth about its own mean position and passes its energy on to the next particle, which starts oscillating a little later. In this way the disturbance and its energy travel through the medium, while the medium itself stays in place on average.",
@@ -110625,7 +110625,7 @@
      "topic": "Potential and potential energy",
      "stem": "The electric potential at a point due to a fixed charge is 100 J/C. A 1 C test charge at that point is replaced by a 2 C charge. Which quantity changes?",
      "options": [
-      "The electric field at the point",
+      "The electric field intensity E at the point",
       "The electric potential at the point",
       "The electric potential energy of the system",
       "The temperature of the test charge"
@@ -110701,7 +110701,7 @@
      "topic": "Photons",
      "stem": "In the particle model of light, a photon is:",
      "options": [
-      "A particle with mass and charge",
+      "A particle with a small rest mass and no charge",
       "A packet of energy with no rest mass or charge",
       "A continuous wave of electromagnetic energy",
       "A particle that travels slower than light"
@@ -110709,7 +110709,7 @@
      "answer": 1,
      "why": "A photon is a quantum of electromagnetic energy, E = h f. It has no electric charge and no rest mass; it can exist only while moving at the speed of light, c, in a vacuum. Even so, it carries momentum, p = h / wavelength, which is why light can exert pressure. Its energy comes in discrete packets, not as a continuous stream.",
      "wrong": {
-      "0": "A photon has no rest mass and no charge.",
+      "0": "A photon has no rest mass at all; it exists only while moving at the speed of light.",
       "2": "The particle model treats light as packets, not a continuous wave.",
       "3": "Photons travel at the speed of light in a vacuum."
      }
@@ -110778,7 +110778,7 @@
      "stem": "Why is a battery with a high internal resistance unsuitable for driving a heavy load that needs a large current?",
      "options": [
       "A large I r is lost inside, so the terminal voltage drops",
-      "Its terminal voltage rises too high under load",
+      "Its terminal voltage rises above the emf under a heavy load",
       "Its emf becomes infinite as the current rises",
       "It gives a constant current whatever the load"
      ],
@@ -110951,7 +110951,7 @@
       "It always increases steadily with time",
       "It is a vector only for very small rotations",
       "It is always a scalar, like distance",
-      "It is measured in metres, like arc length"
+      "It is measured in metres, the same as arc length"
      ],
      "answer": 1,
      "why": "Angular displacement is the angle turned through, measured in radians. Large rotations do not add like vectors, because the result depends on the order in which they are done. Very small angular displacements, however, do add like vectors, so they can be treated as vectors, with a direction along the axis given by the right-hand rule. It need not always increase: a swinging pendulum's goes up and down.",
@@ -112022,7 +112022,7 @@
      "options": [
       "Enzymes that cut DNA at specific sites",
       "Short single-stranded DNA complementary to a target",
-      "Double-stranded RNA molecules with a label",
+      "Double-stranded RNA molecules carrying a fluorescent label",
       "Antibodies that bind specific proteins"
      ],
      "answer": 1,
@@ -112155,7 +112155,7 @@
      "options": [
       "Covalent bonding with the protein",
       "Hydrogen bonding and hydrophobic interactions",
-      "Ionic bonds with its charged groups only",
+      "Ionic bonds with the protein's charged side groups only",
       "Disulphide bridges between cysteines"
      ],
      "answer": 1,
@@ -112232,7 +112232,7 @@
       "The carboxyl groups of two neighbouring amino acids",
       "The amino group of one and the carboxyl group of another",
       "The amino groups of two neighbouring amino acids",
-      "The carboxyl group and a side-chain OH group"
+      "The carboxyl group of one and a side-chain OH group of another"
      ],
      "answer": 1,
      "why": "In a condensation reaction, the -COOH group of one amino acid reacts with the -NH2 group of the next. A molecule of water is removed and a -CO-NH- link, the peptide bond, forms. A chain of amino acids joined this way is a polypeptide, with a free amino group at one end (the N-terminus) and a free carboxyl group at the other (the C-terminus).",
@@ -112553,7 +112553,7 @@
      "stem": "How does an enzyme speed up a reaction?",
      "options": [
       "By holding substrates so as to lower the activation energy",
-      "By increasing random collisions between molecules",
+      "By increasing random collisions between the substrate molecules",
       "By shifting the equilibrium towards the products",
       "By supplying the energy needed to start the reaction"
      ],
@@ -113960,7 +113960,7 @@
      "options": [
       "Sodium hydroxide (and hydrogen)",
       "Sodium oxide (and hydrogen)",
-      "Sodium peroxide (and hydrogen)",
+      "Sodium peroxide, Na₂O₂ (and hydrogen)",
       "Sodium chloride (and oxygen)"
      ],
      "answer": 0,
@@ -114322,7 +114322,7 @@
       "Clockwise, around the wheel's rim",
       "Anticlockwise, around the wheel's rim",
       "Along the axis, perpendicular to the wheel",
-      "Along a radius in the plane of rotation"
+      "Along a radius, in the plane of rotation of the wheel"
      ],
      "answer": 2,
      "why": "Angular velocity is a vector along the axis of rotation, given by the right-hand rule: curl the fingers of the right hand in the direction of rotation, and the thumb points along the angular velocity. For a wheel turning anticlockwise as seen from the front, it points out of the wheel towards the viewer, perpendicular to the plane of rotation.",
@@ -114927,7 +114927,7 @@
      "topic": "Planning",
      "stem": "A student wants to improve their MDCAT score. Which plan is the most realistic course of action?",
      "options": [
-      "Aim for full marks within one week without any timetable",
+      "Aim for full marks within one week, studying without any timetable",
       "Set attainable targets, plan detailed steps and gather resources",
       "Study only the subject they already enjoy most",
       "Wait until they feel motivated before starting"
@@ -115562,7 +115562,7 @@
      "stem": "Lamarck is still remembered today mainly for:",
      "options": [
       "An early, now rejected, idea that acquired traits are inherited",
-      "A theory of evolution accepted by all scientists today",
+      "A theory of inheritance that is accepted by all biologists today",
       "Discovering the laws of heredity in peas",
       "The theory of evolution by natural selection"
      ],
@@ -116132,7 +116132,7 @@
      "stem": "The main role of the pharynx is to:",
      "options": [
       "Act as a passage for food and air",
-      "Produce mucus for the airway",
+      "Produce mucus that lines the airway",
       "Produce sound for speech",
       "Filter dust from the air"
      ],
@@ -116153,7 +116153,7 @@
       "Sweating less than usual",
       "Mildly low body temperature",
       "Severe dehydration or blood loss",
-      "Drinking extra water each day"
+      "Drinking extra water with every meal"
      ],
      "answer": 2,
      "why": "Acute kidney failure is a sudden fall in kidney function. A common cause is reduced blood flow to the kidneys, for example from severe dehydration (as in diarrhoea), heavy bleeding, or shock, so the glomeruli cannot filter properly. Other causes include toxins, some drugs and blockage of urine flow. Drinking extra water or sweating less does not damage the kidneys.",
@@ -117329,7 +117329,7 @@
      "stem": "In the Clemmensen reduction, the carbonyl group of an aldehyde or ketone is reduced to a CH₂ group using:",
      "options": [
       "H₂ gas with a Pd catalyst",
-      "LiAlH₄ in dry ether, then water",
+      "LiAlH₄ in dry ether, then dilute aqueous acid",
       "Zinc amalgam (Zn/Hg) and concentrated HCl",
       "Hydrazine (NH₂NH₂) and KOH, heated"
      ],
@@ -117337,7 +117337,7 @@
      "why": "The Clemmensen reduction heats the aldehyde or ketone with zinc amalgam and concentrated hydrochloric acid, turning C=O into CH₂ and the compound into an alkane chain. Hydrazine with KOH does the same job in basic conditions (the Wolff-Kishner reduction). LiAlH₄ and H₂/Pd reduce carbonyl groups to alcohols.",
      "wrong": {
       "0": "H₂ with a palladium catalyst reduces the carbonyl to an alcohol, not to CH₂.",
-      "1": "LiAlH₄ followed by water reduces aldehydes and ketones to alcohols.",
+      "1": "LiAlH₄ followed by aqueous work-up reduces aldehydes and ketones to alcohols, not to CH₂.",
       "3": "Hydrazine and KOH is the Wolff-Kishner reduction."
      }
     },
@@ -117880,7 +117880,7 @@
      "stem": "An ideal step-up transformer raises the voltage by a factor of 10. The current in the secondary coil is:",
      "options": [
       "10 times the primary current",
-      "Zero, as no current is induced",
+      "Zero, as no current is induced in it",
       "Equal to the primary current",
       "One-tenth of the primary current"
      ],
