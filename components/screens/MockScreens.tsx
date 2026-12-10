@@ -33,7 +33,7 @@ const BANK_KEY = "practice-bank";
 
 function Split({ format = mockFormats.mdcat }: { format?: Format }) {
   return (
-    <div className="split" role="img" aria-label={format.split.map((p) => `${p.subject} ${p.count}`).join(", ")}>
+    <div className="split" role="img" aria-label={format.split.map((p) => `${p.label ?? p.subject} ${p.count}`).join(", ")}>
       {format.split.map((p) => <i key={p.subject} style={{ flex: p.count, background: p.solid }} />)}
     </div>
   );
@@ -47,7 +47,7 @@ const miniFormat = (format: Format) => ({ ...format, split: format.split.map((p,
 function SplitLegend({ format = mockFormats.mdcat }: { format?: Format }) {
   return (
     <ul className="split-legend">
-      {format.split.map((p) => <li key={p.subject}><i style={{ background: p.solid }} />{p.subject} <b>{p.count}</b></li>)}
+      {format.split.map((p) => <li key={p.subject}><i style={{ background: p.solid }} />{p.label ?? p.subject} <b>{p.count}</b></li>)}
     </ul>
   );
 }
@@ -62,7 +62,9 @@ function Mocks({ user }: { user: AccountUser }) {
   // Opens on the paper practiced last: the NUMS mock for a NUMS student, the MDCAT mock for everyone else.
   // Only the papers of the student's own exams (lib/my-banks.ts). A student on the textbooks alone has none.
   const mine = useMyBanks();
-  const formats = Object.values(mockFormats).filter((f) => mine.some((b) => b.id === f.id));
+  // A paper whose speciality has no questions yet is left out, unless it is all the student has.
+  const theirs: Format[] = Object.values(mockFormats).filter((f) => mine.some((b) => b.id === f.id));
+  const formats = theirs.some((f) => !f.soon) ? theirs.filter((f) => !f.soon) : theirs;
   const [asked, setBank] = useState<MockFormatId>("mdcat");
   useEffect(() => { try { const last = localStorage.getItem(BANK_KEY); if (last && last in mockFormats) setBank(last as MockFormatId); } catch {} }, []);
   const bank = formats.some((f) => f.id === asked) ? asked : formats[0]?.id ?? "mdcat";
@@ -308,15 +310,18 @@ function History() {
   const recent = useRecent();
   const [kind, setKind] = useState<TestResult["kind"] | "all">("all");
   const rows = (recent ?? []).filter((t) => kind === "all" || t.kind === kind);
+  // Only the kinds of test this account has actually taken get a filter (a doctor never sits a mini mock or a past paper).
+  const present = new Set((recent ?? []).map((t) => t.kind));
+  const kinds = (["mock", "mini-mock", "past-paper", "timed", "practice"] as const).filter((k) => present.has(k) || k === kind);
   return (
     <div className="dgrid">
       <PageHead title="Results" sub={recent?.length ? `${recent.length} test${recent.length > 1 ? "s" : ""}` : undefined} />
       <section className="dcard panel">
-        <div className="chips" role="group" aria-label="Type">
-          {(["all", "mock", "mini-mock", "past-paper", "timed", "practice"] as const).map((k) => (
+        {kinds.length > 1 && <div className="chips" role="group" aria-label="Type">
+          {(["all", ...kinds] as const).map((k) => (
             <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "all" ? "All" : kindNames[k]}</button>
           ))}
-        </div>
+        </div>}
         {recent && !rows.length && <Empty title={recent.length ? "No tests of this type yet" : "No tests yet"} text="Every practice set, timed test and mock you finish is listed here with its review." />}
         {rows.length > 0 && <div className="table-scroll">
           <table className="recent">

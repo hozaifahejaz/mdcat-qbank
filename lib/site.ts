@@ -44,7 +44,7 @@ export const paper = [
    NUMS is its 150-MCQ subject paper (NUMS notice for 2026): 2 hours 45 minutes, no Logical Reasoning.
    negFirst is how many of the first questions take marks off for a wrong answer. */
 /* An FCPS Part 1 paper: basic sciences applied to the speciality (see mockFormats below). */
-function fcpsSplit(applied: string) {
+function fcpsSplit(applied: string, label: string) {
   return [
     { subject: "Anatomy", count: 20, tone: "var(--peach)", solid: "#d9822b" },
     { subject: "Physiology", count: 20, tone: "var(--sky)", solid: "var(--blue)" },
@@ -52,7 +52,9 @@ function fcpsSplit(applied: string) {
     { subject: "Pharmacology", count: 15, tone: "var(--mint)", solid: "var(--good)" },
     { subject: "Biochemistry", count: 10, tone: "var(--sky)", solid: "#0f9fb5" },
     { subject: "Microbiology", count: 5, tone: "var(--mint)", solid: "#1f9d6b" },
-    { subject: applied, count: 10, tone: "var(--lemon)", solid: "#b08d00" },
+    // The bank calls the speciality part "Applied medicine"; its questions are filed under "Medicine", which is the
+    // name the test and its results show, so the paper's split shows that name too.
+    { subject: applied, label, count: 10, tone: "var(--lemon)", solid: "#b08d00" },
   ];
 }
 export const mockFormats = {
@@ -97,24 +99,32 @@ export const mockFormats = {
       { subject: "Behavioural Sciences", count: 5, tone: "var(--lilac)", solid: "#a05acb" },
     ],
   },
-  pmed: { id: "pmed", name: "PGET Medicine Paper II mock", label: "PGET Paper II", minutes: 120, negFirst: 0, split: [{ subject: "Medicine", count: 100, tone: "var(--sky)", solid: "var(--blue)" }] },
-  psurg: { id: "psurg", name: "PGET Surgery Paper II mock", label: "PGET Paper II", minutes: 120, negFirst: 0, split: [{ subject: "Surgery", count: 100, tone: "var(--peach)", solid: "var(--warn)" }] },
+  pmed: { id: "pmed", name: "PGET Medicine Paper II mock", label: "PGET Medicine", minutes: 120, negFirst: 0, split: [{ subject: "Medicine", count: 100, tone: "var(--sky)", solid: "var(--blue)" }] },
+  psurg: { id: "psurg", name: "PGET Surgery Paper II mock", label: "PGET Surgery", minutes: 120, negFirst: 0, soon: true, split: [{ subject: "Surgery", count: 100, tone: "var(--peach)", solid: "var(--warn)" }] },
   pgyn: {
-    id: "pgyn", name: "PGET Gynaecology Paper II mock", label: "PGET Paper II", minutes: 120, negFirst: 0,
+    id: "pgyn", name: "PGET Gynaecology Paper II mock", label: "PGET Gynaecology", minutes: 120, negFirst: 0, soon: true,
     split: [{ subject: "Obstetrics", count: 50, tone: "var(--lilac)", solid: "#8a63ff" }, { subject: "Gynaecology", count: 50, tone: "var(--lilac)", solid: "#a05acb" }],
   },
-  fmed: { id: "fmed", name: "FCPS Part 1 Medicine mock", label: "FCPS Part 1", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied medicine") },
-  fsurg: { id: "fsurg", name: "FCPS Part 1 Surgery mock", label: "FCPS Part 1", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied surgery") },
-  fgyn: { id: "fgyn", name: "FCPS Part 1 Gynaecology mock", label: "FCPS Part 1", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied gynaecology") },
+  fmed: { id: "fmed", name: "FCPS Part 1 Medicine mock", label: "FCPS Medicine", minutes: 120, negFirst: 0, noBack: true, split: fcpsSplit("Applied medicine", "Medicine") },
+  fsurg: { id: "fsurg", name: "FCPS Part 1 Surgery mock", label: "FCPS Surgery", minutes: 120, negFirst: 0, noBack: true, soon: true, split: fcpsSplit("Applied surgery", "Surgery") },
+  fgyn: { id: "fgyn", name: "FCPS Part 1 Gynaecology mock", label: "FCPS Gynaecology", minutes: 120, negFirst: 0, noBack: true, soon: true, split: fcpsSplit("Applied gynaecology", "Gynaecology") },
 } as const;
 export type MockFormatId = keyof typeof mockFormats;
-export type MockFormat = { id: MockFormatId; name: string; label: string; minutes: number; negFirst: number; noBack?: boolean; split: readonly { subject: string; count: number; tone: string; solid: string; first?: number }[] };
+/* soon: the speciality's own questions aren't written yet, so the Mocks page leaves the paper out (unless it is the
+   only one the student has, where it says mocks open soon). label on a split part: the name shown for it. */
+export type MockFormat = { id: MockFormatId; name: string; label: string; minutes: number; negFirst: number; noBack?: boolean; soon?: boolean; split: readonly { subject: string; label?: string; count: number; tone: string; solid: string; first?: number }[] };
 export const mockFormat = (id: unknown): MockFormat => (typeof id === "string" && id in mockFormats ? mockFormats[id as MockFormatId] : mockFormats.mdcat);
 /* Whether a mock lets you go back to an earlier question (FCPS Part 1 doesn't). */
 export const noBack = (f: MockFormat) => !!f.noBack;
 export const NEG_MARK = 0.25;
 /* Full mocks each test (MDCAT, NUMS, AKU) has, numbered 1 to MOCKS (server/study.ts). The home page shows the total. */
 export const MOCKS = 12;
+/* The doctors' mocks draw from banks that hold a few hundred questions a subject, so no two of their mocks share a
+   question: each paper has as many mocks as its smallest subject can fill without repeats, up to MOCKS
+   (server/study.ts). The pre-medical mocks keep MOCKS each. */
+export const apartMocks = (f: MockFormat) => !["mdcat", "nums", "aku"].includes(f.id);
+export const mockCount = (f: MockFormat, inSubject: (subject: string) => number) =>
+  !apartMocks(f) ? MOCKS : Math.max(0, Math.min(MOCKS, ...f.split.map((p) => Math.floor(inSubject(p.subject) / Math.max(1, p.count)))));
 /* The time each UHS paper allowed, in minutes: 2.5 hours up to 2019, 3.5 hours from 2022 to 2024, 3 hours otherwise. */
 export const paperMinutes = (year: number) => (year <= 2019 ? 150 : year >= 2022 && year <= 2024 ? 210 : 180);
 export const hoursText = (minutes: number) => minutes % 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes / 60} hours`;

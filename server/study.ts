@@ -1,6 +1,6 @@
 import { normalisePhone } from "../lib/phone";
 import { type Bank, REASONING, bankById } from "../lib/banks";
-import { MOCKS, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes } from "../lib/site";
+import { MOCKS, apartMocks, mockCount, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes } from "../lib/site";
 import { REPORT_HIDE, bankCounts, chaptersOf, subjectTotals } from "./counts";
 import { uuid } from "./crypto";
 import { requireActiveSession } from "./devices";
@@ -353,7 +353,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       chapters: rows,
       // Past papers are MDCAT papers, so they come with MDCAT.
       papers: mayUse(me.banks, "mdcat") ? counts.papers.map((p) => ({ year: p.year, count: p.n })) : [],
-      mocks: MOCKS,
+      mocks: bank in mockFormats ? mockCount(mockFormat(bank), (s) => rows.filter((r) => r.subject === s).reduce((n, r) => n + r.total, 0)) : MOCKS,
       // The NUMS mock draws on the NUMS bank's own chapters; every other bank shows the MDCAT mocks.
       mockReady: bank !== "mdcat" && bank in mockFormats
         ? mockFormat(bank).split.every((p) => rows.filter((r) => r.subject === p.subject).reduce((n, r) => n + r.total, 0) >= p.count)
@@ -552,7 +552,10 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       } else {
         const of = (s: string) => pool.filter((r) => r.subject === s).map((r) => r.id);
         const salt = format.id === "mdcat" ? 0 : format.id === "nums" ? 5000 : format.id === "aku" ? 9000 : 13000 + Object.keys(mockFormats).indexOf(format.id) * 1000;
-        const drawn = format.split.map((p, k) => shuffle(of(p.subject), seeded(mockNo! * 101 + k + salt)).slice(0, p.count));
+        // Doctors' mocks: one fixed order per subject, each mock the next run of it, so no two mocks share a question.
+        const drawn = format.split.map((p, k) => apartMocks(format)
+          ? shuffle(of(p.subject), seeded(k + salt)).slice((mockNo! - 1) * p.count, mockNo! * p.count)
+          : shuffle(of(p.subject), seeded(mockNo! * 101 + k + salt)).slice(0, p.count));
         if (drawn.some((d, k) => d.length < format.split[k]!.count)) throw fail(409, "not_ready", "Full mocks open once the bank has enough questions in every subject.");
         // A paper with a marked-down first part (AKU) opens with each subject's share of it, then the rest.
         const lead = format.split.map((p) => ("first" in p ? p.first : 0));
