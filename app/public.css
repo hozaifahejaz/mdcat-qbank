@@ -54,6 +54,9 @@
 .pub .tile b { font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
 .pub .tile small { display: block; font-size: .8125rem; line-height: 1.5; color: var(--x-mute); margin-top: 3px; font-weight: 400; }
 .pub .tile em { font-style: normal; font-size: .8125rem; color: var(--x-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pub .tile.wrap { flex-wrap: wrap; row-gap: 2px; }
+.pub .tile.wrap em { max-width: 100%; }
+@media (max-width: 380px) { .pub .tile.wrap em { white-space: normal; } }
 .pub .tile .num { color: var(--x-faint); font-variant-numeric: tabular-nums; margin-right: 8px; font-weight: 600; }
 .pub .tile .tl { display: flex; align-items: center; gap: 12px; min-width: 0; }
 @media (max-width: 960px) { .pub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -214,7 +217,7 @@
 .qz-nav button.wrong { color: #fff; background: #d23c3c; box-shadow: none; }
 .qz-nav button[aria-current].right, .qz-nav button[aria-current].wrong { box-shadow: 0 0 0 2px var(--x-card), 0 0 0 4px var(--x-ink); }
 .qz-nav button:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
-.qz.js.qz-long .qz-nav { position: relative; flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; }
+.qz.js.qz-long .qz-nav { position: relative; flex-wrap: nowrap; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: thin; padding-right: 32px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
 .qz.js.qz-long .qz-nav li { flex: none; }
 /* Phones: a short set (8 questions) stays on one row instead of leaving "8" alone on a second line. */
 @media (max-width: 480px) {
@@ -328,3 +331,14 @@
 .pub .pp-years { gap: 4px 14px; font-size: .8125rem; font-weight: 500; max-width: 720px; }
 .pub .pp-years a { color: var(--x-mute); }
 .pub .pp-years b { font-weight: 700; }
+@media (max-width: 600px) { .pub .pp-years { gap: 0 4px; font-size: .875rem; } .pub .pp-years a, .pub .pp-years b { display: inline-block; padding: 9px 8px; } }
+
+/* A three-column comparison that reads as one block per row on phones, each cell under its own label. */
+@media (max-width: 600px) {
+  .pub .pub-table.stack3 thead { display: none; }
+  .pub .pub-table.stack3 tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--x-line); }
+  .pub .pub-table.stack3 tbody tr:last-child { border-bottom: 0; }
+  .pub .pub-table.stack3 td { display: block; border: 0; padding: 3px 16px; }
+  .pub .pub-table.stack3 td:first-child { font-weight: 700; font-size: 1rem; }
+  .pub .pub-table.stack3 td[data-k]::before { content: attr(data-k); display: block; font-size: .75rem; font-weight: 700; color: var(--x-mute); margin-top: 6px; }
+}

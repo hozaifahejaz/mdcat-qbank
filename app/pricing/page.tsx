@@ -4,11 +4,10 @@ import PricingScreen from "@/components/screens/PricingScreen";
 import { plans } from "@/lib/billing";
 import { abs, ld } from "@/lib/public";
 import { site } from "@/lib/site";
-import "@/app/auth.css";
-import "@/app/dashboard.css";
-import "@/app/app.css";
 import "@/app/landing-new.css";
-import "@/app/public.css";
+import "@/app/landing-hero.css";
+import "@/app/landing-areas.css";
+import "@/app/home.css";
 
 export const metadata: Metadata = plainMeta("Pricing", "Start free with 100 questions. A 1-month or 3-month plan opens the full MDCAT, NUMS and AKU question bank, mocks and past papers. One payment.", "/pricing");
 

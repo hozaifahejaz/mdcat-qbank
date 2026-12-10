@@ -49,7 +49,7 @@ function Table({ list, many }: { list: CollegePage[]; many: boolean }) {
       <thead><tr><th>College</th>{many && <th>City</th>}{withMerit && <th className="n">Closing merit</th>}{withSeats && <th className="n">MBBS seats</th>}</tr></thead>
       <tbody>
         {[...list].sort(byMerit).map((c) => (
-          <tr key={c.slug}><td><a href={collegePath(c)}>{c.name}</a></td>{many && <td>{c.city}</td>}{withMerit && <td className="n">{c.merit ? pct(c.merit.now) : ""}</td>}{withSeats && <td className="n">{c.seats ?? ""}</td>}</tr>
+          <tr key={c.slug}><td><a href={collegePath(c)}>{c.name}</a></td>{many && <td>{c.city}</td>}{withMerit && <td className="n">{c.merit ? pct(c.merit.now) : <small>Not listed</small>}</td>}{withSeats && <td className="n">{c.seats ?? ""}</td>}</tr>
         ))}
       </tbody>
     </table></div>

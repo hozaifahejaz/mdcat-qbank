@@ -17,7 +17,7 @@ import { type AccountUser, getCurrentUser, lastUser } from "@/lib/user";
 
 /* The sidebar, grouped like the study loop: practice, then review what went wrong. */
 /* short is the label under a phone tab, when the full one is too long. */
-/* phoneOnly links show in the phone tab bar but not in the sidebar, where the dashboard already covers them. */
+/* phoneOnly links have their own tab on phones, so they stay out of the phone More menu. The sidebar shows them. */
 /* inAccount links are reached from the name at the foot of the sidebar; on phones they sit in the More sheet. */
 export type NavLink = { href: string; label: string; icon: string; short?: string; phoneOnly?: boolean; inAccount?: boolean };
 export type NavGroup = { label?: string; links: NavLink[] };
@@ -105,7 +105,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
         </div>
         <nav aria-label="Main" className="side-nav">
           {nav.groups.map((g, i) => {
-            const shown = g.links.filter((l) => !l.inAccount && (!l.phoneOnly || l.href === active));
+            const shown = g.links.filter((l) => !l.inAccount);
             return shown.length > 0 && (
               <div key={i} className="side-group">
                 {g.label && <span className="side-label">{g.label}</span>}

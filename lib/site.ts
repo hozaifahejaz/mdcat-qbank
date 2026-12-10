@@ -115,6 +115,8 @@ export const noBack = (f: MockFormat) => !!f.noBack;
 export const NEG_MARK = 0.25;
 /* Full mocks each test (MDCAT, NUMS, AKU) has, numbered 1 to MOCKS (server/study.ts). The home page shows the total. */
 export const MOCKS = 12;
+/* The time each UHS paper allowed, in minutes: 2.5 hours up to 2019, 3.5 hours from 2022 to 2024, 3 hours otherwise. */
+export const paperMinutes = (year: number) => (year <= 2019 ? 150 : year >= 2022 && year <= 2024 ? 210 : 180);
 export const hoursText = (minutes: number) => minutes % 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes / 60} hours`;
 
 /* Where Help links go: WhatsApp when there's a number, otherwise the contact form (each message becomes a support ticket). */

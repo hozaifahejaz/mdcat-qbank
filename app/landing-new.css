@@ -52,7 +52,7 @@
 .x3-big { height: 52px; padding-inline: 28px; border-radius: 12px; font-size: 1rem; }
 
 /* Nav: plain bar that stays on top */
-.x3-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--x-bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--x-line) 70%, transparent); }
+.x3-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--x-bg) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--x-line) 70%, transparent); }
 .x3-navin { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .x3 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.03em; font-size: 1.0625rem; white-space: nowrap; }
 .x3-nav ul { display: flex; gap: 32px; font-size: .9375rem; color: var(--x-mute); }

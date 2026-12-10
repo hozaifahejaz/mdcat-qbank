@@ -40,8 +40,8 @@
 .hm-plan ul { margin-top: 24px; display: grid; gap: 11px; font-size: .875rem; }
 .hm-plan li { display: flex; gap: 10px; align-items: flex-start; }
 .hm-plan li svg { flex: none; margin-top: 2px; color: var(--x-green); }
-.hm-plan.best { margin: -14px -1px; padding-top: 46px; border-radius: 24px; border-left: 0; background: var(--x-blue); color: #fff; box-shadow: var(--x-shadow-lg), 0 24px 48px -20px color-mix(in srgb, var(--x-blue) 60%, transparent); }
-.hm-plan.best h3, .hm-plan.best > p, .hm-plan.best .hm-price small { color: rgba(255,255,255,.78); }
+.hm-plan.best { margin: -14px -1px; padding-top: 46px; border-radius: 24px; border-left: 0; background: var(--x-cta, var(--x-blue)); color: #fff; box-shadow: var(--x-shadow-lg), 0 24px 48px -20px color-mix(in srgb, var(--x-blue) 60%, transparent); }
+.hm-plan.best h3, .hm-plan.best > p, .hm-plan.best .hm-price small { color: #fff; }
 .hm-plan.best li svg { color: #fff; }
 .hm-plan.best .x3-blue { background: #fff; color: #1d3fd8; box-shadow: none; }
 .hm-plan.best + .hm-plan, .hm-plan:has(+ .best) { border-right: 0; }
@@ -118,3 +118,7 @@
 .hm-free b { font-size: 1rem; letter-spacing: -0.015em; }
 .hm-free span { font-size: .8125rem; color: var(--x-mute); }
 @media (max-width: 600px) { .hm-free { grid-template-columns: 1fr 1fr; gap: 10px; } .hm-free a { padding: 14px 16px; } }
+
+/* /pricing: the same plan block under a page heading. */
+.hm-pricing .x3-head h1 { font-size: clamp(2.1rem, 1.2rem + 3vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+.hm-pricing .x3-head p { color: var(--x-mute); font-size: 1.0625rem; }

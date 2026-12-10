@@ -46,7 +46,7 @@ export type Item = { idx: number; q: Asked; answer: number | null; flagged: bool
 export type OpenAttempt = { id: string; kind: Kind; mode: Mode; title: string; startedAt: number; deadlineAt: number | null; now: number; items: Item[]; noBack?: boolean };
 
 export type Scored = { q: Question; chosen: number | null; flagged: boolean; bookmarked: boolean; seconds: number | null; stats: Stats | null };
-export type Review = { attempt: TestResult & { mode: Mode; seconds: number }; withdrawn: number; items: Scored[] };
+export type Review = { attempt: TestResult & { mode: Mode; seconds: number }; withdrawn: number; unanswered?: number; items: Scored[] };
 export type Mistake = { q: Question; chosen: number; date: string; tries: number };
 
 /* Questions available for a chapter (or a subject, several subjects, or the whole bank) to this student. */

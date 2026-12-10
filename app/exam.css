@@ -14,7 +14,7 @@
 .xe-sname b { font-size: 1.0625rem; letter-spacing: -0.015em; }
 .xe-sname small, .xe-sin small { font-size: .8125rem; color: var(--x-mute); }
 .xe-sin { display: grid; justify-items: end; }
-.xe-sin b { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--c); line-height: 1.1; }
+.xe-sin b { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: color-mix(in srgb, var(--c) 62%, var(--x-ink)); line-height: 1.1; }
 .xe-subject summary > i { position: relative; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--x-line); }
 .xe-subject summary > i::before, .xe-subject summary > i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.8px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
 .xe-subject summary > i::after { transform: translate(-50%, -50%) rotate(90deg); }

@@ -83,7 +83,7 @@ export default function Home() {
           <small className="hm-proof">100 questions free. No card needed.</small>
           <ul className="hm-stats">
             <li><b>{bankSize}</b><span>MCQs</span></li>
-            <li><b>5</b><span>subjects</span></li>
+            <li><b>6</b><span>subjects</span></li>
             <li><b>{MOCKS * 3}</b><span>full mocks</span></li>
             <li><b>Past papers</b><span>included</span></li>
           </ul>

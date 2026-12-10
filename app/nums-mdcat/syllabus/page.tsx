@@ -60,10 +60,10 @@ export default function NumsSyllabus() {
       ))}
 
       <h2>NUMS and MDCAT syllabus compared</h2>
-      <table className="pub-table">
+      <table className="pub-table stack3">
         <thead><tr><th>Subject</th><th>Only in NUMS</th><th>Only in MDCAT</th></tr></thead>
         <tbody>
-          {diff.map((d) => <tr key={d.name}><td>{d.name}</td><td>{d.only}</td><td>{d.absent}</td></tr>)}
+          {diff.map((d) => <tr key={d.name}><td>{d.name}</td><td data-k="Only in NUMS">{d.only}</td><td data-k="Only in MDCAT">{d.absent}</td></tr>)}
         </tbody>
       </table>
       <p className="note">Some content sits under a different unit in each syllabus, so read both lists. See the <a href="/mdcat/syllabus">MDCAT syllabus</a>, the <a href="/nums-mdcat/paper-pattern">NUMS paper pattern</a> and the <a href="/mdcat/aggregate-calculator/nums">NUMS aggregate calculator</a>.</p>

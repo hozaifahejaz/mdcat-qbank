@@ -93,7 +93,7 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
             <span className={`acc ${band(p).cls}`}>{p}% · {band(p).word}</span>
           </div>
           <div className="hello-ctas">
-            {retry.length > 0 && <a className="dpill dark" href={testHref({ kind: "practice", ids: retry, title: `Retry: ${attempt.title}` })}>Retry {retry.length} wrong and skipped</a>}
+            {retry.length > 0 && <a className="dpill dark" href={testHref({ kind: "practice", ids: retry, title: `Retry: ${attempt.title}` })}>Retry {retry.length} wrong{skipped > 0 ? " and skipped" : ""}</a>}
             <a className="dpill light" href="/history">All results</a>
           </div>
         </div>
@@ -106,6 +106,11 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
         </dl>
       </section>
 
+      {(data.unanswered ?? 0) > 0 && (
+        <p className="note-chip">
+          {data.unanswered} question{data.unanswered === 1 ? " in this set wasn't" : "s in this set weren't"} answered, so {data.unanswered === 1 ? "it isn't" : "they aren't"} counted here.
+        </p>
+      )}
       {data.withdrawn > 0 && (
         <p className="note-chip">
           {data.withdrawn} question{data.withdrawn === 1 ? " from this test was" : "s from this test were"} taken down for a fix, so {data.withdrawn === 1 ? "it isn't" : "they aren't"} shown or counted here.

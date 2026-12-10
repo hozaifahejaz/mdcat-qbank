@@ -52,12 +52,12 @@ export default function AkuUcat() {
 
         <section className="tl-sec">
           <ToolHead title="What the UCAT tests" sub="Reasoning and judgement, not science knowledge." />
-          <div className="pub-scroll"><table className="pub-table">
+          <table className="pub-table">
             <thead><tr><th>Part</th><th className="n">Questions</th><th className="n">Minutes</th></tr></thead>
             <tbody>
               {u.parts.map((p) => <tr key={p.name}><td>{p.name}</td><td className="n">{p.qs}</td><td className="n">{p.min}</td></tr>)}
             </tbody>
-          </table></div>
+          </table>
         </section>
 
         <section className="tl-sec">

@@ -51,7 +51,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 function Checkout({ user }: { user: AccountUser }) {
   // Doctors pay per exam (lib/prices.ts); everyone else the pre-medical prices.
   const plans = plansFor(user);
-  const included = paidItemsFor(user).slice(0, 4);
+  const included = paidItemsFor(user);
   const [planId, setPlanId] = useState<PlanId>("season");
   const [ways, setWays] = useState<{ card: boolean; transfer: boolean } | null>(null);
   const [method, setMethod] = useState<Method>("card");

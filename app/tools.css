@@ -78,7 +78,7 @@
 .tl-paper dt { color: var(--x-mute); font-size: .75rem; }
 .tl-paper dd { margin: 0; font-weight: 700; }
 .tl-paper .tl-acts { justify-content: flex-start; margin-top: 2px; }
-@media (max-width: 560px) { .tl-paper { grid-template-columns: minmax(0, 1fr); } .tl-paper .stub { border-right: 0; border-bottom: 2px dashed color-mix(in srgb, var(--g) 35%, transparent); padding: 18px; } }
+@media (max-width: 560px) { .tl-paper { grid-template-columns: minmax(0, 1fr); } .tl-paper + .tl-paper { margin-top: 12px; } .tl-paper .stub { display: none; } .tl-paper .body { padding: 18px; gap: 10px; } .tl-paper .body h3 { font-size: 1.25rem; } }
 
 .tl-bars { max-width: 760px; margin-inline: auto; padding: 24px; display: grid; gap: 14px; }
 .tl-bar { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 6px 12px; align-items: center; }
