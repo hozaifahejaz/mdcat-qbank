@@ -69,6 +69,11 @@ function Billing({ user }: { user: AccountUser }) {
       <PageHead title="Plan and billing" />
       <AccountTabs active="/account/billing" />
       {back && <p className={back === "failed" ? "note-bad" : "note-good"} role="status">{backWords[back]}</p>}
+      {!back && receipts?.some((r) => r.status === "pending") && (
+        <p className="note-good" role="status">
+          Your payment sent on {day(receipts.find((r) => r.status === "pending")!.date)} is being checked. Your plan opens as soon as it is approved, usually within a few hours.
+        </p>
+      )}
 
       <div className="cols even">
         <section className={`dcard panel plan${paid ? "" : " free"}`} aria-labelledby="plan-h">

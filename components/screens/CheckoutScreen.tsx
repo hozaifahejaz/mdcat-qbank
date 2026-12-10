@@ -149,11 +149,11 @@ function Checkout({ user }: { user: AccountUser }) {
         </div>
       )}
       {ways && !ways.failed && !open && (
-        <p className="demo"><i />Payments are paused for a short while. <a className="link" href={supportHref}>Message support</a> and we&apos;ll open your plan by hand.</p>
+        <p className="demo"><i /><span>Payments are paused for a short while. <a className="link" href={supportHref}>Message support</a> and we&apos;ll open your plan by hand.</span></p>
       )}
 
       <div className="cols">
-        <section className="dcard panel" aria-labelledby="pay-h">
+        {(!ways || open) && <section className="dcard panel" aria-labelledby="pay-h">
           {/* On phones the order card comes last, so the plan is picked here first. */}
           <div className="plan-top seg" role="radiogroup" aria-label="Plan">
             {(Object.keys(plans) as PlanId[]).map((id) => (
@@ -231,7 +231,7 @@ function Checkout({ user }: { user: AccountUser }) {
               );
             })}
           </div>
-        </section>
+        </section>}
 
         <aside className="dcard panel summary" aria-labelledby="sum-h">
           <h2 id="sum-h" className="panel-title">Your order</h2>
