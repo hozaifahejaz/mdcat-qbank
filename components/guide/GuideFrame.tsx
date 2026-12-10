@@ -73,13 +73,13 @@ export function titleParts(title: string): [string, string?] {
 }
 
 /* The blue panel that closes a public page, above the footer. */
-export function ClosePanel({ href = "/signup" }: { href?: string }) {
+export function ClosePanel({ href = "/signup", title, text = "100 questions free, each with a full explanation. No card needed." }: { href?: string; title?: React.ReactNode; text?: string }) {
   return (
     <section className="gd-close">
       <div className="x3-wrap">
         <div className="gd-panel" data-nosnippet>
-          <h2>Practice the rest<br />in the app.</h2>
-          <p>100 questions free, each with a full explanation. No card needed.</p>
+          <h2>{title ?? <>Practice the rest<br />in the app.</>}</h2>
+          <p>{text}</p>
           <a className="x3-btn x3-white x3-big" href={href}>Start free</a>
         </div>
       </div>

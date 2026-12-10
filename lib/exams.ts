@@ -73,6 +73,8 @@ export const areaById = (id: string | null | undefined) => areas.find((a) => a.i
    as a student may hold an exam of an area that is still off. */
 export const examById = (id: string | null | undefined) => staffExams.find((e) => e.id === id);
 /* The exams of an area. `staff`: also while the area is off the site (admin "Test as a student"). */
+/* The area a bank belongs to (the first exam that opens it). */
+export const bankArea = (id: string): AreaId | undefined => staffExams.find((e) => e.banks.includes(id as BankId))?.area;
 export const examsIn = (area: AreaId, staff = false) => (staff ? staffExams : exams).filter((e) => e.area === area);
 
 /* A saved or sent list of exams, cleaned: known exams of the one area, no repeats, in the list's own order. Students

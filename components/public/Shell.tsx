@@ -3,6 +3,7 @@ import Ahead, { AheadReading } from "@/components/Ahead";
 import { ClosePanel, Waves } from "@/components/guide/GuideFrame";
 import { ToolHero } from "@/components/public/Drawn";
 import { PublicFooter, PublicNav } from "@/components/public/Frame";
+import type { TrackId } from "@/lib/catalogue";
 import { type Crumb, crumbData, ld } from "@/lib/public";
 import { signupHref } from "@/lib/exams";
 import "@/app/home.css";
@@ -16,7 +17,9 @@ export { PublicFooter, PublicNav };
    their content as before. Plain HTML with no script of its own, so it reads the same to a person and a crawler; the
    build then ships it without the framework's script (scripts/build-light.mjs). The trail is not shown (Huzaifa
    2026-12-01) but stays in the page data for search engines. A page with a live part passes plain={false}. */
-export default function Shell({ trail, children, cta = true, article = false, plain = true }: { trail: Crumb[]; children: React.ReactNode; cta?: boolean; article?: boolean; plain?: boolean }) {
+/* area: a page about another area's exams (the doctors' pages) gets that area's footer. close: the closing panel's own
+   heading and line. */
+export default function Shell({ trail, children, cta = true, article = false, plain = true, area, close }: { trail: Crumb[]; children: React.ReactNode; cta?: boolean; article?: boolean; plain?: boolean; area?: TrackId; close?: { title: React.ReactNode; text?: string } }) {
   // A page about one test sends its visitor into sign-up with that test already picked (lib/exams.ts).
   const here = trail.at(-1)?.href ?? "";
   const exam = /^\/mdcat(\/|$)/.test(here) ? "mdcat" : here.startsWith("/nums-mdcat") ? "nums" : here.startsWith("/aku-test") ? "aku" : undefined;
@@ -34,8 +37,8 @@ export default function Shell({ trail, children, cta = true, article = false, pl
       <main className={`x3-wrap pub-main${head ? " under-hero" : ""}`}>
         {rest}
       </main>
-      {cta && <ClosePanel href={start} />}
-      <PublicFooter />
+      {cta && <ClosePanel href={start} title={close?.title} text={close?.text} />}
+      <PublicFooter area={area} />
       <Ahead />
       <AheadReading />
       {trail.length > 1 && <script type="application/ld+json" dangerouslySetInnerHTML={ld(crumbData(trail))} />}

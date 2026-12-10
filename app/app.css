@@ -799,6 +799,8 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Bank tabs on Create a test: short names where the row would otherwise be cut off. */
 .ptabs .tab-short { display: none; }
 @media (max-width: 1180px) { .ptabs .tab-full { display: none; } .ptabs .tab-short { display: inline; } }
+/* More banks than one row holds (staff see every bank): the row wraps on a wide screen instead of hiding some. */
+@media (min-width: 761px) { .ptabs.many { flex-wrap: wrap; } }
 
 /* Dashboard head: the greeting on the left, the exam switch and Suggestions together on the right. */
 .home-head > div:first-child { flex: 1 1 320px; min-width: 0; }
@@ -937,6 +939,17 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .setup-go-txt b { overflow-wrap: anywhere; }
 .neg-note { margin: 0 0 8px; font-size: .8125rem; font-weight: 600; color: var(--warn); }
 .cell.shut { opacity: .45; cursor: default; }
+/* One-way mock (FCPS Part 1): a skipped question waiting for its one return keeps full colour and a warm ring. */
+.cell.skipped { opacity: 1; box-shadow: inset 0 0 0 2px var(--warn); }
+.pal-note { margin: 0; font-size: .75rem; }
+.pnoback { font-size: .75rem; line-height: 1.3; justify-self: start; max-width: 15em; }
+/* Phones: an unanswered option keeps no space for the tick (it appears with the answer), so five options with
+   two-line text fit on one screen more often. */
+@media (max-width: 520px) {
+  button.opt { grid-template-columns: 20px auto minmax(0, 1fr); gap: 8px; min-height: 44px; padding: 8px 8px 8px 6px; }
+  button.opt .omark { display: none; }
+  .opts:has(> li:nth-child(5)) { gap: 0; }
+}
 .cell.neg { box-shadow: inset 0 -3px 0 var(--warn); }
 
 /* Receipts on phones: each payment a small block, so nothing is cut off at the edge. */

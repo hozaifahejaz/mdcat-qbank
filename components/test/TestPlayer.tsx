@@ -58,7 +58,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const [marks, setMarks] = useState<Set<string>>(() => new Set(items.filter((x) => x.bookmarked).map((x) => x.q.id)));
   const [now, setNow] = useState(() => Date.now());
   const [sheet, setSheet] = useState(false);
-  const [dialog, setDialog] = useState<null | "submit" | "exit" | "report">(null);
+  const [dialog, setDialog] = useState<null | "submit" | "exit" | "report" | "skip" | "returning">(null);
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
   const pending = useRef(0);
@@ -332,6 +332,26 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
   const nextUp = ahead();
   const last = nextUp === null;
+  /* One-way mock: the skipped questions still to come back, and where the student is among the ones coming back. */
+  const pendingBack = oneWay ? items.map((_, k) => k).filter((k) => k !== i && behind.has(k) && answers[k] === null && !returned.has(k)) : [];
+  const returning = oneWay && behind.has(i);
+  const skippedAll = returning ? [...new Set([...returned, ...pendingBack, i])].sort((a, b) => a - b) : [];
+  // The first time a question is passed unanswered in a one-way mock, a line says what happens to it.
+  const warnedKey = `oneway-skip-ok:${attempt.id}`;
+  const warned = useRef(false);
+  useEffect(() => { try { warned.current = !!sessionStorage.getItem(warnedKey); } catch {} }, [warnedKey]);
+  // Questions that will come back once the last new one is left: those skipped so far, and this one if it is blank.
+  const comingBack = pendingBack.length + (!returning && answers[i] === null ? 1 : 0);
+  /* Next. In a one-way mock it may first ask (step 0: passing a question unanswered the first time; step 1: leaving
+     the last new question for the skipped ones). */
+  const forward = (step = 0) => {
+    if (nextUp === null) return;
+    if (oneWay && step < 1 && !returning && answers[i] === null && !warned.current) { setDialog("skip"); return; }
+    if (step === 1) { warned.current = true; try { sessionStorage.setItem(warnedKey, "1"); } catch {} }
+    if (oneWay && step < 2 && !returning && behind.has(nextUp)) { setDialog("returning"); return; }
+    setDialog(null);
+    go(nextUp);
+  };
   // A practice set ends at once only when every question has been checked; otherwise it asks first, like a timed test.
   const finish = () => (tutor && answered === n ? submit() : setDialog("submit"));
   const canSubmit = tutor && !reveal && chosen !== null;
@@ -350,10 +370,10 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         e.preventDefault();
         if (busy) return;
         if (canSubmit) check();
-        else if (nextUp !== null) go(nextUp);
+        else if (nextUp !== null) forward();
         else if (!tutor || reveal) finish();
       }
-      else if (e.key === "ArrowRight" && nextUp !== null) go(nextUp);
+      else if (e.key === "ArrowRight" && nextUp !== null) forward();
       else if (e.key === "ArrowLeft" && !oneWay) go(i - 1);
       else if (e.key === "Escape") setSheet(false);
     };
@@ -394,6 +414,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     return r ? (r.answer === answers[k] ? ", correct" : ", wrong") : "";
   };
   const marked = marks.has(q.id);
+  const skippedCell = (k: number) => oneWay && k !== i && behind.has(k) && answers[k] === null && !returned.has(k);
 
   return (
     <div className={`player ${tutor ? "is-tutor" : "is-timed"} qsize-${size}`}>
@@ -404,7 +425,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             <span>Exit</span>
           </button>
           <div className="ptitle">
-            <b>{i + 1} <span className="muted">of {n}</span>{!tutor && <span className={`psaved${waiting.length ? " wait" : ""}`} title={waiting.length ? "Waiting to save" : "All answers saved"} aria-label={waiting.length ? `${waiting.length} waiting to save` : "All answers saved"}>{waiting.length ? `${waiting.length} unsaved` : "✓"}</span>}</b>
+            <b>{returning ? <>Skipped {skippedAll.indexOf(i) + 1} <span className="muted">of {skippedAll.length}</span></> : <>{i + 1} <span className="muted">of {n}</span></>}{!tutor && <span className={`psaved${waiting.length ? " wait" : ""}`} title={waiting.length ? "Waiting to save" : "All answers saved"} aria-label={waiting.length ? `${waiting.length} waiting to save` : "All answers saved"}>{waiting.length ? `${waiting.length} unsaved` : "✓"}</span>}</b>
             <span className="muted hide-xs">{modeName} · {title}</span>
           </div>
           <div className="ptop-end">
@@ -450,7 +471,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
               </span>
             </div>
             {!tutor && (attempt.negFirst ?? 0) > item.idx && <p className="neg-note">Minus {NEG_MARK} if wrong</p>}
-            {oneWay && behind.has(i) && <p className="neg-note">Skipped question, back once. After Next it closes.</p>}
+            {returning && <p className="neg-note">Skipped question, shown once more. After Next it closes.</p>}
             <div id="stem" className="stem" {...script(q.stem)}><StemText text={q.stem} /></div>
             <Figure svg={q.figure} />
 
@@ -513,8 +534,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                 <button
                   key={k}
                   type="button"
-                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}${oneWay && k !== i ? " shut" : ""}${(attempt.negFirst ?? 0) > items[k]!.idx && !tutor ? " neg" : ""}`}
-                  aria-label={`Question ${k + 1}${cellWord(k)}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
+                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}${oneWay && k !== i ? " shut" : ""}${skippedCell(k) ? " skipped" : ""}${(attempt.negFirst ?? 0) > items[k]!.idx && !tutor ? " neg" : ""}`}
+                  aria-label={`Question ${k + 1}${cellWord(k)}${skippedCell(k) ? ", skipped, comes back at the end" : ""}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
                   aria-current={k === i || undefined}
                   disabled={oneWay && k !== i}
                   onClick={() => go(k)}
@@ -530,6 +551,15 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             <li><i className="cell" />Not answered</li>
             <li><i className="cell flag" />Flagged</li>
           </ul>
+        ) : oneWay ? (
+          <>
+            <p className="pal-note muted">One way, as in the CPSP test: only the question on screen is open.</p>
+            <ul className="legend">
+              <li><i className="cell done" />Answered</li>
+              <li><i className="cell" />Not answered</li>
+              <li><i className="cell skipped" />Skipped, comes back once at the end</li>
+            </ul>
+          </>
         ) : (
           <ul className="legend">
             <li><i className="cell done" />Answered</li>
@@ -544,10 +574,14 @@ export default function TestPlayer({ user, attempt, note }: Props) {
 
       <footer className="pfoot-wrap">
         <div className="pfoot dwrap">
-          <button type="button" className="pnavb" disabled={i === 0 || oneWay} onClick={() => go(i - 1)}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-            <span className="pnav-t">Previous</span>
-          </button>
+          {oneWay ? (
+            <span className="pnoback muted">No going back, as in the CPSP test</span>
+          ) : (
+            <button type="button" className="pnavb" disabled={i === 0} onClick={() => go(i - 1)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              <span className="pnav-t">Previous</span>
+            </button>
+          )}
           <button type="button" className="pnavb pall" onClick={() => setSheet(true)} aria-expanded={sheet}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg>
             Navigator
@@ -555,7 +589,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
           {last ? (
             <button type="button" className="pnavb pnext main" disabled={busy} onClick={finish}>End test</button>
           ) : (
-            <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => nextUp !== null && go(nextUp)}>
+            <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => forward()}>
               Next
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
@@ -566,8 +600,9 @@ export default function TestPlayer({ user, attempt, note }: Props) {
       {dialog === "submit" && (
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
-            {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-            <b>{flagged.filter(Boolean).length} flagged</b>.{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null}{(attempt.negFirst ?? 0) > 0 && !tutor ? <> Each wrong answer in Q1 to Q{attempt.negFirst} loses {NEG_MARK}.</> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : attempt.kind === "mini-mock" ? "This is your one mini mock: it can't be sat again once it ends." : "There's no negative marking, so an answer on every question can only help."}
+            {oneWay ? (n - answered ? <><b>{n - answered} not answered</b>.</> : <>Every question answered.</>) : <>
+              {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
+              <b>{flagged.filter(Boolean).length} flagged</b>.</>}{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null}{(attempt.negFirst ?? 0) > 0 && !tutor ? <> Each wrong answer in Q1 to Q{attempt.negFirst} loses {NEG_MARK}.</> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : attempt.kind === "mini-mock" ? "This is your one mini mock: it can't be sat again once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
           {problem && <p className="note-bad" role="alert">{problem}</p>}
           <div className="dlg-actions">
@@ -588,6 +623,24 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         </Dialog>
       )}
       {dialog === "report" && <ReportDialog q={q} onClose={() => setDialog(null)} />}
+      {dialog === "skip" && (
+        <Dialog title="Leave this one unanswered?" onClose={() => setDialog(null)}>
+          <p className="muted">A question you skip comes back once, after the last question. Everything you answer closes when you press Next.</p>
+          <div className="dlg-actions">
+            <button type="button" className="dpill light" onClick={() => setDialog(null)}>Stay</button>
+            <button type="button" className="dpill dark" onClick={() => forward(1)}>Skip for now</button>
+          </div>
+        </Dialog>
+      )}
+      {dialog === "returning" && (
+        <Dialog title={`${comingBack} skipped question${comingBack === 1 ? "" : "s"}`} onClose={() => setDialog(null)}>
+          <p className="muted">That was the last new question. {comingBack === 1 ? "The one you skipped is" : "Each one you skipped is"} shown once more, then the test ends.</p>
+          <div className="dlg-actions">
+            <button type="button" className="dpill light" onClick={() => setDialog(null)}>Stay here</button>
+            <button type="button" className="dpill dark" onClick={() => forward(2)}>Go to skipped</button>
+          </div>
+        </Dialog>
+      )}
     </div>
   );
 }

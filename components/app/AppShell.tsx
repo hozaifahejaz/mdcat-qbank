@@ -10,7 +10,7 @@ import { go, usePageTurn } from "@/components/Nav";
 import ThemeToggle from "@/components/ThemeToggle";
 import { signOut } from "@/lib/auth";
 import { planNames } from "@/lib/format";
-import { examById } from "@/lib/exams";
+import { LEGACY, banksFor, examById } from "@/lib/exams";
 import { isStaff, roleNames } from "@/lib/qc";
 import { site, supportHref } from "@/lib/site";
 import { type AccountUser, getCurrentUser, lastUser } from "@/lib/user";
@@ -71,7 +71,10 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
   // The frame outlives the page now, so a menu left open is closed when the page changes.
   const path = usePathname();
   useEffect(() => { setOpen(false); setMore(false); }, [path]);
-  const navLinks = nav.groups.flatMap((g) => g.links);
+  // Past papers are MDCAT papers: an account with no MDCAT bank (a doctor, say) doesn't get the link.
+  const papersOpen = nav.kind === "admin" || !user || (user.role !== "student" && !user.testing) || banksFor(user.exams ?? LEGACY.exams).some((b) => b.id === "mdcat");
+  const navGroups = papersOpen ? nav.groups : nav.groups.map((g) => ({ ...g, links: g.links.filter((l) => l.href !== "/past-papers") }));
+  const navLinks = navGroups.flatMap((g) => g.links);
   const here = navLinks.find((l) => l.href === active);
   const tabs = nav.tabs;
   const moreLinks = navLinks.filter((l) => !tabs.includes(l.href) && !l.phoneOnly);
@@ -104,7 +107,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
           <button type="button" className="icon-btn side-close" onClick={() => setOpen(false)} aria-label="Close menu"><Icon name="close" /></button>
         </div>
         <nav aria-label="Main" className="side-nav">
-          {nav.groups.map((g, i) => {
+          {navGroups.map((g, i) => {
             const shown = g.links.filter((l) => !l.inAccount);
             return shown.length > 0 && (
               <div key={i} className="side-group">

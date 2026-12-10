@@ -31,7 +31,7 @@ const faqs = [
 export default function FcpsPart1() {
   const trail = [{ name: "Home", href: "/" }, { name: "FCPS Part 1", href: "/fcps-part-1" }];
   return (
-    <Shell trail={trail}>
+    <Shell trail={trail} area="doctors" close={{ title: <>Practice FCPS Part 1 questions<br />in the app.</> }}>
       <header className="pub-head">
         <h1>FCPS Part 1{" "}<br /><span>pattern, subjects and 2027 dates</span></h1>
         <p className="lede">CPSP sets a <b>different Part 1 for each subject</b>. Every one is <b>two papers of 100 single-best MCQs</b>, five options each, in <b>2 hours a paper</b>, on computer.</p>
@@ -46,21 +46,18 @@ export default function FcpsPart1() {
       </div>
 
       <h2>The {subjects.length} subjects</h2>
-      <ul>{subjects.map((s) => <li key={s}>{s}</li>)}</ul>
-      <p className="note">Dentistry is for BDS graduates. Pick the subject that leads to the training you want.</p>
+      <ul className="pub-rows">{subjects.map((s) => <li key={s}>{s}</li>)}</ul>
+      <p className="note">Dentistry is for BDS graduates. Pick the subject that leads to the training you want. Markhor Prep has Medicine and Allied now; the other subjects follow.</p>
 
       <h2>How the computer test works</h2>
-      <ul>
+      <ul className="pub-rows one">
         <li>Each paper is 100 questions in 2 hours.</li>
         <li>Once you press Next you can&apos;t go back to that question.</li>
         <li>A question you skip comes back once, after the last one.</li>
       </ul>
 
       <h2>2027 dates</h2>
-      <table className="pub-table">
-        <thead><tr><th>Sitting</th></tr></thead>
-        <tbody>{dates.map((d) => <tr key={d}><td>{d}</td></tr>)}</tbody>
-      </table>
+      <ul className="pub-rows">{dates.map((d) => <li key={d}>{d}</li>)}</ul>
       <p className="note">Confirm the dates and fee for your sitting on <a href="https://www.cpsp.edu.pk" rel="noopener">cpsp.edu.pk</a>. Sitting the Punjab entry test too? See <a href="/pget">PGET</a>.</p>
 
       <h2>Common questions</h2>

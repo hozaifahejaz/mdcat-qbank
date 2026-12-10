@@ -8,6 +8,7 @@ import { useMyBanks } from "@/lib/my-banks";
 import { warm } from "@/lib/cache";
 import { type ChapterStat, type Dashboard, ESTIMATE_AFTER, estimateScore, getDashboard } from "@/lib/dashboard-data";
 import { band, ENOUGH, pct } from "@/lib/format";
+import { bankArea } from "@/lib/exams";
 import { examDateFor, goalChoices, savePrefs } from "@/lib/prefs";
 import { mockFormat, paper } from "@/lib/site";
 
@@ -68,7 +69,9 @@ export function GoalStrip({ data, onGoal, cta }: { data: Dashboard; onGoal?: (n:
 export function Stand({ data, free }: { data: Dashboard; free?: boolean }) {
   const t = totalsOf(data);
   const bank = banks.find((b) => b.id === (data.bank ?? "mdcat")) ?? banks.find((b) => b.id === "mdcat")!;
-  const days = daysUntil(examDateFor(data.examYear));
+  // The date the pace is worked out to is the MDCAT's; doctors' exams sit several times a year, so they get no pace line.
+  const doctor = bankArea(bank.id) === "doctors";
+  const days = doctor ? 0 : daysUntil(examDateFor(data.examYear));
   const left = Math.max(0, t.available - t.answered);
   const perDay = days > 0 ? Math.ceil(left / days) : left;
   const secs = data.secondsPerQuestion ?? null;
@@ -83,7 +86,9 @@ export function Stand({ data, free }: { data: Dashboard; free?: boolean }) {
         <h2>Bank covered</h2>
         <strong>{pct(t.answered, t.available)}<small>%</small></strong>
         <span className="meter" role="img" aria-label={`${pct(t.answered, t.available)}% of the ${bank.name} bank answered`}><i style={{ width: `${pct(t.answered, t.available)}%` }} /></span>
-        <p className="muted">{nf(t.answered)} of {nf(t.available)} {free ? "free" : bank.short} questions.{free ? <> <a className="link" href="/pricing">A paid plan opens the whole bank.</a></> : left > 0 && days > 0 && <> About <b>{nf(perDay)} a day</b> finishes it by the exam.</>}</p>
+        {free && !t.available
+          ? <p className="muted">Free questions for this exam are coming. <a className="link" href="/pricing">A paid plan opens the whole bank.</a></p>
+          : <p className="muted">{nf(t.answered)} of {nf(t.available)} {free ? "free" : bank.short} questions.{free ? <> <a className="link" href="/pricing">A paid plan opens the whole bank.</a></> : left > 0 && days > 0 && <> About <b>{nf(perDay)} a day</b> finishes it by the exam.</>}</p>}
       </div>
       <div className="st-cell">
         <h2>Time per question</h2>
@@ -113,7 +118,7 @@ function ordered(chapters: ChapterStat[]) {
 
 /* Subjects, each opening into its chapters with accuracy, coverage and a link straight into practice. The bank
    tabs lay the same answers out in another test's subjects and chapters. */
-export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: string) => void }) {
+export function Subjects({ data, onBank, free }: { data: Dashboard; onBank?: (bank: string) => void; free?: boolean }) {
   const mine = useMyBanks();
   const [open, setOpen] = useState<string | null>(null);
   const bankId = data.bank ?? "mdcat";
@@ -141,7 +146,7 @@ export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: st
           const acc = pct(t.correct, t.answered);
           const tone = toneOf(s.subject);
           const onPaper = bankId === "mdcat" ? paper.find((x) => x.subject === s.subject)?.count : undefined;
-          const b = t.answered >= ENOUGH ? band(acc) : t.answered ? { cls: "", word: "Just started" } : { cls: "", word: t.available ? "Not started" : "Coming soon" };
+          const b = t.answered >= ENOUGH ? band(acc) : t.answered ? { cls: "", word: "Just started" } : { cls: "", word: t.available ? "Not started" : free ? "Paid plan" : "Coming soon" };
           const isOpen = open === s.subject;
           return (
             <li key={s.subject} className={isOpen ? "open" : undefined}>
@@ -149,7 +154,7 @@ export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: st
                 <span className="row-ic" style={{ background: tone.tone, color: tone.solid }}><SubjectMark subject={s.subject} /></span>
                 <span className="sj-main">
                   <b>{s.subject}</b>
-                  <span className="muted">{nf(t.answered)} of {nf(t.available)} answered{onPaper ? ` · ${onPaper} on the paper` : ""}</span>
+                  <span className="muted">{t.available ? `${nf(t.answered)} of ${nf(t.available)} answered` : t.answered ? `${nf(t.answered)} answered` : free ? "No free questions here yet" : "Questions coming soon"}{onPaper ? ` · ${onPaper} on the paper` : ""}</span>
                 </span>
                 <span className="sj-cover"><span className="meter" style={{ ["--c" as string]: tone.solid }} role="img" aria-label={`${pct(t.answered, t.available)}% answered`}><i style={{ width: `${pct(t.answered, t.available)}%` }} /></span></span>
                 <span className="sj-acc"><b>{t.answered ? <>{acc}%<small> right</small></> : "–"}</b><span className={`status-chip ${b.cls}`}><i />{b.word}</span></span>
@@ -166,7 +171,7 @@ export function Subjects({ data, onBank }: { data: Dashboard; onBank?: (bank: st
                         {i > 0 && judged !== (list[i - 1]!.answered >= 3) && <p className="sj-sep muted small">Not enough answers yet</p>}
                         <a className="sj-ch" href={practice(s.subject, c.chapter)}>
                           <span className="sj-ch-name">{c.chapter}</span>
-                          <span className="muted sj-ch-n">{c.answered} of {c.available}</span>
+                          <span className="muted sj-ch-n">{c.available ? `${c.answered} of ${c.available}` : c.answered || "–"}</span>
                           <span className="sj-ch-acc">{judged ? <b className={band(cacc).cls}>{cacc}%</b> : <span className="muted">–</span>}</span>
                           <span className="sj-ch-go">Practice<Icon name="chevron" size={14} /></span>
                         </a>

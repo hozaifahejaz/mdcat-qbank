@@ -15,7 +15,7 @@ const paper2 = [
 ];
 
 export const metadata = doctorMeta({
-  title: "PGET Punjab: Pattern, Paper I Syllabus and Paper II",
+  title: "PGET Punjab: Pattern, Paper I and Paper II",
   description: "The UHS postgraduate entry test (PGET) for MS, MD, MDS and FCPS-II seats in Punjab: two papers of 100 MCQs in 2 hours each, the Paper I subject split and the Paper II specialities.",
   path: "/pget",
 });
@@ -31,7 +31,7 @@ const faqs = [
 export default function Pget() {
   const trail = [{ name: "Home", href: "/" }, { name: "PGET", href: "/pget" }];
   return (
-    <Shell trail={trail}>
+    <Shell trail={trail} area="doctors" close={{ title: <>Practice PGET questions<br />in the app.</> }}>
       <header className="pub-head">
         <h1>PGET Punjab{" "}<br /><span>pattern, Paper I and Paper II</span></h1>
         <p className="lede">The UHS postgraduate entry test is <b>two papers of 100 MCQs</b>, <b>2 hours each</b>: Paper I on the basic medical sciences, Paper II on your speciality.</p>
@@ -55,7 +55,8 @@ export default function Pget() {
 
       <h2>Paper II: your speciality</h2>
       <p>UHS has published Paper II tables of specifications for these specialities:</p>
-      <ul>{paper2.map((p) => <li key={p}>{p}</li>)}</ul>
+      <ul className="pub-rows">{paper2.map((p) => <li key={p}>{p}</li>)}</ul>
+      <p className="note">Markhor Prep has Paper I and Paper II Medicine now. The other specialities follow.</p>
       <p className="note">Confirm your speciality&apos;s table on <a href="https://www.uhs.edu.pk" rel="noopener">uhs.edu.pk</a> before you plan, and see <a href="/fcps-part-1">FCPS Part 1</a> if you are sitting CPSP too.</p>
 
       <h2>Common questions</h2>

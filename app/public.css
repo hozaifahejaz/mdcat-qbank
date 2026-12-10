@@ -74,6 +74,12 @@
 .pub .pub-table tbody tr:last-child td { border-bottom: 0; }
 .pub .pub-table thead th { font-size: .8125rem; color: var(--x-mute); font-weight: 700; }
 .pub .pub-table td:first-child { font-weight: 500; color: var(--x-ink); }
+/* A plain list set like the tables: a card of rows, two columns where there is room. */
+.pub .pub-rows { list-style: none; max-width: 760px; margin-inline: auto; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--x-line); border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow); }
+.pub .pub-rows.one { grid-template-columns: 1fr; }
+.pub .pub-rows li { margin: 0; padding: 13px 20px; background: var(--x-card); color: var(--x-ink); font-size: .9375rem; line-height: 1.5; }
+.pub .pub-rows li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 600px) { .pub .pub-rows { grid-template-columns: 1fr; } .pub .pub-rows li { padding: 11px 14px; font-size: .875rem; } }
 .pub-table td.n, .pub-table th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .pub-table :is(td, th) > small { display: block; font-size: .8125rem; font-weight: 400; color: var(--x-mute); }
 @media (max-width: 480px) { .pub-table.tight th, .pub-table.tight td { padding-inline: 12px; } }
