@@ -872,8 +872,9 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .xblocks p { margin: 0; }
 .xblocks .xh { margin: 6px 0 0; font-size: 1em; font-weight: 700; }
 .xlist { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
-.xkey { padding: 10px 14px; border-radius: 12px; background: var(--sky); color: var(--ink); display: grid; gap: 2px; }
-.xkey b { font-size: .8125em; letter-spacing: .02em; }
+.xkey { padding: 12px 16px; border-radius: 12px; background: var(--sky); color: var(--ink); display: grid; gap: 4px; box-shadow: inset 3px 0 0 var(--blue, #2563eb); }
+.xkey-label { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.xkey p { margin: 0; }
 .xtable { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line);
   background:
     linear-gradient(to right, var(--card) 40%, transparent) left center / 28px 100% no-repeat local,
@@ -883,17 +884,46 @@ dl.kpis.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     var(--card); }
 .xtable table { border-collapse: collapse; width: 100%; font-size: .9375em; line-height: 1.45; }
 .xtable th, .xtable td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.xtable th { background: var(--bg); font-weight: 700; }
+.xtable th + th, .xtable td + td { border-left: 1px solid var(--line); }
+.xtable th { background: color-mix(in srgb, var(--ink) 6%, var(--card)); font-size: .875em; font-weight: 700; }
+.xtable tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.xtable td:first-child { font-weight: 600; }
 .xtable tr:last-child td { border-bottom: 0; }
-.xflow { list-style: none; margin: 0; padding: 0; display: grid; justify-items: center; gap: 22px; }
-.xflow > li { position: relative; max-width: 100%; }
-.xflow > li + li::before { content: ""; position: absolute; left: 50%; top: -18px; height: 14px; border-left: 2px solid var(--muted); }
-.xflow > li + li::after { content: ""; position: absolute; left: calc(50% - 5px); top: -8px; border: 5px solid transparent; border-top-color: var(--muted); border-bottom: 0; }
-.xf-step { padding: 8px 14px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); text-align: center; }
-.xf-ask { display: grid; gap: 10px; justify-items: center; width: 100%; }
-.xf-q { padding: 8px 14px; border-radius: 10px; background: var(--lemon); color: var(--ink); text-align: center; font-weight: 600; }
-.xf-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%; }
-.xf-way { padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; gap: 2px; text-align: center; }
+.xtable tr.xnote td { font-weight: 400; background: color-mix(in srgb, var(--ink) 3%, transparent); }
+@media (max-width: 480px) {
+  .xtable th, .xtable td { padding: 7px 8px; }
+  /* Five or more columns: each row a small card, every value under its column's name. */
+  .xtable.xwide { background: none; box-shadow: none; overflow: visible; }
+  .xtable.xwide thead { display: none; }
+  .xtable.xwide table, .xtable.xwide tbody, .xtable.xwide tr, .xtable.xwide td { display: block; width: auto; }
+  .xtable.xwide tr { margin-bottom: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .xtable.xwide tbody tr:nth-child(even) td { background: none; }
+  .xtable.xwide td { border: 0; border-bottom: 1px solid var(--line); }
+  .xtable.xwide td + td { border-left: 0; }
+  .xtable.xwide td:last-child { border-bottom: 0; }
+  .xtable.xwide td[data-th]:not(:first-child)::before { content: attr(data-th); display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
+}
+/* Flowcharts: a column of equal-width steps joined by arrows down the left, branches hanging inside their step. */
+.xflow { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; max-width: 560px; }
+.xflow > li { position: relative; }
+.xflow > li + li::before { content: ""; position: absolute; left: 26px; top: -19px; height: 13px; border-left: 2px solid var(--muted); }
+.xflow > li + li::after { content: ""; position: absolute; left: 22px; top: -8px; border: 5px solid transparent; border-top-color: var(--muted); border-bottom: 0; }
+.xf-step { padding: 10px 14px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
+.xf-step.has-n { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; }
+.xf-step.has-n > .xf-sub { grid-column: 2; }
+.xf-step.xf-head > span { font-weight: 700; }
+.xf-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 6px; background: var(--bg); font-size: .8125em; margin-right: 6px; }
+.xf-sub { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: .9375em; }
+.xf-sub .xf-sub { margin-top: 4px; }
+.xf-sub > li.xf-to { list-style: none; position: relative; }
+.xf-sub > li.xf-to::before { content: "\2192"; position: absolute; left: -1.1em; color: var(--muted); }
+.xf-sub > li.xf-num { list-style: none; margin-left: -1.2em; }
+.xf-pre { margin: 0; padding: 12px; overflow-x: auto; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); font: .8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.xf-ask { display: grid; gap: 10px; }
+.xf-q { padding: 10px 14px; border-radius: 10px; background: var(--lemon); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 18%, transparent); }
+.xf-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .xf-ways { grid-template-columns: 1fr; } }
+.xf-way { padding: 8px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; gap: 2px; }
 .xf-way b { font-size: .8125em; color: var(--muted); }
 
 /* Save state beside the question counter in timed tests: a quiet tick, or how many answers are still waiting. */
