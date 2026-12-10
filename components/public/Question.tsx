@@ -10,7 +10,7 @@ const letters = ["A", "B", "C", "D", "E"];
 export default function Question({ q, n }: { q: PublicQuestion; n: number }) {
   return (
     <article className="pq x3-card">
-      <h3><span data-nosnippet>Q{n}</span>{" "}<span {...script(q.stem)}>{rich(q.stem)}</span></h3>
+      <h3 className={q.stem.length > 160 || q.stem.includes("\n") ? "long" : undefined}><span data-nosnippet>Q{n}</span>{" "}<span className="pq-stem" {...script(q.stem)}>{rich(q.stem)}</span></h3>
       <Figure svg={q.figure} />
       <ol className="pick" data-a={q.answer}>
         {q.options.map((o, i) => <li key={i}><button type="button"><b>{letters[i]}</b>{" "}<span {...script(o)}>{rich(o)}</span></button></li>)}

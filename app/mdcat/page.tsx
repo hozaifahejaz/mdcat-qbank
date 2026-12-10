@@ -1,5 +1,5 @@
 import ExamLanding, { LinkRows } from "@/components/exam/ExamLanding";
-import { mdcatSize as bankSize, checkedText, data, entry, mdcat, subjects } from "@/lib/public";
+import { mdcatSize as bankSize, checkedText, data, entry, mdcat, round, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { MOCKS, site } from "@/lib/site";
 import "../landing-new.css";
@@ -14,6 +14,7 @@ export const metadata = pageMeta({
   path: "/mdcat",
 });
 
+const chapterMcqs = subjects.reduce((n, s) => n + s.total, 0);
 const faqs = [
   { q: "How many MCQs are in the MDCAT?", a: `The MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
   { q: "Which subjects are in the MDCAT?", a: "Biology, Chemistry, Physics, English and Logical Reasoning. Biology is the largest part at 45% of the paper." },
@@ -41,10 +42,11 @@ export default function Mdcat() {
       lede: "Every answer explained. Mocks timed like the real paper.",
       second: { label: "See the syllabus", href: "/mdcat/syllabus" },
       stats: [
-        { b: bankSize, s: "MDCAT MCQs" },
+        // The bank in two parts that add up: chapter MCQs (the subject cards below) and solved past-paper MCQs.
+        { b: round(chapterMcqs), s: "chapter MCQs" },
+        { b: round(Math.max(0, ((data.banks as Record<string, number>).mdcat ?? 0) - chapterMcqs)), s: "past paper MCQs" },
         { b: String(MOCKS), s: "full mocks" },
         { b: String(mdcat.mcqs), s: "MCQs in the paper" },
-        { b: `${mdcat.hours} hours`, s: "to finish it" },
       ],
       subjects: {
         title: ["Every chapter", "on the syllabus."],

@@ -286,7 +286,7 @@
 
 /* Footer */
 .x3-foot { border-top: 1px solid var(--x-line); padding-block: 56px 32px; }
-.x3-footin { display: grid; grid-template-columns: 1fr auto auto; gap: 64px; }
+.x3-footin { display: grid; grid-template-columns: 1fr auto auto auto; gap: 56px; }
 .x3-footin p { margin-top: 14px; color: var(--x-mute); font-size: .9375rem; }
 .x3-footin ul { display: grid; gap: 10px; font-size: .875rem; color: var(--x-mute); align-content: start; }
 .x3-footin ul b { color: var(--x-ink); }
@@ -299,7 +299,7 @@
 }
 
 /* The footer with the study links (components/public/Shell.tsx), on the landing page and every public page. */
-.x3-footin.wide { grid-template-columns: 1fr auto auto auto; gap: 56px; }
+.x3-footin.wide { grid-template-columns: 1fr auto auto auto auto; gap: 48px; }
 .x3-footin ul a { display: inline-block; padding-block: 3px; }
 @media (max-width: 760px) { .x3-footin.wide { grid-template-columns: 1fr 1fr; gap: 32px; } .x3-footin.wide > div { grid-column: 1 / -1; } }
 /* Bigger tap areas on touch screens, same spacing */
@@ -312,7 +312,7 @@
 @media (hover: hover) { .x3 .x3-links a:hover { color: var(--x-blue); } }
 
 /* Footer with every area listed (all public pages but the area pages) */
-.x3-footin.wider { grid-template-columns: 1fr auto auto auto auto; gap: 48px; }
+.x3-footin.wider { grid-template-columns: 1fr auto auto auto auto auto; gap: 40px; }
 @media (max-width: 900px) { .x3-footin.wider { grid-template-columns: 1fr 1fr; gap: 32px; } .x3-footin.wider > div { grid-column: 1 / -1; } }
 
 /* Finger-sized targets on phones: footer links, FAQ rows and the Sign in link. */

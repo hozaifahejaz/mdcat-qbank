@@ -52,13 +52,13 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
             <li><a href="/guides/how-to-register-for-mdcat">MDCAT registration</a></li>
             <li><a href="/guides/mbbs-fee-in-pakistan">MBBS fee</a></li>
             <li><a href="/guides">Guides</a></li>
+          </ul>
+          <ul>
+            <li><b>{site.name}</b></li>
             <li><a href="/pricing">Pricing</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
             <li><a href="/signin">Sign in</a></li>
-          </ul>
-          <ul>
-            <li><b>Legal</b></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
             <li><a href="/refunds">Refunds</a></li>

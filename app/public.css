@@ -374,3 +374,8 @@
 @media (max-width: 760px) {
   .pub details > summary { min-height: 44px; display: flex; align-items: center; }
 }
+/* A sample question keeps the stem's own line breaks (two quantities, a passage, a list of statements), and a long
+   stem reads in normal weight rather than as one block of bold. */
+.pq .pq-stem { white-space: pre-line; }
+.pq h3.long { font-weight: 500; }
+.pq h3.long > span:first-child { font-weight: 700; }
