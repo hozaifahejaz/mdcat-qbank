@@ -249,7 +249,7 @@ export const guides: Guide[] = [
     title: "MBBS Fee in Pakistan 2026: Govt Rs 18,000, Private Rs 1.89m",
     description: "MBBS fee in government medical colleges is about Rs 18,000 a year in Punjab; private colleges charge up to PMDC's cap of Rs 1.89 million. 5-year totals and what the cap leaves out.",
     answer: "A government medical college in Punjab charges about Rs 18,000 a year. Private colleges are capped by PMDC at Rs 1.8 million a year in tuition, Rs 1.89 million for 2025-26 after the allowed 5% rise, and some may charge more with PMDC's approval.",
-    updated: "2026-12-01",
+    updated: "2026-12-11",
     facts: [
       { b: "Rs 18,000", s: "a year, government (Punjab)" },
       { b: "Rs 1.89m", s: "private cap a year, 2025-26" },
@@ -280,6 +280,7 @@ export const guides: Guide[] = [
           <li><b>From 2026-27</b> a rise is tied to inflation (the Consumer Price Index), as notified by PMDC.</li>
           <li><b>Up to Rs 2.5 million</b> can be approved by PMDC for a college that proves its costs with audited accounts. In August 2026 the health minister said 35 colleges had been allowed Rs 2.1 million.</li>
         </ul>
+        <p>The first of these approvals, reported in March 2026, let 19 medical and dental colleges charge up to Rs 2,147,483 a year. Among them: CMH Kharian, Akhtar Saeed, Central Park, Al Aleem, FMH, Azra Naheed and University College of Medicine and Dentistry (Lahore), Niazi (Sargodha), University Medical and Dental College and Independent Medical College (Faisalabad), Multan Medical and Dental College, Shahida Islam (Lodhran), Rehman (Peshawar), Abbottabad International, HBS and Islamabad Medical and Dental College, and Suleman Roshan (Tando Adam). By August the number allowed above the cap had grown to 35.</p>
         <blockquote>A college may not charge above the cap unless PMDC has approved it for that college.</blockquote>
 
         <h2>What the cap leaves out</h2>

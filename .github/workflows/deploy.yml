@@ -77,13 +77,24 @@ jobs:
         if: github.ref_name == 'main' && steps.pages.outputs.changed == 'true'
         continue-on-error: true
         run: |
+          # Every run since 4 Dec answered 403 (key not accepted) with no reason shown. Each engine is now asked on its
+          # own, a minute after the deploy so the key file is surely live, and its answer is printed in full.
+          sleep 60
           node -e '
             const urls = require("fs").readFileSync("out/urls.txt", "utf8").trim().split("\n");
             const key = "12023f8437abe7d0dad51076e6c30e94";
-            fetch("https://api.indexnow.org/indexnow", {
-              method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
-              body: JSON.stringify({ host: "markhorprep.com", key, keyLocation: `https://markhorprep.com/${key}.txt`, urlList: urls }),
-            }).then((r) => console.log("IndexNow:", r.status, urls.length, "pages"));
+            const keyLocation = `https://markhorprep.com/${key}.txt`;
+            (async () => {
+              const check = await fetch(keyLocation).then(async (r) => `${r.status} ${(await r.text()).trim() === key ? "matches" : "DOES NOT MATCH"}`).catch((e) => String(e));
+              console.log("Key file:", check);
+              for (const host of ["api.indexnow.org", "www.bing.com", "yandex.com"]) {
+                const r = await fetch(`https://${host}/indexnow`, {
+                  method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
+                  body: JSON.stringify({ host: "markhorprep.com", key, keyLocation, urlList: urls }),
+                }).catch((e) => ({ status: String(e), text: async () => "" }));
+                console.log(`IndexNow ${host}:`, r.status, urls.length, "pages", (await r.text()).slice(0, 300));
+              }
+            })();
           '
       # The site deploys even when the database step fails, so that a small fix is never held back. This last step
       # then turns the run red, so the failure is seen and the missing database change is applied by hand.

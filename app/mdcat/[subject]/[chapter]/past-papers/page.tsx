@@ -13,6 +13,7 @@ import "../../../../public.css";
    paper asked, and the ideas that came back year after year. Answers searches like "stoichiometry MDCAT past papers"
    and "most repeated MCQs on enzymes", the largest block of pages on the sites that rank for them. */
 export const dynamicParams = false;
+const minIndexed = 12;
 export const generateStaticParams = () =>
   subjects.flatMap((s) => s.chapters.filter((c) => chapterPapers(s.name, c.name).length > 0).map((c) => ({ subject: s.slug, chapter: c.slug })));
 
@@ -36,6 +37,8 @@ export async function generateMetadata({ params }: { params: Params }) {
     title: [`${f.c.name} MDCAT Past Papers: ${f.n} Solved MCQs`, `${f.c.name} Past Papers: ${f.n} MDCAT MCQs`, `${f.c.name} MDCAT Past Papers`].find((t) => t.length <= 60) ?? `${f.c.name} Past Papers`,
     description: `Every ${f.c.name.toLowerCase()} question from ${f.list.length} MDCAT past papers (${f.from} to ${f.to}), solved with full explanations, plus the ideas asked again and again. Free, no sign-up.`,
     path: chapterPapersPath(f.s.slug, f.c.slug),
+    /* A handful of questions makes a thin page next to the chapter's own: keep it for students, out of search. */
+    index: f.n >= minIndexed,
   });
 }
 

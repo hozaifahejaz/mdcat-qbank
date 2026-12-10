@@ -70,7 +70,7 @@ export default function PastPapers() {
         ))}
 
         <section className="tl-sec">
-          <ToolHead title="Most tested chapters" sub={`Questions per chapter in the ${p.year} paper.`} />
+          <ToolHead title="Most tested chapters" sub={<>Questions per chapter in the {p.year} paper. Every paper since 2008: <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage</a>.</>} />
           <div className="tl-bars x3-card">
             {top.map((c) => (
               <div key={c.s.name + c.chapter} className="tl-bar" style={{ "--c": colour[c.s.name] } as React.CSSProperties}>
