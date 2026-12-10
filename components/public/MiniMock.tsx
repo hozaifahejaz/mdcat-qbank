@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Figure } from "@/components/test/Figure";
 import type { PublicQuestion } from "@/lib/public";
-import { Blocks, isBlocks } from "@/lib/blocks";
+import { Blocks, isBlocks, StemText } from "@/lib/blocks";
 import { rich } from "@/lib/rich";
 
 const letters = ["A", "B", "C", "D", "E"];
@@ -85,7 +85,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
 
         <article className="pq tm-q x3-card">
           <div className="tm-qhead"><span style={{ "--c": colour[q.subject] } as React.CSSProperties}>{q.subject}</span><small>Question {at + 1} of {qs.length}</small></div>
-          <h3>{rich(q.stem)}</h3>
+          <h3><StemText text={q.stem} /></h3>
           <Figure svg={q.figure} />
           <ol className="pick">
             {q.options.map((o, j) => (
@@ -142,7 +142,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
           const mine = picked[i];
           return (
             <article key={q.id} className="pq x3-card">
-              <h3><span data-nosnippet>Q{i + 1}</span>{" "}<span>{rich(q.stem)}</span></h3>
+              <h3><span data-nosnippet>Q{i + 1}</span>{" "}<span><StemText text={q.stem} /></span></h3>
               <Figure svg={q.figure} />
               <ol className="pick">
                 {q.options.map((o, j) => (

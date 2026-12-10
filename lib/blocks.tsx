@@ -110,3 +110,34 @@ export function Blocks({ text }: { text: string }) {
   }
   return <div className="xblocks">{out}</div>;
 }
+
+/* A stem may hold a small data table, written as | rows like an explanation's. Everything around the table keeps its
+   own line breaks (stems are shown with white-space: pre-line), so only the table rows are turned into a table. */
+export const stemHasTable = (s: string | null | undefined) => !!s && /(^|\n)\s*\|/.test(s);
+
+export function StemText({ text }: { text: string }) {
+  if (!stemHasTable(text)) {
+    // A reading passage: everything before the last line is the passage, set apart, and the last line is the question.
+    const cut = text.trimEnd().lastIndexOf("\n");
+    if (text.length > 400 && cut > 300) {
+      return <><span className="passage">{rich(text.slice(0, cut).trim())}</span><span>{rich(text.slice(cut + 1).trim())}</span></>;
+    }
+    return <>{rich(text)}</>;
+  }
+  const parts: ReactNode[] = [];
+  const lines = text.replace(/\r/g, "").split("\n");
+  let i = 0;
+  while (i < lines.length) {
+    if (lines[i]!.trim().startsWith("|")) {
+      const rows: string[] = [];
+      while (i < lines.length && lines[i]!.trim().startsWith("|")) rows.push(lines[i++]!);
+      parts.push(<span key={key++} className="stem-table"><Blocks text={rows.join("\n")} /></span>);
+    } else {
+      const run: string[] = [];
+      while (i < lines.length && !lines[i]!.trim().startsWith("|")) run.push(lines[i++]!);
+      const t = run.join("\n").replace(/^\n+|\n+$/g, "");
+      if (t) parts.push(<span key={key++}>{rich(t)}</span>);
+    }
+  }
+  return <>{parts}</>;
+}
