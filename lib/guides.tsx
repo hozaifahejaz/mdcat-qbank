@@ -1,11 +1,11 @@
 /* The guides at /guides. Each is plain writing with a short answer first, since that is what a student wants and
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
+import { degreeGuides } from "@/lib/guides-degrees";
 import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
 import { data, entry, mdcat, merit, meritKmu, next, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 import { collegeHref } from "@/lib/college-pages";
-import { degreeGuides } from "@/lib/guides-degrees";
 
 /* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
    from 1) that explains it. question: one question from the free set (lib/public-data.json) to try halfway through. */
