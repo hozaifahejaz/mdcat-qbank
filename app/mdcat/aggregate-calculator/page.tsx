@@ -13,6 +13,7 @@ export const metadata = pageMeta({
   title: `MDCAT Merit and Aggregate Calculator ${site.season} (UHS, KMU, NUMS)`,
   description: `Aggregate = ${w.mdcat}% MDCAT + ${w.hssc}% FSc + ${w.ssc}% matric. Enter your marks to get your MBBS or BDS merit for ${site.season}, with a worked example and the 2026 closing merit of every public college in Punjab.`,
   path: "/mdcat/aggregate-calculator",
+  updated: "2026-12-11",
 });
 
 const part = (n: number, total: number, weight: number) => ((n / total) * weight).toFixed(2);
@@ -20,6 +21,7 @@ const part = (n: number, total: number, weight: number) => ((n / total) * weight
 const faqs = [
   { q: "Is the merit calculator the same as the aggregate calculator?", a: "Yes. Medical colleges rank applicants by aggregate, so your aggregate is your merit score. Each college then sets its own closing merit from the applicants it gets." },
   { q: "What is the MDCAT aggregate formula?", a: `Aggregate = (MDCAT marks ÷ MDCAT total × ${w.mdcat}) + (FSc marks ÷ FSc total × ${w.hssc}) + (matric marks ÷ matric total × ${w.ssc}). Under PMDC's admission rules for the 2026-27 session, the MDCAT counts for ${w.mdcat}%, FSc or an equivalent for ${w.hssc}% and matric or an equivalent for ${w.ssc}%.` },
+  { q: "What was the MDCAT aggregate formula in 2022 and 2023?", a: `The same weights: MDCAT ${w.mdcat}%, FSc ${w.hssc}% and matric ${w.ssc}%, as in UHS's own formula and every year's admission rules since. What changed is the MDCAT total: the 2022 and 2023 papers had 200 MCQs, so a 2022 score is divided by 200, not ${mdcat.mcqs}. For example, 170 out of 200 adds ${part(170, 200, w.mdcat)} to the aggregate.` },
   { q: "Do private medical colleges use the same formula?", a: "Yes. PMDC's rules for 2026-27 apply the same weights to public and private colleges. A university may still publish extra rules, so check its own merit policy." },
   { q: "What if I did A levels or another equivalent?", a: "Use the equivalence marks issued by IBCC as your FSc and matric marks, with the total IBCC gives." },
   { q: "How much does my FSc result add to the aggregate?", a: `FSc counts for ${w.hssc}%. For example, 1,000 out of 1,200 in FSc adds ${part(1000, 1200, w.hssc)} to your aggregate and 1,100 out of 1,200 adds ${part(1100, 1200, w.hssc)}.` },

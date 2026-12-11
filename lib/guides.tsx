@@ -5,6 +5,7 @@ import { places, privateColleges, privateCount, privateSeats, publicColleges, pu
 import { data, entry, mdcat, merit, meritKmu, next, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
 import { collegeHref } from "@/lib/college-pages";
+import { govFees } from "@/lib/fees";
 
 /* facts: four numbers under the short answer. steps: the method at a glance, each pointing at the section (counted
    from 1) that explains it. question: one question from the free set (lib/public-data.json) to try halfway through. */
@@ -246,14 +247,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "mbbs-fee-in-pakistan",
-    title: "MBBS Fee in Pakistan 2026: Govt Rs 18,000, Private Rs 1.89m",
-    description: "MBBS fee in government medical colleges is about Rs 18,000 a year in Punjab; private colleges charge up to PMDC's cap of Rs 1.89 million. 5-year totals and what the cap leaves out.",
-    answer: "A government medical college in Punjab charges about Rs 18,000 a year. Private colleges are capped by PMDC at Rs 1.8 million a year in tuition, Rs 1.89 million for 2025-26 after the allowed 5% rise, and some may charge more with PMDC's approval.",
+    title: "MBBS Fee in Pakistan: Govt Rs 18,000, Private up to Rs 2.1m",
+    description: "MBBS fee: about Rs 18,000 a year at a Punjab government college, Rs 87,000 for year 1 in KPK. Private: Rs 1.89m cap, up to Rs 2.1m at 35 approved colleges.",
+    answer: "A government medical college in Punjab charges about Rs 18,000 a year; in Khyber Pakhtunkhwa the first year on open merit costs Rs 87,000 in all. Private colleges are capped by PMDC at Rs 1.89 million a year in tuition for 2025-26, and 35 colleges have been allowed up to Rs 2.1 million.",
     updated: "2026-12-11",
     facts: [
       { b: "Rs 18,000", s: "a year, government (Punjab)" },
       { b: "Rs 1.89m", s: "private cap a year, 2025-26" },
-      { b: "Rs 2.5m", s: "most PMDC can approve" },
+      { b: "Rs 2.1m", s: "allowed at 35 private colleges" },
       { b: "5 years", s: "MBBS, 4 for BDS" },
     ],
     body: (
@@ -269,11 +270,18 @@ export const guides: Guide[] = [
         </table></div>
         <p>The totals are the yearly figure times the years, before any yearly rise and without hostel, transport or examination fees.</p>
 
-        <h2>Government medical colleges</h2>
-        <p>The yearly fee of a public medical college in Punjab is about Rs 18,000, the figure reported with the UHS merit list of December 2025. Hostel and mess are charged separately. Other provinces set their own fees.</p>
+        <h2>Government medical college fee by province</h2>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>Province</th><th>1st year</th></tr></thead>
+          <tbody>
+            {govFees.map((f) => <tr key={f.province}><td><a href={f.mdcat}>{f.province}</a></td><td>{f.first}</td></tr>)}
+          </tbody>
+        </table></div>
+        <p>Each province sets the fee of its own public colleges. Punjab&apos;s figure is the one reported with the UHS merit list of December 2025. Khyber Pakhtunkhwa&apos;s is the whole 1st-year charge on open merit in KMU&apos;s admission policy for 2025-26: Rs 102,000 at Khyber Medical College, Khyber Girls Medical College and Ayub Medical College, Rs 87,000 at the others. The policy also lists a self-finance seat at Rs 1.11 million to Rs 1.21 million in tuition for the 1st year. Hostel and mess are charged separately everywhere. Sindh and Balochistan publish fees in each university&apos;s prospectus; check it before you apply.</p>
         <p>That is why government seats fill first and their merit is highest. See the <a href="/medical-colleges">list of medical colleges with closing merit</a>.</p>
 
         <h2>Private medical colleges: the PMDC cap</h2>
+        <p>Private college fees in one line: <b>Rs 1.89 million a year</b> at most for 2025-26, or up to <b>Rs 2.1 million</b> at the 35 colleges PMDC has allowed to charge more.</p>
         <ul>
           <li><b>Rs 1.8 million a year</b> is the base cap on tuition for MBBS and BDS that PMDC set in 2025.</li>
           <li><b>Rs 1.89 million</b> is the cap for the 2025-26 session, after the 5% rise PMDC allowed.</li>

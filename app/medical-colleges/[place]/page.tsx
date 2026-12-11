@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import Shell from "@/components/public/Shell";
 import { places } from "@/lib/colleges";
-import { faqData, ld, mdcat } from "@/lib/public";
+import { faqData, ld, mdcat, provinces as mdcatProvinces } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
+import { govFees, privateFee } from "@/lib/fees";
 import CollegeView, { collegeMeta } from "@/components/public/CollegeView";
 import { collegePage, collegePages, collegePath, type CollegePage } from "@/lib/college-pages";
 import "../../landing-new.css";
@@ -13,7 +14,7 @@ import "../../public.css";
    PMDC's college list in lib/college-directory.ts. */
 export const dynamicParams = false;
 export const generateStaticParams = () => [...places.map((p) => ({ place: p.slug })), ...collegePages.map((c) => ({ place: c.slug }))];
-const updated = "2026-12-10";
+const updated = "2026-12-11";
 
 type Params = Promise<{ place: string }>;
 const findPlace = async (params: Params) => {
@@ -34,8 +35,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const n = f.government.length + f.privates.length;
   const name = f.place.name;
   return pageMeta({
-    title: [`Medical Colleges in ${name}: Government and Private List`, `Medical Colleges in ${name}: Full List`].find((t) => t.length <= 60) ?? `Medical Colleges in ${name}`,
-    description: `All ${n} MBBS colleges in ${name} on PMDC's list: ${f.government.length} government and ${f.privates.length} private, with closing merit where published, teaching hospitals and how admission works.`,
+    title: [`Medical Colleges in ${name}: List, Merit and Fee`, `Medical Colleges in ${name}: Full List`].find((t) => t.length <= 60) ?? `Medical Colleges in ${name}`,
+    description: `All ${n} MBBS colleges in ${name} on PMDC's list: ${f.government.length} government and ${f.privates.length} private, with closing merit where published, the fee and how admission works.`,
     path: `/medical-colleges/${f.place.slug}`,
     updated,
   });
@@ -74,6 +75,11 @@ export default async function Place({ params }: { params: Params }) {
     ...(ranked.length ? [{ q: `Which government medical college in ${place.name} has the highest merit?`, a: `${ranked[0]!.name}, which closed at ${pct(ranked[0]!.merit!.now)} on open merit (${ranked[0]!.merit!.nowLabel}).` }] : []),
     { q: `How do I get admission to a medical college in ${place.name}?`, a: `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, then apply through the admitting university. Seats go by aggregate: MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%.` },
   ];
+  const region = place.province ?? [...government, ...privates][0]?.province;
+  const gfee = govFees.find((x) => x.region === region);
+  const prov = mdcatProvinces.find((x) => x.region === region);
+  const feeLine = `${gfee ? `A government seat${place.province ? "" : ` in ${region}`} costs ${gfee.first.replace(/^About/, "about")} for the 1st year. ` : ""}A private college may charge up to ${privateFee.cap} a year in tuition, or up to ${privateFee.approved} where PMDC has approved it.`;
+  faqs.splice(faqs.length - 1, 0, { q: `What is the MBBS fee in ${place.name}?`, a: feeLine });
   const cities = places.filter((p) => !p.province && p !== place);
   const provinces = places.filter((p) => p.province && p !== place);
   return (
@@ -100,10 +106,13 @@ export default async function Place({ params }: { params: Params }) {
         <>
           <h2>Private medical colleges</h2>
           <Table list={privates} many={many} />
-          <p className="note">Confirm a college&apos;s recognition on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> on the day you apply. See what private colleges may charge in the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
+          <p className="note">Confirm a college&apos;s recognition on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> on the day you apply.</p>
         </>
       )}
       <p className="note">Closing merit is MBBS on open merit in the latest first list. Open a college for its teaching hospitals, merit and the MDCAT marks it needs.</p>
+
+      <h2>MBBS fee in {place.name}</h2>
+      <p>{feeLine} Hostel, transport and examination fees come on top. Ask a college for its fee in writing before you pay; the figures and the colleges allowed more are in the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
 
       <h2>{place.province ? "Other provinces" : "Other cities"}</h2>
       <div className="pub-grid">
@@ -115,7 +124,7 @@ export default async function Place({ params }: { params: Params }) {
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">Work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and start with the <a href="/mdcat/mock-test">free MDCAT mock test</a>.</p>
+      <p className="note">{prov && <>The MDCAT in {prov.name} is held by {prov.body}: <a href={`/mdcat/${prov.slug}`}>MDCAT {prov.short}, merit and past papers</a>. </>}Work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and start with the <a href="/mdcat/mock-test">free MDCAT mock test</a>.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
     </Shell>
   );

@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import { collegePages, collegePath, marksTable, type CollegePage } from "@/lib/college-pages";
-import { entry, faqData, ld, mdcat, mdcatNeeded, meritPrivate } from "@/lib/public";
+import { entry, faqData, ld, mdcat, mdcatNeeded, meritPrivate, provinces } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 
 /* One medical college, government or private: who runs it, its teaching hospitals as PMDC lists them, who admits to
@@ -30,6 +30,7 @@ export function collegeMeta(c: CollegePage) {
 export default function CollegeView({ c }: { c: CollegePage }) {
   const m = c.merit;
   const priv = c.kind === "private";
+  const mdcatProv = provinces.find((x) => x.region === c.province);
   const kindWord = priv ? "private" : "government";
   const fp = priv ? 85 : 95;
   const rows = priv ? [95, 90, 85, 80, 75] : undefined;
@@ -183,7 +184,8 @@ export default function CollegeView({ c }: { c: CollegePage }) {
       <p className="note">
         More: <a href={c.provincePath}>medical colleges in {c.province}</a>
         {c.place && `/medical-colleges/${c.place.slug}` !== c.provincePath && <>, <a href={`/medical-colleges/${c.place.slug}`}>in {c.place.name}</a></>}
-        {priv && <>, <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a></>}
+        {mdcatProv && <>, <a href={`/mdcat/${mdcatProv.slug}`}>MDCAT {mdcatProv.short}</a></>}
+        , <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>
         , <a href="/mdcat">chapter-wise MDCAT MCQs</a>, <a href="/mdcat/past-papers">MDCAT past papers</a> and the <a href="/mdcat/full-mock-test">free full-length mock</a>.
       </p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />

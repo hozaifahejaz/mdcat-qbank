@@ -10,6 +10,7 @@ export const metadata = pageMeta({
   title: `MDCAT Syllabus ${next.year} (and What Changed Since 2022)`,
   description: `The MDCAT syllabus for ${next.year}, chapter by chapter, with the paper pattern: ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, marks per subject, passing marks, what changed since 2022, and practice MCQs for every chapter.`,
   path: "/mdcat/syllabus",
+  updated: "2026-12-11",
 });
 
 
@@ -99,7 +100,7 @@ export default function Syllabus() {
           <tr><td>2022</td><td>PMC syllabus, 200-MCQ pattern</td><td className="n">200</td><td><a href="/mdcat/past-paper-2022">2022 paper</a></td></tr>
         </tbody>
       </table></div>
-      <p className="note">Searching for an older syllabus PDF? The chapters on this page are the ones to study now: the 2022 and 2023 syllabus had the same subjects with a different marks split, shown in the table above.</p>
+      <p className="note">Looking for the syllabus PDF? PMDC&apos;s notice of the current syllabus, issued in June 2025 and used for 2025 and 2026, is on <a href="https://pmdc.pk/Documents/press/New%20Syllabus%20for%20MDCAT%202025.pdf" rel="noopener">pmdc.pk</a>. The 2021 to 2023 syllabus PDFs were on the website of the Pakistan Medical Commission, which closed when PMDC replaced it in 2023, so no official copy of them is online. The chapters on this page are the ones to study now: the 2022 and 2023 syllabus had the same subjects with a different marks split, shown in the table above.</p>
 
       <p className="note">How many questions each chapter really got, over every UHS paper since 2008: <a href="/mdcat/chapter-wise-weightage">MDCAT chapter-wise weightage</a>. The marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>. If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
 
