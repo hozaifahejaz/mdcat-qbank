@@ -107,7 +107,7 @@ export default function FscPreMedical() {
           ))}
         </section>
       ))}
-      <p className="note">Chapters follow the current Punjab textbooks. The bank has {size} FSc MCQs sorted by these chapters, each with an explanation. A free account opens 100 questions.</p>
+      <p className="note">Chapters follow the current Punjab textbooks. The bank has {size} FSc MCQs sorted by these chapters, each with an explanation. A free account opens 100 questions. Board paper pattern: <a href="/fsc-pre-medical/pairing-scheme">FSc pairing scheme 2027</a>.</p>
 
       <h2>From FSc to the MDCAT</h2>
       <div className="pub-grid">
