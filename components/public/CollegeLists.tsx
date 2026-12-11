@@ -2,7 +2,7 @@ import Shell from "@/components/public/Shell";
 import { places } from "@/lib/colleges";
 import { collegePages, collegePath, type CollegePage } from "@/lib/college-pages";
 import type { Province } from "@/lib/college-directory";
-import { abs, faqData, ld, mdcat } from "@/lib/public";
+import { abs, faqData, ld, mdcat, provinces as mdcatProvinces } from "@/lib/public";
 
 /* Lists of every MBBS college on PMDC's list: the whole country (/medical-colleges), or only government or only
    private colleges, grouped by province, with closing merit where published. */
@@ -10,6 +10,8 @@ const provinces: Province[] = ["Punjab", "Khyber Pakhtunkhwa", "Sindh", "Islamab
 const pct = (n: number) => `${n.toFixed(2)}%`;
 const byMerit = (a: CollegePage, b: CollegePage) => (b.merit?.now ?? 0) - (a.merit?.now ?? 0) || a.name.localeCompare(b.name);
 const provinceSlug: Record<Province, string> = { "Punjab": "punjab", "Khyber Pakhtunkhwa": "kpk", "Sindh": "sindh", "Islamabad": "islamabad", "Balochistan": "balochistan", "Azad Kashmir": "azad-kashmir" };
+/* The provinces with their own MDCAT page (/mdcat/<slug>): who holds the test there, merit formula and papers. */
+const mdcatPage = (p: Province) => mdcatProvinces.find((x) => x.region === p);
 
 export default function CollegeLists({ sector }: { sector?: "public" | "private" }) {
   const all = collegePages.filter((c) => !sector || c.kind === sector);
@@ -48,6 +50,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
 
       {sector !== "private" && <Top list={topGov} title="Top government colleges by merit" />}
       {sector !== "public" && <Top list={topPriv} title="Top private colleges in Punjab by merit" />}
+      <p className="note">The full ranking, with the top 10 in Punjab and in Khyber Pakhtunkhwa and how merit moved since 2025: <a href="/guides/top-medical-colleges-in-pakistan">top medical colleges in Pakistan by merit</a>.</p>
 
       {!sector && (
         <>
@@ -62,6 +65,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
         return (
           <section key={p}>
             <h2><a href={`/medical-colleges/${provinceSlug[p]}`}>{p}</a></h2>
+            {mdcatPage(p) && <p className="note">The MDCAT in {p} is held by {mdcatPage(p)!.body}: <a href={`/mdcat/${mdcatPage(p)!.slug}`}>MDCAT {mdcatPage(p)!.short}, merit and past papers</a>.</p>}
             <div className="pub-scroll"><table className="pub-table">
               <thead><tr><th>College</th><th>City</th>{!sector && <th>Sector</th>}<th className="n">Closing merit</th></tr></thead>
               <tbody>{list.map((c) => <tr key={c.slug}><td><a href={collegePath(c)}>{c.name}</a></td><td>{c.city}</td>{!sector && <td>{c.kind === "public" ? "Government" : "Private"}</td>}<td className="n">{c.merit ? pct(c.merit.now) : ""}</td></tr>)}</tbody>

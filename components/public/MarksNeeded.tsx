@@ -7,7 +7,7 @@ type Group = { key: string; name: string; label: string; colleges: [string, numb
 /* The reverse of the aggregate calculator: FSc and matric marks in, and for each college the MDCAT score that reaches
    its last closing merit. A target aggregate of the student's own can be added. Nothing is sent anywhere. */
 export default function MarksNeeded({ groups, weights, total, pass }: { groups: Group[]; weights: { mdcat: number; hssc: number; ssc: number }; total: number; pass: number }) {
-  const [fsc, setFsc] = useState(""), [fscOf, setFscOf] = useState("1100");
+  const [fsc, setFsc] = useState(""), [fscOf, setFscOf] = useState("1200");
   const [mat, setMat] = useState(""), [matOf, setMatOf] = useState("1200");
   const [own, setOwn] = useState("");
   const [g, setG] = useState(groups[0]!.key);
