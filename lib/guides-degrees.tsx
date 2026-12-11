@@ -25,6 +25,15 @@ const paperYears = site.bank.papers.length;
 const lowest = merit.colleges.at(-1)![2];
 const highest = merit.colleges[0]![2];
 const kmuLowest = meritKmu.colleges.at(-1)![2];
+/* UHS first selection list for BDS in Punjab's four public dental colleges, session 2025-26, released 16 January 2026:
+   235 open merit seats (24 News and Pakistan Observer, 16 January 2026). */
+const bdsMerit: [string, string, number][] = [
+  ["de'Montmorency College of Dentistry", "Lahore", 94.5808],
+  ["Nishtar Institute of Dentistry", "Multan", 94.4394],
+  ["Fatima Jinnah Institute of Dental Sciences", "Lahore", 94.3758],
+  ["Dental Institute, Punjab Medical College", "Faisalabad", 94.3273],
+];
+const mbbs2025Low = Math.min(...merit.colleges.filter((c) => c[3] !== null).map((c) => c[3]!));
 
 export const degreeGuides: Guide[] = [
   {
@@ -82,19 +91,27 @@ export const degreeGuides: Guide[] = [
     slug: "bds-in-pakistan",
     title: "BDS in Pakistan: admission, MDCAT passing marks, merit and scope",
     description: `How to get BDS admission in Pakistan: ${entry.hssc}% in FSc pre-medical, ${mdcat.pass.bds}% in the MDCAT, how dental merit compares with MBBS, and what dentists do after the degree.`,
-    answer: `BDS (dentistry) is a four-year degree followed by a one-year house job. You need ${entry.hssc}% in FSc pre-medical and only ${mdcat.pass.bds}% in the MDCAT, against ${mdcat.pass.mbbs}% for MBBS, and dental seats usually close at a lower aggregate than MBBS in the same college.`,
+    answer: `BDS (dentistry) is a four-year degree followed by a one-year house job. You need ${entry.hssc}% in FSc pre-medical and only ${mdcat.pass.bds}% in the MDCAT, against ${mdcat.pass.mbbs}% for MBBS, and Punjab's public dental colleges are hard to get into: with only 235 open merit seats, their 2025-26 list closed at ${bdsMerit.at(-1)![2].toFixed(2)}%.`,
     updated: "2026-12-11",
     facts: [
       { b: "4 + 1 years", s: "BDS, then house job" },
       { b: `${mdcat.pass.bds}%`, s: "least MDCAT score" },
       { b: `${entry.hssc}%`, s: "least FSc pre-medical" },
-      { b: "Same", s: "aggregate formula as MBBS" },
+      { b: `${bdsMerit.at(-1)![2].toFixed(2)}%`, s: "lowest public BDS merit, Punjab 2025-26" },
     ],
     body: (
       <>
         <h2>Who can apply for BDS</h2>
         <p>BDS uses the same test and the same aggregate as MBBS: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. The difference is the pass mark. PMDC accepts {mdcat.pass.bds}% in the MDCAT for BDS, against {mdcat.pass.mbbs}% for MBBS, and you still need {entry.hssc}% in FSc pre-medical.</p>
-        <p>Most students list both MBBS and BDS on the same admission form. If your aggregate falls short of MBBS in a college, its dental seats are the next choice down.</p>
+        <p>Most students list both MBBS and BDS on the same admission form, and seats are filled in the order of your preferences.</p>
+
+        <h2>BDS closing merit in Punjab&apos;s public colleges</h2>
+        <p>UHS&apos;s first BDS selection list for 2025-26 (16 January 2026) filled 235 open merit seats in four public dental colleges:</p>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>College</th><th>City</th><th className="n">Closing merit</th></tr></thead>
+          <tbody>{bdsMerit.map(([n, c, m]) => <tr key={n}><td>{n}</td><td>{c}</td><td className="n">{m.toFixed(4)}%</td></tr>)}</tbody>
+        </table></div>
+        <p>That is higher than the last public MBBS college in the same year ({mbbs2025Low.toFixed(2)}%), because there are so few public dental seats. Later lists close a little lower as seats move.</p>
 
         <h2>Where BDS is taught</h2>
         <p>Dental sections sit inside many medical colleges (for example de&apos;Montmorency College of Dentistry in Lahore and the dental sections of public colleges in each province), and there are separate private dental colleges. Check a college&apos;s recognition on pmdc.pk before you pay any fee. Our <a href="/medical-colleges">college directory</a> shows each college&apos;s city, hospital and merit.</p>
@@ -102,7 +119,7 @@ export const degreeGuides: Guide[] = [
         <h2>BDS or MBBS</h2>
         <ul>
           <li><b>Length:</b> BDS is four years, MBBS five.</li>
-          <li><b>Merit:</b> BDS closes lower, so it is reachable with an aggregate a few points short of MBBS.</li>
+          <li><b>Merit:</b> public BDS seats in Punjab close as high as MBBS. Private dental colleges are the other route, at a much higher fee.</li>
           <li><b>Work:</b> dentists can open their own practice soon after house job; doctors usually go through longer specialist training.</li>
           <li><b>Cost of setting up:</b> a private dental clinic needs equipment, which is a real investment.</li>
         </ul>

@@ -15,13 +15,14 @@ const aku = mockFormats.aku;
 const all = aku.split.reduce((n, p) => n + p.count, 0);
 
 export const metadata = pageMeta({
-  title: "AKU Test Preparation: MCQs for the Aga Khan MBBS Test",
-  description: `Practice MCQs for the Aga Khan University admission test: ${size} questions in Biology, Chemistry, Physics and Mathematics reasoning, each with a full explanation.`,
+  title: "AKU Entry Test Preparation: MCQs for the Aga Khan MBBS Test",
+  description: `Practice MCQs for the AKU entry test, the Aga Khan University admission test for MBBS: ${size} questions in Biology, Chemistry, Physics and Mathematics reasoning, each with a full explanation.`,
   path: "/aku-test",
 });
 
 const faqs = [
   { q: "What is the AKU test?", a: "It is the Aga Khan University's own admission test for its MBBS programme in Karachi. For 2026-27 it had two sections, Science Achievement and Science and Mathematics Reasoning, and AKU also asked for a valid MDCAT score. The test pattern page has the details." },
+  { q: "Where do I apply for the AKU entry test and see the result?", a: "On the Aga Khan University admissions portal at aku.edu, which opens each year with the admission notice. AKU sends results and interview calls through the same portal and by email." },
   { q: "Is AKU moving to the UCAT?", a: "AKU's admission information for 2026-27 says it is likely to use the UCAT from the 2027 admission cycle, with details to follow on its website. It is not confirmed yet. See AKU and the UCAT on this site for what is official so far." },
   { q: "Do I need the MDCAT for AKU?", a: "Yes. AKU runs its own test, and for 2026-27 it also asked every candidate for a valid MDCAT score to meet PMDC's requirements, used for final selection. That stays whichever test AKU uses." },
   { q: "Is there negative marking in the AKU test?", a: "In AKU's admission information for 2026-27, the Science Achievement section deducts 0.25 marks for a wrong answer and the Science and Mathematics Reasoning section has no negative marking." },

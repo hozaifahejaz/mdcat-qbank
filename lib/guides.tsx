@@ -720,14 +720,19 @@ export const guides: Guide[] = [
         <p>To become a doctor (MBBS, five years) or a dentist (BDS, four years) you sit the MDCAT and pass it with at least {mdcat.pass.mbbs}% for MBBS or {mdcat.pass.bds}% for BDS. Seats then go by aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%.</p>
         <p>Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and compare it with the <a href="/mdcat/merit-list">closing merit of each college</a>.</p>
 
-        <h2>Other degrees after FSc pre-medical</h2>
+        <h2>Fields without the MDCAT</h2>
         <ul>
-          <li><b>Pharm-D (five years, no MDCAT):</b> pharmacist, in hospitals, the drug industry or a pharmacy. <a href="/guides/pharm-d-in-pakistan">Pharm-D admission</a>.</li>
-          <li><b>DPT, Doctor of Physical Therapy (five years):</b> rehabilitation after injury, stroke and surgery. Public colleges under UHS ask for the MDCAT. <a href="/guides/dpt-in-pakistan">DPT admission</a>.</li>
+          <li><b>Pharm-D (five years):</b> pharmacist, in hospitals, the drug industry or a pharmacy. <a href="/guides/pharm-d-in-pakistan">Pharm-D admission</a>.</li>
           <li><b>DVM, Doctor of Veterinary Medicine (five years):</b> animal health, livestock and food safety.</li>
-          <li><b>BS Nursing (four years, no MDCAT in Punjab's government colleges):</b> in steady demand at home and abroad. <a href="/guides/nursing-admission-in-pakistan">Nursing admission</a>.</li>
-          <li><b>Allied health sciences (four years, MDCAT in UHS public colleges):</b> medical lab technology, radiology and imaging, operation theatre, anaesthesia, optometry, dental technology.</li>
+          <li><b>BS Nursing (four years):</b> no MDCAT in Punjab&apos;s government colleges, and in steady demand at home and abroad. <a href="/guides/nursing-admission-in-pakistan">Nursing admission</a>.</li>
           <li><b>BS sciences (four years):</b> biotechnology, microbiology, biochemistry, human nutrition, psychology, zoology, botany.</li>
+        </ul>
+
+        <h2>Fields that also ask for the MDCAT</h2>
+        <ul>
+          <li><b>DPT, Doctor of Physical Therapy (five years):</b> rehabilitation after injury, stroke and surgery. Public colleges under UHS, such as KEMU, ask for a valid MDCAT. <a href="/guides/dpt-in-pakistan">DPT admission</a>.</li>
+          <li><b>Allied health sciences (four years):</b> medical lab technology, radiology and imaging, operation theatre, anaesthesia, optometry, dental technology, under the same UHS rule.</li>
+          <li><b>The army route:</b> Army Medical College and the other NUMS colleges admit through the <a href="/nums-mdcat">NUMS entry test</a> rather than the provincial MDCAT.</li>
         </ul>
         <p>Each university sets its own merit or entry test for these, so read its admission notice. Many open before MBBS lists are final, so apply in parallel rather than waiting.</p>
 
