@@ -1,6 +1,7 @@
 import Shell from "@/components/public/Shell";
 import { faqData, ld, merit, meritKmu, meritPrivate } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
+import { lumhs, sindhRange } from "@/lib/merit-sindh";
 
 const meritChecked = { date: "2026-12-06", text: "6 December 2026" };
 import "../../landing-new.css";
@@ -23,7 +24,9 @@ const faqs = [
   { q: "What was the lowest MBBS merit in a government college in 2026?", a: `In Punjab, ${fmt(uhsLow[2])} at ${uhsLow[0]} in the UHS first list, falling to ${fmt(merit.lists[1]!.lowest!)} in the second list. In Khyber Pakhtunkhwa, ${fmt(kmuLow[2])} at ${kmuLow[0]} in KMU round 1.` },
   { q: "Which medical college has the highest merit in Pakistan?", a: `Among the public colleges with published figures, ${kmuTop[0]} (${fmt(kmuTop[2])}) and ${uhsTop[0]} (${fmt(uhsTop[2])}) closed highest in 2026.` },
   { q: "Is the merit the same in every province?", a: "No. Each province admits its own domicile holders on its own MDCAT, so merit in Punjab, Khyber Pakhtunkhwa and Sindh cannot be compared one to one." },
-  { q: "Why is there no closing merit for Sindh?", a: "Sindh's universities (DUHS, JSMU, LUMHS and others) publish merit lists by candidate and allot colleges at counselling, so no college-wise closing merit is published." },
+  { q: "What is the closing merit in Sindh?", a: `Sindh fills public seats by district, so merit differs by district rather than by college. In LUMHS's 2026-27 final lists the last student selected scored between ${fmt(sindhRange.low)} and ${fmt(sindhRange.top)} across its ${lumhs.length} districts. The Sindh merit page lists every district.` },
+  { q: "When does the MDCAT merit list come out?", a: `About two months after the test. UHS put out its first 2026 MBBS list on ${merit.listed.now}, after a test held in September, and its 2025 list on ${merit.listed.before}. Second and third lists follow at about weekly gaps as seats move.` },
+  { q: "What was the MDCAT closing merit in 2025?", a: `In Punjab's public colleges the 2025 first list closed from ${fmt(Math.max(...merit.colleges.filter((c) => c[3] !== null).map((c) => c[3]!)))} at the top college to ${fmt(Math.min(...merit.colleges.filter((c) => c[3] !== null).map((c) => c[3]!)))} at the last. The UHS page sets 2026 and 2025 side by side for every college.` },
   { q: "How is MBBS merit calculated?", a: "Aggregate = 50% MDCAT + 40% FSc + 10% matric, the same for public and private colleges under PMDC's rules for 2026-27." },
 ];
 
@@ -47,11 +50,11 @@ export default function MeritLists() {
         <thead><tr><th>Province</th><th className="n">Highest</th><th className="n">Lowest</th></tr></thead>
         <tbody>
           {rows.map((r) => <tr key={r.body}><td><a href={r.href}>{r.region} ({r.body})</a><small>{r.n} colleges, {r.list}</small></td><td className="n">{fmt(r.top)}</td><td className="n">{fmt(r.low)}</td></tr>)}
-          <tr><td>Sindh<small>Merit lists by candidate, no college-wise closing merit</small></td><td className="n"></td><td className="n"></td></tr>
+          <tr><td><a href="/mdcat/merit-list/sindh">Sindh (LUMHS)</a><small>{lumhs.length} districts, final list 2026-27; Sindh merit goes by district</small></td><td className="n">{fmt(sindhRange.top)}</td><td className="n">{fmt(sindhRange.low)}</td></tr>
           <tr><td>NUMS colleges<small>No college-wise closing merit published</small></td><td className="n"></td><td className="n"></td></tr>
         </tbody>
       </table>
-      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> the <a href="/mdcat/merit-list/kmu">KMU merit list</a> or the <a href="/mdcat/merit-list/uhs-private">UHS private merit list</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. See the <a href="/mdcat/marks-needed">MDCAT marks needed</a> with your own FSc and matric, or read how the test works in <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
+      <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> the <a href="/mdcat/merit-list/kmu">KMU merit list</a> the <a href="/mdcat/merit-list/uhs-private">UHS private merit list</a> or the <a href="/mdcat/merit-list/sindh">Sindh merit list by district</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. See the <a href="/mdcat/marks-needed">MDCAT marks needed</a> with your own FSc and matric, or read how the test works in <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">

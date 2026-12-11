@@ -1,6 +1,7 @@
 /* The guides at /guides. Each is plain writing with a short answer first, since that is what a student wants and
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
+import { degreeGuides } from "@/lib/guides-degrees";
 import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
 import { data, entry, mdcat, merit, meritKmu, next, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
@@ -552,14 +553,14 @@ export const guides: Guide[] = [
   {
     slug: "fsc-pre-medical-ke-baad-kya-karein",
     title: "FSc pre medical ke baad kya karein: fields aur degrees",
-    description: "FSc pre medical ke baad kaun si fields hain: MBBS aur BDS ke liye MDCAT, aur MDCAT ke baghair Pharm-D, DPT, DVM, nursing aur BS degrees.",
-    answer: `FSc pre medical ke baad MBBS aur BDS ke liye MDCAT zaroori hai aur FSc mein kam az kam ${entry.hssc}% marks chahiye. MDCAT ke baghair Pharm-D, DPT, DVM, nursing, allied health sciences aur BS degrees mein dakhla mil sakta hai.`,
+    description: "FSc pre medical ke baad kaun si fields hain: MBBS aur BDS ke liye MDCAT, aur Pharm-D, DPT, DVM, nursing aur BS degrees, kis mein MDCAT chahiye aur kis mein nahin.",
+    answer: `FSc pre medical ke baad MBBS aur BDS ke liye MDCAT zaroori hai aur FSc mein kam az kam ${entry.hssc}% marks chahiye. Pharm-D, DVM, nursing aur BS degrees MDCAT ke baghair milti hain. Punjab ke government colleges mein DPT aur allied health ke liye MDCAT chahiye.`,
     updated: "2026-12-01",
     facts: [
       { b: "2", s: "degrees ke liye MDCAT: MBBS, BDS" },
       { b: `${entry.hssc}%`, s: "FSc mein kam az kam" },
       { b: `${mdcat.weights.hssc}%`, s: "aggregate mein FSc ka hissa" },
-      { b: "8+", s: "fields MDCAT ke baghair" },
+      { b: "8+", s: "doosri fields" },
     ],
     body: (
       <>
@@ -567,10 +568,10 @@ export const guides: Guide[] = [
         <p>Doctor ya dentist banne ke liye MDCAT dena hota hai. MBBS paanch saal ka hai aur BDS chaar saal ka. Dakhla aggregate par hota hai: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% aur matric {mdcat.weights.ssc}%.</p>
         <p>MDCAT mein MBBS ke liye {mdcat.pass.mbbs}% aur BDS ke liye {mdcat.pass.bds}% pass marks hain. <a href="/mdcat">MDCAT ke baare mein sab kuch</a>.</p>
 
-        <h2>MDCAT ke baghair fields</h2>
+        <h2>Doosri fields</h2>
         <ul>
           <li><b>Pharm-D:</b> paanch saal, pharmacist.</li>
-          <li><b>DPT:</b> Doctor of Physical Therapy, paanch saal.</li>
+          <li><b>DPT:</b> Doctor of Physical Therapy, paanch saal. UHS ke government colleges mein MDCAT zaroori hai: <a href="/guides/dpt-in-pakistan">DPT admission</a>.</li>
           <li><b>DVM:</b> janwaron ke doctor, paanch saal.</li>
           <li><b>BS Nursing</b> aur <b>allied health sciences</b> (lab technology, radiology, operation theatre).</li>
           <li><b>BS degrees:</b> biotechnology, microbiology, biochemistry, nutrition, psychology, zoology, botany.</li>
@@ -699,11 +700,11 @@ export const guides: Guide[] = [
   {
     slug: "careers-after-fsc-pre-medical",
     title: "Careers after FSc pre-medical: MBBS, BDS and more",
-    description: `What to do after FSc pre-medical: MBBS and BDS through the MDCAT, and degrees that need no MDCAT, such as Pharm-D, DPT, DVM, nursing, allied health and BS sciences.`,
-    answer: `MBBS and BDS need the MDCAT and at least ${entry.hssc}% in FSc pre-medical. Without the MDCAT you can study Pharm-D, DPT, DVM, BS Nursing, allied health sciences or a BS in a life science, each on that university's own merit or test.`,
+    description: `What to do after FSc pre-medical: MBBS and BDS through the MDCAT, and the other degrees: Pharm-D, DPT, DVM, nursing, allied health and BS sciences, with which ones need the MDCAT.`,
+    answer: `MBBS and BDS need the MDCAT and at least ${entry.hssc}% in FSc pre-medical. Pharm-D, DVM, BS Nursing and BS sciences need no MDCAT. DPT and allied health in Punjab's public colleges do ask for a valid MDCAT, with a lower bar than MBBS.`,
     updated: "2026-12-07",
     facts: [
-      { b: "2", s: "degrees that need the MDCAT" },
+      { b: "MBBS, BDS", s: "need the MDCAT everywhere" },
       { b: `${entry.hssc}%`, s: "least FSc for MBBS and BDS" },
       { b: "5 years", s: "MBBS, Pharm-D, DPT, DVM" },
       { b: "4 years", s: "BDS, nursing, BS degrees" },
@@ -719,14 +720,19 @@ export const guides: Guide[] = [
         <p>To become a doctor (MBBS, five years) or a dentist (BDS, four years) you sit the MDCAT and pass it with at least {mdcat.pass.mbbs}% for MBBS or {mdcat.pass.bds}% for BDS. Seats then go by aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%.</p>
         <p>Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and compare it with the <a href="/mdcat/merit-list">closing merit of each college</a>.</p>
 
-        <h2>Degrees without the MDCAT</h2>
+        <h2>Fields without the MDCAT</h2>
         <ul>
-          <li><b>Pharm-D (five years):</b> pharmacist, in hospitals, the drug industry or a pharmacy.</li>
-          <li><b>DPT, Doctor of Physical Therapy (five years):</b> rehabilitation after injury, stroke and surgery.</li>
+          <li><b>Pharm-D (five years):</b> pharmacist, in hospitals, the drug industry or a pharmacy. <a href="/guides/pharm-d-in-pakistan">Pharm-D admission</a>.</li>
           <li><b>DVM, Doctor of Veterinary Medicine (five years):</b> animal health, livestock and food safety.</li>
-          <li><b>BS Nursing (four years):</b> in steady demand at home and abroad.</li>
-          <li><b>Allied health sciences (four years):</b> medical lab technology, radiology and imaging, operation theatre, anaesthesia, optometry, dental technology.</li>
+          <li><b>BS Nursing (four years):</b> no MDCAT in Punjab&apos;s government colleges, and in steady demand at home and abroad. <a href="/guides/nursing-admission-in-pakistan">Nursing admission</a>.</li>
           <li><b>BS sciences (four years):</b> biotechnology, microbiology, biochemistry, human nutrition, psychology, zoology, botany.</li>
+        </ul>
+
+        <h2>Fields that also ask for the MDCAT</h2>
+        <ul>
+          <li><b>DPT, Doctor of Physical Therapy (five years):</b> rehabilitation after injury, stroke and surgery. Public colleges under UHS, such as KEMU, ask for a valid MDCAT. <a href="/guides/dpt-in-pakistan">DPT admission</a>.</li>
+          <li><b>Allied health sciences (four years):</b> medical lab technology, radiology and imaging, operation theatre, anaesthesia, optometry, dental technology, under the same UHS rule.</li>
+          <li><b>The army route:</b> Army Medical College and the other NUMS colleges admit through the <a href="/nums-mdcat">NUMS entry test</a> rather than the provincial MDCAT.</li>
         </ul>
         <p>Each university sets its own merit or entry test for these, so read its admission notice. Many open before MBBS lists are final, so apply in parallel rather than waiting.</p>
 
@@ -1025,6 +1031,7 @@ export const guides: Guide[] = [
       </>
     ),
   },
+  ...degreeGuides,
 ];
 
 export const guideBySlug = (s: string) => guides.find((g) => g.slug === s);

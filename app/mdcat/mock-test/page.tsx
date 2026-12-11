@@ -22,7 +22,7 @@ const pool = subjects.map((s) => ({
 
 export const metadata = pageMeta({
   title: `Free MDCAT Mock Test Online ${site.season} (Timed, with Answers)`,
-  description: `Take a free online MDCAT mock test now: ${minutes} MCQs in ${minutes} minutes in the real paper's subject split, no sign-up. Get your score by subject and every answer explained.`,
+  description: `Take a free online MDCAT mock test or quiz now: ${minutes} MCQs in ${minutes} minutes in the real paper's subject split, no sign-up. Get your score by subject and every answer explained.`,
   path: "/mdcat/mock-test",
 });
 
