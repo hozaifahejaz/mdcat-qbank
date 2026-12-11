@@ -22,6 +22,8 @@ export const metadata = pageMeta({
 const faqs = [
   { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers${otherList ? `, and the ${otherList} paper${boards.length > 1 ? "s" : ""}` : ""}, are here with answers and explanations for every question.` },
   { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and full explanations. Every question of each paper is free to solve." },
+  { q: "Where is the MDCAT answer key?", a: "Each paper page here has its full answer key, question by question, and an explanation for every answer. The university that holds the test publishes its own key after the test, and that key decides your result." },
+  { q: "Can I download MDCAT past papers as a PDF?", a: "Each paper page has a Print button. It prints the paper with its answer key, and your browser can save that as a PDF." },
   { q: "Do MDCAT questions repeat?", a: "Exact questions rarely repeat, but the same topics come up year after year. The chart above shows where the marks in the last paper came from." },
   { q: "Are other provinces' past papers here?", a: `Yes: ${otherList ? `the ${otherList} paper${boards.length > 1 ? "s are" : " is"} here too, solved in full` : "they are being added"}, and more are being added. NUMS has not published its papers, so the NUMS bank follows the NUMS syllabus chapter by chapter instead.` },
 ];

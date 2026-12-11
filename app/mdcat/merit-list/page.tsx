@@ -24,6 +24,8 @@ const faqs = [
   { q: "Which medical college has the highest merit in Pakistan?", a: `Among the public colleges with published figures, ${kmuTop[0]} (${fmt(kmuTop[2])}) and ${uhsTop[0]} (${fmt(uhsTop[2])}) closed highest in 2026.` },
   { q: "Is the merit the same in every province?", a: "No. Each province admits its own domicile holders on its own MDCAT, so merit in Punjab, Khyber Pakhtunkhwa and Sindh cannot be compared one to one." },
   { q: "Why is there no closing merit for Sindh?", a: "Sindh's universities (DUHS, JSMU, LUMHS and others) publish merit lists by candidate and allot colleges at counselling, so no college-wise closing merit is published." },
+  { q: "When does the MDCAT merit list come out?", a: `About two months after the test. UHS put out its first 2026 MBBS list on ${merit.listed.now}, after a test held in September, and its 2025 list on ${merit.listed.before}. Second and third lists follow at about weekly gaps as seats move.` },
+  { q: "What was the MDCAT closing merit in 2025?", a: `In Punjab's public colleges the 2025 first list closed from ${fmt(Math.max(...merit.colleges.filter((c) => c[3] !== null).map((c) => c[3]!)))} at the top college to ${fmt(Math.min(...merit.colleges.filter((c) => c[3] !== null).map((c) => c[3]!)))} at the last. The UHS page sets 2026 and 2025 side by side for every college.` },
   { q: "How is MBBS merit calculated?", a: "Aggregate = 50% MDCAT + 40% FSc + 10% matric, the same for public and private colleges under PMDC's rules for 2026-27." },
 ];
 
