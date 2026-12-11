@@ -36,15 +36,16 @@ const marks: [string, string, string][] = [
 
 const after: { t: string; s: string; list: string[] }[] = [
   { t: "With the MDCAT", s: "PMDC requires the test for these two degrees.", list: ["MBBS (5 years)", "BDS (4 years)"] },
-  { t: "Without the MDCAT", s: "Each university admits on its own merit or test.", list: ["Pharm-D", "Doctor of Physical Therapy (DPT)", "Doctor of Veterinary Medicine (DVM)", "BS Nursing", "Allied health sciences", "BS Biotechnology, Microbiology, Biochemistry", "BS Nutrition and Dietetics", "BS Psychology, Zoology, Botany"] },
+  { t: "Without the MDCAT", s: "Each university admits on its own merit or test.", list: ["Pharm-D", "Doctor of Veterinary Medicine (DVM)", "BS Nursing", "BS Biotechnology, Microbiology, Biochemistry", "BS Nutrition and Dietetics", "BS Psychology, Zoology, Botany"] },
+  { t: "MDCAT in Punjab's public colleges", s: "UHS asks for a valid MDCAT for these, with a lower bar than MBBS.", list: ["Doctor of Physical Therapy (DPT)", "Allied health sciences"] },
 ];
 
 const faqs = [
   { q: "What are the subjects in FSc pre-medical?", a: "Biology, Chemistry and Physics are the three science subjects in both years. English and Urdu are compulsory in both years, with Islamiat in the 1st year and Pakistan Studies in the 2nd year." },
   { q: "What are the total marks of FSc pre-medical?", a: "1,100 on the long-standing scheme: 550 in the 1st year and 550 in the 2nd year. Punjab's boards also list Translation of the Holy Quran as a 50-mark paper in each year. Always use the total printed on your own result card." },
   { q: "How many marks in FSc are needed for MBBS?", a: `You need at least ${entry.hssc}% in FSc pre-medical to be eligible for the MDCAT and for MBBS or BDS. FSc then counts for ${w.hssc}% of your aggregate, so a public college seat in practice needs far more than the minimum.` },
-  { q: "What can I do after FSc pre-medical?", a: "MBBS and BDS through the MDCAT. Without the MDCAT you can go into Pharm-D, DPT, DVM, nursing, allied health sciences, or a BS degree such as biotechnology, microbiology, nutrition or psychology." },
-  { q: "Which fields after FSc pre-medical do not need the MDCAT?", a: "PMDC requires the MDCAT for MBBS and BDS only. Pharm-D, DPT, DVM, nursing, allied health sciences and BS degrees are admitted by each university on its own merit or test, so check the university's notice." },
+  { q: "What can I do after FSc pre-medical?", a: "MBBS and BDS through the MDCAT. Pharm-D, DVM, nursing or a BS degree such as biotechnology, microbiology, nutrition or psychology need no MDCAT. DPT and allied health also use the MDCAT in Punjab's public colleges." },
+  { q: "Which fields after FSc pre-medical do not need the MDCAT?", a: "Pharm-D, DVM, BS Nursing and BS degrees such as biotechnology, nutrition and psychology need no MDCAT. DPT and allied health in Punjab's public colleges under UHS do ask for a valid MDCAT, so check each university's notice." },
   { q: "Is FSc pre-medical difficult?", a: "It is demanding because three science subjects run together, and the result counts directly toward medical admission. Students who practice MCQs chapter by chapter from the 1st year find both the board exams and the MDCAT easier." },
   { q: "When should I start MDCAT preparation during FSc?", a: "From the 1st year. Most of the MDCAT syllabus is FSc Biology, Chemistry and Physics, so practicing MCQs on each chapter as your college finishes it prepares you for both." },
   { q: "Can I do FSc pre-medical with additional mathematics?", a: "Yes. Boards let a pre-medical student sit Mathematics as an additional subject, which opens engineering and computing degrees as well. Check your own board's rules and dates." },
@@ -98,7 +99,7 @@ export default function FscPreMedical() {
           <h2>{i === 0 ? "1st year" : "2nd year"} chapters</h2>
           {bank.subjects.filter((s) => science.includes(s.name)).map((s) => (
             <div key={s.name} className="fsc-sub">
-              <h3 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}: {s.chapters.length} chapters</h3>
+              <h3 className="with-mark"><PubMark subject={s.name} size="sm" /><a href={`/fsc-pre-medical/${s.name.toLowerCase()}-${i === 0 ? "1st" : "2nd"}-year`}>{s.name}: {s.chapters.length} chapters</a></h3>
               <div className="pub-grid">
                 {s.chapters.map((c, j) => <div key={c} className="tile"><b><span className="num">{j + 1}</span>{c}</b></div>)}
               </div>
