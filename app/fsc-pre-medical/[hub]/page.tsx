@@ -78,7 +78,7 @@ export default async function FscHub({ params }: { params: Promise<{ hub: string
         <li>Solve its MCQs the same day and read why each wrong option is wrong.</li>
         <li>Write the board&apos;s short and long questions at the weekend. MCQ practice makes the theory stick for both exams.</li>
       </ol>
-      <p>A full plan: <a href="/guides/mdcat-preparation-during-fsc">MDCAT preparation during FSc</a>. Subjects and total marks: <a href="/fsc-pre-medical">FSc pre-medical</a>.</p>
+      <p>A full plan: <a href="/guides/mdcat-preparation-during-fsc">MDCAT preparation during FSc</a>. Subjects and total marks: <a href="/fsc-pre-medical">FSc pre-medical</a>. Board paper pattern: <a href="/fsc-pre-medical/pairing-scheme">FSc pairing scheme and paper pattern</a>.</p>
 
       <h2>Other FSc subjects</h2>
       <div className="pub-grid">
