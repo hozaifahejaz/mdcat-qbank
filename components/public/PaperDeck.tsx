@@ -14,7 +14,14 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
   const n = all.length;
   return (
     <section className="qz qz-long pd" data-pd aria-label={title}>
+      {/* Phones: the page shows this card; Start opens the player full screen, questions only, as in the app. */}
+      <div className="qz-launch">
+        <span>{n} questions · answers explained</span>
+        <b>{title}</b>
+        <button type="button" className="x3-btn x3-blue" data-qz-open>Start</button>
+      </div>
       <div className="qz-top">
+        <button type="button" className="qz-exit" data-qz-exit aria-label="Close the questions">Exit</button>
         <div className="pd-tabs" role="tablist" aria-label="Choose what to solve">
           <button type="button" role="tab" data-pd-tab="" aria-selected="true">{allName}<span>{n}</span></button>
           {groups.length > 1 && groups.map((g) => <button key={g.name} type="button" role="tab" data-pd-tab={g.name} aria-selected="false">{g.name}<span>{g.qs.length}</span></button>)}
@@ -75,6 +82,9 @@ var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"
 var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]"),bar=r.querySelector("[data-qz-bar]"),allB=r.querySelector("[data-qz-all]");
 var sub=r.querySelector("[data-qz-submit]"),subW=sub.parentNode,palB=r.querySelector("[data-qz-pal]"),ph=window.matchMedia("(max-width: 640px)");
 function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b><span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
+var openB=r.querySelector("[data-qz-open]"),exitB=r.querySelector("[data-qz-exit]"),pushed=0;
+function full(o){r.classList.toggle("full",o);document.documentElement.classList.toggle("qz-full",o);if(o){r.scrollTop=0;if(!pushed){try{history.pushState({qz:1},"");pushed=1}catch(e){}}}else sheet(false)}
+window.addEventListener("popstate",function(){if(r.classList.contains("full")){pushed=0;full(false)}});
 function sheet(o){r.classList.toggle("sheet",o);document.body.classList.toggle("qz-open",o);if(o){var g=r.querySelector(".qz-nav [aria-current]");if(g)g.scrollIntoView({block:"nearest"})}}
 
 function grid(o){if(!allB)return;r.classList.toggle("grid",o);allB.setAttribute("aria-expanded",o?"true":"false");allB.textContent=o?"Close":"All";if(!o&&go[cur])nav.scrollLeft=go[cur].offsetLeft-nav.clientWidth/2+18}
@@ -105,7 +115,7 @@ function clear(){cards.forEach(function(x,c){sel[c]=ok[c]=done[c]=undefined;x.cl
 function startExam(){clear();ex=1;mode="";tabs.forEach(function(t){t.setAttribute("aria-selected","false")});L=cards.map(function(c,k){return k});
 ttl.textContent=base+", timed";of.textContent="of "+L.length+" right";r.classList.remove("over");r.classList.add("exam");fin.hidden=true;build();show(0);
 left=+exB.dataset.pdExam*60;exB.hidden=true;clock.hidden=false;clock.textContent=fmt(left);clearInterval(tick);tick=setInterval(function(){left--;clock.textContent=fmt(Math.max(left,0));if(left<=0)end()},1000);top()}
-function top(){if(r.getBoundingClientRect().top<70)r.scrollIntoView({block:"start"})}
+function top(){if(r.classList.contains("full")){r.scrollTop=0;return}if(r.getBoundingClientRect().top<70)r.scrollIntoView({block:"start"})}
 function reset(){if(ex){ex=0;stop()}L.forEach(function(c){sel[c]=ok[c]=done[c]=undefined;cards[c].classList.remove("checked");var v1=cards[c].querySelector(".qz-verdict");if(v1)v1.remove();var d=cards[c].querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})});set(mode)}
 r.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!r.contains(t))return;
 if(allB&&t===allB){grid(!r.classList.contains("grid"));return}
@@ -114,6 +124,8 @@ if(t===prB){window.print();return}
 if(t.hasAttribute("data-pd-tab")&&ex)return;
 if(t.hasAttribute("data-pd-tab")){if(t.dataset.pdTab!==mode||!mode)set(t.dataset.pdTab);return}
 if(t.closest("ol.pick")){var c=cards.indexOf(t.closest(".pq"));pick(c,btns(c).indexOf(t));return}
+if(t===openB){full(true);return}
+if(t===exitB){if(pushed)history.back();else full(false);return}
 if(t.hasAttribute("data-qz-close")){sheet(false);return}
 if(t===palB){grid(false);sheet(true);return}
 if(t===sub){var c3=L[cur];if(sel[c3]!=null&&!done[c3])check(c3);return}
@@ -124,6 +136,6 @@ if(t===main){var c2=L[cur];if(!done[c2]&&!ph.matches){if(sel[c2]!=null)check(c2)
 if(t.hasAttribute("data-qz-again"))reset()});
 r.addEventListener("keydown",function(e){if(e.target.closest("input,textarea,summary,[role=tab]"))return;var k=e.key.toUpperCase(),m="ABCD".indexOf(k),c=L[cur];if(m<0&&/^[1-4]$/.test(k))m=+k-1;
 if(m>=0&&m<btns(c).length&&!r.classList.contains("over")){pick(c,m);e.preventDefault()}else if(e.key==="Enter"&&e.target.tagName!=="A"&&!e.target.closest("ol.pick")&&e.target!==main){main.click();e.preventDefault()}});
-if(ph.addEventListener)ph.addEventListener("change",function(){sheet(false);show(cur)});
+if(ph.addEventListener)ph.addEventListener("change",function(){if(!ph.matches&&r.classList.contains("full")){if(pushed)history.back();else full(false)}sheet(false);show(cur)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&r.classList.contains("sheet"))sheet(false)});
 set("")})()`;

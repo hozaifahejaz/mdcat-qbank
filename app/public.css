@@ -597,3 +597,37 @@
   body.qz-open .pub-main > :is(.sd, .pp-deck, .qz) { z-index: 70; }
   body.qz-open .sd-play { position: relative; z-index: 70; }
 }
+/* Phones: the numbers stay for laptops; under the player only the sign-up button and the links remain. */
+@media (max-width: 640px) { .sd-facts { display: none; } .sd { gap: 24px; } }
+
+/* Phones (2026-12-12, Huzaifa: "when visitors open the player they should only see questions like in the app"): the
+   page shows a short card, and Start opens the player full screen with only the question, as the app does: Exit and
+   the count at the top, the question, Previous · Navigator · Next at the foot. The phone's back button closes it. */
+.qz-launch, .qz-exit { display: none; }
+@media (max-width: 640px) {
+  .pub .qz.js:not(.full) { margin-inline: 0; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow-lg); }
+  .qz.js:not(.full) > :not(.qz-launch):not(script) { display: none !important; }
+  .qz.js:not(.full) .qz-launch { display: grid; gap: 4px; padding: 20px 20px 18px; }
+  .qz-launch span { font-size: .875rem; color: var(--x-mute); }
+  .qz-launch b { font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .qz-launch .x3-btn { margin-top: 12px; width: 100%; height: 48px; border: 0; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+  .pub .qz.js.full { position: fixed; inset: 0; z-index: 100; margin: 0; max-width: none !important; border-radius: 0; box-shadow: none; background: var(--x-card); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+  .qz.js.full .qz-launch { display: none; }
+  .pub .qz.js.full .qz-top { position: sticky; top: 0; z-index: 3; background: var(--x-card); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 10px; padding: calc(6px + env(safe-area-inset-top)) 12px 0; }
+  .pub .qz.js.full .qz-top > * { grid-column: 1 / -1; }
+  .pub .qz.js.full .qz-top > .qz-exit { grid-column: 1; grid-row: 1; }
+  .pub .qz.js.full .qz-top > p { grid-column: 2; grid-row: 1; justify-content: center; }
+  .pub .qz.js.full .qz-top > p b { display: none; }
+  .pub .qz.js.full .qz-top > p span { color: var(--x-ink); font-weight: 700; }
+  .pub .qz.js.full .qz-top > .pd-tools { grid-column: 3; grid-row: 1; }
+  .qz.js.full [data-pd-print] { display: none; }
+  .pub .qz.js.full .qz-bar { margin: 0 -12px; }
+  .qz.js.full .qz-exit { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding-inline: 6px; font-weight: 600; font-size: .9375rem; color: var(--x-ink); }
+  .qz.js.full .qz-exit::before { content: "\2715"; font-size: .8125rem; }
+  .qz.js.full .qz-exit:focus-visible { outline: 2px solid var(--x-blue); }
+  .qz.js.full .qz-cards { flex: 1 0 auto; }
+  .qz.js.full .qz-done:not([hidden]) { flex: 1 0 auto; align-content: center; }
+  html.qz-full, html.qz-full body { overflow: hidden; }
+  html.qz-full .pub-main > * { z-index: auto !important; }
+}
+@media (max-width: 640px) { .pub .qz.js.full.sheet .qz-top { z-index: 70; } }
