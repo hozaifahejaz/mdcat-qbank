@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
+import StudyDeck from "@/components/public/StudyDeck";
 import { faqData, ld, papers, subjectBySlug } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { topicPath, topics, topicsOf } from "@/lib/topics";
@@ -59,19 +60,24 @@ export default async function TopicPage({ params }: { params: Params }) {
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>{t.name} MCQs{" "}<br /><span>for MDCAT {s.name}</span></h1>
-        <div className="pub-acts" data-nosnippet>
-          <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this topic free</a>
-        </div>
       </header>
 
-      <div className="pub-stats three">
-        <div><b>{t.total}</b><span>MCQs on this topic in the bank</span></div>
-        <a href="/mdcat/past-papers"><b>{t.inPapers}</b><span>asked in UHS papers {oldest} to {newest}</span></a>
-        <div><b>{t.years.length} of {papers.length}</b><span>papers had a question on it</span></div>
-      </div>
-
-      <h2>Try {t.samples.length} questions</h2>
-      <QuizDeck questions={t.samples} title={`${t.name} · ${s.name}`} more={{ label: `Practice all ${t.total} ${t.name.toLowerCase()} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+      <StudyDeck
+        title={`${t.name} in numbers`}
+        facts={[
+          { n: t.total, label: "MCQs in the bank" },
+          { n: t.inPapers, label: `Asked in UHS papers, ${oldest} to ${newest}`, href: "/mdcat/past-papers" },
+          { n: `${t.years.length} of ${papers.length}`, label: "Papers with a question on it" },
+        ]}
+        cta={{ label: `Practice all ${t.total} free`, href: signupHref({ area: "medical", exam: "mdcat" }) }}
+        links={[
+          { label: `${t.chapter.name}, whole chapter`, href: chapterHref },
+          { label: "Past papers with answers", href: "/mdcat/past-papers" },
+          { label: "MDCAT syllabus", href: "/mdcat/syllabus" },
+        ]}
+      >
+        <QuizDeck questions={t.samples} title={`${t.name} · ${s.name}`} more={{ label: `Practice all ${t.total} ${t.name.toLowerCase()} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+      </StudyDeck>
 
       <section className="cn" aria-label={`${t.name} key points`}>
         <h2>{t.name} in short</h2>
@@ -86,7 +92,6 @@ export default async function TopicPage({ params }: { params: Params }) {
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">The whole chapter, with its own questions and notes, is on the <a href={chapterHref}>{t.chapter.name} MCQs</a> page. See also the <a href="/mdcat/past-papers">past papers with answers</a> and the <a href="/mdcat/syllabus">MDCAT syllabus</a>.</p>
 
       <h2>More {s.name} topics</h2>
       <div className="pub-grid">

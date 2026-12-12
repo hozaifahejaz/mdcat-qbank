@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
+import StudyDeck from "@/components/public/StudyDeck";
 import Notes from "@/components/public/Notes";
 import { data, faqData, ld, abs, papers, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -61,9 +62,6 @@ export default async function Chapter({ params }: { params: Params }) {
     { name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" },
     { name: s.name, href: `/mdcat/${s.slug}` }, { name: c.name, href: `/mdcat/${s.slug}/${c.slug}` },
   ];
-  // One name per topic: "Classification of enzymes" goes when plain "Classification" is already listed.
-  const named = [...new Set(c.samples.map((q) => q.topic).filter(Boolean))];
-  const topics = named.filter((t) => !named.some((u) => u !== t && t.toLowerCase().startsWith(u.toLowerCase() + " ")));
   const heavy = (data.paper.chapters[s.name] ?? []).slice(0, 3);
   const note = noteFor(s.name, c.slug);
   const parts = topicsOf(s.slug, c.slug);
@@ -71,6 +69,7 @@ export default async function Chapter({ params }: { params: Params }) {
   const years = papers.map((p) => ({ year: p.year, n: p.chapters[s.name]?.find((x) => x.chapter === c.name)?.n ?? 0 })).filter((x) => x.n > 0);
   const allPapers = years.reduce((t, x) => t + x.n, 0);
   const sat = papers.filter((p) => p.chapters[s.name]?.length).length;
+  const pastHref = chapterPapers(s.name, c.name).length ? chapterPapersPath(s.slug, c.slug) : `/mdcat/${s.slug}/past-papers`;
   const faqs = [
     { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
       ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
@@ -87,22 +86,25 @@ export default async function Chapter({ params }: { params: Params }) {
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>{c.name} MCQs{" "}<br /><span>for MDCAT {s.name}</span></h1>
-        <div className="pub-acts" data-nosnippet>
-          <a className="x3-btn x3-blue" href={signupHref({ area: "medical", exam: "mdcat" })}>Practice this chapter free</a>
-        </div>
       </header>
 
-      <div className="pub-stats three">
-        <div><b>{c.total}</b><span>MCQs on this chapter in the bank</span></div>
-        {inPaper > 0
-          ? <a href="/mdcat/past-paper-2026"><b>{inPaper}</b><span>in the {data.paper.year} paper, see the analysis</span></a>
-          : <div><b>0</b><span>in the {data.paper.year} paper</span></div>}
-        <a href={chapterPapers(s.name, c.name).length ? chapterPapersPath(s.slug, c.slug) : `/mdcat/${s.slug}/past-papers`}><b>{allPapers}</b><span>in {years.length} past {years.length === 1 ? "paper" : "papers"}, {papers.at(-1)!.year} to {papers[0]!.year}</span></a>
-      </div>
-
-      <h2>Try {c.samples.length} questions</h2>
-      <QuizDeck questions={c.samples} title={`${c.name} · ${s.name}`} more={{ label: `Practice all ${c.total} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
-      {topics.length > 0 && <p className="note">Topics in these questions: {topics.join(", ")}.</p>}
+      <StudyDeck
+        title={`${c.name} in numbers`}
+        facts={[
+          { n: c.total, label: "MCQs in the bank" },
+          { n: inPaper, label: `In the ${data.paper.year} paper`, href: inPaper > 0 ? `/mdcat/past-paper-${data.paper.year}` : undefined },
+          { n: allPapers, label: `In ${years.length} past ${years.length === 1 ? "paper" : "papers"} since ${papers.at(-1)!.year}`, href: pastHref },
+        ]}
+        cta={{ label: `Practice all ${c.total} free`, href: signupHref({ area: "medical", exam: "mdcat" }) }}
+        links={[
+          { label: "Past paper questions", href: pastHref },
+          { label: "Free MDCAT mock test", href: "/mdcat/mock-test" },
+          { label: "MDCAT syllabus", href: "/mdcat/syllabus" },
+          { label: "Aggregate calculator", href: "/mdcat/aggregate-calculator" },
+        ]}
+      >
+        <QuizDeck questions={c.samples} title={`${c.name} · ${s.name}`} more={{ label: `Practice all ${c.total} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+      </StudyDeck>
 
       {note && <Notes note={note} chapter={c.name} />}
 
@@ -121,7 +123,6 @@ export default async function Chapter({ params }: { params: Params }) {
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">Next: try the <a href="/mdcat/mock-test">free MDCAT mock test</a>, solve every <a href={chapterPapers(s.name, c.name).length ? chapterPapersPath(s.slug, c.slug) : `/mdcat/${s.slug}/past-papers`}>{c.name} past paper question</a>, check the <a href="/mdcat/syllabus">MDCAT syllabus</a> or work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
 
       <h2>More {s.name} chapters</h2>
       <div className="pub-grid">

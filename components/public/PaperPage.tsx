@@ -1,5 +1,6 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
+import PaperList, { paperHours } from "@/components/public/PaperList";
 import { boardPath, boards, bodyInfo, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
@@ -12,7 +13,6 @@ const who = (p: PaperData) => {
   const body = p.body ?? "UHS";
   return { body, region: bodyInfo[body]?.region ?? "Punjab", path: p.body ? boardPath(p.body, p.year) : paperPath(p.year) };
 };
-const allPapers = () => [...papers, ...boards].map((o) => ({ o, ...who(o) }));
 
 export const paperMeta = (p: PaperData) => {
   const w = who(p);
@@ -23,8 +23,9 @@ export const paperMeta = (p: PaperData) => {
   });
 };
 
-/* Minutes for the timed mode: one minute a question, as the real papers since 2025 allow (180 in 3 hours). */
-const minutes = (p: PaperData) => p.samples.length;
+/* Minutes for the timed mode: the time that paper was sat in (UHS papers by year, lib/site.ts paperMinutes; other
+   bodies three hours). */
+const minutes = (p: PaperData) => Math.round(paperHours(p) * 60);
 
 // `pattern` and `plain` described the old glance box, removed 2026-12-02; kept so the year pages need no change.
 export default function PaperPage({ p, note }: { p: PaperData; note: string; pattern?: string; plain?: boolean }) {
@@ -39,18 +40,13 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
         <p className="lede">
           Solve <b>all {p.total} questions of the {w.body} MDCAT {p.year} paper</b>, the one sat in {w.region}, free on this page. Every answer is explained in full.
         </p>
-        <div className="pub-acts" data-nosnippet>
-          <a className="x3-btn x3-blue" href="#solve">Solve the paper</a>
-          <a className="x3-btn x3-line" href={start}>Start free</a>
-        </div>
       </header>
 
-      <nav className="pp-jump pp-years" aria-label="Other papers">
-        {allPapers().slice(0, 30).map((x) => x.path === w.path ? <b key={x.path}>{x.body} {x.o.year}</b> : <a key={x.path} href={x.path}>{x.body} {x.o.year}</a>)}
-      </nav>
-
-      <h2 id="solve" className="pp-anchor">Solve the paper</h2>
-      <PaperDeck exam={minutes(p)} print groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
+      {/* The player straight under the title (2026-12-12, phones first): the run of year links and the "Solve the
+          paper" heading that used to stand above it moved below as "Other past papers". */}
+      <div id="solve" className="pp-anchor pp-deck">
+        <PaperDeck exam={minutes(p)} print groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
+      </div>
 
       {/* The answer key on its own, in the order the player numbers the questions (subject by subject): what people
           searching "MDCAT 2026 key" want, without opening each explanation. */}
@@ -83,6 +79,9 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
           </table>
         ))}
       </div>
+
+      <h2>Other past papers</h2>
+      <PaperList current={w.path} />
 
       <p className="note">
         {note}

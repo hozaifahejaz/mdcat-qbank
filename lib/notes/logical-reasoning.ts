@@ -112,7 +112,6 @@ export const logicalReasoning: Record<string, Note> = {
         "Chain the comparisons: Sara > Hina > Amna, so Amna is the shortest.",
         "If two people are each compared only with a third, their order between themselves is unknown.",
         "Total = rank from top + rank from bottom − 1.",
-        "Rank from bottom = total − rank from top + 1.",
       ] },
       { h: "Blood and coded relations", points: [
         "Work from the end of the phrase: \"my father's father's only son\" is my father.",

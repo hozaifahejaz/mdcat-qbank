@@ -59,17 +59,20 @@ export default async function FscHub({ params }: { params: Promise<{ hub: string
       </div>
 
       <h2>{name} chapters</h2>
-      <div className="pub-scroll"><table className="pub-table">
-        <thead><tr><th className="n">No.</th><th>Chapter, with free MCQs and notes</th></tr></thead>
-        <tbody>
-          {ch.map((c) => (
-            <tr key={c.name}>
-              <td className="n">{c.n}</td>
-              <td>{c.name}<small>{c.mdcat.length ? c.mdcat.map((m, i) => <span key={m.href}>{i ? ", " : ""}<a href={m.href}>{m.name} MCQs</a></span>) : "Board exam only"}</small></td>
-            </tr>
-          ))}
-        </tbody>
-      </table></div>
+      {/* The chapters as a numbered list, each row a link to its MDCAT chapter page (2026-12-12; was a table whose
+          rows did not read as links and sat in a card wider than itself). */}
+      <ol className="fsc-ch">
+        {ch.map((c) => {
+          const [first, ...more] = c.mdcat;
+          return (
+            <li key={c.name} className={first ? undefined : "board"}>
+              <span className="n">{c.n}</span>
+              {first ? <a href={first.href}><b>{c.name}</b><small>{c.mdcat.map((m) => `${m.name} MCQs`).join(", ")}</small></a> : <div><b>{c.name}</b><small>Board exam only</small></div>}
+              {more.length > 0 && <span className="also">{more.map((m) => <a key={m.href} href={m.href}>{m.name}</a>)}</span>}
+            </li>
+          );
+        })}
+      </ol>
       <p className="note">Chapters as numbered in the Punjab textbook. The linked pages are the MDCAT chapters with the same content: each has revision notes and free MCQs with answers and explanations. &quot;Board exam only&quot; chapters are not in the MDCAT syllabus.</p>
 
       <h2>Board exam and MDCAT together</h2>

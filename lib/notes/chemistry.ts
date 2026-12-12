@@ -93,7 +93,6 @@ export const chemistry: Record<string, Note> = {
       ] },
       { h: "Orbitals and their shapes", points: [
         "An s orbital is spherical; a p orbital is dumbbell-shaped and there are three (px, py, pz) at right angles.",
-        "The number of orbitals in a subshell is 2l + 1: one s, three p, five d, seven f.",
         "A d orbital has four lobes (except dz², which has two lobes and a ring); there are five d orbitals in each d subshell.",
         "When transition metals form ions, the 4s electrons are lost before the 3d ones: Fe²⁺ is [Ar] 3d⁶, Fe³⁺ is [Ar] 3d⁵.",
         "An atom with unpaired electrons is paramagnetic (drawn into a magnetic field); one with all electrons paired is diamagnetic.",
@@ -208,7 +207,6 @@ export const chemistry: Record<string, Note> = {
       { h: "Gas law calculations", points: [
         "Always use kelvin: T(K) = T(°C) + 273. Doubling the Celsius temperature does not double the volume.",
         "Combined gas law: P₁V₁/T₁ = P₂V₂/T₂ for a fixed amount of gas.",
-        "Avogadro's law: equal volumes of gases at the same temperature and pressure contain equal numbers of molecules.",
         "R = 0.0821 dm³ atm K⁻¹ mol⁻¹ = 8.314 J K⁻¹ mol⁻¹. Physically, R is the work done when one mole of gas is heated by 1 K at constant pressure.",
         "Graham's law: rate of diffusion is inversely proportional to the square root of molar mass, so H₂ diffuses four times faster than O₂.",
       ] },
@@ -438,12 +436,12 @@ export const chemistry: Record<string, Note> = {
       { h: "Types of bond", points: [
         "Atoms bond to reach the electron arrangement of a noble gas. Sodium loses one electron and chlorine gains it.",
         "An electronegativity difference below 0.4 gives a non-polar covalent bond, 0.4 to 1.8 a polar covalent bond, and above 1.8 an ionic bond.",
-        "In a coordinate bond both shared electrons come from one atom. NH₄⁺, H₃O⁺, CO and O₃ all contain one.",
+        "In a coordinate bond both shared electrons come from one atom. NH₄⁺, H₃O⁺, CO and O₃ all contain one; the Al₂Cl₆ dimer has two.",
         "The metallic bond comes from delocalised valence electrons. Its energy is about 100 to 150 kJ mol⁻¹.",
       ] },
       { h: "Polarity", points: [
         "The more electronegative atom pulls the shared pair closer and carries the partial negative charge.",
-        "Dipole moment is measured in Debye. Water has 1.85 D, which proves the molecule is bent.",
+        "Dipole moment = charge × distance, measured in debye. Water has 1.85 D, which proves the molecule is bent; NH₃ is polar because it is pyramidal.",
         "CO₂, BCl₃ and CCl₄ have polar bonds but zero dipole moment, because their shapes make the bond dipoles cancel.",
         "A trans isomer can be non-polar while the cis isomer is polar.",
       ] },
@@ -474,12 +472,10 @@ export const chemistry: Record<string, Note> = {
         "Triple bonds are shorter and stronger than double bonds, which are shorter and stronger than single bonds (C≡C < C=C < C–C in length).",
         "Bond length grows with atomic size: H–F is shorter than H–Cl, which is shorter than H–Br.",
         "A bond between atoms of very different electronegativity has partial ionic character, which also makes it stronger.",
-        "Dipole moment = charge x distance, measured in debye. H₂O and NH₃ have dipole moments because their lone pairs make them bent or pyramidal.",
       ] },
       { h: "Lone pairs and bond angles", points: [
         "Lone pairs repel more strongly than bond pairs, so they squeeze bond angles: CH₄ 109.5°, NH₃ 107°, H₂O 104.5°.",
         "BF₃ is trigonal planar (120°) with no lone pair; NH₃ is trigonal pyramidal with one lone pair.",
-        "Coordinate (dative) bonds form when one atom gives both electrons, as in NH₄⁺, H₃O⁺ and the Al₂Cl₆ dimer.",
         "In NH₄⁺ all four N–H bonds become identical once formed, so the ion is a regular tetrahedron.",
         "Hydrogen bonding needs H joined to N, O or F. It explains the high boiling point of water and why ice is less dense than liquid water.",
       ] },
@@ -910,7 +906,6 @@ export const chemistry: Record<string, Note> = {
         "The C=O carbon is partly positive, so nucleophiles attack it: this is nucleophilic addition.",
         "HCN adds to aldehydes and ketones to give cyanohydrins, which add one carbon to the chain.",
         "Sodium bisulphite adds to aldehydes and most methyl ketones, giving crystalline products that are used to separate them.",
-        "Aldehydes are more reactive than ketones: ketones have two electron-donating alkyl groups and more crowding round the carbonyl carbon.",
         "Aldol condensation needs an α-hydrogen; aldehydes without one, such as HCHO and benzaldehyde, undergo the Cannizzaro reaction instead.",
       ] },
       { h: "Acid strength", points: [

@@ -1,6 +1,6 @@
-import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import QuizDeck from "@/components/public/QuizDeck";
+import PaperDeck from "@/components/public/PaperDeck";
+import StudyDeck from "@/components/public/StudyDeck";
 import { akuMathematics, REASONING } from "@/lib/banks";
 import { signupHref } from "@/lib/exams";
 import { data, faqData, ld, round } from "@/lib/public";
@@ -47,27 +47,37 @@ export default function AkuSamples() {
         </p>
       </header>
 
-      <div className="pub-stats three">
-        <div><b>{count}</b><span>free questions here</span></div>
-        <a href="/aku-test/pattern"><b>{all}</b><span>MCQs in the test, see the pattern</span></a>
-        <div><b>{NEG_MARK}</b><span>off for a wrong answer in section 1</span></div>
+      {/* One player with a tab per set (2026-12-12): replaces three players stacked one under another. */}
+      <StudyDeck
+        title="The AKU test in numbers"
+        facts={[
+          { n: count, label: "Free questions here" },
+          { n: all, label: "MCQs in the test", href: "/aku-test/pattern" },
+          { n: NEG_MARK, label: "Off for a wrong answer in section 1" },
+        ]}
+        cta={{ label: `Practice all ${size} free`, href: start }}
+        links={[
+          { label: "AKU test pattern", href: "/aku-test/pattern" },
+          { label: "AKU question bank", href: "/aku-test" },
+          { label: "MDCAT vs NUMS vs AKU", href: "/guides/mdcat-vs-nums-vs-aku" },
+        ]}
+      >
+        <PaperDeck
+          all="All sets"
+          groups={[
+            ...sets.map((set, i) => ({ name: `Maths ${i + 1}`, qs: set.flatMap((m) => m.samples) })).filter((g) => g.qs.length),
+            ...(science.length ? [{ name: "Science", qs: science }] : []),
+          ]}
+          title="AKU sample questions"
+          more={{ label: `Practice all ${size} AKU MCQs`, href: start }}
+        />
+      </StudyDeck>
+
+      <h2>What the sets cover</h2>
+      <div className="pub-grid">
+        {sets.map((set, i) => set.length > 0 && <div key={i} className="tile"><b>Maths reasoning, set {i + 1}</b><small>{set.map((m) => m.c).join(", ")}</small></div>)}
+        {science.length > 0 && <div className="tile"><b>Science reasoning</b><small>Biology, Chemistry and Physics</small></div>}
       </div>
-
-      {sets.map((set, i) => set.length > 0 && (
-        <section key={i}>
-          <h2 className="with-mark"><PubMark subject="Mathematics" size="sm" />Maths reasoning, set {i + 1}</h2>
-          <QuizDeck questions={set.flatMap((m) => m.samples)} title={set.map((m) => m.c).slice(0, 2).join(", ") + " and more"} more={{ label: `Practice all ${size} AKU MCQs`, href: start }} />
-          <p className="note">Topics in this set: {set.map((m) => m.c).join(", ")}.</p>
-        </section>
-      ))}
-
-      {science.length > 0 && (
-        <section>
-          <h2>Science reasoning</h2>
-          <QuizDeck questions={science} title="Biology, Chemistry and Physics" more={{ label: `Practice all ${size} AKU MCQs`, href: start }} />
-        </section>
-      )}
-      <p className="note">Next: the <a href="/aku-test/pattern">AKU test pattern</a>, the <a href="/aku-test">AKU question bank</a> or <a href="/guides/mdcat-vs-nums-vs-aku">MDCAT vs NUMS vs AKU</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">
