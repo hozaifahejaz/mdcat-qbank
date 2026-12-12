@@ -215,7 +215,7 @@
 
 /* The question player (components/public/QuizDeck.tsx): one question at a time, a numbered strip above it, the
    actions below it, a score at the end. Without script it shows every question one under another. */
-.qz { max-width: 760px !important; margin-inline: auto; border-radius: 24px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow-lg); overflow: hidden; }
+.qz { max-width: 760px !important; margin-inline: auto; border-radius: 24px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow-lg); overflow: hidden; overflow: clip; }
 .qz-top { display: grid; gap: 14px; padding: 22px 24px 18px; border-bottom: 1px solid var(--x-line); }
 .qz-top p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .qz-top p b { font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; }
@@ -227,15 +227,31 @@
 .qz-nav button.wrong { color: #fff; background: #d23c3c; box-shadow: none; }
 .qz-nav button[aria-current].right, .qz-nav button[aria-current].wrong { box-shadow: 0 0 0 2px var(--x-card), 0 0 0 4px var(--x-ink); }
 .qz-nav button:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
-/* A long paper's numbers wrap into rows rather than one strip many screens wide. */
-.qz.js.qz-long .qz-nav { flex-wrap: wrap; }
+/* The numbers sit on one row that scrolls with the question (2026-12-12, phones first): a long set no longer wraps
+   into rows of squares above the question. A past paper's "All" button opens every number as a grid instead of the
+   question, and picking one closes it. A thin bar under the title shows how far along the set is. */
+.qz-bar { height: 3px; border-radius: 3px; background: var(--x-line); overflow: hidden; margin-top: -4px; }
+.qz-bar i { display: block; height: 100%; border-radius: inherit; background: var(--x-blue); }
+.qz:not(.js) .qz-bar, .qz:not(.js) .qz-all { display: none; }
+.qz-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.qz-row .qz-nav { flex: 1 1 auto; min-width: 0; }
+.qz.js.qz-long .qz-nav { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px; margin: -4px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.qz.js.qz-long .qz-nav::-webkit-scrollbar { display: none; }
 .qz.js.qz-long .qz-nav li { flex: none; }
-/* Phones: a short set (8 questions) stays on one row instead of leaving "8" alone on a second line. */
+.qz-all { all: unset; box-sizing: border-box; cursor: pointer; flex: none; height: 38px; padding: 0 14px; border-radius: 9px; font-size: .875rem; font-weight: 700; color: var(--x-ink); box-shadow: inset 0 0 0 1px var(--x-line); }
+.qz-all:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
+.qz-all[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--x-ink); }
+.qz.js.grid .qz-row { align-items: flex-start; }
+.qz.js.grid .qz-nav { flex-wrap: wrap; overflow: auto; max-height: min(56vh, 460px); -webkit-mask-image: none; mask-image: none; }
+.qz.js.grid .qz-cards, .qz.js.grid .qz-foot { display: none; }
+/* Phones: a short set (8 questions) fills one row instead of leaving "8" alone on a second line. */
 @media (max-width: 480px) {
   .qz:not(.qz-long) .qz-nav { flex-wrap: nowrap; gap: 4px; }
   .qz:not(.qz-long) .qz-nav li { flex: 1 1 0; min-width: 0; max-width: 38px; }
   .x3 .qz:not(.qz-long) .qz-nav button, .qz:not(.qz-long) .qz-nav button { width: 100%; }
 }
+/* Check answer and Next stay at the foot of the screen while a long explanation is read. */
+.qz.js .qz-foot { position: sticky; bottom: 0; z-index: 2; background: var(--x-card); }
 .pp-anchor { scroll-margin-top: 96px; }
 .pub .pp-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 0 auto 24px; font-weight: 600; }
 .pp-jump a { color: var(--x-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--x-line); }
@@ -271,7 +287,7 @@
   .qz-top { padding: 16px 16px 14px; }
   .qz-cards { padding: 4px; }
   .pub .qz .pq { padding: 14px 12px 6px; }
-  .qz.js .qz-foot { padding: 12px 16px 16px; }
+  .qz.js .qz-foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
   .qz-hint { display: none; }
   .qz-foot .x3-btn { flex: 1 1 0; }
 }
@@ -399,3 +415,108 @@
 .pub .xtable tr:last-child td { border-bottom: 0; }
 .pub .stem-table { display: block; margin: 10px 0; white-space: normal; font-size: .875em; font-weight: 400; }
 .pub .passage { display: block; margin-bottom: 12px; padding-left: 12px; border-left: 3px solid var(--x-line); font-weight: 400; }
+
+/* Past papers as one compact list (components/public/PaperList.tsx, 2026-12-12): a block per body, the years as
+   joined cells, newest first; the paper being read is marked. */
+.ppl { display: grid; gap: 14px; max-width: 1000px; }
+.ppl-group { border-radius: 22px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow); overflow: hidden; }
+.pub .ppl h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0; padding: 18px 22px 14px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; border-bottom: 1px solid var(--x-line); }
+.ppl h3 span { font-size: .875rem; font-weight: 500; color: var(--x-mute); letter-spacing: 0; }
+.ppl ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin-right: -1px; margin-bottom: -1px; }
+.ppl li { box-shadow: inset -1px -1px 0 var(--x-line); }
+.ppl a { display: grid; gap: 2px; padding: 14px 20px; color: var(--x-ink); }
+.ppl a b { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ppl a span { font-size: .8125rem; color: var(--x-mute); white-space: nowrap; }
+.ppl a[aria-current] { background: color-mix(in srgb, var(--x-blue) 7%, var(--x-card)); }
+.ppl a[aria-current] b { color: var(--x-blue); }
+@media (hover: hover) { .ppl a:hover { background: var(--x-bg); } .ppl a:hover b { color: var(--x-blue); } }
+@media (max-width: 480px) { .ppl ul { grid-template-columns: 1fr 1fr; } .ppl a { padding: 12px 16px; } .pub .ppl h3 { padding: 16px 16px 12px; } }
+
+/* A paper's player sits straight under its title, over the waves. */
+.pub-main.under-hero > .pp-deck:first-child, .pub-main.under-hero > .qz:first-child { position: relative; z-index: 1; margin-top: -72px; }
+.pub .pp-after { margin-top: 28px; }
+@media (max-width: 640px) { .pub-main.under-hero > .pp-deck:first-child, .pub-main.under-hero > .qz:first-child { margin-top: -64px; } }
+.qz.js.grid .qz-row { flex-wrap: wrap; }
+.qz.js.grid .qz-row .qz-nav { flex-basis: 100%; }
+.qz.js.grid .qz-all { order: -1; margin-left: auto; }
+/* Phones: the subject tabs already say what is being solved, so a paper's title line gives way to the count. */
+@media (max-width: 640px) {
+  .pd.js .qz-top { gap: 12px; }
+  .pd.js .qz-top p b { display: none; }
+  .pd-tools .x3-btn { height: 34px; padding-inline: 12px; }
+}
+@media (max-width: 640px) {
+  .pd.js .qz-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .pd.js .qz-top > * { grid-column: 1 / -1; }
+  .pd.js .qz-top > p { grid-column: 1; grid-row: 2; }
+  .pd.js .qz-top > .pd-tools { grid-column: 2; grid-row: 2; flex-wrap: nowrap; }
+  .pd.js .pd-tools [data-pd-exam] { margin-right: 0; }
+  .pd.js .pd-tools .pd-clock { margin-right: 4px; }
+  .pd-tools .pd-long { display: none; }
+}
+@media (max-width: 640px) { .pub-hero.gd-hero { padding-top: 36px; } }
+
+/* A study page's player with its side panel (components/public/StudyDeck.tsx, 2026-12-12). */
+.pub-main > .sd { max-width: 1100px; }
+.sd { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.sd .qz { max-width: none !important; }
+.sd-side { position: sticky; top: 92px; display: grid; gap: 18px; padding: 22px; border-radius: 22px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow); }
+.sd-facts { margin: 0; display: grid; }
+.sd-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--x-line); }
+.sd-facts > div:first-child { padding-top: 0; }
+.sd-facts dt { font-size: .9375rem; line-height: 1.4; color: var(--x-mute); }
+.sd-facts dt a { color: inherit; text-decoration: underline; text-decoration-color: var(--x-line); text-underline-offset: 3px; }
+.sd-facts dd { margin: 0; white-space: nowrap; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--x-ink); }
+.sd-cta.x3-btn { display: flex; justify-content: center; width: 100%; height: 46px; }
+.sd-links { list-style: none; margin: -6px 0 -10px; padding: 0; }
+.sd-links a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: .9375rem; font-weight: 600; color: var(--x-ink); }
+.sd-links li + li a { border-top: 1px solid var(--x-line); }
+.sd-links a::after { content: "→"; color: var(--x-faint); }
+@media (hover: hover) { .sd-links a:hover, .sd-facts dt a:hover { color: var(--x-blue); } }
+.pub-main.under-hero > .sd:first-child { position: relative; z-index: 1; margin-top: -72px; }
+@media (max-width: 960px) {
+  .sd { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 760px; }
+  .sd-side { position: static; }
+}
+@media (max-width: 640px) { .pub-main.under-hero > .sd:first-child { margin-top: -64px; } .sd-side { padding: 18px; border-radius: 20px; } }
+
+/* Tiles: the name, with its small line always under it, so a grid reads the same in every cell (2026-12-12; a short
+   name used to put its line on the right and a long one under it). */
+.pub .tile { display: grid; align-content: center; justify-content: stretch; gap: 3px; }
+.pub .tile > :first-child { flex: none; }
+.pub-main.under-hero > .pub-grid:first-child { position: relative; z-index: 1; margin-top: -72px; }
+@media (max-width: 640px) { .pub-main.under-hero > .pub-grid:first-child { margin-top: -64px; } }
+
+/* Most repeated MCQs: each subject's heaviest chapters as bars, two blocks a row. */
+.pub-main > .mr-cols { max-width: 1000px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.mr-cols .mr-sub { max-width: none; margin: 0; padding: 22px 24px; }
+.pub .mr-sub h3.with-mark { justify-content: flex-start; margin: 0 0 4px; }
+.mr-sub h3 a { margin-left: auto; font-size: .875rem; font-weight: 500; color: var(--x-mute); }
+@media (max-width: 760px) { .pub-main > .mr-cols { grid-template-columns: minmax(0, 1fr); } .mr-cols .mr-sub { padding: 18px; } }
+
+/* FSc subject pages (app/fsc-pre-medical/[hub]): the book's chapters as numbered rows, each a link to its MDCAT
+   chapter page; chapters only in the board exam are plain and quieter. */
+.pub-main > .fsc-ch { max-width: 760px; list-style: none; padding: 0; border-radius: 22px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line), var(--x-shadow); overflow: hidden; }
+.fsc-ch li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; }
+.fsc-ch li + li { border-top: 1px solid var(--x-line); }
+.fsc-ch .n { align-self: stretch; display: grid; place-items: center; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--x-mute); border-right: 1px solid var(--x-line); }
+.fsc-ch li > a, .fsc-ch li > div { display: grid; gap: 2px; padding: 14px 18px; color: var(--x-ink); }
+.fsc-ch li > a { padding-right: 44px; position: relative; }
+.fsc-ch li > a::after { content: "→"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--x-faint); }
+.fsc-ch b { font-weight: 600; letter-spacing: -0.01em; }
+.fsc-ch small { font-size: .875rem; color: var(--x-mute); }
+.fsc-ch li > a small { color: var(--x-blue); }
+.fsc-ch li.board b, .fsc-ch li.board .n { color: var(--x-mute); font-weight: 500; }
+.fsc-ch .also { display: flex; gap: 10px; padding-right: 18px; font-size: .875rem; }
+.fsc-ch .also a { color: var(--x-blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .fsc-ch li > a:hover { background: var(--x-bg); } .fsc-ch li > a:hover b { color: var(--x-blue); } }
+@media (max-width: 480px) { .fsc-ch li { grid-template-columns: 40px minmax(0, 1fr); } .fsc-ch .also { grid-column: 2; padding: 0 18px 12px; } .fsc-ch li > a, .fsc-ch li > div { padding: 12px 14px; } .fsc-ch li > a { padding-right: 36px; } .fsc-ch li > a::after { right: 14px; } }
+
+/* A page's plain numbered steps and closing line (no class of their own) read as steps and a note, not loose text. */
+.pub-main > ol:not([class]) { max-width: 760px; list-style: none; counter-reset: st; padding: 0; display: grid; gap: 10px; }
+.pub-main > ol:not([class]) > li { counter-increment: st; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 20px; border-radius: 16px; background: var(--x-card); box-shadow: inset 0 0 0 1px var(--x-line); line-height: 1.6; }
+.pub-main > ol:not([class]) > li::before { content: counter(st); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; font-weight: 800; font-size: .875rem; color: var(--x-blue); background: color-mix(in srgb, var(--x-blue) 9%, transparent); }
+.pub-main > p:not([class]) { max-width: 760px; margin-top: 18px; text-align: center; color: var(--x-mute); line-height: 1.6; }
+.pub-main > p:not([class]) a { color: var(--x-blue); text-decoration: underline; text-underline-offset: 3px; }
+/* Pages that open on a player keep their title band shorter, so the question starts higher. */
+@media (min-width: 641px) { .pub:has(.pub-main > :first-child:is(.sd, .pp-deck)) .pub-hero.gd-hero { padding-top: 56px; } }

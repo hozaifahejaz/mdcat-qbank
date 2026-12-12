@@ -1,6 +1,7 @@
 import Shell from "@/components/public/Shell";
-import { Drawn, ToolHead, ToolHero } from "@/components/public/Drawn";
-import { boardPath, boards, bodyInfo, data, faqData, ld, mdcat, paperPath, papers, slug, subjects } from "@/lib/public";
+import { ToolHead, ToolHero } from "@/components/public/Drawn";
+import PaperList from "@/components/public/PaperList";
+import { boards, data, faqData, ld, mdcat, papers, slug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { paper as split } from "@/lib/site";
 import "../../landing-new.css";
@@ -39,37 +40,7 @@ export default function PastPapers() {
         <ToolHero kicker="Solved, chapter by chapter" title="MDCAT past papers" accent="with answers" left="papers" right="pencil"
           sub={<>Every question answered and explained, so you see <b>where the marks come from</b>.</>} />
 
-        {papers.map((x) => (
-          <article key={x.year} className="tl-paper x3-card">
-            <div className="stub"><Drawn name="papers" /></div>
-            <div className="body">
-              <small>Punjab · {x.year}</small>
-              <h3>UHS MDCAT {x.year} paper</h3>
-              <dl>
-                <div><dt>Questions</dt><dd>{x.total}</dd></div>
-                <div><dt>Time</dt><dd>{x.year >= 2022 && x.year <= 2024 ? 3.5 : x.year <= 2019 ? 2.5 : mdcat.hours} hours</dd></div>
-                <div><dt>Solved free</dt><dd>{x.samples.length >= x.total ? "All" : x.samples.length}</dd></div>
-              </dl>
-              <div className="tl-acts"><a className="x3-btn x3-blue" href={paperPath(x.year)}>Open the paper</a></div>
-            </div>
-          </article>
-        ))}
-
-        {boards.map((x) => (
-          <article key={x.body! + x.year} className="tl-paper x3-card">
-            <div className="stub"><Drawn name="papers" /></div>
-            <div className="body">
-              <small>{bodyInfo[x.body!]?.region} · {x.year}</small>
-              <h3>{x.body} MDCAT {x.year} paper</h3>
-              <dl>
-                <div><dt>Questions</dt><dd>{x.total}</dd></div>
-                <div><dt>Time</dt><dd>{mdcat.hours} hours</dd></div>
-                <div><dt>Solved free</dt><dd>{x.samples.length >= x.total ? "All" : x.samples.length}</dd></div>
-              </dl>
-              <div className="tl-acts"><a className="x3-btn x3-blue" href={boardPath(x.body!, x.year)}>Open the paper</a></div>
-            </div>
-          </article>
-        ))}
+        <PaperList />
 
         <section className="tl-sec">
           <ToolHead title="Most tested chapters" sub={<>Questions per chapter in the {p.year} paper. Every paper since 2008: <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage</a>.</>} />

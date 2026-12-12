@@ -21,15 +21,21 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
         </div>
         {(exam || print) && (
           <div className="pd-tools">
-            {exam && <button type="button" className="x3-btn hm-ghost" data-pd-exam={exam}>Timed paper, {exam} min</button>}
+            {exam && <button type="button" className="x3-btn hm-ghost" data-pd-exam={exam} aria-label={`Timed paper, ${exam} minutes`}>Timed<span className="pd-long"> paper,</span> {exam} min</button>}
             <span className="pd-clock" data-pd-clock hidden></span>
             {print && <button type="button" className="x3-btn hm-ghost" data-pd-print>Print</button>}
           </div>
         )}
         <p><b data-pd-title>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
-        <ol className="qz-nav" aria-label="Questions">
-          {all.map((x, i) => <li key={x.q.id}><button type="button" data-qz-go={i} aria-label={`Question ${i + 1}`}>{i + 1}</button></li>)}
-        </ol>
+        <div className="qz-bar" aria-hidden="true"><i data-qz-bar style={{ width: `${100 / n}%` }} /></div>
+        {/* One scrolling row of numbers that follows the question; "All" opens every number as a grid to jump from
+            (2026-12-12: the full grid of 200+ numbers used to stand between the visitor and question 1). */}
+        <div className="qz-row">
+          <ol className="qz-nav" aria-label="Questions">
+            {all.map((x, i) => <li key={x.q.id}><button type="button" data-qz-go={i} aria-label={`Question ${i + 1}`}>{i + 1}</button></li>)}
+          </ol>
+          {n > 60 && <button type="button" className="qz-all" data-qz-all aria-expanded="false">All</button>}
+        </div>
       </div>
       <div className="qz-cards">
         {all.map((x, i) => <div key={x.q.id} className="pd-q" data-sub={x.sub}><Question q={x.q} n={i + 1} /></div>)}
@@ -61,7 +67,8 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
 const DECK = `(function(){var s=document.currentScript,r=s&&s.closest("[data-pd]");if(!r||r.dataset.on)return;r.dataset.on=1;r.classList.add("js");
 var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),subs=cards.map(function(c){return c.parentNode.dataset.sub}),nav=r.querySelector(".qz-nav"),tabs=[].slice.call(r.querySelectorAll("[data-pd-tab]"));
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),of=r.querySelector("[data-pd-of]"),ttl=r.querySelector("[data-pd-title]"),base=ttl.textContent;
-var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]");
+var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]"),bar=r.querySelector("[data-qz-bar]"),allB=r.querySelector("[data-qz-all]");
+function grid(o){if(!allB)return;r.classList.toggle("grid",o);allB.setAttribute("aria-expanded",o?"true":"false");allB.textContent=o?"Close":"All";if(!o&&go[cur])nav.scrollLeft=go[cur].offsetLeft-nav.clientWidth/2+18}
 function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function btns(c){return [].slice.call(cards[c].querySelectorAll("ol.pick button"))}
 function mark(i){var c=L[i];go[i].className=done[c]?(ok[c]?"right":"wrong"):(ex&&sel[c]!=null?"ans":"")}
@@ -70,7 +77,7 @@ function set(m){mode=m;tabs.forEach(function(t){t.setAttribute("aria-selected",t
 L=cards.map(function(c,k){return k}).filter(function(k){return !m||subs[k]===m});if(!m&&tabs.length>1)mix(L);
 ttl.textContent=m?m+" \\u00b7 "+base:tabs.length>1?base+", mixed":base;of.textContent="of "+L.length+" right";r.classList.remove("over");fin.hidden=true;build();show(0)}
 function show(i){cur=i;var c=L[i];cards.forEach(function(x,k){x.classList.toggle("on",k===c)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
-count.textContent="Question "+(i+1)+" of "+L.length;prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
+count.textContent="Question "+(i+1)+" of "+L.length;bar.style.width=(i+1)/L.length*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
 if(ex){main.disabled=false;main.textContent=i<L.length-1?"Next question":"Finish the paper";hint.textContent=sel[c]!=null?"Answer saved.":"Pick an answer, or move on."}
 else if(done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score";hint.textContent=ok[c]?"Right.":"Not quite. Read why below."}
 else{main.textContent="Check answer";main.disabled=sel[c]==null;hint.textContent="Pick an answer, then check it."}}
@@ -79,7 +86,7 @@ function grade(c){var a=+cards[c].querySelector("ol.pick").dataset.a,bs=btns(c);
 bs.forEach(function(b,j){b.classList.remove("on");if(j===a)b.classList.add("right");else if(j===sel[c])b.classList.add("wrong");b.disabled=true});
 cards[c].classList.add("checked");var d=cards[c].querySelector("details");if(d)d.open=true}
 function check(c){grade(c);mark(cur);show(cur)}
-function finish(){var n=L.filter(function(c){return ok[c]}).length,N=L.length;count.textContent="Your score";go.forEach(function(g){g.removeAttribute("aria-current")});r.classList.add("over");fin.hidden=false;r.querySelector("[data-qz-score]").textContent=n;
+function finish(){var n=L.filter(function(c){return ok[c]}).length,N=L.length;count.textContent="Your score";bar.style.width="100%";grid(false);go.forEach(function(g){g.removeAttribute("aria-current")});r.classList.add("over");fin.hidden=false;r.querySelector("[data-qz-score]").textContent=n;
 r.querySelector("[data-qz-line]").textContent=n===N?"Every one right. The full bank has many more like these.":n>=N/2?"A good start. Keep practicing to lock it in.":"Read the explanations again, then keep practicing."}
 function fmt(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
 function stop(){clearInterval(tick);tick=0;clock.hidden=true;if(exB)exB.hidden=false;r.classList.remove("exam")}
@@ -88,15 +95,16 @@ function clear(){cards.forEach(function(x,c){sel[c]=ok[c]=done[c]=undefined;x.cl
 function startExam(){clear();ex=1;mode="";tabs.forEach(function(t){t.setAttribute("aria-selected","false")});L=cards.map(function(c,k){return k});
 ttl.textContent=base+", timed";of.textContent="of "+L.length+" right";r.classList.remove("over");r.classList.add("exam");fin.hidden=true;build();show(0);
 left=+exB.dataset.pdExam*60;exB.hidden=true;clock.hidden=false;clock.textContent=fmt(left);clearInterval(tick);tick=setInterval(function(){left--;clock.textContent=fmt(Math.max(left,0));if(left<=0)end()},1000);top()}
-function top(){if(r.getBoundingClientRect().top<0)r.scrollIntoView({block:"start"})}
+function top(){if(r.getBoundingClientRect().top<70)r.scrollIntoView({block:"start"})}
 function reset(){if(ex){ex=0;stop()}L.forEach(function(c){sel[c]=ok[c]=done[c]=undefined;cards[c].classList.remove("checked");var d=cards[c].querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})});set(mode)}
 r.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!r.contains(t))return;
+if(allB&&t===allB){grid(!r.classList.contains("grid"));return}
 if(t===exB){startExam();return}
 if(t===prB){window.print();return}
 if(t.hasAttribute("data-pd-tab")&&ex)return;
 if(t.hasAttribute("data-pd-tab")){if(t.dataset.pdTab!==mode||!mode)set(t.dataset.pdTab);return}
 if(t.closest("ol.pick")){var c=cards.indexOf(t.closest(".pq"));pick(c,btns(c).indexOf(t));return}
-if(t.hasAttribute("data-qz-go")){r.classList.remove("over");fin.hidden=true;show(+t.dataset.qzGo);return}
+if(t.hasAttribute("data-qz-go")){r.classList.remove("over");fin.hidden=true;var w=r.classList.contains("grid");show(+t.dataset.qzGo);if(w){grid(false);top()}return}
 if(t===prev){if(cur>0)show(cur-1);return}
 if(t===main&&ex){if(cur<L.length-1){show(cur+1);top()}else end();return}
 if(t===main){var c2=L[cur];if(!done[c2]){if(sel[c2]!=null)check(c2)}else if(cur<L.length-1){show(cur+1);top()}else{finish();top()}return}

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
+import StudyDeck from "@/components/public/StudyDeck";
 import { topicPath, topics } from "@/lib/topics";
 import { signupHref } from "@/lib/exams";
 import { data, faqData, ld, mdcat, subjectBySlug, subjects } from "@/lib/public";
@@ -43,13 +44,6 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         <h1>MDCAT {s.name} MCQs{" "}<br /><span>by chapter</span></h1>
       </header>
 
-      <div className="pub-stats three">
-        <div><b>{s.count} of {mdcat.mcqs}</b><span>questions in the paper</span></div>
-        <div><b>{s.chapters.length}</b><span>chapters in the syllabus</span></div>
-        <div><b>{s.total.toLocaleString("en-GB")}</b><span>practice MCQs in the bank</span></div>
-      </div>
-
-      <h2>{s.name} chapters</h2>
       <div className="pub-grid">
         {s.chapters.map((c) => (
           <a key={c.slug} className="tile" href={`/mdcat/${s.slug}/${c.slug}`}>
@@ -59,7 +53,6 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
         ))}
       </div>
 
-      <p className="note">Solve every {s.name} question from the UHS papers, sorted by chapter: <a href={`/mdcat/${s.slug}/past-papers`}>MDCAT {s.name} past papers</a>.</p>
 
       {topics.some((t) => t.subject.slug === s.slug) && (
         <>
@@ -75,7 +68,22 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
       {mixed.length > 0 && (
         <>
           <h2>Try {mixed.length} mixed {s.name} MCQs</h2>
-          <QuizDeck questions={mixed} title={`MDCAT ${s.name} · mixed`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+          <StudyDeck
+            title={`MDCAT ${s.name} in numbers`}
+            facts={[
+              { n: `${s.count} of ${mdcat.mcqs}`, label: "Questions in the paper" },
+              { n: s.chapters.length, label: "Chapters in the syllabus", href: "/mdcat/syllabus" },
+              { n: s.total.toLocaleString("en-GB"), label: "MCQs in the bank" },
+            ]}
+            cta={{ label: `Practice ${s.name} free`, href: signupHref({ area: "medical", exam: "mdcat" }) }}
+            links={[
+              { label: `${s.name} past papers by chapter`, href: `/mdcat/${s.slug}/past-papers` },
+              { label: "Free MDCAT mock test", href: "/mdcat/mock-test" },
+              { label: "Past papers with answers", href: "/mdcat/past-papers" },
+            ]}
+          >
+            <QuizDeck questions={mixed} title={`MDCAT ${s.name} · mixed`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+          </StudyDeck>
         </>
       )}
 
@@ -83,7 +91,6 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
       <div className="pub-faq">
         {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
-      <p className="note">Next: see the <a href="/mdcat/syllabus">full MDCAT syllabus</a>, the <a href="/mdcat/past-papers">past papers with answers</a> or sit the <a href="/mdcat/mock-test">free mock test</a>.</p>
 
       <h2>Other subjects</h2>
       <div className="pub-grid">
