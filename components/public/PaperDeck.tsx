@@ -31,18 +31,22 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
         {/* One scrolling row of numbers that follows the question; "All" opens every number as a grid to jump from
             (2026-12-12: the full grid of 200+ numbers used to stand between the visitor and question 1). */}
         <div className="qz-row">
+          <div className="qz-sheet-h"><b>Navigator</b><button type="button" className="qz-close" data-qz-close>Close</button></div>
           <ol className="qz-nav" aria-label="Questions">
             {all.map((x, i) => <li key={x.q.id}><button type="button" data-qz-go={i} aria-label={`Question ${i + 1}`}>{i + 1}</button></li>)}
           </ol>
           {n > 60 && <button type="button" className="qz-all" data-qz-all aria-expanded="false">All</button>}
+          <ul className="qz-legend" aria-hidden="true"><li><i className="right" />Correct</li><li><i className="wrong" />Incorrect</li><li><i />Not answered</li></ul>
         </div>
       </div>
       <div className="qz-cards">
         {all.map((x, i) => <div key={x.q.id} className="pd-q" data-sub={x.sub}><Question q={x.q} n={i + 1} /></div>)}
       </div>
+      <div className="qz-sub"><button type="button" className="qz-submit" data-qz-submit disabled>Submit</button></div>
       <div className="qz-foot">
         <button type="button" className="x3-btn hm-ghost" data-qz-prev>Previous</button>
         <span className="qz-hint">Pick an answer, then check it.</span>
+        <button type="button" className="qz-pal" data-qz-pal aria-label="Navigator">Navigator</button>
         <button type="button" className="x3-btn x3-blue" data-qz-main>Check answer</button>
       </div>
       <div className="qz-done" hidden>
@@ -59,6 +63,7 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
           <ol>{all.map((x) => <li key={x.q.id}>{"ABCD"[x.q.answer]}</li>)}</ol>
         </div>
       )}
+      <button type="button" className="qz-scrim" data-qz-close aria-label="Close" tabIndex={-1} />
       <script dangerouslySetInnerHTML={{ __html: DECK }} />
     </section>
   );
@@ -68,6 +73,10 @@ const DECK = `(function(){var s=document.currentScript,r=s&&s.closest("[data-pd]
 var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),subs=cards.map(function(c){return c.parentNode.dataset.sub}),nav=r.querySelector(".qz-nav"),tabs=[].slice.call(r.querySelectorAll("[data-pd-tab]"));
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),of=r.querySelector("[data-pd-of]"),ttl=r.querySelector("[data-pd-title]"),base=ttl.textContent;
 var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]"),bar=r.querySelector("[data-qz-bar]"),allB=r.querySelector("[data-qz-all]");
+var sub=r.querySelector("[data-qz-submit]"),subW=sub.parentNode,palB=r.querySelector("[data-qz-pal]"),ph=window.matchMedia("(max-width: 640px)");
+function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b><span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
+function sheet(o){r.classList.toggle("sheet",o);document.body.classList.toggle("qz-open",o);if(o){var g=r.querySelector(".qz-nav [aria-current]");if(g)g.scrollIntoView({block:"nearest"})}}
+
 function grid(o){if(!allB)return;r.classList.toggle("grid",o);allB.setAttribute("aria-expanded",o?"true":"false");allB.textContent=o?"Close":"All";if(!o&&go[cur])nav.scrollLeft=go[cur].offsetLeft-nav.clientWidth/2+18}
 function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function btns(c){return [].slice.call(cards[c].querySelectorAll("ol.pick button"))}
@@ -80,23 +89,24 @@ function show(i){cur=i;var c=L[i];cards.forEach(function(x,k){x.classList.toggle
 count.textContent="Question "+(i+1)+" of "+L.length;bar.style.width=(i+1)/L.length*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
 if(ex){main.disabled=false;main.textContent=i<L.length-1?"Next question":"Finish the paper";hint.textContent=sel[c]!=null?"Answer saved.":"Pick an answer, or move on."}
 else if(done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score";hint.textContent=ok[c]?"Right.":"Not quite. Read why below."}
-else{main.textContent="Check answer";main.disabled=sel[c]==null;hint.textContent="Pick an answer, then check it."}}
+else{main.textContent="Check answer";main.disabled=sel[c]==null;hint.textContent="Pick an answer, then check it."}
+subW.hidden=!!(ex||done[c]);sub.disabled=sel[c]==null;if(ph.matches&&!ex&&!done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next":"See your score"}if(ph.matches){if(main.textContent==="Next question")main.textContent="Next";else if(main.textContent==="Finish the paper")main.textContent="Finish"}}
 function pick(c,k){if(done[c])return;sel[c]=k;btns(c).forEach(function(b,j){b.classList.toggle("on",j===k)});if(ex)mark(cur);show(cur)}
 function grade(c){var a=+cards[c].querySelector("ol.pick").dataset.a,bs=btns(c);done[c]=1;ok[c]=sel[c]===a;
 bs.forEach(function(b,j){b.classList.remove("on");if(j===a)b.classList.add("right");else if(j===sel[c])b.classList.add("wrong");b.disabled=true});
-cards[c].classList.add("checked");var d=cards[c].querySelector("details");if(d)d.open=true}
+cards[c].classList.add("checked");verdict(cards[c],a,sel[c]);var d=cards[c].querySelector("details");if(d)d.open=true}
 function check(c){grade(c);mark(cur);show(cur)}
 function finish(){var n=L.filter(function(c){return ok[c]}).length,N=L.length;count.textContent="Your score";bar.style.width="100%";grid(false);go.forEach(function(g){g.removeAttribute("aria-current")});r.classList.add("over");fin.hidden=false;r.querySelector("[data-qz-score]").textContent=n;
 r.querySelector("[data-qz-line]").textContent=n===N?"Every one right. The full bank has many more like these.":n>=N/2?"A good start. Keep practicing to lock it in.":"Read the explanations again, then keep practicing."}
 function fmt(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
 function stop(){clearInterval(tick);tick=0;clock.hidden=true;if(exB)exB.hidden=false;r.classList.remove("exam")}
 function end(){if(!ex)return;ex=0;stop();L.forEach(function(c){if(!done[c])grade(c)});L.forEach(function(c,i){mark(i)});finish();top()}
-function clear(){cards.forEach(function(x,c){sel[c]=ok[c]=done[c]=undefined;x.classList.remove("checked");var d=x.querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})})}
+function clear(){cards.forEach(function(x,c){sel[c]=ok[c]=done[c]=undefined;x.classList.remove("checked");var v0=x.querySelector(".qz-verdict");if(v0)v0.remove();var d=x.querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})})}
 function startExam(){clear();ex=1;mode="";tabs.forEach(function(t){t.setAttribute("aria-selected","false")});L=cards.map(function(c,k){return k});
 ttl.textContent=base+", timed";of.textContent="of "+L.length+" right";r.classList.remove("over");r.classList.add("exam");fin.hidden=true;build();show(0);
 left=+exB.dataset.pdExam*60;exB.hidden=true;clock.hidden=false;clock.textContent=fmt(left);clearInterval(tick);tick=setInterval(function(){left--;clock.textContent=fmt(Math.max(left,0));if(left<=0)end()},1000);top()}
 function top(){if(r.getBoundingClientRect().top<70)r.scrollIntoView({block:"start"})}
-function reset(){if(ex){ex=0;stop()}L.forEach(function(c){sel[c]=ok[c]=done[c]=undefined;cards[c].classList.remove("checked");var d=cards[c].querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})});set(mode)}
+function reset(){if(ex){ex=0;stop()}L.forEach(function(c){sel[c]=ok[c]=done[c]=undefined;cards[c].classList.remove("checked");var v1=cards[c].querySelector(".qz-verdict");if(v1)v1.remove();var d=cards[c].querySelector("details");if(d)d.open=false;btns(c).forEach(function(b){b.className="";b.disabled=false})});set(mode)}
 r.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!r.contains(t))return;
 if(allB&&t===allB){grid(!r.classList.contains("grid"));return}
 if(t===exB){startExam();return}
@@ -104,11 +114,16 @@ if(t===prB){window.print();return}
 if(t.hasAttribute("data-pd-tab")&&ex)return;
 if(t.hasAttribute("data-pd-tab")){if(t.dataset.pdTab!==mode||!mode)set(t.dataset.pdTab);return}
 if(t.closest("ol.pick")){var c=cards.indexOf(t.closest(".pq"));pick(c,btns(c).indexOf(t));return}
-if(t.hasAttribute("data-qz-go")){r.classList.remove("over");fin.hidden=true;var w=r.classList.contains("grid");show(+t.dataset.qzGo);if(w){grid(false);top()}return}
+if(t.hasAttribute("data-qz-close")){sheet(false);return}
+if(t===palB){grid(false);sheet(true);return}
+if(t===sub){var c3=L[cur];if(sel[c3]!=null&&!done[c3])check(c3);return}
+if(t.hasAttribute("data-qz-go")){r.classList.remove("over");fin.hidden=true;var w=r.classList.contains("grid")||r.classList.contains("sheet");sheet(false);show(+t.dataset.qzGo);if(w){grid(false);top()}return}
 if(t===prev){if(cur>0)show(cur-1);return}
 if(t===main&&ex){if(cur<L.length-1){show(cur+1);top()}else end();return}
-if(t===main){var c2=L[cur];if(!done[c2]){if(sel[c2]!=null)check(c2)}else if(cur<L.length-1){show(cur+1);top()}else{finish();top()}return}
+if(t===main){var c2=L[cur];if(!done[c2]&&!ph.matches){if(sel[c2]!=null)check(c2)}else if(cur<L.length-1){show(cur+1);top()}else{finish();top()}return}
 if(t.hasAttribute("data-qz-again"))reset()});
 r.addEventListener("keydown",function(e){if(e.target.closest("input,textarea,summary,[role=tab]"))return;var k=e.key.toUpperCase(),m="ABCD".indexOf(k),c=L[cur];if(m<0&&/^[1-4]$/.test(k))m=+k-1;
 if(m>=0&&m<btns(c).length&&!r.classList.contains("over")){pick(c,m);e.preventDefault()}else if(e.key==="Enter"&&e.target.tagName!=="A"&&!e.target.closest("ol.pick")&&e.target!==main){main.click();e.preventDefault()}});
+if(ph.addEventListener)ph.addEventListener("change",function(){sheet(false);show(cur)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&r.classList.contains("sheet"))sheet(false)});
 set("")})()`;

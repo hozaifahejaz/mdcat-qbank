@@ -520,3 +520,80 @@
 .pub-main > p:not([class]) a { color: var(--x-blue); text-decoration: underline; text-underline-offset: 3px; }
 /* Pages that open on a player keep their title band shorter, so the question starts higher. */
 @media (min-width: 641px) { .pub:has(.pub-main > :first-child:is(.sd, .pp-deck)) .pub-hero.gd-hero { padding-top: 56px; } }
+
+/* The player on a phone looks and works like the question screen in the app (2026-12-12, Huzaifa: "same ui of
+   question player as in the app"): edge to edge, radio options, Submit under the options, a result strip and an
+   Explanation tab after it, and Previous · Navigator · Next at the foot, the Navigator opening as a bottom sheet.
+   Elements only the phone uses are hidden on wider screens. */
+.qz-sub, .qz-pal, .qz-scrim, .qz-sheet-h, .qz-legend { display: none; }
+.qz-verdict { display: none; }
+@media (max-width: 640px) {
+  .pub .qz.js { margin-inline: calc(50% - 50vw); border-radius: 0; box-shadow: 0 -1px 0 var(--x-line), 0 1px 0 var(--x-line); }
+  .pub .qz.js .qz-top { padding: 12px 16px 0; gap: 10px; border-bottom: 0; }
+  .pub .qz.js .qz-top > p b { font-size: .9375rem; }
+  .pub .qz.js .qz-bar { margin: 0 -16px; border-radius: 0; height: 3px; }
+  .pub .qz.js .qz-row { display: none; }
+  .pub .qz.js .qz-cards { padding: 0; }
+  .pub .qz.js .pq { padding: 18px 16px 6px; border-radius: 0; gap: 12px; }
+  .x3.gd .qz.js .pq h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.6; }
+  .pub .qz.js .pq ol.pick { gap: 4px; }
+  .x3.gd .qz.js .pq ol.pick button { display: grid; grid-template-columns: 20px auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px 10px 8px; border-radius: 10px; box-shadow: none; font-size: 1rem; font-weight: 500; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+  .x3.gd .qz.js .pq ol.pick button::before { content: ""; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--x-mute); background: var(--x-card); }
+  .x3.gd .qz.js .pq ol.pick button b { width: auto; font-weight: 700; }
+  .x3.gd .qz.js .pq ol.pick button b::after { content: "."; }
+  .pub .qz.js .pq ol.pick button.on { box-shadow: none; background: color-mix(in srgb, var(--x-blue) 9%, var(--x-card)); }
+  .pub .qz.js .pq ol.pick button.on::before { border-color: var(--x-blue); background: radial-gradient(circle, var(--x-blue) 0 4.5px, var(--x-card) 5px); }
+  .pub .qz.js .pq ol.pick button.right { box-shadow: none; background: color-mix(in srgb, var(--x-green) 12%, var(--x-card)); }
+  .pub .qz.js .pq ol.pick button.right::before { border-color: var(--x-green); }
+  .pub .qz.js .pq ol.pick button.wrong { box-shadow: none; background: color-mix(in srgb, #d23c3c 10%, var(--x-card)); }
+  .pub .qz.js .pq ol.pick button.wrong::before { border-color: #d23c3c; background: radial-gradient(circle, #d23c3c 0 4.5px, var(--x-card) 5px); }
+  .pub .qz.js .pq ol.pick button.right b, .pub .qz.js .pq ol.pick button.wrong b { color: var(--x-ink); }
+  .pub .qz.js .pq ol.pick button:disabled { color: var(--x-ink); }
+  /* After Submit: the result strip, then the explanation under its tab. */
+  .qz.js .qz-verdict { display: grid; gap: 2px; margin-top: 10px; padding: 12px 14px; border-radius: 4px 12px 12px 4px; background: var(--x-bg); border-left: 4px solid var(--x-mute); }
+  .qz-verdict > b { font-size: 1.0625rem; font-weight: 800; }
+  .qz-verdict.right { border-left-color: var(--x-green); } .qz-verdict.right > b { color: var(--x-green); }
+  .qz-verdict.wrong { border-left-color: #d23c3c; } .qz-verdict.wrong > b { color: #d23c3c; }
+  .qz-verdict span { font-size: .875rem; color: var(--x-mute); }
+  .qz-verdict span b { color: var(--x-ink); }
+  .pub .qz.js .pq details { border-top: 0; padding-top: 14px; }
+  .pub .qz.js .pq details::before { content: "Explanation"; display: inline-block; margin-bottom: 6px; padding-bottom: 8px; font-size: .9375rem; font-weight: 700; color: var(--x-ink); border-bottom: 3px solid var(--x-blue); }
+  /* Submit under the options. */
+  .qz.js .qz-sub { display: block; padding: 6px 16px 16px; }
+  .qz.js .qz-sub[hidden], .qz.over .qz-sub, .qz.exam .qz-sub { display: none; }
+  .qz-submit { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 46px; display: grid; place-items: center; border-radius: 12px; font-weight: 700; font-size: 1rem; color: var(--x-card); background: var(--x-ink); }
+  .qz-submit:disabled { cursor: default; color: var(--x-mute); background: var(--x-bg); box-shadow: inset 0 0 0 1px var(--x-line); }
+  .qz-submit:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
+  /* The foot: Previous, Navigator, Next. */
+  .pub .qz.js .qz-foot { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .pub .qz.js .qz-foot .x3-btn { flex: none; height: 44px; padding-inline: 14px; }
+  .pub .qz.js .qz-foot [data-qz-prev] { justify-self: start; background: none; box-shadow: none; padding-inline: 8px; color: var(--x-ink); font-weight: 700; }
+  .pub .qz.js .qz-foot [data-qz-prev]:disabled { color: var(--x-mute); opacity: 1; }
+  .pub .qz.js .qz-foot [data-qz-prev]::before { content: "\2190"; margin-right: 8px; }
+  .pub .qz.js .qz-foot [data-qz-main] { justify-self: end; min-width: 104px; }
+  .pub .qz.js .qz-foot [data-qz-main]::after { content: "\2192"; margin-left: 8px; }
+  .qz.js .qz-pal { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding-inline: 10px; border-radius: 12px; font-weight: 700; font-size: .9375rem; color: var(--x-mute); }
+  .qz.js .qz-pal::before { content: ""; width: 12px; height: 12px; background: radial-gradient(circle at 2.5px 2.5px, currentColor 2px, transparent 2.5px) 0 0 / 7px 7px; }
+  .qz.js .qz-pal:focus-visible { outline: 2px solid var(--x-blue); }
+  /* The Navigator sheet. */
+  .pub .qz.js.sheet .qz-row { display: flex; flex-direction: column; align-items: stretch; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; max-height: 72dvh; padding: 18px 18px max(18px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--x-card); box-shadow: 0 -10px 40px rgba(0, 0, 0, .18); }
+  .qz.js.sheet .qz-sheet-h { display: flex; justify-content: space-between; align-items: center; }
+  .qz-sheet-h b { font-size: 1.0625rem; font-weight: 700; }
+  .qz-close { all: unset; cursor: pointer; padding: 8px 0 8px 12px; font-weight: 600; color: var(--x-blue); }
+  .pub .qz.js.sheet .qz-nav { flex: 0 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; overflow-y: auto; overflow-x: hidden; margin: 0; padding: 3px; flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; max-height: none; overscroll-behavior: contain; }
+  .x3 .qz.js.sheet .qz-nav button { width: 100%; height: 42px; border-radius: 10px; box-shadow: none; background: var(--x-bg); color: var(--x-ink); }
+  .x3 .qz.js.sheet .qz-nav button.right { background: color-mix(in srgb, var(--x-green) 16%, var(--x-card)); color: var(--x-green); }
+  .x3 .qz.js.sheet .qz-nav button.wrong { background: color-mix(in srgb, #d23c3c 13%, var(--x-card)); color: #d23c3c; }
+  .x3 .qz.js.sheet .qz-nav button.ans { background: var(--x-ink); color: var(--x-card); }
+  .x3 .qz.js.sheet .qz-nav button[aria-current] { box-shadow: 0 0 0 2px var(--x-blue); }
+  .qz.js.sheet .qz-all { display: none; }
+  .qz.js.sheet .qz-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--x-line); font-size: .8125rem; color: var(--x-mute); }
+  .qz-legend li { display: flex; align-items: center; gap: 6px; }
+  .qz-legend i { width: 16px; height: 16px; border-radius: 5px; background: var(--x-bg); box-shadow: inset 0 0 0 1.5px var(--x-line); }
+  .qz-legend i.right { background: color-mix(in srgb, var(--x-green) 16%, var(--x-card)); }
+  .qz-legend i.wrong { background: color-mix(in srgb, #d23c3c 13%, var(--x-card)); }
+  .qz.js.sheet .qz-scrim { display: block; position: fixed; inset: 0; z-index: 60; border: 0; padding: 0; background: rgba(0, 0, 0, .35); }
+  body.qz-open { overflow: hidden; }
+  body.qz-open .pub-main > :is(.sd, .pp-deck, .qz) { z-index: 70; }
+  body.qz-open .sd-play { position: relative; z-index: 70; }
+}
