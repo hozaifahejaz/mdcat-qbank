@@ -47,7 +47,7 @@ export function collegeMeta(c: CollegePage) {
   const meritLine = m
     ? `MBBS closed at ${pct(m.now)} (${short(m.nowLabel)})${m.before ? `, ${pct(m.before)} a year earlier` : m.earlier?.length ? `, ${pct(m.earlier.at(-1)!.merit)} in the first list` : ""}.`
     : ref ? `${ref.list} 2026 lists closed at ${pct(ref.lo)} to ${pct(ref.hi)}.` : "";
-  const feeLine = fee ? `Fee ${rs(fee.year)} a year (${fee.session}).` : "";
+  const feeLine = fee ? `First-year fee ${rs(fee.year)} (${fee.session}).` : "";
   const titles = m
     ? [...(m.before ? [`${c.name} Closing Merit 2026 and 2025, MBBS`, `${c.name} Closing Merit 2026 and 2025`] : []), `${c.name} Closing Merit 2026 and Admission`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
     : fee
@@ -88,7 +88,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
   const fee = collegeFees[c.slug];
   const faqs = [
     { q: `Is ${c.name} private or government?`, a: `${c.name} is a ${kindWord} medical college in ${where(c)}, on PMDC's list of recognised colleges.${c.body ? ` ${c.body === "AKU" ? "It runs its own admission test." : `${c.body} admits to it.`}` : ""}` },
-    ...(fee ? [{ q: `What is the fee at ${c.name}?`, a: `${rs(fee.year)} a year for MBBS in ${fee.session}, as the college publishes it.${fee.note ? ` ${fee.note}` : ""}` }] : []),
+    ...(fee ? [{ q: `What is the fee at ${c.name}?`, a: `${rs(fee.year)} for the first year of MBBS in ${fee.session}, as the college publishes it.${fee.note ? ` ${fee.note}` : ""}` }] : []),
     ...(m ? [{ q: `What is the closing merit of ${c.name}?`, a: `MBBS on open merit closed at ${pct(m.now)} (${m.nowLabel}).${m.earlier?.length ? ` Earlier lists: ${m.earlier.map((e) => `${pct(e.merit)} (${e.label})`).join(", ")}.` : ""}${m.before ? ` A year earlier it closed at ${pct(m.before)}.` : ""} Later lists close lower as seats move.` }] : []),
     ...(m ? [{ q: `How many MDCAT marks do I need for ${c.name}?`, a: at <= mdcat.mcqs ? `With ${fp}% in both FSc and matric, about ${at} out of ${mdcat.mcqs} reaches this year's closing merit. The table on this page gives other FSc marks.` : `With ${fp}% in FSc and matric even full marks would not reach this year's closing merit; higher FSc marks are needed.` }] : []),
     { q: `How do I get admission to ${c.name}?`, a: aku ? `Apply to AKU directly and sit its admission test. ${admits}` : `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, with at least ${entry.hssc}% in FSc pre-medical or equivalent. ${admits}` },
