@@ -21,6 +21,8 @@ export const data = raw as unknown as Data;
 /* When the facts on these pages were last checked against the official notices. Shown on the pages and in the sitemap. */
 export const checked = "2026-11-30";
 export const checkedText = "30 November 2026";
+/* When the MDCAT 2027 news (PMDC notices, test date, registration) was last checked. */
+export const nextChecked = "11 December 2026";
 
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

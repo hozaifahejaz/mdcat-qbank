@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import { Drawn, ToolHead, ToolHero } from "@/components/public/Drawn";
-import { checkedText, faqData, ld, mdcat, next, subjects } from "@/lib/public";
+import { nextChecked as checkedText, faqData, ld, mdcat, next, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 import "../../landing-new.css";
@@ -11,6 +11,7 @@ export const metadata = pageMeta({
   title: `MDCAT ${next.year} Registration, Date and Syllabus: Latest Update`,
   description: `MDCAT ${next.year} registration, test date and syllabus: what PMDC has confirmed, whether the test moves next to the FSc exams, 2026 dates and fee for reference, and a plan from now.`,
   path: "/mdcat/2027",
+  updated: "2026-12-11",
 });
 
 /* A plan from December to the test. If PMDC moves the test closer to the FSc exams, the same steps hold, earlier. */
@@ -37,7 +38,7 @@ export default function Mdcat2027() {
     <Shell trail={trail}>
       <div className="tl">
         <ToolHero kicker={`Updated ${checkedText}`} title={`MDCAT ${next.year}`} accent="What we know so far" left="calendar" right="stethoscope"
-          sub={<>PMDC hasn&apos;t announced a date yet. Here is what is settled, and a plan that works either way.</>}>
+          sub={<><b>As of {checkedText}, PMDC has not announced the MDCAT {next.year} date or registration.</b> Here is what is settled, and a plan that works either way.</>}>
           <a className="x3-btn x3-blue x3-big" href={signupHref({ area: "medical", exam: "mdcat" })}>Start preparing free</a>
         </ToolHero>
 
