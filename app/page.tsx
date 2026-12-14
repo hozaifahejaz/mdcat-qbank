@@ -85,10 +85,10 @@ export default function Home() {
           </div>
           <small className="hm-proof"><span data-nosnippet>100 questions free. No card needed.</span></small>
           <ul className="hm-stats">
-            <li><b>{bankSize}</b><span>MCQs</span></li>
-            <li><b>6</b><span>subjects</span></li>
-            <li><b>{MOCKS * 3}</b><span>full mocks</span></li>
-            <li><b>Past papers</b><span>included</span></li>
+            <li><b>{bankSize}</b> <span>MCQs</span></li>
+            <li><b>6</b> <span>subjects</span></li>
+            <li><b>{MOCKS * 3}</b> <span>full mocks</span></li>
+            <li><b>Past papers</b> <span>included</span></li>
           </ul>
         </div>
         <svg className="hm-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
@@ -126,7 +126,7 @@ export default function Home() {
               <h2>Free to use.<br /><span className="mute">No sign-up needed.</span></h2>
             </div>
             <ul className="hm-free">
-              {free.map((f) => <li key={f.href}><a href={f.href}><b>{f.b}</b><span>{f.s}</span></a></li>)}
+              {free.map((f) => <li key={f.href}><a href={f.href}><b>{f.b}</b> <span>{f.s}</span></a></li>)}
             </ul>
           </div>
         </section>

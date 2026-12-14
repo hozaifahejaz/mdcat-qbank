@@ -2,6 +2,7 @@ import Shell from "@/components/public/Shell";
 import { collegePages, collegePath, marksTable, type CollegePage } from "@/lib/college-pages";
 import { entry, faqData, ld, mdcat, mdcatNeeded, meritPrivate, provinces } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
+import { collegeFees } from "@/lib/college-fees";
 
 /* One medical college, government or private: who runs it, its teaching hospitals as PMDC lists them, who admits to
    it, and, where a list has been published, its closing merit, rank and the MDCAT marks that reach it, then the
@@ -12,16 +13,49 @@ const pct = (n: number) => `${n.toFixed(2)}%`;
 const where = (c: CollegePage) => (c.city === c.province ? c.city : `${c.city}, ${c.province}`);
 const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
+/* A college with no published closing merit of its own: the range its province's lists closed at, so the page still
+   says what score to aim for. Only lists already on the site are used. */
+export function meritRefs(c: CollegePage) {
+  if (c.merit) return [];
+  return [...new Set(collegePages.filter((x) => x.province === c.province && x.merit).map((x) => x.merit!.list))].map((l) => {
+    const xs = collegePages.filter((x) => x.merit?.list === l).map((x) => x.merit!.now);
+    const first = collegePages.find((x) => x.merit?.list === l)!.merit!;
+    return { list: l, label: first.nowLabel, path: first.meritPath, hi: Math.max(...xs), lo: Math.min(...xs), n: xs.length };
+  });
+}
+
+const rs = (n: number) => `Rs ${n.toLocaleString("en-GB")}`;
+
+/* Search snippets: Google rewrites a description that has no facts in it (it pulled "1teaching hospital 55%MDCAT pass
+   mark" from the figure tiles), so the description leads with what people search a college for: private or
+   government, seats, who admits, merit and, where the college publishes it, the fee. "Fee" goes in the title only
+   when the page has the college's own figure. */
 export function collegeMeta(c: CollegePage) {
   const m = c.merit;
-  const kind = c.kind === "private" ? "private" : "government";
+  const sector = c.kind === "private" ? "Private" : "Government";
+  const fee = collegeFees[c.slug];
+  /* Only a list this college is admitted through, of its own sector: a NUMS or government college never quotes the
+     UHS private range. */
+  const ref = meritRefs(c).find((r) => r.list.startsWith(c.body ?? "-") && r.list.includes("private") === (c.kind === "private"));
+  const facts = [
+    `${sector} medical college in ${where(c)}`,
+    c.seats ? `${c.seats} MBBS seats` : "",
+    m ? "" : c.body === "AKU" ? "own admission test" : c.body ? `admission through ${c.body}` : "",
+  ].filter(Boolean).join(", ");
+  /* "UHS private 3rd list, 3 December 2026" -> "UHS 3rd list, 3 Dec 2026", so the line fits a snippet. */
+  const short = (l: string) => l.replace(" private", "").replace(/(\d+) ([A-Z][a-z]{2})[a-z]* (\d{4})/, "$1 $2 $3");
+  const meritLine = m
+    ? `MBBS closed at ${pct(m.now)} (${short(m.nowLabel)})${m.before ? `, ${pct(m.before)} a year earlier` : m.earlier?.length ? `, ${pct(m.earlier.at(-1)!.merit)} in the first list` : ""}.`
+    : ref ? `${ref.list} 2026 lists closed at ${pct(ref.lo)} to ${pct(ref.hi)}.` : "";
+  const feeLine = fee ? `Fee ${rs(fee.year)} a year (${fee.session}).` : "";
+  const titles = m
+    ? [...(m.before ? [`${c.name} Closing Merit 2026 and 2025, MBBS`, `${c.name} Closing Merit 2026 and 2025`] : []), `${c.name} Closing Merit 2026 and Admission`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
+    : fee
+    ? [`${c.name}, ${c.city}: Fee ${fee.session}, Merit and Seats`, `${c.name}: Fee ${fee.session}, Merit and Seats`, `${c.name}: Fee Structure ${fee.session}`, `${c.name}: Fee and Admission`]
+    : [`${c.name}, ${c.city}: Merit, Seats and Admission`, `${c.name}, ${c.city}: Admission and Merit`, `${c.name}: Merit, Seats and Admission`, `${c.name}: Admission and Merit`];
   return pageMeta({
-    title: (m
-      ? [...(m.before ? [`${c.name} Closing Merit 2026 and 2025, MBBS`, `${c.name} Closing Merit 2026 and 2025`] : []), `${c.name} Closing Merit 2026 and Admission`, `${c.name} Closing Merit 2026`, `${c.name} Merit 2026`]
-      : [`${c.name}, ${c.city}: Admission, Seats and Fee`, `${c.name}, ${c.city}: Admission and Fee`, `${c.name}, ${c.city}: Admission`, `${c.name}: Admission and Fee`, `${c.name}`]).find((t) => t.length <= 60) ?? c.name,
-    description: m
-      ? `${c.name}, ${c.city}: MBBS closed at ${pct(m.now)} on open merit (${m.nowLabel})${m.before ? `, against ${pct(m.before)} a year earlier` : ""}. Teaching hospitals, marks you need and how ${c.body ?? "admission"} works.`
-      : `${c.name} is a ${kind} medical college in ${where(c)}${c.seats ? ` with ${c.seats} MBBS seats a year` : ""}. ${c.body === "AKU" ? "How AKU selects, its teaching hospital and fee." : `${kind === "private" ? "The PMDC fee cap, teaching" : "Teaching"} hospitals, who admits to it and the merit to aim for.`}`,
+    title: titles.find((t) => t.length <= 60) ?? c.name,
+    description: [`${facts}.`, meritLine, feeLine, "Marks needed, hospitals and how to apply."].filter(Boolean).join(" "),
     path: collegePath(c),
     updated,
   });
@@ -40,13 +74,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
   const i = same.indexOf(c);
   const near = m ? same.slice(Math.max(0, i - 3), i + 4).filter((x) => x !== c) : collegePages.filter((x) => x !== c && x.city === c.city).slice(0, 8);
   const hospitals = [...c.own, ...c.aff];
-  /* A college with no published closing merit of its own: the range its province's lists closed at, so the page still
-     says what score to aim for. Only lists already on the site are used. */
-  const refs = m ? [] : [...new Set(collegePages.filter((x) => x.province === c.province && x.merit).map((x) => x.merit!.list))].map((l) => {
-    const xs = collegePages.filter((x) => x.merit?.list === l).map((x) => x.merit!.now);
-    const first = collegePages.find((x) => x.merit?.list === l)!.merit!;
-    return { list: l, label: first.nowLabel, path: first.meritPath, hi: Math.max(...xs), lo: Math.min(...xs), n: xs.length };
-  });
+  const refs = meritRefs(c);
   const others = near.length ? near : collegePages.filter((x) => x !== c && x.province === c.province).slice(0, 8);
   const trail = [{ name: "Home", href: "/" }, { name: "Medical colleges", href: "/medical-colleges" }, { name: c.name, href: collegePath(c) }];
   // AKU runs its own selection and publishes no aggregate weights: its test shortlists, then interviews decide
@@ -57,39 +85,42 @@ export default function CollegeView({ c }: { c: CollegePage }) {
     : c.body
     ? `${c.body} admits to it on the aggregate: ${c.body === "NUMS" ? "the NUMS test" : c.body === "AKU" ? "AKU's own test" : "MDCAT"} ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}% and matric ${mdcat.weights.ssc}%.`
     : `It admits on the aggregate PMDC sets (MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%); check the college's own admission notice for how to apply.`;
+  const fee = collegeFees[c.slug];
   const faqs = [
-    ...(m ? [{ q: `What is the closing merit of ${c.name}?`, a: `MBBS on open merit closed at ${pct(m.now)} (${m.nowLabel}).${m.before ? ` A year earlier it closed at ${pct(m.before)}.` : ""} Later lists close a little lower as seats move.` }] : []),
+    { q: `Is ${c.name} private or government?`, a: `${c.name} is a ${kindWord} medical college in ${where(c)}, on PMDC's list of recognised colleges.${c.body ? ` ${c.body === "AKU" ? "It runs its own admission test." : `${c.body} admits to it.`}` : ""}` },
+    ...(fee ? [{ q: `What is the fee at ${c.name}?`, a: `${rs(fee.year)} a year for MBBS in ${fee.session}, as the college publishes it.${fee.note ? ` ${fee.note}` : ""}` }] : []),
+    ...(m ? [{ q: `What is the closing merit of ${c.name}?`, a: `MBBS on open merit closed at ${pct(m.now)} (${m.nowLabel}).${m.earlier?.length ? ` Earlier lists: ${m.earlier.map((e) => `${pct(e.merit)} (${e.label})`).join(", ")}.` : ""}${m.before ? ` A year earlier it closed at ${pct(m.before)}.` : ""} Later lists close lower as seats move.` }] : []),
     ...(m ? [{ q: `How many MDCAT marks do I need for ${c.name}?`, a: at <= mdcat.mcqs ? `With ${fp}% in both FSc and matric, about ${at} out of ${mdcat.mcqs} reaches this year's closing merit. The table on this page gives other FSc marks.` : `With ${fp}% in FSc and matric even full marks would not reach this year's closing merit; higher FSc marks are needed.` }] : []),
     { q: `How do I get admission to ${c.name}?`, a: aku ? `Apply to AKU directly and sit its admission test. ${admits}` : `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, with at least ${entry.hssc}% in FSc pre-medical or equivalent. ${admits}` },
     ...(hospitals.length ? [{ q: `Which hospital is attached to ${c.name}?`, a: `PMDC lists ${list(hospitals)} as its teaching ${hospitals.length > 1 ? "hospitals" : "hospital"}.` }] : []),
-    ...(aku ? [{ q: `What is the fee at ${c.name}?`, a: "AKU sets its own fee and publishes it with its admission information each year, along with its financial aid. Check aku.edu for the current figure." }] : []),
-    ...(priv && c.body !== "UHS" && !aku ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
-    ...(priv && c.body === "UHS" ? [{ q: `What is the fee at ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
+    ...(aku && !fee ? [{ q: `What is the fee at ${c.name}?`, a: "AKU sets its own fee and publishes it with its admission information each year, along with its financial aid. Check aku.edu for the current figure." }] : []),
+    ...(priv && c.body !== "UHS" && !aku && !fee ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
+    ...(priv && c.body === "UHS" && !fee ? [{ q: `What is the fee at ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
     ...(m ? [{ q: `Where does ${c.name} rank on merit?`, a: `It closed ${ordinal(m.rank)} highest of ${m.of} ${priv ? "private" : "public"} MBBS colleges on the ${m.list.replace(" private", "")} list.` }] : []),
   ];
   return (
     <Shell trail={trail}>
       <header className="pub-head">
-        <h1>{c.name}{" "}<br /><span>{m ? "merit and admission" : "admission and hospitals"}</span></h1>
+        <h1>{c.name}{" "}<br /><span>{m ? "merit and admission" : "merit, seats and admission"}</span></h1>
         <p className="lede">A {kindWord} medical college in <b>{c.city}</b>{c.city !== c.province && <>, {c.province}</>}.{c.body ? ` ${c.body} admits to it.` : ""}</p>
         <p className="asof">{m ? `${m.nowLabel}. ` : ""}PMDC&apos;s list of recognised colleges.</p>
       </header>
 
       {m ? (
         <div className="pub-stats">
-          <div><b>{pct(m.now)}</b><span>closing merit, MBBS</span></div>
-          {!priv ? <div><b>{m.before ? pct(m.before) : "n/a"}</b><span>a year earlier</span></div> : <div><b>{c.seats ?? "n/a"}</b><span>MBBS seats a year</span></div>}
-          <div><b>{ordinal(m.rank)} of {m.of}</b><span>{priv ? "private, " : ""}on merit in {c.province === "Punjab" ? "Punjab" : "KPK"}</span></div>
-          <div><b>{at <= mdcat.mcqs ? `${at} / ${mdcat.mcqs}` : "Over 180"}</b><span>MDCAT at {fp}% FSc and matric</span></div>
+          <div><b>{pct(m.now)}</b> <span>closing merit, MBBS</span></div>
+          {!priv ? <div><b>{m.before ? pct(m.before) : "n/a"}</b> <span>a year earlier</span></div> : <div><b>{c.seats ?? "n/a"}</b> <span>MBBS seats a year</span></div>}
+          <div><b>{ordinal(m.rank)} of {m.of}</b> <span>{priv ? "private, " : ""}on merit in {c.province === "Punjab" ? "Punjab" : "KPK"}</span></div>
+          <div><b>{at <= mdcat.mcqs ? `${at} / ${mdcat.mcqs}` : "Over 180"}</b> <span>MDCAT at {fp}% FSc and matric</span></div>
         </div>
       ) : (() => {
-        const cells: [string | number, string][] = [[priv ? "Private" : "Public", "sector"]];
+        const cells: [string | number, string][] = [[priv ? "Private" : "Government", "medical college"]];
         if (c.seats) cells.push([c.seats, "MBBS seats a year"]);
         if (hospitals.length) cells.push([hospitals.length, `teaching ${hospitals.length === 1 ? "hospital" : "hospitals"}`]);
         if (c.body) cells.push([c.body, "admits to it"]);
         if (cells.length < 4) cells.push(["55%", "MDCAT pass mark for MBBS"]);
         if (cells.length < 4) cells.push(["65%", "FSc pre-medical needed"]);
-        return <div className="pub-stats">{cells.slice(0, 4).map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}</div>;
+        return <div className="pub-stats">{cells.slice(0, 4).map(([v, l]) => <div key={l}><b>{v}</b> <span>{l}</span></div>)}</div>;
       })()}
 
       {c.note && <p className="note"><b>Note:</b> {c.note}.</p>}
@@ -101,6 +132,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
             <thead><tr><th>List</th><th className="n">MBBS open merit</th></tr></thead>
             <tbody>
               <tr><td>{m.nowLabel}</td><td className="n">{pct(m.now)}</td></tr>
+              {m.earlier?.map((e) => <tr key={e.label}><td>{e.label}</td><td className="n">{pct(e.merit)}</td></tr>)}
               {m.before && <tr><td>{m.beforeLabel}</td><td className="n">{pct(m.before)}</td></tr>}
               {m.bds && <tr><td>BDS at {m.bds.name}, {m.nowLabel}</td><td className="n">{pct(m.bds.merit)}</td></tr>}
             </tbody>
@@ -153,7 +185,19 @@ export default function CollegeView({ c }: { c: CollegePage }) {
         </>
       )}
 
-      {priv ? (
+      {fee ? (
+        <>
+          <h2>Fee {fee.session}</h2>
+          <table className="pub-table">
+            <thead><tr><th>Charge</th><th className="n">Rs</th></tr></thead>
+            <tbody>
+              {(fee.items ?? []).map(([k, v]) => <tr key={k}><td>{k}</td><td className="n">{v.toLocaleString("en-GB")}</td></tr>)}
+              <tr><td><b>First year, MBBS</b></td><td className="n"><b>{fee.year.toLocaleString("en-GB")}</b></td></tr>
+            </tbody>
+          </table>
+          <p className="note">{fee.note ? `${fee.note} ` : ""}From the <a href={fee.source} rel="noopener nofollow">college&apos;s published fee</a>, read {fee.checked}. Fees change each session; check before you pay.{priv ? <> PMDC&apos;s cap and what it leaves out: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</> : null}</p>
+        </>
+      ) : priv ? (
         <>
           <h2>Fee</h2>
           <p className="note">PMDC caps the yearly tuition of private medical colleges at Rs 1.8 million, Rs 1.89 million for the 2025-26 session after the 5% rise it allowed; a college may charge more only with PMDC&apos;s approval. Hostel, transport and exam fees are extra. Check {c.name}&apos;s own fee notice for its figure, and the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> for what the cap leaves out.</p>

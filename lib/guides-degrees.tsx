@@ -188,6 +188,14 @@ export const degreeGuides: Guide[] = [
         <p>At KEMU the aggregate is matric 10%, FSc 45% and MDCAT 45%. For the 2026 to 2030 session its 44 DPT seats on open merit went from 93.62 down to 92.53. That is close to MBBS merit, so a strong MDCAT score matters here too.</p>
         <p>The <a href="/mdcat/aggregate-calculator">aggregate calculator</a> uses the MBBS weights (50, 40, 10), so expect your DPT figure to differ slightly.</p>
 
+        <h2>How to become a physiotherapist in Pakistan</h2>
+        <ol>
+          <li>Take FSc pre-medical and keep at least 60% in both matric and FSc, the floor KEMU sets.</li>
+          <li>Sit the MDCAT if you are aiming for a public college in Punjab, and aim high: KEMU&apos;s last open merit DPT seat in 2026 went at 92.53.</li>
+          <li>Apply to DPT (Doctor of Physical Therapy), a five-year degree, at a public college through its admission notice, or at a private university on its own test.</li>
+          <li>After the degree, work in a hospital, rehabilitation centre or sports team, or go on to a specialty and your own clinic.</li>
+        </ol>
+
         <h2>What physiotherapists do</h2>
         <p>Physiotherapists help patients recover movement after injury, stroke, surgery and long illness. They work in hospitals, sports teams, rehabilitation centres and their own clinics, and the degree is recognised for work abroad in many countries.</p>
 

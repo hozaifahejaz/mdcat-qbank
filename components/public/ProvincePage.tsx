@@ -50,8 +50,8 @@ export default function ProvincePage({ slug }: { slug: string }) {
       </header>
 
       <div className="pub-stats">
-        {p.stats.map(([b, s]) => <div key={s}><b>{b}</b><span>{s}</span></div>)}
-        <div><b>{list.length}</b><span>public medical colleges</span></div>
+        {p.stats.map(([b, s]) => <div key={s}><b>{b}</b> <span>{s}</span></div>)}
+        <div><b>{list.length}</b> <span>public medical colleges</span></div>
       </div>
 
       <h2>Who holds the test</h2>

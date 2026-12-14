@@ -78,7 +78,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <p>{g.answer}</p>
             </div>
             <ul>
-              {g.facts.map((f) => <li key={f.s}><b>{f.b}</b><span>{f.s}</span></li>)}
+              {g.facts.map((f) => <li key={f.s}><b>{f.b}</b> <span>{f.s}</span></li>)}
             </ul>
           </section>
 

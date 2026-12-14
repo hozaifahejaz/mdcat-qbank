@@ -90,12 +90,12 @@ export default async function MeritList({ params }: { params: Promise<{ body: st
       </header>
 
       <div className="pub-stats">
-        <div><b>{fmt(top.now)}</b><span>highest, {top.name.split(" ").slice(0, 2).join(" ")}</span></div>
-        <div><b>{fmt(low.now)}</b><span>lowest public college</span></div>
-        <div><b>{b.rows.length}</b><span>public MBBS colleges</span></div>
+        <div><b>{fmt(top.now)}</b> <span>highest, {top.name.split(" ").slice(0, 2).join(" ")}</span></div>
+        <div><b>{fmt(low.now)}</b> <span>lowest public college</span></div>
+        <div><b>{b.rows.length}</b> <span>public MBBS colleges</span></div>
         {key === "uhs"
-          ? <div><b>{merit.seats.toLocaleString("en-GB")}</b><span>open merit seats</span></div>
-          : <div><b>{meritKmu.bds.length}</b><span>public BDS colleges</span></div>}
+          ? <div><b>{merit.seats.toLocaleString("en-GB")}</b> <span>open merit seats</span></div>
+          : <div><b>{meritKmu.bds.length}</b> <span>public BDS colleges</span></div>}
       </div>
 
       <h2>Closing merit by college</h2>
