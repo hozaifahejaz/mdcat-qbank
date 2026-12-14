@@ -5,7 +5,7 @@ export const adsense = {
   client: "ca-pub-5939882317213151",
   /* Ad unit ids from AdSense (Ads, By ad unit). A place with no id shows nothing; the loader still runs so AdSense
      can see the site. */
-  slots: { mid: "", end: "" },
+  slots: { mid: "6217963831", end: "3591800497" },
 };
 
 /* The free pages that may carry ads, by the start of their address. Keep in step with the ad pages' rules in
