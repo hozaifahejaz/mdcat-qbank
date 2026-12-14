@@ -47,7 +47,7 @@ export default function FullMock() {
         <section className="tl-sec">
           <ToolHead title="Questions" />
           <div className="pub-faq">
-            {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
           <p className="tl-note">Short on time? Take the <a href="/mdcat/mock-test">30-minute mini mock</a>. Want real papers? Sit a <a href="/mdcat/past-papers">past paper in timed mode</a>.</p>
         </section>

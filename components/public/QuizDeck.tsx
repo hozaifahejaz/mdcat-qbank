@@ -64,7 +64,7 @@ function sheet(o){r.classList.toggle("sheet",o);document.body.classList.toggle("
 
 function btns(i){return [].slice.call(cards[i].querySelectorAll("ol.pick button"))}
 function show(i){cur=i;cards.forEach(function(c,k){c.classList.toggle("on",k===i)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
-count.textContent="Question "+(i+1)+" of "+N;bar.style.width=(i+1)/N*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
+count.textContent="Question "+(i+1)+" of "+N;bar.style.width=(i+1)/N*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=go[i].getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+18;
 if(done[i]){main.disabled=false;main.textContent=i<N-1?"Next question":"See your score";hint.textContent=ok[i]?"Right.":"Not quite. Read why below."}
 else{main.textContent="Check answer";main.disabled=sel[i]==null;hint.textContent="Pick an answer, then check it."}
 subW.hidden=!!done[i];sub.disabled=sel[i]==null;if(ph.matches&&!done[i]){main.disabled=false;main.textContent=i<N-1?"Next":"See your score"}if(ph.matches&&main.textContent==="Next question")main.textContent="Next"}

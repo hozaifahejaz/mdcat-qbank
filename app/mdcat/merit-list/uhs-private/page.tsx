@@ -64,7 +64,7 @@ export default function UhsPrivate() {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <p className="note">Government colleges: <a href="/mdcat/merit-list/uhs">UHS merit list</a>. Your own numbers: <a href="/mdcat/marks-needed">marks needed calculator</a> and <a href="/mdcat/aggregate-calculator/uhs">UHS aggregate calculator</a>. Fees: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />

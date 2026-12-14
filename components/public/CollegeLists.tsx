@@ -86,7 +86,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {faqs.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ld({ "@context": "https://schema.org", "@type": "ItemList", name: `${word ? `${word} ` : ""}medical colleges in Pakistan`, numberOfItems: all.length, itemListElement: all.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: abs(collegePath(c)) })) })} />

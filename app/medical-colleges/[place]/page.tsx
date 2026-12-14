@@ -122,7 +122,7 @@ export default async function Place({ params }: { params: Params }) {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {faqs.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
       <p className="note">{prov && <>The MDCAT in {prov.name} is held by {prov.body}: <a href={`/mdcat/${prov.slug}`}>MDCAT {prov.short}, merit and past papers</a>. </>}Work out your merit with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a> and start with the <a href="/mdcat/mock-test">free MDCAT mock test</a>.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />

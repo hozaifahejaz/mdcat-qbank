@@ -1,63 +1,65 @@
 import type { Note } from "@/lib/notes";
 
-/* Short revision notes under the questions on a chapter page: headed groups of points, a table of names and numbers,
-   and the usual mix-ups. Plain HTML, no script. Styles: .cn-* in app/public.css. */
+/* Short revision notes under the questions on a chapter page, set as a book page (2026-12-14, design 1): each group of
+   points under its own heading, the usual mix-up about that group in the margin beside it, then the names and numbers
+   to learn as one list. Plain HTML, no script. Styles: .cn-* in app/book.css. */
 /* Keep a short formula on one line: no break next to a divide or times sign. */
-const tidy = (t: string) => t.replace(/ ([÷×]) /g, "\u00a0$1\u00a0");
+const tidy = (t: string) => t.replace(/ ([÷×]) /g, " $1 ");
 
-/* Two columns of about equal height: of every way to share the cards out, take the one with the smallest difference.
-   A card keeps its place in the reading order as a CSS order, which the one-column phone layout uses. */
-function columns(sections: Note["sections"]) {
-  const size = sections.map((s) => 3.2 + s.points.reduce((n, p) => n + Math.ceil(p.length / 50) * 1.05 + 0.45, 0));
-  const split = (n: number) => {
-    const total = size.slice(0, n).reduce((a, b) => a + b, 0);
-    let best = 0, gap = Infinity;
-    for (let m = 0; m < 1 << n; m += 2) {   // bit i set = card i in the right column; card 0 stays left
-      const right = size.reduce((t, v, i) => t + (i < n && m >> i & 1 ? v : 0), 0);
-      const d = Math.abs(total - 2 * right);
-      if (d < gap) { gap = d; best = m; }
-    }
-    return { best, gap };
-  };
-  // When no split comes out level, the last card runs full width under the two columns instead.
-  let n = sections.length, pick = split(n);
-  if (pick.gap > 4 && n > 2) { n -= 1; pick = split(n); }
-  const cols: { s: Note["sections"][number]; i: number }[][] = [[], []];
-  sections.slice(0, n).forEach((s, i) => cols[pick.best >> i & 1].push({ s, i }));
-  return { cols, wide: sections.slice(n).map((s, k) => ({ s, i: n + k })) };
+const STOP = new Set("the a an and or of in on to is are was were be by for with from at as it its this that not no only one two three which into than then their they them also more most less when where what".split(" "));
+const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9₀-₉⁺⁻ ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
+
+/* Each mix-up goes beside the group of points it shares the most words with; one that shares fewer than two words
+   with every group stays in the list at the end. */
+function place(note: Note) {
+  const groups = note.sections.map((s) => words(`${s.h} ${s.h} ${s.points.join(" ")}`));
+  const beside: string[][] = note.sections.map(() => []);
+  const rest: string[] = [];
+  for (const slip of note.slips) {
+    const w = words(slip);
+    let best = -1, score = 1;
+    groups.forEach((g, i) => {
+      let n = 0;
+      w.forEach((x) => { if (g.has(x)) n += 1; });
+      if (n > score || (n === score && best >= 0 && beside[i]!.length < beside[best]!.length)) { score = n; best = i; }
+    });
+    if (best >= 0 && beside[best]!.length < 2) beside[best]!.push(slip);
+    else rest.push(slip);
+  }
+  return { beside, rest };
 }
 
 export default function Notes({ note, chapter }: { note: Note; chapter: string }) {
-  const { cols, wide } = columns(note.sections);
-  const card = (s: Note["sections"][number], i: number, cls?: string) => (
-    <article key={s.h} className={cls} style={{ order: i }}>
-      <h3>{s.h}</h3>
-      <ul>{s.points.map((p) => <li key={p}>{tidy(p)}</li>)}</ul>
-    </article>
-  );
+  const { beside, rest } = place(note);
   return (
     <section className="cn" aria-label={`${chapter} notes`}>
       <h2>{chapter} in short</h2>
-      <div className="cn-grid">
-        {cols.map((col, c) => (
-          <div className="cn-col" key={c}>
-            {col.map(({ s, i }) => card(s, i))}
-          </div>
-        ))}
-        {wide.map(({ s, i }) => card(s, i, "cn-wide"))}
-      </div>
+      {note.sections.map((s, i) => (
+        <div className="cn-part" key={s.h}>
+          {beside[i]!.length > 0 && (
+            <aside className="bk-side bk-warn">
+              <b>Where marks are lost</b>
+              {beside[i]!.map((x) => <p key={x}>{tidy(x)}</p>)}
+            </aside>
+          )}
+          <h3>{s.h}</h3>
+          <ul>{s.points.map((p) => <li key={p}>{tidy(p)}</li>)}</ul>
+        </div>
+      ))}
 
       <h2>Know these by heart</h2>
-      <table className="pub-table cn-facts">
-        <tbody>
-          {note.facts.map(([k, v]) => <tr key={k}><td>{k}</td><td>{tidy(v)}</td></tr>)}
-        </tbody>
-      </table>
+      <dl className="bk-dl cn-facts">
+        {note.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{tidy(v)}</dd></div>)}
+      </dl>
 
-      <h2>Where marks are lost</h2>
-      <ol className="cn-slips">
-        {note.slips.map((s) => <li key={s}>{tidy(s)}</li>)}
-      </ol>
+      {rest.length > 0 && (
+        <>
+          <h2>Where marks are lost</h2>
+          <ol className="cn-slips">
+            {rest.map((s) => <li key={s}>{tidy(s)}</li>)}
+          </ol>
+        </>
+      )}
     </section>
   );
 }

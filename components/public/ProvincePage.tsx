@@ -90,7 +90,7 @@ export default function ProvincePage({ slug }: { slug: string }) {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {f.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {f.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
       <p className="note">Other provinces: {others.map((o, i) => <span key={o.slug}>{i > 0 && ", "}<a href={`/mdcat/${o.slug}`}>MDCAT {o.short}</a></span>)}. Islamabad, AJK and Gilgit-Baltistan sit the test held by SZABMU, Islamabad.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(f))} />

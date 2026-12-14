@@ -70,7 +70,7 @@ export default function NumsSyllabus() {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
     </Shell>

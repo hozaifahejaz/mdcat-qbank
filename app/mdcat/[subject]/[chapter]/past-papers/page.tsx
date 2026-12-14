@@ -95,7 +95,7 @@ export default async function ChapterPapers({ params }: { params: Params }) {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {faqs.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
       <p className="note">Next: the <a href={`/mdcat/${s.slug}/${c.slug}`}>{c.name} MCQs and notes</a>, all <a href={`/mdcat/${s.slug}/past-papers`}>{s.name} past papers</a>, or a <a href="/mdcat/mock-test">free mock test</a>.</p>
 

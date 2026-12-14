@@ -61,7 +61,7 @@ export default function MarksNeededPage() {
         <section className="tl-sec">
           <ToolHead title="Questions" />
           <div className="pub-faq">
-            {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
           <p className="tl-note">Closing merit from the universities&apos; 2026-27 lists. Next year&apos;s will differ; start practicing with the <a href="/mdcat/mock-test">free MDCAT mock test</a>.</p>
         </section>

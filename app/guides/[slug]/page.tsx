@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Question from "@/components/public/Question";
-import GuideFrame, { Arrow, freeQuestion, readMinutes, titleParts, Waves, withSections } from "@/components/guide/GuideFrame";
+import { Arrow, freeQuestion, readMinutes, titleParts, withSections } from "@/components/guide/GuideFrame";
+import { Book, BookEnd } from "@/components/public/Shell";
 import { guideBySlug, guides } from "@/lib/guides";
 import { abs, ld } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -8,6 +9,7 @@ import { site } from "@/lib/site";
 import "../../landing-new.css";
 import "../../home.css";
 import "../../guide.css";
+import "../../public.css";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }));
@@ -18,7 +20,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const two = (n: number) => String(n).padStart(2, "0");
 
 /* One guide: a centred head (title, reading time, date), the short answer with four numbers under it, the method at a
    glance when the guide has one, then the sections listed beside the text on a wide screen (folded above it on a
@@ -53,82 +54,39 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // The six guides that follow this one in the list (wrapping round), so every guide is still linked from six others.
   const at = guides.indexOf(g);
   const others = Array.from({ length: Math.min(6, guides.length - 1) }, (_, k) => guides[(at + 1 + k) % guides.length]!);
-  const list = (
-    <ol>
-      {sections.map((s, i) => <li key={s.id}><a href={`#${s.id}`}><span>{two(i + 1)}</span>{s.name}</a></li>)}
-    </ol>
-  );
-
+  /* Set as a book page (2026-12-14, design 1): the short answer leads, the numbers sit in one line under it, the
+     method is a short numbered list linking to its sections, the contents list follows the reader, and the pull
+     quotes stand in the margin. */
   return (
-    <GuideFrame trail={trail}>
-      <article>
-        <header className="hm-hero gd-hero">
-          <div className="x3-wrap hm-herowrap">
-            <p className="gd-meta"><a href="/guides">Guides</a><i aria-hidden="true" />{readMinutes(g.body)} min read</p>
+    <Book trail={trail} end={<BookEnd />}>
+      <article className="gd-art">
+        <div className="bk-head">
+          <header className="pub-head">
+            <p className="asof"><a href="/guides">Guides</a> · {readMinutes(g.body)} min read · Updated {day(g.updated)}</p>
             <h1>{big}{small && <>{" "}<br /><span>{small}</span></>}</h1>
-            <p className="gd-date">Updated {day(g.updated)}</p>
-          </div>
-          <Waves />
-        </header>
-
-        <div className="x3-wrap">
-          <section className="gd-short" aria-label="The short answer">
-            <div>
-              <b>The short answer</b>
-              <p>{g.answer}</p>
-            </div>
-            <ul>
-              {g.facts.map((f) => <li key={f.s}><b>{f.b}</b> <span>{f.s}</span></li>)}
-            </ul>
-          </section>
-
-          {g.steps && (
-            <ol className="gd-steps" style={{ ["--n" as string]: g.steps.length }}>
-              {g.steps.map((s, i) => (
-                <li key={s.t}>
-                  <a href={`#${sections[s.to - 1]?.id ?? ""}`}>
-                    <span>{i + 1}</span>
-                    <b>{s.t}</b>
-                    <small>{s.s}</small>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          )}
-
-          <div className="gd-body">
-            <nav className="gd-toc" aria-label="In this guide">
-              <b>In this guide</b>
-              {list}
-            </nav>
-            <details className="gd-tocm">
-              <summary>In this guide<small>{sections.length} parts</small><i aria-hidden="true" /></summary>
-              {list}
-            </details>
-            <div className="gd-prose">{body}</div>
-          </div>
+            <p className="lede"><b>In short.</b> {g.answer}</p>
+          </header>
         </div>
-      </article>
-
-      <section className="gd-more">
-        <div className="x3-wrap">
-          <h2>Keep reading</h2>
-          <ul className="gd-cards">
-            {others.map((x) => (
-              <li key={x.slug}>
-                <a href={`/guides/${x.slug}`}>
-                  <span className="gd-n">{two(guides.indexOf(x) + 1)}</span>
-                  <b>{x.title}</b>
-                  <small>{x.description}</small>
-                  <em>{readMinutes(x.body)} min read<Arrow /></em>
-                </a>
-              </li>
+        <div className="pub-stats">
+          {g.facts.map((f) => <div key={f.s}><b>{f.b}</b> <span>{f.s}</span></div>)}
+        </div>
+        {g.steps && (
+          <ol className="bk-steps">
+            {g.steps.map((s) => (
+              <li key={s.t}><a href={`#${sections[s.to - 1]?.id ?? ""}`}><b>{s.t}</b><span>{s.s}</span></a></li>
             ))}
-          </ul>
-          <p className="gd-all"><a href="/guides">All {guides.length} guides</a></p>
-        </div>
-      </section>
+          </ol>
+        )}
+        <div className="gd-prose">{body}</div>
+      </article>
+      <h2>Keep reading</h2>
+      <div className="pub-grid">
+        {others.map((x) => (
+          <a key={x.slug} className="tile" href={`/guides/${x.slug}`}><b>{x.title}</b><em>{readMinutes(x.body)} min</em></a>
+        ))}
+      </div>
+      <p><a href="/guides">All {guides.length} guides</a></p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(article)} />
-    </GuideFrame>
+    </Book>
   );
 }
