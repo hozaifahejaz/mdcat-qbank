@@ -114,7 +114,8 @@ export const degreeGuides: Guide[] = [
         <p>That is higher than the last public MBBS college in the same year ({mbbs2025Low.toFixed(2)}%), because there are so few public dental seats. Later lists close a little lower as seats move.</p>
 
         <h2>Where BDS is taught</h2>
-        <p>Dental sections sit inside many medical colleges (for example de&apos;Montmorency College of Dentistry in Lahore and the dental sections of public colleges in each province), and there are separate private dental colleges. Check a college&apos;s recognition on pmdc.pk before you pay any fee. Our <a href="/medical-colleges">college directory</a> shows each college&apos;s city, hospital and merit.</p>
+        <p>Dental sections sit inside many medical colleges, such as de&apos;Montmorency College of Dentistry in Lahore and the dental sections of public colleges in each province. There are separate private dental colleges too.</p>
+        <p>Check a college&apos;s recognition on pmdc.pk before you pay any fee. Our <a href="/medical-colleges">college directory</a> shows each college&apos;s city, hospital and merit.</p>
 
         <h2>BDS or MBBS</h2>
         <ul>
@@ -144,7 +145,11 @@ export const degreeGuides: Guide[] = [
     body: (
       <>
         <h2>Is the MDCAT needed for Pharm-D?</h2>
-        <p>No. Pharm-D admissions are set by each university under the Pharmacy Council&apos;s rules, and the MDCAT is not one of them. Punjab University College of Pharmacy asks for FSc pre-medical with 60% and names no entry test. UHS admits to its own Pharm-D (50 seats) through its undergraduate admission test, UGAT, where you need at least 50%, with merit worked out as matric 10%, FSc 40% and UGAT 50%.</p>
+        <p>No. Pharm-D admissions are set by each university under the Pharmacy Council&apos;s rules, and the MDCAT is not one of them. Two examples:</p>
+        <ul>
+          <li><b>Punjab University College of Pharmacy:</b> FSc pre-medical with 60%, and no entry test named.</li>
+          <li><b>UHS (50 seats):</b> its own undergraduate admission test, UGAT, with at least 50% needed. Merit is matric 10%, FSc 40% and UGAT 50%.</li>
+        </ul>
 
         <h2>Who can apply</h2>
         <ul>
@@ -233,7 +238,8 @@ export const degreeGuides: Guide[] = [
         <p>UHS announces BSN admissions once FSc results are out, with classes starting early the next year. The session 2025-26 classes began in March 2026. NUMS and Khyber Medical University run their own nursing admissions.</p>
 
         <h2>Why choose nursing</h2>
-        <p>Nursing has steady demand in Pakistan&apos;s hospitals and abroad, and a BSN leads to registration with the Pakistan Nursing and Midwifery Council and on to specialised and postgraduate nursing. If you are also sitting the MDCAT, apply to both: nursing merit does not depend on your test score. More options: <a href="/guides/careers-after-fsc-pre-medical">careers after FSc pre-medical</a>.</p>
+        <p>Nursing has steady demand in Pakistan&apos;s hospitals and abroad. A BSN leads to registration with the Pakistan Nursing and Midwifery Council and on to specialised and postgraduate nursing.</p>
+        <p>If you are also sitting the MDCAT, apply to both: nursing merit does not depend on your test score. More options: <a href="/guides/careers-after-fsc-pre-medical">careers after FSc pre-medical</a>.</p>
       </>
     ),
   },
@@ -280,7 +286,11 @@ export const degreeGuides: Guide[] = [
         </ul>
 
         <h2>The combination that works</h2>
-        <p>The method that works for most students: learn a chapter once (textbook, class or video), then spend most of your time on MCQs. A cheap way to do that: your FSc textbook or a free lecture for learning, and Markhor Prep for the practice, past papers and mocks. If you already pay for an academy, use Markhor Prep for the solved past papers and timed mocks it does not give you.</p>
+        <p>The method that works for most students: learn a chapter once (textbook, class or video), then spend most of your time on MCQs.</p>
+        <ul>
+          <li><b>On a budget:</b> your FSc textbook or a free lecture for learning, and Markhor Prep for the practice, past papers and mocks.</li>
+          <li><b>Already in an academy:</b> use Markhor Prep for the solved past papers and timed mocks the academy does not give you.</li>
+        </ul>
 
         <h2>MDCAT books</h2>
         <p>KIPS and Dogar MDCAT books are the most searched. They are useful printed practice; an online bank adds timed tests, explanations and a record of your weak chapters. Our take on books is in <a href="/guides/best-books-for-mdcat-preparation">best books for MDCAT</a>, and whether to join an academy is in <a href="/guides/mdcat-academy-or-online-preparation">academy or online preparation</a>.</p>

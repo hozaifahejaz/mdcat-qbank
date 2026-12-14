@@ -74,7 +74,7 @@ export function BookEnd({ href = "/signup", title, text = "100 questions free, e
   return (
     <section className="bk-end" data-nosnippet data-notoc>
       <div>
-        <p className="bk-end-t">{title ?? "Practice the rest in the app."}</p>
+        <p className="bk-end-t">{title ?? "Practice in the app."}</p>
         <p>{text}</p>
       </div>
       <a className="x3-btn x3-blue x3-big" href={href}>Start free</a>

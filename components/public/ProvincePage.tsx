@@ -46,7 +46,7 @@ export default function ProvincePage({ slug }: { slug: string }) {
       <header className="pub-head">
         <h1>MDCAT {p.short} {next.year}{" "}<br /><span>who holds it, colleges and merit</span></h1>
         <p className="lede">In {p.name} the MDCAT is held by <b>{p.body}</b>, on PMDC&apos;s syllabus: {mdcat.mcqs} MCQs in {mdcat.hours} hours.</p>
-        <p className="asof">{next.status}</p>
+        <p className="asof">MDCAT {next.year} date and registration: not announced by PMDC yet.</p>
       </header>
 
       <div className="pub-stats">
@@ -55,7 +55,7 @@ export default function ProvincePage({ slug }: { slug: string }) {
       </div>
 
       <h2>Who holds the test</h2>
-      <p>{p.held} {p.admits}</p>
+      <ul>{`${p.held} ${p.admits}`.split(/(?<=\.)\s+(?=[A-Z])/).map((x) => <li key={x}>{x}</li>)}</ul>
 
       <h2>Public medical colleges in {p.name}</h2>
       <table className="pub-table tight">

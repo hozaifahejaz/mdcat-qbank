@@ -62,7 +62,12 @@ export default function PairingScheme() {
       </div>
 
       <h2>Punjab boards</h2>
-      <p>All Punjab boards (Lahore, Rawalpindi, Gujranwala, Faisalabad, Multan, Sargodha, Bahawalpur, Sahiwal, DG Khan) use one scheme of studies: Biology, Chemistry and Physics carry 85 theory marks in each year and 30 practical marks. Each paper has an objective part of MCQs answered on a bubble sheet and a subjective part of short and long questions. Check your board&apos;s latest model paper for the exact split before the exam.</p>
+      <p>All Punjab boards (Lahore, Rawalpindi, Gujranwala, Faisalabad, Multan, Sargodha, Bahawalpur, Sahiwal, DG Khan) use one scheme of studies:</p>
+      <ul>
+        <li>Biology, Chemistry and Physics carry 85 theory marks in each year and 30 practical marks.</li>
+        <li>Each paper has an objective part of MCQs, answered on a bubble sheet, and a subjective part of short and long questions.</li>
+      </ul>
+      <p>Check your board&apos;s latest model paper for the exact split before the exam.</p>
       <p>Your total marks on this scheme: <a href="/fsc-pre-medical">FSc pre-medical subjects and total marks</a>.</p>
 
       <h2>FBISE (Federal Board)</h2>
@@ -85,7 +90,8 @@ export default function PairingScheme() {
       <p className="note">Units as FBISE&apos;s assessment frameworks name them. Punjab&apos;s chapters for the same subjects are on the <a href="/fsc-pre-medical/biology-1st-year">Biology</a>, <a href="/fsc-pre-medical/chemistry-1st-year">Chemistry</a> and <a href="/fsc-pre-medical/physics-1st-year">Physics</a> chapter pages.</p>
 
       <h2>About chapter-wise pairing schemes</h2>
-      <p>No board publishes a chapter-wise &quot;pairing&quot; of which chapters will share a question. Schemes passed around before exams are guesses from past papers and change between boards and years. A safer plan is to cover every chapter, and to practice MCQs on each, since MCQs are now a bigger share of the paper and the whole syllabus comes again in the <a href="/mdcat">MDCAT</a>.</p>
+      <p>No board publishes a chapter-wise &quot;pairing&quot; of which chapters will share a question. Schemes passed around before exams are guesses from past papers and change between boards and years.</p>
+      <p>A safer plan is to cover every chapter, and to practice MCQs on each, since MCQs are now a bigger share of the paper and the whole syllabus comes again in the <a href="/mdcat">MDCAT</a>.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">

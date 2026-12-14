@@ -24,14 +24,15 @@ const find = async (params: Params) => {
 const oldest = Math.min(...papers.map((p) => p.year));
 const newest = Math.max(...papers.map((p) => p.year));
 const span = `the ${papers.length} UHS MDCAT papers from ${oldest} to ${newest}`;
-const lower = (s: string) => (s === "SHM" ? s : s.toLowerCase());
+/* "Cell organelles" -> "cell organelles", but "DNA replication", "SHM" and names such as "Ohm's law" keep their capitals. */
+const lower = (s: string) => (/^[A-Z][a-z]/.test(s) && !/^(Mendel|Coulomb|Ohm)/.test(s) ? s[0]!.toLowerCase() + s.slice(1) : s);
 
 export async function generateMetadata({ params }: { params: Params }) {
   const t = await find(params);
   if (!t) return {};
   return pageMeta({
     title: [`${t.name} MCQs with answers | MDCAT ${t.subject.name}`, `${t.name} MCQs | MDCAT ${t.subject.name}`, `${t.name} MCQs for MDCAT`].find((x) => x.length <= 60) ?? `${t.name} MCQs`,
-    description: `${t.inPapers} ${lower(t.name)} questions came in ${span}. Solve ${t.samples.length} free MDCAT MCQs on ${t.aka.map(lower).join(", ")}, each with a full explanation.`,
+    description: `${t.inPapers} ${lower(t.name)} questions came in ${span}. Solve ${t.samples.length} free MDCAT MCQs on ${t.aka.join(", ")}, each with a full explanation.`,
     path: topicPath(t),
   });
 }
@@ -48,12 +49,12 @@ export default async function TopicPage({ params }: { params: Params }) {
   const siblings = topicsOf(t.subject.slug, t.chapter.slug).filter((x) => x !== t);
   const elsewhere = topics.filter((x) => x.subject.slug === t.subject.slug && x.chapter.slug !== t.chapter.slug);
   const faqs = [
-    { q: `How many ${t.name.toLowerCase()} MCQs come in the MDCAT?`,
-      a: `${t.inPapers} questions on ${t.name.toLowerCase()} came in ${span}, and the topic was asked in ${t.years.length} of them. In the MDCAT syllabus it is part of ${t.chapter.name}, in the ${s.name} section of ${s.count} MCQs.` },
-    { q: `Which chapter is ${t.name.toLowerCase()} in?`,
-      a: `${t.name} is part of ${t.chapter.name} in the MDCAT ${s.name} syllabus. Students also search for it as ${t.aka.map(lower).join(" or ")}.` },
-    { q: `Where can I practice ${t.name.toLowerCase()} MCQs with answers?`,
-      a: `This page has ${t.samples.length} free MCQs on ${t.name.toLowerCase()} with answers and explanations. The full bank has ${t.total} questions on it, and a free account opens 100 questions across the syllabus.` },
+    { q: `How many ${lower(t.name)} MCQs come in the MDCAT?`,
+      a: `${t.inPapers} questions on ${lower(t.name)} came in ${span}, and the topic was asked in ${t.years.length} of them. In the MDCAT syllabus it is part of ${t.chapter.name}, in the ${s.name} section of ${s.count} MCQs.` },
+    { q: `Which chapter is ${lower(t.name)} in?`,
+      a: `${t.name} is part of ${t.chapter.name} in the MDCAT ${s.name} syllabus. It also covers ${t.aka.join(" and ")}.` },
+    { q: `Where can I practice ${lower(t.name)} MCQs with answers?`,
+      a: `This page has ${t.samples.length} free MCQs on ${lower(t.name)} with answers and explanations. The full bank has ${t.total} questions on it, and a free account opens 100 questions across the syllabus.` },
   ];
   return (
     <Shell trail={trail}>
@@ -76,7 +77,7 @@ export default async function TopicPage({ params }: { params: Params }) {
           { label: "MDCAT syllabus", href: "/mdcat/syllabus" },
         ]}
       >
-        <QuizDeck questions={t.samples} title={`${t.name} · ${s.name}`} more={{ label: `Practice all ${t.total} ${t.name.toLowerCase()} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+        <QuizDeck questions={t.samples} title={`${t.name} · ${s.name}`} more={{ label: `Practice all ${t.total} ${lower(t.name)} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
       </StudyDeck>
 
       <section className="cn" aria-label={`${t.name} key points`}>

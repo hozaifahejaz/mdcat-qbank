@@ -87,7 +87,8 @@ export default function FscPreMedical() {
           <tr><td>Total</td><td className="n" colSpan={2}>1,200</td></tr>
         </tfoot>
       </table>
-      <p className="note">This is the Punjab boards&apos; scheme for intermediate 2024-26. The older scheme, which some boards still print, gave every science 100 a year, with no Quran paper, for 550 a year and 1,100 in all. Use the total on your own result card in the <a href="/fsc-percentage-calculator">FSc percentage calculator</a> (O and A level: the <a href="/ibcc-equivalence-calculator">IBCC equivalence calculator</a>) and the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+      <p className="note">This is the Punjab boards&apos; scheme for intermediate 2024-26. The older scheme, which some boards still print, gave every science 100 a year, with no Quran paper, for 550 a year and 1,100 in all.</p>
+      <p className="note">Use the total on your own result card in the <a href="/fsc-percentage-calculator">FSc percentage calculator</a> (O and A level: the <a href="/ibcc-equivalence-calculator">IBCC equivalence calculator</a>) and the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
 
       <h2>After FSc pre-medical</h2>
       <div className="pub-cols">

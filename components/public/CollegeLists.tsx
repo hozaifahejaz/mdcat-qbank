@@ -55,7 +55,13 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
       {!sector && (
         <>
           <h2>How admission works</h2>
-          <p className="note">Every medical and dental college admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%. You need at least 65% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS). Each province&apos;s admitting university, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, fills the government colleges in order of aggregate; private colleges use the same aggregate and fill after them, so government merit closes highest. Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
+          <ul>
+            <li>Every college admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%.</li>
+            <li>To apply you need at least 65% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS).</li>
+            <li>Each province&apos;s admitting university (UHS in Punjab, KMU in Khyber Pakhtunkhwa) fills government seats first, in order of aggregate.</li>
+            <li>Private colleges use the same aggregate and fill after them, so government merit closes highest.</li>
+          </ul>
+          <p className="note">Work out yours with the <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
         </>
       )}
 

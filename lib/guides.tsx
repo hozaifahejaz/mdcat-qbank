@@ -120,7 +120,13 @@ export const guides: Guide[] = [
         <p>Skip nothing in Biology, do the high-yield Chemistry and Physics chapters first, and start weekly mocks straight away. The <a href="/mdcat/past-papers">past papers with answers</a> show which chapters carried the most questions.</p>
 
         <h2>If you have one month, or 15 days</h2>
-        <p>Do not start new reading. Spend the time on MCQs from the chapters that carry the most marks, read every explanation, and sit two or three full timed papers, reviewing each one the next day. In the last 15 days, cut to one chapter revision block and one timed set a day so you reach the test rested. A quick way to see where you stand today is the <a href="/mdcat/mock-test">free mini mock</a>.</p>
+        <ul>
+          <li>Do not start new reading.</li>
+          <li>Spend the time on MCQs from the chapters that carry the most marks, and read every explanation.</li>
+          <li>Sit two or three full timed papers, and review each one the next day.</li>
+          <li>In the last 15 days, cut to one chapter revision block and one timed set a day, so you reach the test rested.</li>
+        </ul>
+        <p>A quick way to see where you stand today is the <a href="/mdcat/mock-test">free mini mock</a>.</p>
 
         <h2>Preparing for MDCAT {site.season}</h2>
         <p>PMDC has not announced the {site.season} date yet, and there is talk of moving the test closer to the FSc exams. Either way, starting now with Biology and Chemistry leaves room for both. See <a href="/mdcat/2027">MDCAT {site.season}</a> for what is confirmed and a month-by-month plan.</p>
@@ -226,8 +232,7 @@ export const guides: Guide[] = [
         <p>Figures are from each body&apos;s 2026 notices and can change. Check the official notice for your year before the test. AKU says it is likely to use the UCAT from the 2027 admission cycle, with details to follow: see <a href="/aku-test/ucat">AKU and the UCAT</a>.</p>
 
         <h2>What overlaps</h2>
-        <blockquote>Prepare the MDCAT syllabus well and you have covered most of the other two.</blockquote>
-        <p>Biology, Chemistry and Physics at FSc level are the core of all three. If you prepare the PMDC syllabus well, you have covered most of the NUMS science content and the science achievement part of the AKU test.</p>
+        <p>Biology, Chemistry and Physics at FSc level are the core of all three. Prepare the MDCAT syllabus well and you have covered most of the NUMS science content and the science achievement part of the AKU test.</p>
 
         <h2>What is different</h2>
         <ul>
@@ -278,8 +283,13 @@ export const guides: Guide[] = [
             {govFees.map((f) => <tr key={f.province}><td><a href={f.mdcat}>{f.province}</a></td><td>{f.first}</td></tr>)}
           </tbody>
         </table></div>
-        <p>Each province sets the fee of its own public colleges. Punjab&apos;s figure is the one reported with the UHS merit list of December 2025. Khyber Pakhtunkhwa&apos;s is the whole 1st-year charge on open merit in KMU&apos;s admission policy for 2025-26: Rs 102,000 at Khyber Medical College, Khyber Girls Medical College and Ayub Medical College, Rs 87,000 at the others. The policy also lists a self-finance seat at Rs 1.11 million to Rs 1.21 million in tuition for the 1st year. Hostel and mess are charged separately everywhere. Sindh and Balochistan publish fees in each university&apos;s prospectus; check it before you apply.</p>
-        <p>That is why government seats fill first and their merit is highest. See the <a href="/medical-colleges">list of medical colleges with closing merit</a>.</p>
+        <p>Each province sets the fee of its own public colleges:</p>
+        <ul>
+          <li><b>Punjab:</b> the figure reported with the UHS merit list of December 2025.</li>
+          <li><b>Khyber Pakhtunkhwa:</b> the whole 1st-year charge on open merit in KMU&apos;s admission policy for 2025-26. It is Rs 102,000 at Khyber Medical College, Khyber Girls Medical College and Ayub Medical College, and Rs 87,000 at the others. A self-finance seat costs Rs 1.11 million to Rs 1.21 million in 1st-year tuition.</li>
+          <li><b>Sindh and Balochistan:</b> each university publishes its fee in its prospectus. Check it before you apply.</li>
+        </ul>
+        <p>Hostel and mess are charged separately everywhere. Low fees are why government seats fill first and close highest on merit: see the <a href="/medical-colleges">medical colleges with closing merit</a>.</p>
 
         <h2>Private medical colleges: the PMDC cap</h2>
         <p>Private college fees in one line: <b>Rs 1.89 million a year</b> at most for 2025-26, or up to <b>Rs 2.1 million</b> at the 35 colleges PMDC has allowed to charge more.</p>
@@ -289,7 +299,15 @@ export const guides: Guide[] = [
           <li><b>From 2026-27</b> a rise is tied to inflation (the Consumer Price Index), as notified by PMDC.</li>
           <li><b>Up to Rs 2.5 million</b> can be approved by PMDC for a college that proves its costs with audited accounts. In August 2026 the health minister said 35 colleges had been allowed Rs 2.1 million.</li>
         </ul>
-        <p>The first of these approvals, reported in March 2026, let 19 medical and dental colleges charge up to Rs 2,147,483 a year. Among them: CMH Kharian, Akhtar Saeed, Central Park, Al Aleem, FMH, Azra Naheed and University College of Medicine and Dentistry (Lahore), Niazi (Sargodha), University Medical and Dental College and Independent Medical College (Faisalabad), Multan Medical and Dental College, Shahida Islam (Lodhran), Rehman (Peshawar), Abbottabad International, HBS and Islamabad Medical and Dental College, and Suleman Roshan (Tando Adam). By August the number allowed above the cap had grown to 35.</p>
+        <p>The first of these approvals, reported in March 2026, let 19 medical and dental colleges charge up to Rs 2,147,483 a year. By August the number had grown to 35. Colleges named in the first approval:</p>
+        <ul>
+          <li><b>Lahore:</b> Akhtar Saeed, Central Park, Al Aleem, FMH, Azra Naheed, University College of Medicine and Dentistry</li>
+          <li><b>Faisalabad:</b> University Medical and Dental College, Independent Medical College</li>
+          <li><b>Other Punjab:</b> CMH Kharian, Niazi (Sargodha), Multan Medical and Dental College, Shahida Islam (Lodhran)</li>
+          <li><b>Khyber Pakhtunkhwa:</b> Rehman (Peshawar), Abbottabad International</li>
+          <li><b>Islamabad:</b> HBS, Islamabad Medical and Dental College</li>
+          <li><b>Sindh:</b> Suleman Roshan (Tando Adam)</li>
+        </ul>
         <blockquote>A college may not charge above the cap unless PMDC has approved it for that college.</blockquote>
 
         <h2>What the cap leaves out</h2>
@@ -541,7 +559,12 @@ export const guides: Guide[] = [
         </ul>
 
         <h2>Kaun se chapters pehle</h2>
-        <p>{data.paper.year} ke paper mein sab se zyada sawal in chapters se aaye. Biology: {heavy("Biology")}. Chemistry: {heavy("Chemistry")}. Physics: {heavy("Physics")}.</p>
+        <p>{data.paper.year} ke paper mein sab se zyada sawal in chapters se aaye:</p>
+        <ul>
+          <li><b>Biology:</b> {heavy("Biology")}</li>
+          <li><b>Chemistry:</b> {heavy("Chemistry")}</li>
+          <li><b>Physics:</b> {heavy("Physics")}</li>
+        </ul>
         <p>Syllabus ka har chapter aa sakta hai, is liye sab cover karein, lekin in par zyada practice karein.</p>
 
         <h2>Kamzor chapters theek karein</h2>
@@ -942,7 +965,7 @@ export const guides: Guide[] = [
     body: (
       <>
         <h2>MDCAT {site.season} registration: what is known</h2>
-        <p>{next.status} {next.talk} If the test moves next to the FSc exams, registration will open earlier than the June window of 2026. Check <a href="/mdcat/2027">MDCAT {site.season}</a> for the dates the day PMDC issues them.</p>
+        <p>{next.status} If the test moves closer to the FSc exams, as the federal health minister has suggested, registration will open earlier than the June window of 2026. Check <a href="/mdcat/2027">MDCAT {site.season}</a> for the dates the day PMDC issues them.</p>
 
         <h2>What to have ready</h2>
         <ul>
@@ -971,7 +994,14 @@ export const guides: Guide[] = [
             <tr><td>Late, to 13 July</td><td>Rs 13,000</td><td>Rs 55,000</td></tr>
           </tbody>
         </table></div>
-        <p>The fee is not refundable. The test was first set for 16 August and held on {mdcat.held2026}. Each province&apos;s paper was set by its admitting university: UHS in Punjab, KMU in Khyber Pakhtunkhwa, Sukkur IBA in Sindh, BUMHS in Balochistan and SZABMU for Islamabad, AJK and Gilgit-Baltistan.</p>
+        <p>The fee is not refundable. The test was first set for 16 August and held on {mdcat.held2026}. Each province&apos;s paper was set by its admitting university:</p>
+        <ul>
+          <li><b>Punjab:</b> UHS</li>
+          <li><b>Khyber Pakhtunkhwa:</b> KMU</li>
+          <li><b>Sindh:</b> Sukkur IBA</li>
+          <li><b>Balochistan:</b> BUMHS</li>
+          <li><b>Islamabad, AJK and Gilgit-Baltistan:</b> SZABMU</li>
+        </ul>
 
         <h2>NUMS and AKU register separately</h2>
         <p>NUMS runs its own test and portal: in 2026 its registration opened on 18 May and its test was on 23 August. AKU has its own application too. If you want all three, keep each deadline. See <a href="/nums-mdcat">NUMS MDCAT</a> and the <a href="/guides/mdcat-vs-nums-vs-aku">three tests compared</a>.</p>
@@ -1002,7 +1032,9 @@ export const guides: Guide[] = [
     body: (
       <>
         <h2>Why plan for both now</h2>
-        <p>{next.talk} If that happens, there will be no summer between the board exams and the MDCAT, so the MDCAT has to be ready before the boards. If it does not, the same plan leaves you ahead. Your FSc marks are {mdcat.weights.hssc}% of your aggregate and the MDCAT {mdcat.weights.mdcat}%, so neither can be traded for the other.</p>
+        <p>{next.talk}</p>
+        <p>If that happens, there is no summer between the board exams and the MDCAT, so the MDCAT has to be ready before the boards. If it does not, the same plan leaves you ahead.</p>
+        <p>Your FSc marks are {mdcat.weights.hssc}% of your aggregate and the MDCAT {mdcat.weights.mdcat}%, so neither can be traded for the other.</p>
 
         <h2>December to February: Biology and Chemistry</h2>
         <ul>

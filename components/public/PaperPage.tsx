@@ -38,7 +38,7 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
       <header className="pub-head">
         <h1>{w.body} MDCAT {p.year} past paper{" "}<br /><span>solved, with full explanations</span></h1>
         <p className="lede">
-          Solve <b>all {p.total} questions of the {w.body} MDCAT {p.year} paper</b>, the one sat in {w.region}, free on this page. Every answer is explained in full.
+          Solve <b>all {p.total} questions of the {w.body} MDCAT {p.year} paper</b> (sat in {w.region}) free on this page, each with a full explanation.
         </p>
       </header>
 
@@ -83,9 +83,10 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
       <h2>Other past papers</h2>
       <PaperList current={w.path} />
 
+      <h2>About this paper</h2>
+      <ul>{note.split(/(?<=\.)\s+(?=[A-Z])/).map((x) => <li key={x}>{x}</li>)}</ul>
       <p className="note">
-        {note}
-        {" "}Every question by chapter: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`/mdcat/${s.slug}/past-papers`}>{s.name}</a></span>)}.
+        Every question by chapter: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`/mdcat/${s.slug}/past-papers`}>{s.name}</a></span>)}.
       </p>
     </Shell>
   );
