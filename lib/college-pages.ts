@@ -10,6 +10,8 @@ export type Merit = {
   now: number; before: number | null; rank: number; of: number; list: "UHS" | "UHS private" | "KMU";
   nowLabel: string; beforeLabel: string; meritPath: string;
   bds?: { name: string; merit: number };
+  /* Earlier lists of the same session, newest first (UHS private: the 2nd and 1st lists under the latest). */
+  earlier?: { label: string; merit: number }[];
 };
 export type CollegePage = {
   slug: string; name: string; city: string; province: Province; kind: "public" | "private";
@@ -40,9 +42,14 @@ const kmuDental = (city: string, name: string) => meritKmu.bds.find(([d, c]) => 
     ...(d ? { bds: { name: d[0], merit: d[2] } } : {}),
   });
 });
-meritPrivate.colleges.forEach(([name, , now], i) => merits.set(key(name), {
-  now, before: null, rank: i + 1, of: meritPrivate.colleges.length, list: "UHS private",
-  nowLabel: `UHS private first list, ${meritPrivate.listed}`, beforeLabel: "", meritPath: "/mdcat/merit-list/uhs-private",
+/* Private colleges: the latest UHS private list is what a student can still get in on, so it leads; the earlier lists
+   of the session sit under it. */
+const latestPrivate = meritPrivate.lists.at(-1)!;
+const privateRank = [...meritPrivate.colleges].sort((a, b) => (latestPrivate.closing[b[0]] ?? b[2]) - (latestPrivate.closing[a[0]] ?? a[2]));
+meritPrivate.colleges.forEach(([name, , first]) => merits.set(key(name), {
+  now: latestPrivate.closing[name] ?? first, before: null, rank: privateRank.findIndex((x) => x[0] === name) + 1, of: meritPrivate.colleges.length, list: "UHS private",
+  nowLabel: `UHS private ${latestPrivate.name} list, ${latestPrivate.date}`, beforeLabel: "", meritPath: "/mdcat/merit-list/uhs-private",
+  earlier: [...meritPrivate.lists.slice(0, -1).reverse().map((l) => ({ label: `UHS private ${l.name} list, ${l.date}`, merit: l.closing[name] ?? 0 })), { label: `UHS private first list, ${meritPrivate.listed}`, merit: first }].filter((x) => x.merit > 0),
 }));
 
 const privateSeats = new Map<string, number>();

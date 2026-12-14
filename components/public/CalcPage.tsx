@@ -49,11 +49,11 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
           {parts.map((p, i) => (
             <Fragment key={p.label}>
               {i > 0 && <i>+</i>}
-              <div className="x3-card"><small>{p.label} × {p.weight}%</small><b>{p.v.toFixed(2)}</b><span>{p.got}</span></div>
+              <div className="x3-card"><small>{p.label} × {p.weight}%</small><b>{p.v.toFixed(2)}</b> <span>{p.got}</span></div>
             </Fragment>
           ))}
           <i>=</i>
-          <div className="x3-card total"><small>Aggregate</small><b>{sum.toFixed(2)}%</b><span>your merit</span></div>
+          <div className="x3-card total"><small>Aggregate</small><b>{sum.toFixed(2)}%</b> <span>your merit</span></div>
         </div>
         <p className="tl-note">One more correct answer in the {test} adds about {(w.mdcat / total).toFixed(2)} to your aggregate. <a href="/mdcat/mock-test">Try the free mock test</a>.</p>
       </section>

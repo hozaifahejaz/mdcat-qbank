@@ -47,7 +47,7 @@ export default function NumsSyllabus() {
       </header>
 
       <div className="pub-stats">
-        {nums.split.map(([s, n]) => <div key={s}><b>{n}</b><span>{s} MCQs</span></div>)}
+        {nums.split.map(([s, n]) => <div key={s}><b>{n}</b> <span>{s} MCQs</span></div>)}
       </div>
 
       {bank.subjects.map((s) => (

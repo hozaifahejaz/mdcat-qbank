@@ -33,7 +33,7 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
             {print && <button type="button" className="x3-btn hm-ghost" data-pd-print>Print</button>}
           </div>
         )}
-        <p><b data-pd-title>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
+        <p><b data-pd-title>{title}</b> <span data-qz-count>Question 1 of {n}</span></p>
         <div className="qz-bar" aria-hidden="true"><i data-qz-bar style={{ width: `${100 / n}%` }} /></div>
         {/* One scrolling row of numbers that follows the question; "All" opens every number as a grid to jump from
             (2026-12-12: the full grid of 200+ numbers used to stand between the visitor and question 1). */}
@@ -57,7 +57,7 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
         <button type="button" className="x3-btn x3-blue" data-qz-main>Check answer</button>
       </div>
       <div className="qz-done" hidden>
-        <p className="qz-score"><b data-qz-score>0</b><span data-pd-of>of {n} right</span></p>
+        <p className="qz-score"><b data-qz-score>0</b> <span data-pd-of>of {n} right</span></p>
         <p data-qz-line></p>
         <div className="qz-acts">
           <a className="x3-btn x3-blue x3-big" href={more.href}>{more.label}</a>
@@ -81,7 +81,7 @@ var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),subs=cards.map(func
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),of=r.querySelector("[data-pd-of]"),ttl=r.querySelector("[data-pd-title]"),base=ttl.textContent;
 var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]"),bar=r.querySelector("[data-qz-bar]"),allB=r.querySelector("[data-qz-all]");
 var sub=r.querySelector("[data-qz-submit]"),subW=sub.parentNode,palB=r.querySelector("[data-qz-pal]"),ph=window.matchMedia("(max-width: 640px)");
-function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b><span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
+function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b> <span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
 var openB=r.querySelector("[data-qz-open]"),exitB=r.querySelector("[data-qz-exit]"),pushed=0;
 function full(o){r.classList.toggle("full",o);document.documentElement.classList.toggle("qz-full",o);if(o){r.scrollTop=0;if(!pushed){try{history.pushState({qz:1},"");pushed=1}catch(e){}}}else sheet(false)}
 window.addEventListener("popstate",function(){if(r.classList.contains("full")){pushed=0;full(false)}});

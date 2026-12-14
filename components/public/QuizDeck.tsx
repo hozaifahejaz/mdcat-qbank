@@ -17,7 +17,7 @@ export default function QuizDeck({ questions, title, more }: { questions: Public
       </div>
       <div className="qz-top">
         <button type="button" className="qz-exit" data-qz-exit aria-label="Close the questions">Exit</button>
-        <p><b>{title}</b><span data-qz-count>Question 1 of {n}</span></p>
+        <p><b>{title}</b> <span data-qz-count>Question 1 of {n}</span></p>
         <div className="qz-bar" aria-hidden="true"><i data-qz-bar style={{ width: `${100 / n}%` }} /></div>
         {/* On a phone this row is hidden and opens as the Navigator sheet, as in the app's question screen. */}
         <div className="qz-row">
@@ -39,7 +39,7 @@ export default function QuizDeck({ questions, title, more }: { questions: Public
         <button type="button" className="x3-btn x3-blue" data-qz-main>Check answer</button>
       </div>
       <div className="qz-done" hidden>
-        <p className="qz-score"><b data-qz-score>0</b><span>of {n} right</span></p>
+        <p className="qz-score"><b data-qz-score>0</b> <span>of {n} right</span></p>
         <p data-qz-line></p>
         <div className="qz-acts">
           <a className="x3-btn x3-blue x3-big" href={more.href}>{more.label}</a>
@@ -56,7 +56,7 @@ const DECK = `(function(){var s=document.currentScript,r=s&&s.closest("[data-qz]
 var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),go=[].slice.call(r.querySelectorAll("[data-qz-go]")),N=cards.length,cur=0,sel=[],ok=[],done=[];
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),nav=r.querySelector(".qz-nav"),bar=r.querySelector("[data-qz-bar]");
 var sub=r.querySelector("[data-qz-submit]"),subW=sub.parentNode,palB=r.querySelector("[data-qz-pal]"),ph=window.matchMedia("(max-width: 640px)");
-function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b><span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
+function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b> <span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
 var openB=r.querySelector("[data-qz-open]"),exitB=r.querySelector("[data-qz-exit]"),pushed=0;
 function full(o){r.classList.toggle("full",o);document.documentElement.classList.toggle("qz-full",o);if(o){r.scrollTop=0;if(!pushed){try{history.pushState({qz:1},"");pushed=1}catch(e){}}}else sheet(false)}
 window.addEventListener("popstate",function(){if(r.classList.contains("full")){pushed=0;full(false)}});

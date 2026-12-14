@@ -61,7 +61,7 @@ export default function Weightage() {
       </header>
 
       <div className="pub-stats three">
-        {heaviest.slice(0, 3).map((h) => <a key={h.s.slug} href={`/mdcat/${h.s.slug}/${h.c.slug}`}><b>{pct(h.recentN, blocks.find((b) => b.s === h.s)!.recentTotal)}</b><span>of {h.s.name}: {h.c.name}</span></a>)}
+        {heaviest.slice(0, 3).map((h) => <a key={h.s.slug} href={`/mdcat/${h.s.slug}/${h.c.slug}`}><b>{pct(h.recentN, blocks.find((b) => b.s === h.s)!.recentTotal)}</b> <span>of {h.s.name}: {h.c.name}</span></a>)}
       </div>
 
       {blocks.map(({ s, rows, recentTotal, lastTotal }) => (

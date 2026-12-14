@@ -58,7 +58,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
   if (stage === "start") {
     return (
       <div className="tm-start x3-card">
-        <div className="tm-big"><b>{total}</b><span>MCQs</span><i /><b>{minutes}</b><span>minutes</span></div>
+        <div className="tm-big"><b>{total}</b> <span>MCQs</span><i /><b>{minutes}</b> <span>minutes</span></div>
         <div className="tm-split" aria-hidden="true">
           {pool.map((p) => <i key={p.subject} style={{ flexGrow: p.count, background: p.colour }} />)}
         </div>
@@ -121,7 +121,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
       <div className="tm-result x3-card" aria-live="polite">
         <div className="tm-ring" style={{ "--p": pct } as React.CSSProperties}>
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="52" pathLength="100" /></svg>
-          <div><b>{score}<small>/{qs.length}</small></b><span>{pct}%</span></div>
+          <div><b>{score}<small>/{qs.length}</small></b> <span>{pct}%</span></div>
         </div>
         <div className="tm-sum">
           <p>On a full paper, about <b>{Math.round((score / qs.length) * fullMcqs)} / {fullMcqs}</b></p>

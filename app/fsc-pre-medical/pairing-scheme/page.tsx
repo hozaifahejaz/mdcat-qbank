@@ -55,10 +55,10 @@ export default function PairingScheme() {
       </header>
 
       <div className="pub-stats">
-        <div><b>85</b><span>marks a year, each science, Punjab</span></div>
-        <div><b>30</b><span>practical marks, each science</span></div>
-        <div><b>50%</b><span>MCQs in FBISE papers from 2027 (1st year)</span></div>
-        <div><b>17</b><span>MCQs in FBISE&apos;s 2nd year model papers</span></div>
+        <div><b>85</b> <span>marks a year, each science, Punjab</span></div>
+        <div><b>30</b> <span>practical marks, each science</span></div>
+        <div><b>50%</b> <span>MCQs in FBISE papers from 2027 (1st year)</span></div>
+        <div><b>17</b> <span>MCQs in FBISE&apos;s 2nd year model papers</span></div>
       </div>
 
       <h2>Punjab boards</h2>

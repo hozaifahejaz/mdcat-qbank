@@ -46,10 +46,10 @@ export default function AkuPattern() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{all}</b><span>MCQs in all</span></div>
-        <div><b>{hoursText(aku.minutes)}</b><span>to finish</span></div>
-        <div><b>{aku.negFirst}</b><span>Science Achievement</span></div>
-        <div><b>{all - aku.negFirst}</b><span>Science and Maths Reasoning</span></div>
+        <div><b>{all}</b> <span>MCQs in all</span></div>
+        <div><b>{hoursText(aku.minutes)}</b> <span>to finish</span></div>
+        <div><b>{aku.negFirst}</b> <span>Science Achievement</span></div>
+        <div><b>{all - aku.negFirst}</b> <span>Science and Maths Reasoning</span></div>
       </div>
 
       <h2>The two sections</h2>
