@@ -39,10 +39,10 @@ export default function Pget() {
       </header>
 
       <div className="pub-stats">
-        <div><b>2</b><span>papers</span></div>
-        <div><b>100</b><span>MCQs a paper</span></div>
-        <div><b>2 hours</b><span>a paper</span></div>
-        <div><b>Jan 2027</b><span>required from</span></div>
+        <div><b>2</b> <span>papers</span></div>
+        <div><b>100</b> <span>MCQs a paper</span></div>
+        <div><b>2 hours</b> <span>a paper</span></div>
+        <div><b>Jan 2027</b> <span>required from</span></div>
       </div>
 
       <h2>Paper I: basic medical sciences</h2>

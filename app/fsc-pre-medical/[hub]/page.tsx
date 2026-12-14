@@ -52,10 +52,10 @@ export default async function FscHub({ params }: { params: Promise<{ hub: string
       </header>
 
       <div className="pub-stats">
-        <div><b>{ch.length}</b><span>chapters in {h.book}</span></div>
-        <div><b>{tested.length}</b><span>tested in the MDCAT</span></div>
-        <div><b>{inPaper.count}</b><span>MDCAT {h.subject} MCQs</span></div>
-        <div><b>{size}</b><span>FSc Part {h.year} MCQs in the bank</span></div>
+        <div><b>{ch.length}</b> <span>chapters in {h.book}</span></div>
+        <div><b>{tested.length}</b> <span>tested in the MDCAT</span></div>
+        <div><b>{inPaper.count}</b> <span>MDCAT {h.subject} MCQs</span></div>
+        <div><b>{size}</b> <span>FSc Part {h.year} MCQs in the bank</span></div>
       </div>
 
       <h2>{name} chapters</h2>

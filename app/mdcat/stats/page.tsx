@@ -53,10 +53,10 @@ export default function Stats() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{stat(uhs, "sat the test")}</b><span>sat the test in Punjab</span></div>
-        <div><b>{stat(kmu, "sat the test")}</b><span>sat the test in KPK</span></div>
-        <div><b>{fmt(merit.seats)}</b><span>public MBBS seats in Punjab</span></div>
-        <div><b>{pct(merit.colleges[0]![2])}</b><span>highest closing merit</span></div>
+        <div><b>{stat(uhs, "sat the test")}</b> <span>sat the test in Punjab</span></div>
+        <div><b>{stat(kmu, "sat the test")}</b> <span>sat the test in KPK</span></div>
+        <div><b>{fmt(merit.seats)}</b> <span>public MBBS seats in Punjab</span></div>
+        <div><b>{pct(merit.colleges[0]![2])}</b> <span>highest closing merit</span></div>
       </div>
 
       <h2>The test, by province</h2>

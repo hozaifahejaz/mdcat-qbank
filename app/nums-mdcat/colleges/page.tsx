@@ -35,10 +35,10 @@ export default function NumsColleges() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{numsColleges.length}</b><span>colleges on NUMS lists</span></div>
-        <div><b>{seats.toLocaleString("en-GB")}+</b><span>MBBS seats a year at the affiliated colleges</span></div>
-        <div><b>{w.mdcat} / {w.hssc} / {w.ssc}</b><span>test, FSc, matric weights</span></div>
-        <div><b>{rs(numsFee.open)}</b><span>confirmation fee</span></div>
+        <div><b>{numsColleges.length}</b> <span>colleges on NUMS lists</span></div>
+        <div><b>{seats.toLocaleString("en-GB")}+</b> <span>MBBS seats a year at the affiliated colleges</span></div>
+        <div><b>{w.mdcat} / {w.hssc} / {w.ssc}</b> <span>test, FSc, matric weights</span></div>
+        <div><b>{rs(numsFee.open)}</b> <span>confirmation fee</span></div>
       </div>
 
       <h2>The colleges</h2>

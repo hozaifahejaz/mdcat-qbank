@@ -64,6 +64,18 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
             <li><a href="/refunds">Refunds</a></li>
           </ul>
         </div>
+        {medical && (
+          <p className="x3-more">
+            <b>Past papers</b>{" "}
+            {[2026, 2025, 2024, 2023, 2022, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008].map((y) => <a key={y} href={`/mdcat/past-paper-${y}`}>{y}</a>)}
+            <br />
+            <b>Calculators</b>{" "}
+            <a href="/mdcat/aggregate-calculator/uhs">UHS</a><a href="/mdcat/aggregate-calculator/kmu">KMU</a><a href="/mdcat/aggregate-calculator/nums">NUMS</a><a href="/mdcat/aggregate-calculator/sindh">Sindh</a><a href="/fsc-percentage-calculator">FSc percentage</a>
+            <br />
+            <b>Merit lists</b>{" "}
+            <a href="/mdcat/merit-list/uhs">UHS</a><a href="/mdcat/merit-list/uhs-private">UHS private</a><a href="/mdcat/merit-list/kmu">KMU</a><a href="/mdcat/merit-list/sindh">Sindh</a>
+          </p>
+        )}
         <p className="x3-fine">{medical ? "Not affiliated with PMDC, NUMS, AKU, FBISE or any university. Logos belong to their owners." : area === "doctors" ? "Not affiliated with UHS, CPSP or any university." : "Not affiliated with any exam body or university."} © {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>

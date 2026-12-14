@@ -36,10 +36,10 @@ export default function AkuUcat() {
         </ToolHero>
 
         <div className="tl-facts">
-          <div className="tl-fact x3-card"><small>UCAT for MBBS</small><b>Likely from 2027</b><span>Not confirmed yet.</span></div>
-          <div className="tl-fact x3-card"><small>MDCAT</small><b>Still needed</b><span>A PMDC rule.</span></div>
-          <div className="tl-fact x3-card"><small>2027 dates</small><b>Not out yet</b><span>Check aku.edu.</span></div>
-          <div className="tl-fact x3-card"><small>UCAT length</small><b>Under 2 hours</b><span>No negative marking.</span></div>
+          <div className="tl-fact x3-card"><small>UCAT for MBBS</small><b>Likely from 2027</b> <span>Not confirmed yet.</span></div>
+          <div className="tl-fact x3-card"><small>MDCAT</small><b>Still needed</b> <span>A PMDC rule.</span></div>
+          <div className="tl-fact x3-card"><small>2027 dates</small><b>Not out yet</b> <span>Check aku.edu.</span></div>
+          <div className="tl-fact x3-card"><small>UCAT length</small><b>Under 2 hours</b> <span>No negative marking.</span></div>
         </div>
 
         <section className="tl-sec">

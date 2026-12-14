@@ -53,7 +53,7 @@ export default function ExamLanding({ d }: { d: ExamPageData }) {
           </div>
           <small className="hm-proof"><span data-nosnippet>100 questions free. No card needed.</span></small>
           <ul className="hm-stats">
-            {d.stats.map((s) => <li key={s.s}><b>{s.b}</b><span>{s.s}</span></li>)}
+            {d.stats.map((s) => <li key={s.s}><b>{s.b}</b> <span>{s.s}</span></li>)}
           </ul>
         </div>
         <svg className="hm-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">

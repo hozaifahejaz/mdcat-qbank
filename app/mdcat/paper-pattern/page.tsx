@@ -41,10 +41,10 @@ export default function MdcatPattern() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{mdcat.mcqs}</b><span>MCQs, total marks</span></div>
-        <div><b>{mdcat.hours} h</b><span>for the whole paper</span></div>
-        <div><b>{need(mdcat.pass.mbbs)}</b><span>marks to pass for MBBS</span></div>
-        <div><b>None</b><span>negative marking</span></div>
+        <div><b>{mdcat.mcqs}</b> <span>MCQs, total marks</span></div>
+        <div><b>{mdcat.hours} h</b> <span>for the whole paper</span></div>
+        <div><b>{need(mdcat.pass.mbbs)}</b> <span>marks to pass for MBBS</span></div>
+        <div><b>None</b> <span>negative marking</span></div>
       </div>
 
       <div className="pub-cols">

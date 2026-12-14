@@ -42,10 +42,10 @@ export default function SindhMerit() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{fmt(sindhRange.top)}</b><span>highest district, Tharparkar</span></div>
-        <div><b>{fmt(sindhRange.low)}</b><span>lowest district, Tando Allahyar</span></div>
-        <div><b>{sindhRange.seats}</b><span>LUMHS district seats</span></div>
-        <div><b>{mdcat.weights.mdcat}%</b><span>MDCAT share of the aggregate</span></div>
+        <div><b>{fmt(sindhRange.top)}</b> <span>highest district, Tharparkar</span></div>
+        <div><b>{fmt(sindhRange.low)}</b> <span>lowest district, Tando Allahyar</span></div>
+        <div><b>{sindhRange.seats}</b> <span>LUMHS district seats</span></div>
+        <div><b>{mdcat.weights.mdcat}%</b> <span>MDCAT share of the aggregate</span></div>
       </div>
 
       <h2>LUMHS closing merit by district</h2>

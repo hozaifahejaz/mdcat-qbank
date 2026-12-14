@@ -40,12 +40,12 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
     <Shell trail={trail}>
       <header className="pub-head">
         <h1>{sector ? `${word[0]!.toUpperCase()}${word.slice(1)} medical colleges` : "Medical colleges"} in Pakistan{" "}<br /><span>{all.length} colleges, by province</span></h1>
-        <p className="lede">Every {word ? `${word} ` : ""}MBBS college on PMDC&apos;s list, with closing merit where published, teaching hospitals and seats.</p>
+        <p className="lede">{sector ? <>Every {word} MBBS college on PMDC&apos;s list, with closing merit where published, teaching hospitals and seats.</> : <>Pakistan has <b>{all.length} MBBS colleges</b> on PMDC&apos;s list: <b>{all.filter((c) => c.kind === "public").length} government</b> and <b>{all.filter((c) => c.kind === "private").length} private</b>, with closing merit where published, teaching hospitals and seats.</>}</p>
         <p className="asof">PMDC&apos;s list of recognised colleges, with merit from the 2026-27 lists. Checked 10 December 2026.</p>
       </header>
 
       <div className="pub-stats">
-        {provinces.slice(0, 4).map((p) => <div key={p}><b>{all.filter((c) => c.province === p).length}</b><span>in {p === "Khyber Pakhtunkhwa" ? "KPK" : p}</span></div>)}
+        {provinces.slice(0, 4).map((p) => <div key={p}><b>{all.filter((c) => c.province === p).length}</b> <span>in {p === "Khyber Pakhtunkhwa" ? "KPK" : p}</span></div>)}
       </div>
 
       {sector !== "private" && <Top list={topGov} title="Top government colleges by merit" />}

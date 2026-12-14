@@ -39,10 +39,10 @@ export default function FcpsPart1() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{subjects.length}</b><span>subjects</span></div>
-        <div><b>2 x 100</b><span>MCQs</span></div>
-        <div><b>2 hours</b><span>a paper</span></div>
-        <div><b>A to E</b><span>five options</span></div>
+        <div><b>{subjects.length}</b> <span>subjects</span></div>
+        <div><b>2 x 100</b> <span>MCQs</span></div>
+        <div><b>2 hours</b> <span>a paper</span></div>
+        <div><b>A to E</b> <span>five options</span></div>
       </div>
 
       <h2>The {subjects.length} subjects</h2>

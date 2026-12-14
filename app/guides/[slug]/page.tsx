@@ -68,7 +68,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </header>
         </div>
         <div className="pub-stats">
-          {g.facts.map((f) => <div key={f.s}><b>{f.b}</b><span>{f.s}</span></div>)}
+          {g.facts.map((f) => <div key={f.s}><b>{f.b}</b> <span>{f.s}</span></div>)}
         </div>
         {g.steps && (
           <ol className="bk-steps">

@@ -35,10 +35,10 @@ export default function NumsPattern() {
       </header>
 
       <div className="pub-stats">
-        <div><b>{nums.mcqs}</b><span>MCQs, one mark each</span></div>
-        <div><b>{nums.time.replace(" hours", " h").replace(" minutes", " min")}</b><span>for the subject paper</span></div>
-        <div><b>{need(mdcat.pass.mbbs)}</b><span>marks to pass for MBBS</span></div>
-        <div><b>None</b><span>negative marking</span></div>
+        <div><b>{nums.mcqs}</b> <span>MCQs, one mark each</span></div>
+        <div><b>{nums.time.replace(" hours", " h").replace(" minutes", " min")}</b> <span>for the subject paper</span></div>
+        <div><b>{need(mdcat.pass.mbbs)}</b> <span>marks to pass for MBBS</span></div>
+        <div><b>None</b> <span>negative marking</span></div>
       </div>
 
       <div className="pub-cols">

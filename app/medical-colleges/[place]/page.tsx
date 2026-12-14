@@ -91,9 +91,9 @@ export default async function Place({ params }: { params: Params }) {
       </header>
 
       <div className="pub-stats three">
-        <div><b>{government.length}</b><span>government</span></div>
-        <div><b>{privates.length}</b><span>private</span></div>
-        <div><b>{seats ? seats.toLocaleString("en-GB") : "—"}</b><span>private MBBS seats a year</span></div>
+        <div><b>{government.length}</b> <span>government</span></div>
+        <div><b>{privates.length}</b> <span>private</span></div>
+        <div><b>{seats ? seats.toLocaleString("en-GB") : "—"}</b> <span>private MBBS seats a year</span></div>
       </div>
 
       {government.length > 0 && (

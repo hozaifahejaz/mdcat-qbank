@@ -70,10 +70,10 @@ export default function FscPreMedical() {
       </header>
 
       <div className="pub-stats">
-        <div><b>2 years</b><span>1st year and 2nd year</span></div>
-        <div><b>1,200</b><span>total marks in Punjab</span></div>
-        <div><b>{entry.hssc}%</b><span>least marks for MBBS and BDS</span></div>
-        <a href="/mdcat/aggregate-calculator"><b>{w.hssc}%</b><span>of your aggregate, work it out</span></a>
+        <div><b>2 years</b> <span>1st year and 2nd year</span></div>
+        <div><b>1,200</b> <span>total marks in Punjab</span></div>
+        <div><b>{entry.hssc}%</b> <span>least marks for MBBS and BDS</span></div>
+        <a href="/mdcat/aggregate-calculator"><b>{w.hssc}%</b> <span>of your aggregate, work it out</span></a>
       </div>
 
       <h2>Subjects and total marks, 1st and 2nd year</h2>
