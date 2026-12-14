@@ -1,3 +1,5 @@
+/* The panel comes first in the page so that, in the book layout (app/book.css), it floats into the right margin beside
+   the player; on narrow screens it is shown after the player. */
 /* A study page's question player with a short panel beside it (2026-12-12, phones first): the player sits straight
    under the page title, so the first question is on the first screen; the panel carries the few numbers a student
    weighs (in the bank, in the last paper, across past papers), where to go next, and the sign-up button. On a wide
@@ -9,7 +11,6 @@ export type DeckLink = { label: string; href: string };
 export default function StudyDeck({ children, facts, links, cta, title }: { children: React.ReactNode; facts: DeckFact[]; links?: DeckLink[]; cta: DeckLink; title?: string }) {
   return (
     <div className="sd">
-      <div className="sd-play">{children}</div>
       <aside className="sd-side" aria-label={title ?? "About these questions"}>
         <dl className="sd-facts">
           {facts.map((f) => (
@@ -26,6 +27,7 @@ export default function StudyDeck({ children, facts, links, cta, title }: { chil
           </ul>
         )}
       </aside>
+      <div className="sd-play" data-toc-label="Practice">{children}</div>
     </div>
   );
 }

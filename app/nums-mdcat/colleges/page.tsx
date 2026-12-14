@@ -62,7 +62,7 @@ export default function NumsColleges() {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <p className="note">Prepare with the <a href="/nums-mdcat/syllabus">NUMS syllabus</a>, the <a href="/nums-mdcat/paper-pattern">paper pattern</a> and the <a href="/nums-mdcat">NUMS question bank</a>.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />

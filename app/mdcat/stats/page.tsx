@@ -92,7 +92,7 @@ export default function Stats() {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {faqs.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
     </Shell>

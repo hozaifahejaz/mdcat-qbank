@@ -94,7 +94,7 @@ export default function CalcPage({ uni, faqs }: { uni?: Uni; faqs: { q: string; 
       <section className="tl-sec">
         <ToolHead title="Questions" />
         <div className="pub-faq">
-          {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
         <p className="tl-note">Weights from PMDC&apos;s admission rules for 2026-27, checked {checkedText}. {uni ? uni.name : "Each university"} publishes its own policy each year; confirm before you rely on a number.</p>
       </section>

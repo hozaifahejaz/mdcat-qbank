@@ -89,7 +89,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {faqs.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
 
       <h2>Other subjects</h2>

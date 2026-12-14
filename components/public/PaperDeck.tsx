@@ -28,7 +28,7 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
         </div>
         {(exam || print) && (
           <div className="pd-tools">
-            {exam && <button type="button" className="x3-btn hm-ghost" data-pd-exam={exam} aria-label={`Timed paper, ${exam} minutes`}>Timed<span className="pd-long"> paper,</span> {exam} min</button>}
+            {exam && <button type="button" className="x3-btn hm-ghost" data-pd-exam={exam} aria-label={`Timed paper, ${exam} minutes`}>Timed<span className="pd-long">{"\u00a0"}paper,</span>{"\u00a0"}{exam} min</button>}
             <span className="pd-clock" data-pd-clock hidden></span>
             {print && <button type="button" className="x3-btn hm-ghost" data-pd-print>Print</button>}
           </div>
@@ -87,7 +87,7 @@ function full(o){r.classList.toggle("full",o);document.documentElement.classList
 window.addEventListener("popstate",function(){if(r.classList.contains("full")){pushed=0;full(false)}});
 function sheet(o){r.classList.toggle("sheet",o);document.body.classList.toggle("qz-open",o);if(o){var g=r.querySelector(".qz-nav [aria-current]");if(g)g.scrollIntoView({block:"nearest"})}}
 
-function grid(o){if(!allB)return;r.classList.toggle("grid",o);allB.setAttribute("aria-expanded",o?"true":"false");allB.textContent=o?"Close":"All";if(!o&&go[cur])nav.scrollLeft=go[cur].offsetLeft-nav.clientWidth/2+18}
+function grid(o){if(!allB)return;r.classList.toggle("grid",o);allB.setAttribute("aria-expanded",o?"true":"false");allB.textContent=o?"Close":"All";if(!o&&go[cur])nav.scrollLeft+=go[cur].getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+18}
 function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function btns(c){return [].slice.call(cards[c].querySelectorAll("ol.pick button"))}
 function mark(i){var c=L[i];go[i].className=done[c]?(ok[c]?"right":"wrong"):(ex&&sel[c]!=null?"ans":"")}
@@ -96,7 +96,7 @@ function set(m){mode=m;tabs.forEach(function(t){t.setAttribute("aria-selected",t
 L=cards.map(function(c,k){return k}).filter(function(k){return !m||subs[k]===m});if(!m&&tabs.length>1)mix(L);
 ttl.textContent=m?m+" \\u00b7 "+base:tabs.length>1?base+", mixed":base;of.textContent="of "+L.length+" right";r.classList.remove("over");fin.hidden=true;build();show(0)}
 function show(i){cur=i;var c=L[i];cards.forEach(function(x,k){x.classList.toggle("on",k===c)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
-count.textContent="Question "+(i+1)+" of "+L.length;bar.style.width=(i+1)/L.length*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=go[i].offsetLeft-nav.clientWidth/2+18;
+count.textContent="Question "+(i+1)+" of "+L.length;bar.style.width=(i+1)/L.length*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=go[i].getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+18;
 if(ex){main.disabled=false;main.textContent=i<L.length-1?"Next question":"Finish the paper";hint.textContent=sel[c]!=null?"Answer saved.":"Pick an answer, or move on."}
 else if(done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score";hint.textContent=ok[c]?"Right.":"Not quite. Read why below."}
 else{main.textContent="Check answer";main.disabled=sel[c]==null;hint.textContent="Pick an answer, then check it."}

@@ -48,7 +48,7 @@ export default function FscPercentage() {
         <section className="tl-sec">
           <ToolHead title="Questions" />
           <div className="pub-faq">
-            {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
         </section>
       </div>

@@ -68,7 +68,7 @@ export default function SindhMerit() {
 
       <h2>Common questions</h2>
       <div className="pub-faq">
-        {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <p className="note">How the test works in the province: <a href="/mdcat/sindh">MDCAT in Sindh</a>. Other provinces: <a href="/mdcat/merit-list">all merit lists</a>. Your own numbers: <a href="/mdcat/marks-needed">marks needed calculator</a> and <a href="/mdcat/aggregate-calculator">aggregate calculator</a>.</p>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />

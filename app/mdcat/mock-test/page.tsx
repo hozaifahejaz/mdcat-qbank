@@ -46,7 +46,7 @@ export default function MockTest() {
         <section className="tl-sec">
           <ToolHead title="Questions" />
           <div className="pub-faq">
-            {faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
           <p className="tl-note">Ready for the whole paper? Sit the <a href="/mdcat/full-mock-test">free full-length mock</a>, {mdcat.mcqs} MCQs in {mdcat.hours} hours. Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>.</p>
         </section>
