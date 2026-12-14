@@ -7,6 +7,10 @@ export type GovFee = { province: string; region: string; mdcat: string; first: s
 export const govFees: GovFee[] = [
   { province: "Punjab", region: "Punjab", mdcat: "/mdcat/punjab", first: "About Rs 18,000" },
   { province: "Khyber Pakhtunkhwa", region: "Khyber Pakhtunkhwa", mdcat: "/mdcat/kpk", first: "Rs 87,000 to Rs 102,000" },
+  /* Sindh: joint MBBS and BDS prospectus 2025-26 of Sindh's public universities (DUHS, 5 December 2025), open or
+     district merit, first year: JSMU and LUMHS Rs 68,000, SMBBMU Rs 77,800, Dow Medical College Rs 119,500, KMDC
+     Rs 167,000 (lib/college-fees.ts). Checked 14 December 2026. */
+  { province: "Sindh", region: "Sindh", mdcat: "/mdcat/sindh", first: "Rs 68,000 to Rs 167,000" },
 ];
 /* PMDC's tuition cap for private colleges, 2025-26, and the higher fee PMDC has approved for some (35 by August 2026). */
 export const privateFee = { cap: "Rs 1.89 million", approved: "Rs 2.1 million", approvedCount: 35 };
