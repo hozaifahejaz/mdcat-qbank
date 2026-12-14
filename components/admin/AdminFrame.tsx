@@ -1,6 +1,7 @@
 "use client";
 
 import { AskHost } from "@/components/admin/Ask";
+import { STAFF_MARK } from "@/components/Track";
 import { Fragment, createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { AppFrame, type Nav, type NavGroup } from "@/components/app/AppShell";
 import { usePageTurn } from "@/components/Nav";
@@ -54,6 +55,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     });
   }, []);
   const ctx = useMemo(() => (user ? { user, setActive } : null), [user]);
+  // Staff reading the site on this browser, signed in or not, are left out of the visit counts (components/Track.tsx).
+  useEffect(() => {
+    if (user && isStaff(user.role)) try { localStorage.setItem(STAFF_MARK, "1"); } catch {}
+  }, [user]);
 
   if (!user || !ctx) return <div className="dash"><div className="sk" style={{ height: "100dvh", borderRadius: 0 }} /></div>;
 
