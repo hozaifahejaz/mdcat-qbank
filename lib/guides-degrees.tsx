@@ -19,20 +19,13 @@ import { mdcat, entry, merit, meritKmu, mdcatSize } from "@/lib/public";
 import { privateCount, privateSeats, publicCount } from "@/lib/colleges";
 import { prices, site } from "@/lib/site";
 import type { Guide } from "@/lib/guides";
+import { bdsMerit } from "@/lib/college-admission";
 
 const mdcatQs = mdcatSize.replace(/\+$/, "");
 const paperYears = site.bank.papers.length;
 const lowest = merit.colleges.at(-1)![2];
 const highest = merit.colleges[0]![2];
 const kmuLowest = meritKmu.colleges.at(-1)![2];
-/* UHS first selection list for BDS in Punjab's four public dental colleges, session 2025-26, released 16 January 2026:
-   235 open merit seats (24 News and Pakistan Observer, 16 January 2026). */
-const bdsMerit: [string, string, number][] = [
-  ["de'Montmorency College of Dentistry", "Lahore", 94.5808],
-  ["Nishtar Institute of Dentistry", "Multan", 94.4394],
-  ["Fatima Jinnah Institute of Dental Sciences", "Lahore", 94.3758],
-  ["Dental Institute, Punjab Medical College", "Faisalabad", 94.3273],
-];
 const mbbs2025Low = Math.min(...merit.colleges.filter((c) => c[3] !== null).map((c) => c[3]!));
 
 export const degreeGuides: Guide[] = [

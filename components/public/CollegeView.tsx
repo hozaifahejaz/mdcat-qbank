@@ -3,6 +3,8 @@ import { collegePages, collegePath, marksTable, type CollegePage } from "@/lib/c
 import { entry, faqData, ld, mdcat, mdcatNeeded, meritPrivate, provinces } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { collegeFees } from "@/lib/college-fees";
+import { applyBy, admissionChecked } from "@/lib/college-admission";
+import { lumhs, sindhRange } from "@/lib/merit-sindh";
 
 /* One medical college, government or private: who runs it, its teaching hospitals as PMDC lists them, who admits to
    it, and, where a list has been published, its closing merit, rank and the MDCAT marks that reach it, then the
@@ -86,16 +88,24 @@ export default function CollegeView({ c }: { c: CollegePage }) {
     ? `${c.body} admits to it on the aggregate: ${c.body === "NUMS" ? "the NUMS test" : c.body === "AKU" ? "AKU's own test" : "MDCAT"} ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}% and matric ${mdcat.weights.ssc}%.`
     : `It admits on the aggregate PMDC sets (MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%); check the college's own admission notice for how to apply.`;
   const fee = collegeFees[c.slug];
+  const kpBig = ["Khyber Medical College", "Khyber Girls Medical College", "Ayub Medical College"].includes(c.name);
+  /* Which portal the student applies on: UHS runs separate public and private forms; KMU's form is for public colleges. */
+  const apply = c.body === "UHS" ? applyBy[priv ? "UHS private" : "UHS"] : c.body === "KMU" && !priv ? applyBy.KMU : undefined;
+  const isLumhs = c.name === "Liaquat University of Medical and Health Sciences";
   const faqs = [
     { q: `Is ${c.name} private or government?`, a: `${c.name} is a ${kindWord} medical college in ${where(c)}, on PMDC's list of recognised colleges.${c.body ? ` ${c.body === "AKU" ? "It runs its own admission test." : `${c.body} admits to it.`}` : ""}` },
-    ...(fee ? [{ q: `What is the fee at ${c.name}?`, a: `${rs(fee.year)} for the first year of MBBS in ${fee.session}, as the college publishes it.${fee.note ? ` ${fee.note}` : ""}` }] : []),
+    ...(fee ? [{ q: `What is the fee structure of ${c.name}?`, a: `${rs(fee.year)} for the first year of MBBS in ${fee.session}, as the college publishes it.${fee.note ? ` ${fee.note}` : ""}` }] : []),
     ...(m ? [{ q: `What is the closing merit of ${c.name}?`, a: `MBBS on open merit closed at ${pct(m.now)} (${m.nowLabel}).${m.earlier?.length ? ` Earlier lists: ${m.earlier.map((e) => `${pct(e.merit)} (${e.label})`).join(", ")}.` : ""}${m.before ? ` A year earlier it closed at ${pct(m.before)}.` : ""} Later lists close lower as seats move.` }] : []),
     ...(m ? [{ q: `How many MDCAT marks do I need for ${c.name}?`, a: at <= mdcat.mcqs ? `With ${fp}% in both FSc and matric, about ${at} out of ${mdcat.mcqs} reaches this year's closing merit. The table on this page gives other FSc marks.` : `With ${fp}% in FSc and matric even full marks would not reach this year's closing merit; higher FSc marks are needed.` }] : []),
     { q: `How do I get admission to ${c.name}?`, a: aku ? `Apply to AKU directly and sit its admission test. ${admits}` : `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, with at least ${entry.hssc}% in FSc pre-medical or equivalent. ${admits}` },
     ...(hospitals.length ? [{ q: `Which hospital is attached to ${c.name}?`, a: `PMDC lists ${list(hospitals)} as its teaching ${hospitals.length > 1 ? "hospitals" : "hospital"}.` }] : []),
-    ...(aku && !fee ? [{ q: `What is the fee at ${c.name}?`, a: "AKU sets its own fee and publishes it with its admission information each year, along with its financial aid. Check aku.edu for the current figure." }] : []),
-    ...(priv && c.body !== "UHS" && !aku && !fee ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
-    ...(priv && c.body === "UHS" && !fee ? [{ q: `What is the fee at ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
+    ...(!priv && c.province === "Khyber Pakhtunkhwa" ? [{ q: `What is the fee structure of ${c.name}?`, a: `${kpBig ? "Rs 102,000" : "Rs 87,000"} in all for the first year of MBBS on open merit (KMU admission policy for public colleges, 2025-26).` }] : []),
+    ...(!priv && c.province === "Punjab" && !fee ? [{ q: `What is the fee structure of ${c.name}?`, a: "Punjab's government medical colleges charge about Rs 18,000 a year for MBBS on open merit." }] : []),
+    ...(apply ? [{ q: `Where is the admission portal for ${c.name}?`, a: `There is no separate form for the college: apply on ${c.body}'s portal, ${apply.portal}${apply.bds ? ` (BDS: ${apply.bds})` : ""}, and rank ${c.name} among your choices.${apply.window ? ` The ${apply.session} form was open ${apply.window}.` : ""}${apply.fee ? ` The form fee is ${apply.fee}.` : ""}` }] : []),
+    ...(isLumhs ? [{ q: "What was the closing merit at LUMHS?", a: `LUMHS fills its MBBS seats district by district. In the 2026-27 final lists the last candidate selected scored ${sindhRange.low.toFixed(2)}% to ${sindhRange.top.toFixed(2)}%, depending on the district.` }] : []),
+    ...(aku && !fee ? [{ q: `What is the fee structure of ${c.name}?`, a: "AKU sets its own fee and publishes it with its admission information each year, along with its financial aid. Check aku.edu for the current figure." }] : []),
+    ...(priv && c.body !== "UHS" && !aku && !fee ? [{ q: `What is the fee structure of ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
+    ...(priv && c.body === "UHS" && !fee ? [{ q: `What is the fee structure of ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
     ...(m ? [{ q: `Where does ${c.name} rank on merit?`, a: `${m.rank === 1 ? "It had the highest closing merit" : `It closed ${ordinal(m.rank)} highest`} of the ${m.of} ${priv ? "private" : "public"} MBBS colleges on the ${m.list.replace(" private", "")} list.` }] : []),
   ];
   return (
@@ -134,7 +144,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
               <tr><td>{m.nowLabel}</td><td className="n">{pct(m.now)}</td></tr>
               {m.earlier?.map((e) => <tr key={e.label}><td>{e.label}</td><td className="n">{pct(e.merit)}</td></tr>)}
               {m.before && <tr><td>{m.beforeLabel}</td><td className="n">{pct(m.before)}</td></tr>}
-              {m.bds && <tr><td>BDS at {m.bds.name}, {m.nowLabel}</td><td className="n">{pct(m.bds.merit)}</td></tr>}
+              {m.bds && <tr><td>BDS at {m.bds.name}, {m.bds.label ?? m.nowLabel}</td><td className="n">{pct(m.bds.merit)}</td></tr>}
             </tbody>
           </table>
           <p className="note">
@@ -172,6 +182,27 @@ export default function CollegeView({ c }: { c: CollegePage }) {
       <h2>Admission</h2>
       <p className="note">{admits} You need at least {entry.hssc}% in FSc pre-medical or an <a href="/ibcc-equivalence-calculator">IBCC equivalent</a> and {mdcat.pass.mbbs}% in the MDCAT for MBBS.{c.web && <> College website: <a href={c.web} rel="noopener nofollow">{c.web.replace(/^https?:\/\/(www\.)?/, "")}</a>.</>}</p>
 
+      {apply && (
+        <>
+          <h2>How to apply</h2>
+          <p className="note">Apply on {c.body}&apos;s {priv ? "private" : "public"} college portal, <b>{apply.portal}</b>{apply.bds && <> (BDS: <b>{apply.bds}</b>)</>}. There is no separate form for {c.name}.{apply.window && <> The {apply.session} MBBS form was open {apply.window}{apply.bdsWindow && <>; BDS {apply.bdsWindow}</>}.</>}{apply.fee && <> Form fee: {apply.fee}.</>}</p>
+          <ol>{apply.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+          <p className="note">From {c.body}&apos;s <a href={apply.source} rel="noopener nofollow">admission notice</a>, read {admissionChecked}. Dates change each year.</p>
+        </>
+      )}
+
+      {isLumhs && (
+        <>
+          <h2>Closing merit by district</h2>
+          <p className="note">LUMHS fills MBBS seats district by district, so each district closes at its own merit. 2026-27 final lists:</p>
+          <table className="pub-table">
+            <thead><tr><th>District</th><th className="n">Seats</th><th className="n">Last selected</th></tr></thead>
+            <tbody>{[...lumhs].sort((a, b) => b[2] - a[2]).map(([d, n, v]) => <tr key={d}><td>{d}</td><td className="n">{n}</td><td className="n">{pct(v)}</td></tr>)}</tbody>
+          </table>
+          <p className="note">More, with last year&apos;s figures: <a href="/mdcat/merit-list/sindh">Sindh MBBS merit list</a>.</p>
+        </>
+      )}
+
       {refs.length > 0 && (
         <>
           <h2>Merit to aim for</h2>
@@ -187,7 +218,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
 
       {fee ? (
         <>
-          <h2>Fee {fee.session}</h2>
+          <h2>Fee structure {fee.session}</h2>
           <table className="pub-table">
             <thead><tr><th>Charge</th><th className="n">Rs</th></tr></thead>
             <tbody>
@@ -199,7 +230,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
         </>
       ) : priv ? (
         <>
-          <h2>Fee</h2>
+          <h2>Fee structure</h2>
           <ul>
             <li>PMDC caps private MBBS tuition at Rs 1.89 million a year for 2025-26 (Rs 1.8 million plus the 5% rise it allowed).</li>
             <li>A college may charge more only with PMDC&apos;s approval.</li>
@@ -209,8 +240,13 @@ export default function CollegeView({ c }: { c: CollegePage }) {
         </>
       ) : c.province === "Punjab" ? (
         <>
-          <h2>Fee</h2>
+          <h2>Fee structure</h2>
           <p className="note">Government medical colleges in Punjab charge about Rs 18,000 a year for MBBS. See the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> for the full picture.</p>
+        </>
+      ) : c.province === "Khyber Pakhtunkhwa" ? (
+        <>
+          <h2>Fee structure</h2>
+          <p className="note">On open merit, the first year of MBBS costs {kpBig ? "Rs 102,000 in all charges (tuition Rs 51,500)" : "Rs 87,000 in all charges (tuition Rs 36,500)"} at {c.name}, from KMU&apos;s admission policy for public colleges, 2025-26.{kpBig ? " Khyber Medical College, Khyber Girls Medical College and Ayub Medical College charge more than the other public colleges, which take Rs 87,000." : " Khyber Medical College, Khyber Girls Medical College and Ayub Medical College charge Rs 102,000."} Self-finance seats cost far more. See the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
         </>
       ) : null}
 

@@ -45,6 +45,8 @@ const after: { t: string; s: string; list: string[] }[] = [
 
 const faqs = [
   { q: "What are the subjects in FSc pre-medical?", a: "Biology, Chemistry and Physics are the three science subjects in both years. English and Urdu are compulsory in both years, with Islamiat in the 1st year and Pakistan Studies in the 2nd year." },
+  { q: "Pre-medical kya hota hai?", a: "FSc pre-medical intermediate (class 11 aur 12) ka woh group hai jis mein Biology, Chemistry aur Physics parhi jati hain. MBBS, BDS, Pharm-D aur nursing ke liye yahi group chahiye. Maths is mein nahi hoti; woh pre-engineering mein hai." },
+  { q: "Does FSc pre-medical have maths?", a: "No. Pre-medical has Biology in place of Mathematics; Mathematics is in pre-engineering. A pre-medical student can add Mathematics as an extra subject (see below)." },
   { q: "What are the total marks of FSc pre-medical?", a: "1,200 on the Punjab boards: 555 in the 1st year, 555 in the 2nd year and 90 for the Biology, Chemistry and Physics practicals. The older scheme, which some boards still use, is 1,100 (550 a year). Always use the total printed on your own result card." },
   { q: "What are the total marks of FSc pre-medical 1st year?", a: "555 on the Punjab boards: English 100, Urdu 100, Biology 85, Chemistry 85, Physics 85, Islamic Education 50 and Translation of the Holy Quran 50. The practical marks of the three sciences are added to the full FSc total." },
   { q: "How many marks in FSc are needed for MBBS?", a: `You need at least ${entry.hssc}% in FSc pre-medical to be eligible for the MDCAT and for MBBS or BDS. FSc then counts for ${w.hssc}% of your aggregate, so a public college seat in practice needs far more than the minimum.` },
