@@ -13,6 +13,7 @@ export type CollegeFee = {
 };
 
 const R = "14 December 2026";
+const SINDH = "https://admissions.duhs.edu.pk/doc/Prospectus%202025-26%20all%20Sindh%20Final-20251205.pdf";
 
 export const collegeFees: Record<string, CollegeFee> = {
   "shalamar-medical-and-dental-college": { session: "2026-27", year: 2688511, checked: R,
@@ -56,4 +57,20 @@ export const collegeFees: Record<string, CollegeFee> = {
   "niazi-medical-and-dental-college": { session: "2025-26", year: 2400000, checked: R,
     items: [["Tuition fee", 2100000], ["Fixed annual charges", 300000]],
     note: "Non-filers pay 5% tax on top.", source: "https://nmdc.edu.pk/downloads/26-25/MBBS%20FEE%20STRUCTURE%202025-26%20(NMDC).pdf" },
+  /* Sindh's public colleges: the joint MBBS and BDS prospectus 2025-26 for all Sindh's public universities, published
+     by DUHS (5 December 2025). Open merit (district merit) seats; self-finance and overseas seats in `note`. */
+  "dow-medical-college": { session: "2025-26", year: 119500, checked: R,
+    items: [["Admission fee", 25000], ["Tuition fee", 48000], ["University development charges", 20000], ["Student activity", 10000], ["Library", 10000], ["Document verification", 6500]],
+    note: "Open merit. A self-finance seat costs Rs 768,895 in the first year (tuition Rs 650,000, with Sindh sales tax); overseas Pakistani USD 18,911. Transport is optional. DUHS raises fees 10% a year.", source: SINDH },
+  "sindh-medical-college": { session: "2025-26", year: 68000, checked: R,
+    items: [["Admission fee", 20000], ["Tuition fee", 48000]],
+    note: "Open merit, JSMU. Tuition rises 10% a year.", source: SINDH },
+  "liaquat-university-of-medical-and-health-sciences": { session: "2025-26", year: 68000, checked: R,
+    items: [["Admission fee", 20000], ["Tuition fee", 48000]],
+    note: "District merit seats. Rs 48,000 a year after the first year.", source: SINDH },
+  "chandka-medical-college": { session: "2025-26", year: 77800, checked: R,
+    note: "District merit seats, SMBBMU Larkana. Rs 52,800 a year after the first year.", source: SINDH },
+  "karachi-medical-and-dental-college": { session: "2025-26", year: 167000, checked: R,
+    items: [["Admission fee (one time)", 50000], ["Tuition fee", 117000]],
+    note: "Merit seats, Karachi Metropolitan University. Self-finance: Rs 100,000 admission and Rs 1,200,000 tuition a year. Transport (Rs 36,000) is optional.", source: SINDH },
 };

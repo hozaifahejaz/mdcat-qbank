@@ -290,7 +290,8 @@ export const guides: Guide[] = [
         <ul>
           <li><b>Punjab:</b> the figure reported with the UHS merit list of December 2025.</li>
           <li><b>Khyber Pakhtunkhwa:</b> the whole 1st-year charge on open merit in KMU&apos;s admission policy for 2025-26. It is Rs 102,000 at Khyber Medical College, Khyber Girls Medical College and Ayub Medical College, and Rs 87,000 at the others. A self-finance seat costs Rs 1.11 million to Rs 1.21 million in 1st-year tuition.</li>
-          <li><b>Sindh and Balochistan:</b> each university publishes its fee in its prospectus. Check it before you apply.</li>
+          <li><b>Sindh:</b> the 1st-year charge on open or district merit in the joint prospectus of Sindh&apos;s public universities, 2025-26: Rs 68,000 at Sindh Medical College (JSMU) and LUMHS, Rs 77,800 at Chandka, Rs 119,500 at Dow Medical College and Rs 167,000 at Karachi Medical and Dental College. Self-finance seats cost far more (Rs 768,895 in the 1st year at Dow).</li>
+          <li><b>Balochistan:</b> BUMHS publishes its fee in its prospectus. Check it before you apply.</li>
         </ul>
         <p>Hostel and mess are charged separately everywhere. Low fees are why government seats fill first and close highest on merit: see the <a href="/medical-colleges">medical colleges with closing merit</a>.</p>
 
@@ -316,7 +317,7 @@ export const guides: Guide[] = [
         <h2>What the cap leaves out</h2>
         <p>Under PMDC&apos;s agreement with the private colleges, reported in February 2026, the cap is on tuition. Examination fee, university and PMDC registration fee, hostel and transport are charged on top. Ask for these in writing before you pay.</p>
 
-        <h2>Fee structure of private colleges that publish it</h2>
+        <h2>Fee structure of colleges that publish it</h2>
         <p>First-year MBBS fee as each college publishes it, with its own line items on the college&apos;s page:</p>
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th>College</th><th className="n">1st year, Rs</th></tr></thead>
@@ -324,7 +325,7 @@ export const guides: Guide[] = [
             {Object.entries(collegeFees).sort((a, b) => b[1].year - a[1].year).map(([k, f]) => { const c = collegePage(k); return c ? <tr key={k}><td><a href={collegePath(c)}>{c.name}</a><small>{c.city}, {f.session}</small></td><td className="n">{f.year.toLocaleString("en-GB")}</td></tr> : null; })}
           </tbody>
         </table></div>
-        <p>Colleges not listed have not published a fee we could read. Their page gives the PMDC cap instead.</p>
+        <p>Colleges not listed have not published a fee we could read. A private college&apos;s page then gives the PMDC cap instead.</p>
 
         <h2>Admission form fee</h2>
         <ul>
