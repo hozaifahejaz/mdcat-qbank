@@ -12,7 +12,7 @@ export const metadata: Metadata = plainMeta("Privacy", "What Markhor Prep collec
 
 export default function Page() {
   return (
-    <LegalPage title="Privacy policy" updated="21 November 2026">
+    <LegalPage title="Privacy policy" updated="14 December 2026">
       <p>This page explains what {site.name} collects, why, and what you can ask us to do with it. We keep it short because we collect as little as we can.</p>
 
       <h2>What we collect</h2>
@@ -23,6 +23,7 @@ export default function Page() {
         <li><b>Payments:</b> which plan you bought, when, and the amount. Card payments are taken by our payment provider, Whop; we never see or store your card number or PIN. If you pay by bank transfer, we keep the screenshot you upload so we can match your payment.</li>
         <li><b>Messages to support:</b> what you write on the contact page, with your name and email, so we can answer you.</li>
         <li><b>On your device:</b> your browser keeps a sign-in cookie and a small saved copy of pages and of your last results, so the site opens quickly.</li>
+        <li><b>Ads on free pages:</b> some free study pages (chapter pages, past papers, guides, calculators and college lists) show ads from Google AdSense. Google and its partners may use cookies and similar technology to show ads based on your visits to this and other sites, and to measure them. The app, your dashboard, checkout and sign-in never show ads.</li>
         <li><b>Visits:</b> we count page visits without cookies and without storing your IP address. We keep only the page, the site you came from, your rough location (country and city), your internet provider and your type of device and browser. Each day&apos;s count can&apos;t be linked to the next day&apos;s or to you.</li>
       </ul>
 
@@ -33,10 +34,13 @@ export default function Page() {
         <li>To fix mistakes in questions you report and to improve the bank.</li>
         <li>To keep the service and your account secure.</li>
       </ul>
-      <p>We don&apos;t sell your information, and we don&apos;t show you ads from other companies.</p>
+      <p>We don&apos;t sell your information.</p>
+
+      <h2>Ads and cookies</h2>
+      <p>The ads on our free pages are served by Google. Google uses cookies to show ads based on your earlier visits to {site.name} and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google&apos;s ad settings</a>, and read how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>. Visitors from the European Economic Area, the UK and Switzerland are asked for consent before any ad cookies are used.</p>
 
       <h2>Who else handles it</h2>
-      <p>We use a small number of providers to run {site.name}: Cloudflare (hosting, database, email and anonymous visit statistics), Google (only if you choose Google sign-in) and Whop (card payments). They process data only to provide their service to us.</p>
+      <p>We use a small number of providers to run {site.name}: Cloudflare (hosting, database, email and anonymous visit statistics), Google (Google sign-in if you choose it, and the ads on free pages) and Whop (card payments). They process data only to provide their service to us.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep your account and practice history while your account is open. If you delete your account, it is removed straight away, except payment records we must keep by law.</p>

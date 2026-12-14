@@ -297,3 +297,11 @@
 /* ---------- Tables on phones: let long names wrap instead of pushing numbers off screen ---------- */
 @media (max-width: 640px) { .x3.pub.bk .pub-table td, .x3.pub.bk .pub-table th { white-space: normal; } .x3.pub.bk .pub-table td:first-child { min-width: 0; } }
 .x3.pub.bk .pub-scroll .pub-table:not(:has(tr > :nth-child(4))) { min-width: 0; }
+
+/* Ad places on the free pages (components/public/Ads.tsx). Nothing shows, and no room is taken, until AdSense fills
+   one; then it sits between sections with a small label, set apart by thin rules like the rest of the book. */
+.x3.pub.bk .ad { clear: both; }
+.x3.pub.bk .ad-label { display: none; }
+.x3.pub.bk .ad:has(ins[data-ad-status="filled"]) { margin: 40px 0; padding: 12px 0 16px; border-block: 1px solid var(--x-line); }
+.x3.pub.bk .ad:has(ins[data-ad-status="filled"]) .ad-label { display: block; margin-bottom: 8px; font-size: .75rem; letter-spacing: .04em; color: var(--x-mute); }
+.x3.pub.bk .ad ins[data-ad-status="unfilled"] { display: none !important; }
