@@ -17,6 +17,8 @@ export const metadata = pageMeta({
 const chapterMcqs = subjects.reduce((n, s) => n + s.total, 0);
 const faqs = [
   { q: "What is MDCAT and what does MDCAT stand for?", a: `MDCAT stands for Medical and Dental College Admission Test. It is the entry test for MBBS and BDS in Pakistan, held once a year under PMDC's rules, and its score makes up ${mdcat.weights.mdcat}% of your admission aggregate.` },
+  { q: "MDCAT ka matlab kya hai?", a: "MDCAT ka full form Medical and Dental College Admission Test hai. Yeh woh test hai jo MBBS ya BDS mein dakhle ke liye dena parta hai: 180 MCQs, 3 ghante, aur merit mein is ka hissa 50% hota hai." },
+  { q: "Is the MDCAT hard?", a: `Passing is within reach; a government seat is what is hard. In Punjab in 2026, 79.43% of the 47,475 who sat the test reached the ${mdcat.pass.mbbs}% needed for MBBS, but public colleges closed at aggregates above 90%, so you need a high score, not just a pass.` },
   { q: "What is the difference between MCAT and MDCAT?", a: "MDCAT is Pakistan's admission test for MBBS and BDS. MCAT is the Medical College Admission Test used by medical schools in the United States and Canada. Punjab's own entry test was also called MCAT before it became the MDCAT." },
   { q: "How many MCQs are in the MDCAT?", a: `The MDCAT has ${mdcat.mcqs} MCQs in ${mdcat.hours} hours: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. Each question carries one mark and there is no negative marking.` },
   { q: "Is the MDCAT all MCQs?", a: `Yes. The whole paper is ${mdcat.mcqs} multiple choice questions with one correct option each, and there is no written or practical part.` },

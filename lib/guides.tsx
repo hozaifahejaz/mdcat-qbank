@@ -2,6 +2,9 @@
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
 import { degreeGuides } from "@/lib/guides-degrees";
+import { collegeFees } from "@/lib/college-fees";
+import { collegePage, collegePath } from "@/lib/college-pages";
+import { applyBy } from "@/lib/college-admission";
 import { places, privateColleges, privateCount, privateSeats, publicColleges, publicCount } from "@/lib/colleges";
 import { data, entry, mdcat, merit, meritKmu, next, nums, subjects } from "@/lib/public";
 import { site } from "@/lib/site";
@@ -256,7 +259,7 @@ export const guides: Guide[] = [
     title: "MBBS Fee in Pakistan: Govt Rs 18,000, Private up to Rs 2.1m",
     description: "MBBS fee: about Rs 18,000 a year at a Punjab government college, Rs 87,000 for year 1 in KPK. Private: Rs 1.89m cap, up to Rs 2.1m at 35 approved colleges.",
     answer: "A government medical college in Punjab charges about Rs 18,000 a year; in Khyber Pakhtunkhwa the first year on open merit costs Rs 87,000 in all. Private colleges are capped by PMDC at Rs 1.89 million a year in tuition for 2025-26, and 35 colleges have been allowed up to Rs 2.1 million.",
-    updated: "2026-12-11",
+    updated: "2026-12-14",
     facts: [
       { b: "Rs 18,000", s: "a year, government (Punjab)" },
       { b: "Rs 1.89m", s: "private cap a year, 2025-26" },
@@ -276,7 +279,7 @@ export const guides: Guide[] = [
         </table></div>
         <p>The totals are the yearly figure times the years, before any yearly rise and without hostel, transport or examination fees.</p>
 
-        <h2>Government medical college fee by province</h2>
+        <h2>Government medical college fee structure by province</h2>
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th>Province</th><th>1st year</th></tr></thead>
           <tbody>
@@ -312,6 +315,23 @@ export const guides: Guide[] = [
 
         <h2>What the cap leaves out</h2>
         <p>Under PMDC&apos;s agreement with the private colleges, reported in February 2026, the cap is on tuition. Examination fee, university and PMDC registration fee, hostel and transport are charged on top. Ask for these in writing before you pay.</p>
+
+        <h2>Fee structure of private colleges that publish it</h2>
+        <p>First-year MBBS fee as each college publishes it, with its own line items on the college&apos;s page:</p>
+        <div className="pub-scroll"><table className="pub-table">
+          <thead><tr><th>College</th><th className="n">1st year, Rs</th></tr></thead>
+          <tbody>
+            {Object.entries(collegeFees).sort((a, b) => b[1].year - a[1].year).map(([k, f]) => { const c = collegePage(k); return c ? <tr key={k}><td><a href={collegePath(c)}>{c.name}</a><small>{c.city}, {f.session}</small></td><td className="n">{f.year.toLocaleString("en-GB")}</td></tr> : null; })}
+          </tbody>
+        </table></div>
+        <p>Colleges not listed have not published a fee we could read. Their page gives the PMDC cap instead.</p>
+
+        <h2>Admission form fee</h2>
+        <ul>
+          <li><b>Punjab, government colleges:</b> {applyBy.UHS.fee} on UHS&apos;s portal, paid by challan at Bank of Punjab or NBP.</li>
+          <li><b>Khyber Pakhtunkhwa, government colleges:</b> {applyBy.KMU.fee} on KMU&apos;s portal, paid at Bank of Khyber.</li>
+          <li><b>MDCAT registration</b> is a separate fee, paid to PMDC when you register for the test.</li>
+        </ul>
 
         <h2>How to pay less</h2>
         <ol>

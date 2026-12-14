@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { collegeHref } from "@/lib/college-pages";
 import Shell from "@/components/public/Shell";
 import { faqData, ld, mdcat, mdcatNeeded, merit, meritKmu } from "@/lib/public";
+import { applyBy, bdsMerit, bdsUhs } from "@/lib/college-admission";
 import { pageMeta } from "@/lib/public-meta";
 
 const meritChecked = { date: "2026-12-06", text: "6 December 2026" };
@@ -22,7 +23,7 @@ const profiles = [[90, 95], [95, 98]] as const;
 const bodies = {
   uhs: {
     name: "UHS", region: "Punjab", calc: "/mdcat/aggregate-calculator/uhs", place: "/medical-colleges/lahore", placeName: "Lahore",
-    title: "UHS Merit List 2026: Closing Merit of Every Punjab College",
+    title: "UHS Merit List 2026: MBBS and BDS Closing Merit by College",
     nowLabel: "2026", beforeLabel: "2025",
     source: `UHS first selection list for MBBS on open merit, ${merit.listed.now}, beside the first list of ${merit.listed.before}.`,
     rows: merit.colleges.map(([name, city, now, before]) => ({ name, city, now, before })) as Row[],
@@ -50,6 +51,8 @@ function faqsFor(key: Body) {
   ];
   if (key === "uhs") list.push(
     { q: "When were the UHS 2026 selection lists released?", a: merit.lists.map((l) => `${l.name} list on ${l.date}${l.lowest ? `, lowest open merit ${fmt(l.lowest)}` : ""}.`).join(" ") },
+    { q: "What is the UHS closing merit for BDS?", a: `In the ${bdsUhs.label} (session 2025-26, ${bdsUhs.seats} open merit seats), BDS closed between ${fmt(bdsMerit.at(-1)![2])} at ${bdsMerit.at(-1)![0]} and ${fmt(bdsMerit[0]![2])} at ${bdsMerit[0]![0]}: higher than the last MBBS colleges.` },
+    { q: "Where do I apply for UHS MBBS and BDS admission?", a: `Government colleges: ${applyBy.UHS.portal} for MBBS and ${applyBy.UHS.bds} for BDS (form fee ${applyBy.UHS.fee}). Private colleges: ${applyBy["UHS private"].portal} and ${applyBy["UHS private"].bds}. One form covers every college; you rank them.` },
     { q: "What was the closing merit for reserved seats?", a: `In the 2026 first list: ${merit.reserved.map(([n, v]) => `${n.toLowerCase()} ${fmt(v)}`).join(", ")}.`.replace("overseas pakistanis", "overseas Pakistanis") },
   );
   if (key === "kmu") list.push(
@@ -138,6 +141,17 @@ export default async function MeritList({ params }: { params: Promise<{ body: st
             </table>
           </div>
         </div>
+      )}
+
+      {key === "uhs" && (
+        <>
+          <h2>BDS closing merit</h2>
+          <table className="pub-table">
+            <thead><tr><th>Dental college</th><th className="n">2025-26</th></tr></thead>
+            <tbody>{bdsMerit.map(([n, c, v]) => <tr key={n}><td>{n}<small>{c}</small></td><td className="n">{fmt(v)}</td></tr>)}</tbody>
+          </table>
+          <p className="note">BDS on open merit, {bdsUhs.label}, {bdsUhs.seats} seats in Punjab&apos;s four public dental colleges. More in the <a href="/guides/bds-in-pakistan">BDS guide</a>.</p>
+        </>
       )}
 
       {key === "kmu" && (

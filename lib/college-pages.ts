@@ -5,11 +5,12 @@
 import { places, privateColleges } from "@/lib/colleges";
 import { admitter, directory, type DirCollege, type Province } from "@/lib/college-directory";
 import { mdcatNeeded, merit, meritKmu, meritPrivate, slug } from "@/lib/public";
+import { bdsMerit, bdsUhs } from "@/lib/college-admission";
 
 export type Merit = {
   now: number; before: number | null; rank: number; of: number; list: "UHS" | "UHS private" | "KMU";
   nowLabel: string; beforeLabel: string; meritPath: string;
-  bds?: { name: string; merit: number };
+  bds?: { name: string; merit: number; label?: string };
   /* Earlier lists of the same session, newest first (UHS private: the 2nd and 1st lists under the latest). */
   earlier?: { label: string; merit: number }[];
 };
@@ -28,10 +29,14 @@ const alias: Record<string, string> = { "akhtar-saeed-medical-and-dental-college
 const key = (name: string) => { const s = slug(name); return alias[s] ?? s; };
 
 const merits = new Map<string, Merit>();
-merit.colleges.forEach(([name, , now, before], i) => merits.set(key(name), {
-  now, before, rank: i + 1, of: merit.colleges.length, list: "UHS",
-  nowLabel: `UHS first list, ${merit.listed.now}`, beforeLabel: `UHS first list, ${merit.listed.before}`, meritPath: "/mdcat/merit-list/uhs",
-}));
+merit.colleges.forEach(([name, , now, before], i) => {
+  const d = bdsMerit.find((x) => x[3] === name);
+  merits.set(key(name), {
+    now, before, rank: i + 1, of: merit.colleges.length, list: "UHS",
+    nowLabel: `UHS first list, ${merit.listed.now}`, beforeLabel: `UHS first list, ${merit.listed.before}`, meritPath: "/mdcat/merit-list/uhs",
+    ...(d ? { bds: { name: d[0], merit: d[2], label: bdsUhs.label } } : {}),
+  });
+});
 /* KMU's dental sections sit inside the medical colleges of the same town; Khyber College of Dentistry is its own college. */
 const kmuDental = (city: string, name: string) => meritKmu.bds.find(([d, c]) => c === city && !d.startsWith("Khyber College") && (city !== "Peshawar" || name.startsWith("Khyber Medical")));
 [...meritKmu.colleges].sort((a, b) => b[2] - a[2]).forEach(([name, city, now, before], i) => {
