@@ -7,6 +7,8 @@ import type { TrackId } from "@/lib/catalogue";
 import { type Crumb, crumbData, ld } from "@/lib/public";
 import { signupHref } from "@/lib/exams";
 import BookToc from "@/components/public/BookToc";
+import { AdPlace, AdsScript } from "@/components/public/Ads";
+import { adsOn } from "@/lib/ads";
 import "@/app/home.css";
 import "@/app/guide.css";
 import "@/app/book.css";
@@ -43,10 +45,13 @@ export default function Shell({ trail, children, cta = true, article = false, pl
   );
 }
 
-/* The book frame itself, shared by the study pages (Shell) and the guides. */
+/* The book frame itself, shared by the study pages (Shell) and the guides. A free page (lib/ads.ts) carries up to two
+   ad places: one before its third section (plain pages only, since that one is moved once the page is read in) and
+   one before its closing line. */
 export function Book({ children, start = "/signup", area, trail, plain = true, end, className }: { children: React.ReactNode; start?: string; area?: TrackId; trail: Crumb[]; plain?: boolean; end?: React.ReactNode; className?: string }) {
+  const ads = adsOn(trail.at(-1)?.href ?? "");
   return (
-    <div className={`x3 hm gd pub bk ${serif.variable}${className ? ` ${className}` : ""}`} id="top" data-plain={plain ? "1" : undefined}>
+    <div className={`x3 hm gd pub bk ${serif.variable}${className ? ` ${className}` : ""}`} id="top" data-plain={plain ? "1" : undefined} data-ads={ads ? "1" : undefined}>
       <PublicNav start={start} />
       <div className="bk-bar" data-bk-bar>
         <button type="button" data-bk-open aria-expanded="false"><span>On this page<b data-bk-cur /></span><i aria-hidden="true" /></button>
@@ -56,6 +61,8 @@ export function Book({ children, start = "/signup", area, trail, plain = true, e
         <nav className="bk-rail" aria-label="On this page"><b>On this page</b><ol data-bk-toc /></nav>
         <main className="pub-main bk-main">
           {children}
+          {ads && plain && <AdPlace at="mid" />}
+          {ads && <AdPlace at="end" />}
           {end}
         </main>
       </div>
@@ -65,6 +72,7 @@ export function Book({ children, start = "/signup", area, trail, plain = true, e
       {trail.length > 1 && <script type="application/ld+json" dangerouslySetInnerHTML={ld(crumbData(trail))} />}
       <script dangerouslySetInnerHTML={{ __html: TOC }} />
       {!plain && <BookToc />}
+      {ads && <AdsScript />}
     </div>
   );
 }
