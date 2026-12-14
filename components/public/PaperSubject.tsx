@@ -47,13 +47,13 @@ export function paperSubjectRoute(p: PaperData) {
           <p className="lede">Every {f.s.name} question of the <a href={w.path}>{w.body} MDCAT {p.year} paper</a>, the one sat in {w.region}, with the answer explained in full. Free, no sign-up.</p>
         </header>
 
-        <nav className="pp-jump" aria-label="Other sections of this paper">
+        <div id="solve" className="pp-anchor pp-deck">
+          <PaperDeck exam={f.qs.length} all={f.s.name} groups={[{ name: f.s.name, qs: f.qs }]} title={`${w.body} MDCAT ${p.year} · ${f.s.name}`} more={{ label: `Practice more ${f.s.name}, free`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+        </div>
+        <nav className="pp-jump pp-after" aria-label="Other sections of this paper">
           {parts.map((x) => x.s.slug === f.s.slug ? <b key={x.s.slug}>{x.s.name}</b> : <a key={x.s.slug} href={`${w.path}/${x.s.slug}`}>{x.s.name}</a>)}
           <a href={w.path}>Whole paper</a>
         </nav>
-
-        <h2 id="solve" className="pp-anchor">Solve the {f.s.name} section</h2>
-        <PaperDeck exam={f.qs.length} all={f.s.name} groups={[{ name: f.s.name, qs: f.qs }]} title={`${w.body} MDCAT ${p.year} · ${f.s.name}`} more={{ label: `Practice more ${f.s.name}, free`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
 
         {chapters.length > 0 && (
           <>

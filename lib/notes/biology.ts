@@ -166,7 +166,6 @@ export const biology: Record<string, Note> = {
         "With substrate in excess, the rate rises in direct proportion to the amount of enzyme.",
         "The Michaelis constant (Km) is the substrate concentration that gives half of Vmax. A low Km means the enzyme binds its substrate strongly.",
         "A competitive inhibitor raises the apparent Km but leaves Vmax unchanged; a non-competitive inhibitor lowers Vmax.",
-        "Low temperature only slows an enzyme; it is not denatured, and activity returns on warming.",
       ] },
       { h: "Enzymes as catalysts", points: [
         "An enzyme comes out of the reaction unchanged, so a small amount can be used again and again.",
@@ -675,7 +674,6 @@ export const biology: Record<string, Note> = {
         "Epistasis is when one gene masks the effect of another gene at a different locus, changing the 9 : 3 : 3 : 1 ratio.",
       ] },
       { h: "Human disorders", points: [
-        "A male cannot pass an X-linked gene to his son, because the son receives his Y chromosome from the father.",
         "A carrier mother (XᴴXʰ) and a normal father give half their sons haemophilia and half their daughters carriers.",
         "Hypophosphatemic rickets is X-linked dominant: an affected father passes it to all his daughters and none of his sons.",
         "Sickle cell anaemia is autosomal recessive; carriers (HbA HbS) are mostly healthy and resist malaria better.",

@@ -52,7 +52,6 @@ export const physics: Record<string, Note> = {
       { h: "Describing motion", points: [
         "Average speed = total distance ÷ total time. Average velocity = total displacement ÷ total time.",
         "The slope of a displacement-time graph is velocity. The slope of a velocity-time graph is acceleration.",
-        "The area under a velocity-time graph is the distance covered.",
         "Equal distances at 40 and 60 km h⁻¹ give an average speed of 48 km h⁻¹, not 50.",
       ] },
       { h: "Equations of motion", points: [

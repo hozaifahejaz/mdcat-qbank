@@ -1,12 +1,13 @@
 import { PubMark } from "@/components/public/Mark";
 import Shell from "@/components/public/Shell";
-import QuizDeck from "@/components/public/QuizDeck";
+import PaperDeck from "@/components/public/PaperDeck";
 import { signupHref } from "@/lib/exams";
 import { data, faqData, ld, mdcat, mdcatSize, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
-import { site } from "@/lib/site";
+import { paper as split, site } from "@/lib/site";
 import "../../landing-new.css";
 import "../../public.css";
+import "../../tools.css";
 
 /* "Most repeated" and "important" MCQs, answered with what can be shown: the chapters the last UHS paper drew most of
    its questions from, per subject, with free questions from the top chapters. Exact questions rarely repeat; the
@@ -14,7 +15,7 @@ import "../../public.css";
 const p = data.paper;
 const top = subjects.map((s) => {
   const rows = (p.chapters[s.name] ?? []).slice(0, 5).map((r) => ({ ...r, c: s.chapters.find((c) => c.name === r.chapter) })).filter((r) => r.c);
-  return { s, rows, questions: rows.slice(0, 3).flatMap((r) => r.c!.samples.slice(0, 1)) };
+  return { s, rows, questions: rows.slice(0, 3).flatMap((r) => r.c!.samples.slice(0, 2)) };
 }).filter((x) => x.rows.length);
 const best = top.flatMap((x) => x.rows.map((r) => ({ ...r, s: x.s }))).sort((a, b) => b.n - a.n).slice(0, 3);
 
@@ -34,6 +35,7 @@ const faqs = [
 export default function MostRepeated() {
   const trail = [{ name: "Home", href: "/" }, { name: "MDCAT", href: "/mdcat" }, { name: "Most repeated MCQs", href: "/mdcat/most-repeated-mcqs" }];
   const start = signupHref({ area: "medical", exam: "mdcat" });
+  const colour = Object.fromEntries(split.map((x) => [x.subject, x.solid]));
   return (
     <Shell trail={trail}>
       <header className="pub-head">
@@ -43,24 +45,29 @@ export default function MostRepeated() {
         </p>
       </header>
 
-      <div className="pub-stats three">
-        {best.map((b) => <a key={b.chapter} href={`/mdcat/${b.s.slug}/${b.c!.slug}`}><b>{b.n}</b><span>{b.chapter}, {b.s.name}</span></a>)}
+      {/* One player with a tab per subject (2026-12-12): replaces a small player under each subject's chapter grid. */}
+      <div className="pp-deck">
+        <PaperDeck all="All subjects" groups={top.filter((x) => x.questions.length).map((x) => ({ name: x.s.name, qs: x.questions }))} title="Questions from the most tested chapters" more={{ label: "Practice every chapter free", href: start }} />
       </div>
 
-      {top.map(({ s, rows, questions }) => (
-        <section key={s.slug}>
-          <h2 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}: most tested chapters</h2>
-          <div className="pub-grid">
-            {rows.map((r) => (
-              <a key={r.chapter} className="tile" href={`/mdcat/${s.slug}/${r.c!.slug}`}><b>{r.chapter}</b><em>{r.n} in the {p.year} paper</em></a>
-            ))}
-            <a className="tile" href={`/mdcat/${s.slug}`}><b>All {s.name} chapters</b><em>{s.count} in the paper</em></a>
-          </div>
-          {questions.length > 0 && (
-            <QuizDeck questions={questions} title={`Important ${s.name} MCQs`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: start }} />
-          )}
-        </section>
-      ))}
+      <h2>Most tested chapters in the {p.year} paper</h2>
+      <div className="mr-cols">
+        {top.map(({ s, rows }) => {
+          const most = rows[0]?.n ?? 1;
+          return (
+            <section key={s.slug} className="tl-bars x3-card mr-sub">
+              <h3 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}<a href={`/mdcat/${s.slug}`}>{s.count} in the paper</a></h3>
+              {rows.map((r) => (
+                <div key={r.chapter} className="tl-bar" style={{ "--c": colour[s.name] } as React.CSSProperties}>
+                  <a href={`/mdcat/${s.slug}/${r.c!.slug}`}>{r.chapter}</a>
+                  <em>{r.n}</em>
+                  <span><i style={{ width: `${(r.n / most) * 100}%` }} /></span>
+                </div>
+              ))}
+            </section>
+          );
+        })}
+      </div>
       <p className="note">Counts are from the <a href="/mdcat/past-paper-2026">UHS MDCAT {p.year} paper analysis</a>. See the <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage over every UHS paper</a>, the <a href="/mdcat/syllabus">full syllabus</a> or sit the <a href="/mdcat/mock-test">free mock test</a>.</p>
 
       <h2>Common questions</h2>
