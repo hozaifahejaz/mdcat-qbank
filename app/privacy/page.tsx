@@ -23,7 +23,7 @@ export default function Page() {
         <li><b>Payments:</b> which plan you bought, when, and the amount. Card payments are taken by our payment provider, Whop; we never see or store your card number or PIN. If you pay by bank transfer, we keep the screenshot you upload so we can match your payment.</li>
         <li><b>Messages to support:</b> what you write on the contact page, with your name and email, so we can answer you.</li>
         <li><b>On your device:</b> your browser keeps a sign-in cookie and a small saved copy of pages and of your last results, so the site opens quickly.</li>
-        <li><b>Visits:</b> we count page visits without cookies and without storing your IP address. We keep only the page, the site you came from, your rough location (country and city) and your type of device and browser. Each day&apos;s count can&apos;t be linked to the next day&apos;s or to you.</li>
+        <li><b>Visits:</b> we count page visits without cookies and without storing your IP address. We keep only the page, the site you came from, your rough location (country and city), your internet provider and your type of device and browser. Each day&apos;s count can&apos;t be linked to the next day&apos;s or to you.</li>
       </ul>
 
       <h2>How we use it</h2>

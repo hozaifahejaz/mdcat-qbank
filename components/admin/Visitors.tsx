@@ -19,6 +19,24 @@ const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new 
 const countryName = (cc: string) => (/^[A-Z]{2}$/.test(cc) && cc !== "XX" && cc !== "T1" ? (regionNames?.of(cc) ?? cc) : "Unknown");
 const page = (p: string) => (p === "/" ? "Home page" : p);
 const deviceNames: Record<string, string> = { phone: "Phones", tablet: "Tablets", desktop: "Computers" };
+const botNames: Record<string, string> = { server: "from servers", auto: "browsers run by a program", lang: "no browser language", fake: "fake Chrome", pattern: "earlier, by pattern" };
+
+/* How a source reached us: a search engine, a social app, no site at all, or another site. */
+type Channel = "search" | "social" | "direct" | "other";
+const channels: [Channel, string][] = [["search", "Search"], ["social", "Social"], ["direct", "Direct"], ["other", "Other sites"]];
+const SEARCH = /(^|\.)(google\.|bing\.com|yahoo\.|duckduckgo\.com|yandex\.|baidu\.com|ecosia\.org|startpage\.com|search\.brave\.com|qwant\.com)|googlequicksearchbox/;
+const SOCIAL = /(^|\.)(facebook\.com|fb\.com|instagram\.com|youtube\.com|youtu\.be|tiktok\.com|t\.co|x\.com|twitter\.com|whatsapp\.com|wa\.me|t\.me|telegram\.org|reddit\.com|linkedin\.com|lnkd\.in|snapchat\.com|pinterest\.com|quora\.com|threads\.net)$/;
+/* One row per source name, so wa.me and whatsapp.com (or google.com and google.com.pk) show as one. */
+function bySource(rows: VisitRow[]): VisitRow[] {
+  const m = new Map<string, VisitRow>();
+  for (const r of rows) {
+    const name = sourceName(r.key);
+    const o = m.get(name);
+    m.set(name, o ? { key: o.key, visitors: o.visitors + r.visitors, views: o.views + r.views } : { ...r });
+  }
+  return [...m.values()].sort((a, b) => b.visitors - a.visitors || b.views - a.views);
+}
+const channelOf = (h: string): Channel => (!h ? "direct" : SEARCH.test(h) ? "search" : SOCIAL.test(h) ? "social" : "other");
 
 function change(now: number, before: number, label: string) {
   if (!before) return <span className="muted small">{label}: none</span>;
@@ -70,6 +88,11 @@ export default function Visitors() {
         </dl>
         <VisitsChart d={d} />
         {shown > 1 && <p className="muted small">A visitor is counted once a day, so someone who comes back on three days counts three times.</p>}
+        {t.bots > 0 && (
+          <p className="muted small">
+            Not counted: {n(t.bots)} bot {t.bots === 1 ? "visitor" : "visitors"} ({L.bot.map((r) => `${n(r.visitors)} ${botNames[r.key] ?? r.key}`).join(", ")}).
+          </p>
+        )}
       </section>
 
       <Group title="Pages">
@@ -82,8 +105,9 @@ export default function Visitors() {
       </Group>
 
       <Group title="How they find us">
-        <Card title="Sources" sub="Visitors">
-          <Rows rows={L.referrer} total={t.visitors} label={sourceName} mark={(k) => <SourceMark k={k} />} />
+        <Card title="Sources" sub="Where each visitor first came from">
+          <Channels rows={L.referrer} />
+          <Rows rows={bySource(L.referrer)} total={t.visitors} label={sourceName} mark={(k) => <SourceMark k={k} />} />
           {L.campaign.length > 0 && (
             <div className="vblock">
               <div className="panel-h"><h3>Tagged links</h3><span className="muted">?utm_source= or ?ref=</span></div>
@@ -94,6 +118,11 @@ export default function Visitors() {
         <Card title="When they visit" sub="Pakistan time">
           <Hours rows={L.hour} metric="visitors" />
         </Card>
+      </Group>
+
+      <Group title="Sign-ups">
+        <Funnel f={d.funnel} />
+        <SignupSources d={d} />
       </Group>
 
       <Group title="Where they are">
@@ -112,6 +141,7 @@ export default function Visitors() {
           tabs={[
             { name: "Browsers", rows: L.browser, mark: (k) => <BrowserMark k={k} /> },
             { name: "Systems", rows: L.os, mark: (k) => <SystemMark k={k} /> },
+            { name: "Networks", rows: L.net },
           ]}
           total={t.visitors}
         />
@@ -160,12 +190,12 @@ function Places({ d }: { d: Visits }) {
   );
 }
 
-function Tabbed({ tabs, total }: { tabs: { name: string; rows: VisitRow[]; mark: (k: string) => React.ReactNode }[]; total: number }) {
+function Tabbed({ tabs, total }: { tabs: { name: string; rows: VisitRow[]; mark?: (k: string) => React.ReactNode }[]; total: number }) {
   const [i, setI] = useState(0);
   const tab = tabs[i]!;
   return (
     <Card title={tab.name} tabs={<Seg value={i} onChange={setI} options={tabs.map((x, j) => [j, x.name] as [number, string])} />}>
-      <Rows rows={tab.rows} total={total} label={(k) => k} mark={tab.mark} />
+      <Rows rows={tab.rows} total={total} label={(k) => k} mark={tab.mark} empty={tab.mark ? undefined : "Fills in from visits made after this update."} />
     </Card>
   );
 }
@@ -179,8 +209,10 @@ function Seg<T extends string | number>({ value, onChange, options }: { value: T
 }
 
 /* A ranked list. Each row's bar shows its share of all visitors in the range; eight rows show until "Show all". */
-function Rows({ rows, total, label, hint, mark, mono, empty }: {
+function Rows({ rows, total, label, hint, mark, mono, empty, side }: {
   rows: VisitRow[]; total: number; label: (k: string) => string; hint?: (k: string) => string; mark?: (k: string) => React.ReactNode; mono?: boolean; empty?: string;
+  /* In place of the share of all visitors: another figure for the row, with its tooltip. */
+  side?: (r: VisitRow) => { text: string; title: string };
 }) {
   const [all, setAll] = useState(false);
   if (!rows.length) return <Empty title="Nothing yet" text={empty ?? "This fills in as people visit the site."} />;
@@ -191,13 +223,14 @@ function Rows({ rows, total, label, hint, mark, mono, empty }: {
       <ul className={`vlist${mono ? " mono-list" : ""}`}>
         {list.map((r) => {
           const h = hint?.(r.key);
+          const sd = side?.(r);
           return (
-            <li key={r.key} title={`${n(r.visitors)} visitors, ${n(r.views)} page views`}>
+            <li key={r.key} title={sd?.title ?? `${n(r.visitors)} visitors, ${n(r.views)} page views`}>
               <i style={{ width: `${(r.visitors / max) * 100}%` }} aria-hidden="true" />
               {mark && <span className="vmark">{mark(r.key)}</span>}
               <span className="vname">{label(r.key)}{h && <small className="muted"> {h}</small>}</span>
               <b>{n(r.visitors)}</b>
-              <em className="muted">{pct(r.visitors, total)}</em>
+              <em className="muted">{sd ? sd.text : pct(r.visitors, total)}</em>
             </li>
           );
         })}
@@ -323,5 +356,66 @@ function VisitsChart({ d }: { d: Visits }) {
         <tbody>{cols.map((c) => <tr key={c.key}><td>{c.long}</td><td>{c.visitors}</td><td>{c.views}</td></tr>)}</tbody>
       </table>
     </div>
+  );
+}
+
+/* Search, social, direct and other sites as one bar, with the share of each under it. */
+function Channels({ rows }: { rows: VisitRow[] }) {
+  const sums = new Map<Channel, number>();
+  for (const r of rows) sums.set(channelOf(r.key), (sums.get(channelOf(r.key)) ?? 0) + r.visitors);
+  const sum = [...sums.values()].reduce((a, b) => a + b, 0);
+  if (!sum) return null;
+  const shown = channels.filter(([c]) => sums.get(c));
+  return (
+    <div className="vchannels">
+      <div className="vsplit" aria-hidden="true">
+        {shown.map(([c, name]) => <i key={c} className={`c-${c}`} style={{ width: `${((sums.get(c) ?? 0) / sum) * 100}%` }} title={`${name}: ${pct(sums.get(c) ?? 0, sum)}`} />)}
+      </div>
+      <ul className="vkey">
+        {shown.map(([c, name]) => <li key={c}><i className={`c-${c}`} aria-hidden="true" />{name} <b>{pct(sums.get(c) ?? 0, sum)}</b></li>)}
+      </ul>
+    </div>
+  );
+}
+
+/* From a visit to a payment over the range: each step with its share of the step before. */
+function Funnel({ f }: { f: Visits["funnel"] }) {
+  const steps: [string, number][] = [
+    ["Visitors", f.visitors], ["Opened the sign-up page", f.signupPage], ["Made an account", f.accounts], ["Took a first test", f.tested], ["Paid", f.paid],
+  ];
+  const top = Math.max(1, f.visitors);
+  return (
+    <Card title="From visit to payment" sub="Share of the step before">
+      <ul className="vlist vfunnel">
+        {steps.map(([label, v], i) => (
+          <li key={label}>
+            <i style={{ width: `${Math.min(100, (v / top) * 100)}%` }} aria-hidden="true" />
+            <span className="vname">{label}</span>
+            <b>{n(v)}</b>
+            <em className="muted">{i > 0 && v <= steps[i - 1]![1] ? pct(v, steps[i - 1]![1]) : ""}</em>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small">Tests and payments count for the accounts made in this range. Google sign-ups can skip the sign-up page.</p>
+    </Card>
+  );
+}
+
+/* Which sources and first pages new accounts came through, each with the share of that row's visitors who signed up. */
+function SignupSources({ d }: { d: Visits }) {
+  const [tab, setTab] = useState<"source" | "entry">("source");
+  const L = d.lists;
+  const rows = tab === "source" ? bySource(L.signup_source) : L.signup_entry;
+  const base = new Map(tab === "source" ? bySource(L.referrer).map((r) => [sourceName(r.key), r.visitors]) : L.entry.map((r) => [r.key, r.visitors]));
+  const side = (r: VisitRow) => {
+    const of = base.get(tab === "source" ? sourceName(r.key) : r.key) ?? 0;
+    return of ? { text: pct(r.visitors, of), title: `${n(r.visitors)} of ${n(of)} visitors made an account` } : { text: "", title: `${n(r.visitors)} new accounts` };
+  };
+  return (
+    <Card title="Where sign-ups came from" tabs={<Seg value={tab} onChange={setTab} options={[["source", "Sources"], ["entry", "First page"]]} />}>
+      {tab === "source"
+        ? <Rows rows={rows} total={d.totals.signups} label={sourceName} mark={(k) => <SourceMark k={k} />} side={side} empty="Fills in from sign-ups made after this update." />
+        : <Rows rows={rows} total={d.totals.signups} label={(k) => (k ? page(k) : "Not seen on the site")} mono side={side} empty="Fills in from sign-ups made after this update." />}
+    </Card>
   );
 }

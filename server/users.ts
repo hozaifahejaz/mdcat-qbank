@@ -1,4 +1,5 @@
 import { uuid } from "./crypto";
+import { noteSignup } from "./visits";
 import type { OAuthProfile, Provider } from "./oauth";
 import { LEGACY, cleanExams } from "../lib/exams";
 
@@ -67,20 +68,23 @@ export function chosen(u: { area?: string | null; exams?: string | null; role?: 
   return exams.length ? { area: u.area, exams } : legacy;
 }
 
-export async function createUser(db: D1Database, fields: { name?: string; email?: string | null; emailVerified?: boolean; phone?: string | null; passwordHash?: string | null }): Promise<string> {
+/* from: the sign-up's own request, when a visitor made the account on the site (not an admin adding one), so the
+   Visitors page can tell where sign-ups came from (server/visits.ts). */
+export async function createUser(db: D1Database, fields: { name?: string; email?: string | null; emailVerified?: boolean; phone?: string | null; passwordHash?: string | null }, from?: Request): Promise<string> {
   const id = uuid();
   const now = Date.now();
   await db
     .prepare("INSERT INTO users (id, name, email, email_verified_at, phone, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(id, fields.name ?? "", fields.email ?? null, fields.emailVerified ? now : null, fields.phone ?? null, fields.passwordHash ?? null, now)
     .run();
+  if (from) await noteSignup(db, from);
   return id;
 }
 
 /* Who a Google or Apple sign-in belongs to: the linked account, else the account with the same verified email,
    else a new one. If that email belongs to an account nobody has confirmed yet, its password is dropped before
    linking, so someone who signed up with another person's address can't keep a way in. */
-export async function userForOAuth(db: D1Database, provider: Provider, p: OAuthProfile): Promise<string> {
+export async function userForOAuth(db: D1Database, provider: Provider, p: OAuthProfile, from?: Request): Promise<string> {
   const linked = await db.prepare("SELECT user_id FROM identities WHERE provider = ? AND subject = ?").bind(provider, p.subject).first<{ user_id: string }>();
   if (linked) return linked.user_id;
 
@@ -111,7 +115,7 @@ export async function userForOAuth(db: D1Database, provider: Provider, p: OAuthP
   }
   if (!userId) {
     const emailFree = p.email && p.emailVerified && !(await userByEmail(db, p.email));
-    userId = await createUser(db, { name: p.name, email: emailFree ? p.email : null, emailVerified: Boolean(emailFree) });
+    userId = await createUser(db, { name: p.name, email: emailFree ? p.email : null, emailVerified: Boolean(emailFree) }, from);
   }
   await db.prepare("INSERT INTO identities (provider, subject, user_id, email, created_at) VALUES (?, ?, ?, ?, ?)").bind(provider, p.subject, userId, p.email, now).run();
   return userId;

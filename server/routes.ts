@@ -210,7 +210,7 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (!mailConfigured(c.env)) {
       // No email sending yet, so no confirmation step: the account works straight away.
       if (existing) throw fail(409, "user_already_exists", "An account with this email already exists. Sign in instead.");
-      const userId = await createUser(c.db, { name: fullName, email: addr, passwordHash: await hashPassword(pw) });
+      const userId = await createUser(c.db, { name: fullName, email: addr, passwordHash: await hashPassword(pw) }, c.request);
       return enter(c, b, userId, { status: "signed_in" });
     }
     if (existing?.email_verified_at) {
@@ -228,7 +228,7 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
       // confirmation link and take over only when whoever owns the inbox opens it (verify-email, below).
       await sendVerifyEmail(c, existing.id, addr, next, mine);
     } else {
-      await sendVerifyEmail(c, await createUser(c.db, { name: fullName, email: addr, passwordHash: hash }), addr, next, mine);
+      await sendVerifyEmail(c, await createUser(c.db, { name: fullName, email: addr, passwordHash: hash }, c.request), addr, next, mine);
     }
     return answer();
   },
@@ -388,7 +388,7 @@ const routes: Record<string, (c: Ctx) => Promise<Response>> = {
     await rateLimit(c.db, `otpcheck:phone:${phone}`, 10, HOUR);
     if (!(await checkCode(c.env, phone, code))) throw fail(400, "bad_code", "That code is wrong or has expired. Request a new one.");
     const u = await userByPhone(c.db, phone);
-    const userId = u?.id ?? (await createUser(c.db, { name: name(b.name, false), phone }));
+    const userId = u?.id ?? (await createUser(c.db, { name: name(b.name, false), phone }, c.request));
     return enter(c, b, userId, { created: !u });
   },
 
@@ -494,7 +494,7 @@ async function oauth(c: Ctx, provider: Provider, step: "start" | "callback"): Pr
       return redirect(url, [cookie]);
     }
     const { profile, next } = await finishOAuth(c.env, c.request, provider);
-    const userId = await userForOAuth(c.db, provider, profile);
+    const userId = await userForOAuth(c.db, provider, profile, c.request);
     const session = await createSession(c.db, userId, c.request);
     // Seen from the browser this is a top-level navigation back to our site, so the Lax session cookie sticks.
     return redirect(`/auth/callback?next=${encodeURIComponent(safeNext(next))}`, [session.cookie, clearStateCookie()]);

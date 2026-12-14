@@ -90,13 +90,15 @@ export const getOverview = () => keep("overview", api<Overview>("/api/admin/over
 
 /* Visitors are counted once a day (server/visits.ts), so a total over a range adds up each day's visitors. */
 export type VisitRow = { key: string; visitors: number; views: number };
-export type VisitDim = "page" | "entry" | "referrer" | "campaign" | "country" | "region" | "city" | "device" | "os" | "browser" | "hour";
+export type VisitDim = "page" | "entry" | "referrer" | "campaign" | "country" | "region" | "city" | "device" | "os" | "browser" | "net" | "hour" | "bot" | "signup_source" | "signup_entry";
 export type Visits = {
   days: number;
   now: number;
-  totals: { visitors: number; views: number; signedIn: number; single: number; signups: number };
+  /* bots: bot visitors kept out of every other number. */
+  totals: { visitors: number; views: number; signedIn: number; single: number; signups: number; bots: number };
   previous: { visitors: number; views: number };
-  daily: { date: string; visitors: number; views: number; signedIn: number; single: number }[];
+  funnel: { visitors: number; signupPage: number; accounts: number; tested: number; paid: number };
+  daily: { date: string; visitors: number; views: number; signedIn: number; single: number; bots: number }[];
   hourly: { hour: string; visitors: number; views: number }[] | null;
   lists: Record<VisitDim, VisitRow[]>;
 };
