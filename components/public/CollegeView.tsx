@@ -96,14 +96,14 @@ export default function CollegeView({ c }: { c: CollegePage }) {
     ...(aku && !fee ? [{ q: `What is the fee at ${c.name}?`, a: "AKU sets its own fee and publishes it with its admission information each year, along with its financial aid. Check aku.edu for the current figure." }] : []),
     ...(priv && c.body !== "UHS" && !aku && !fee ? [{ q: `What is the fee at ${c.name}?`, a: `It sets its own fee within PMDC's cap on private tuition: Rs 1.8 million a year, Rs 1.89 million for 2025-26. Check the college's own fee notice for the exact figure.` }] : []),
     ...(priv && c.body === "UHS" && !fee ? [{ q: `What is the fee at ${c.name}?`, a: `Students selected on the UHS list pay Rs ${meritPrivate.confirm.toLocaleString("en-GB")} to UHS to confirm the seat, then the rest of the year's fee to the college, within PMDC's cap for private colleges. Check the college's own fee notice for the exact figure.` }] : []),
-    ...(m ? [{ q: `Where does ${c.name} rank on merit?`, a: `It closed ${ordinal(m.rank)} highest of ${m.of} ${priv ? "private" : "public"} MBBS colleges on the ${m.list.replace(" private", "")} list.` }] : []),
+    ...(m ? [{ q: `Where does ${c.name} rank on merit?`, a: `${m.rank === 1 ? "It had the highest closing merit" : `It closed ${ordinal(m.rank)} highest`} of the ${m.of} ${priv ? "private" : "public"} MBBS colleges on the ${m.list.replace(" private", "")} list.` }] : []),
   ];
   return (
     <Shell trail={trail}>
       <header className="pub-head">
         <h1>{c.name}{" "}<br /><span>{m ? "merit and admission" : "merit, seats and admission"}</span></h1>
         <p className="lede">A {kindWord} medical college in <b>{c.city}</b>{c.city !== c.province && <>, {c.province}</>}.{c.body ? ` ${c.body} admits to it.` : ""}</p>
-        <p className="asof">{m ? `${m.nowLabel}. ` : ""}PMDC&apos;s list of recognised colleges.</p>
+        <p className="asof">Sources: {m ? `${m.nowLabel} and ` : ""}PMDC&apos;s list of recognised colleges.</p>
       </header>
 
       {m ? (
@@ -200,7 +200,12 @@ export default function CollegeView({ c }: { c: CollegePage }) {
       ) : priv ? (
         <>
           <h2>Fee</h2>
-          <p className="note">PMDC caps the yearly tuition of private medical colleges at Rs 1.8 million, Rs 1.89 million for the 2025-26 session after the 5% rise it allowed; a college may charge more only with PMDC&apos;s approval. Hostel, transport and exam fees are extra. Check {c.name}&apos;s own fee notice for its figure, and the <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> for what the cap leaves out.</p>
+          <ul>
+            <li>PMDC caps private MBBS tuition at Rs 1.89 million a year for 2025-26 (Rs 1.8 million plus the 5% rise it allowed).</li>
+            <li>A college may charge more only with PMDC&apos;s approval.</li>
+            <li>Hostel, transport and exam fees are extra.</li>
+          </ul>
+          <p className="note">{c.name} has not published its own fee here yet, so check its fee notice before you pay. What the cap leaves out: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.</p>
         </>
       ) : c.province === "Punjab" ? (
         <>
@@ -226,7 +231,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
         {faqs.map((x) => <details key={x.q} open><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </div>
       <p className="note">
-        More: <a href={c.provincePath}>medical colleges in {c.province}</a>
+        Read next: <a href={c.provincePath}>medical colleges in {c.province}</a>
         {c.place && `/medical-colleges/${c.place.slug}` !== c.provincePath && <>, <a href={`/medical-colleges/${c.place.slug}`}>in {c.place.name}</a></>}
         {mdcatProv && <>, <a href={`/mdcat/${mdcatProv.slug}`}>MDCAT {mdcatProv.short}</a></>}
         , <a href="/guides/mbbs-fee-in-pakistan">MBBS fee in Pakistan</a>

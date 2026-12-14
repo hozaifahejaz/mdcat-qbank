@@ -49,8 +49,8 @@ function faqsFor(key: Body) {
     { q: "Will the merit go down in later lists?", a: "Usually a little. As students move up to better colleges or leave, seats open and later lists admit students with slightly lower aggregates." },
   ];
   if (key === "uhs") list.push(
-    { q: "When were the UHS 2026 selection lists released?", a: merit.lists.map((l) => `${l.name} list ${l.date}${l.lowest ? ` (lowest open merit ${fmt(l.lowest)})` : ""}`).join(", ") + "." },
-    { q: "What was the closing merit for reserved seats?", a: merit.reserved.map(([n, v]) => `${n} ${fmt(v)}`).join(", ") + ", in the 2026 first list." },
+    { q: "When were the UHS 2026 selection lists released?", a: merit.lists.map((l) => `${l.name} list on ${l.date}${l.lowest ? `, lowest open merit ${fmt(l.lowest)}` : ""}.`).join(" ") },
+    { q: "What was the closing merit for reserved seats?", a: `In the 2026 first list: ${merit.reserved.map(([n, v]) => `${n.toLowerCase()} ${fmt(v)}`).join(", ")}.`.replace("overseas pakistanis", "overseas Pakistanis") },
   );
   if (key === "kmu") list.push(
     { q: "What is the KMU closing merit for BDS?", a: `In ${meritKmu.now.round} of ${meritKmu.now.session}, BDS on open merit closed between ${fmt(Math.min(...meritKmu.bds.map((r) => r[2])))} and ${fmt(Math.max(...meritKmu.bds.map((r) => r[2])))}.` },

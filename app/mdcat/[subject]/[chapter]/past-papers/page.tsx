@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!f) return {};
   return pageMeta({
     title: [`${f.c.name} MDCAT Past Papers: ${f.n} Solved MCQs`, `${f.c.name} Past Papers: ${f.n} MDCAT MCQs`, `${f.c.name} MDCAT Past Papers`].find((t) => t.length <= 60) ?? `${f.c.name} Past Papers`,
-    description: `Every ${f.c.name.toLowerCase()} question from ${f.list.length} MDCAT past papers (${f.from} to ${f.to}), solved with full explanations, plus the ideas asked again and again. Free, no sign-up.`,
+    description: `Every ${/^[A-Z][a-z]/.test(f.c.name) ? f.c.name[0]!.toLowerCase() + f.c.name.slice(1) : f.c.name} question from ${f.list.length} MDCAT past papers (${f.from} to ${f.to}), solved with full explanations, plus the ideas asked again and again. Free, no sign-up.`,
     path: chapterPapersPath(f.s.slug, f.c.slug),
     /* A handful of questions makes a thin page next to the chapter's own: keep it for students, out of search. */
     index: f.n >= minIndexed,
@@ -68,7 +68,6 @@ export default async function ChapterPapers({ params }: { params: Params }) {
       <header className="pub-head">
         <PubMark subject={s.name} size="lg" />
         <h1>{c.name} past papers{" "}<br /><span>MDCAT {s.name}, {n} solved MCQs</span></h1>
-        <p className="lede">Every {c.name.toLowerCase()} question from {list.length} MDCAT {list.length === 1 ? "paper" : "papers"}, {from} to {to}, each with a full explanation.</p>
       </header>
 
       <PaperDeck all="All papers" groups={groups} title={`${c.name} past papers`} more={{ label: `Practice all ${c.total.toLocaleString("en-GB")} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />

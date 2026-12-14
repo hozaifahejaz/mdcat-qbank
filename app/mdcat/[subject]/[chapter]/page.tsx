@@ -69,6 +69,8 @@ export default async function Chapter({ params }: { params: Params }) {
   const years = papers.map((p) => ({ year: p.year, n: p.chapters[s.name]?.find((x) => x.chapter === c.name)?.n ?? 0 })).filter((x) => x.n > 0);
   const allPapers = years.reduce((t, x) => t + x.n, 0);
   const sat = papers.filter((p) => p.chapters[s.name]?.length).length;
+  const peak = Math.max(0, ...years.map((x) => x.n));
+  const peakYears = years.filter((x) => x.n === peak).map((x) => String(x.year)).reverse();
   const pastHref = chapterPapers(s.name, c.name).length ? chapterPapersPath(s.slug, c.slug) : `/mdcat/${s.slug}/past-papers`;
   const faqs = [
     { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
@@ -76,7 +78,7 @@ export default async function Chapter({ params }: { params: Params }) {
       : `None of the UHS MDCAT ${data.paper.year} questions came from this chapter, but it is on the PMDC syllabus and can be tested in any year. The ${s.name} section has ${s.count} MCQs in all.` },
     { q: `Where can I practice ${c.name} MCQs with answers?`, a: `This page has ${c.samples.length} free MCQs with answers and explanations. The full bank has ${c.total} questions on ${c.name}, and a free account opens 100 questions across the syllabus.` },
     { q: `How often does ${c.name} come in MDCAT past papers?`, a: years.length
-      ? `${allPapers} ${allPapers === 1 ? "question" : "questions"} in ${years.length === sat ? `all ${sat}` : `${years.length} of the ${sat}`} UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year}: ${years.map((x) => `${x.year} (${x.n})`).join(", ")}.`
+      ? `${allPapers} ${allPapers === 1 ? "question" : "questions"} in ${years.length === sat ? `all ${sat}` : `${years.length} of the ${sat}`} UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year}, about ${Math.max(1, Math.round(allPapers / sat))} a paper. The most in one paper was ${peak}, in ${peakYears.length > 3 ? `${peakYears.length} papers` : list(peakYears)}.`
       : `No question in the UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year} came from this chapter, but it is on the current syllabus and can be tested.` },
     ...(c.aka.length ? [{ q: `Are ${list(c.aka)} MCQs part of ${c.name}?`, a: `Yes. The MDCAT syllabus files ${list(c.aka)} under ${c.name}, so MCQs on ${c.aka.length > 1 ? "these topics" : "this topic"} are in this chapter of the bank. Older FSc books and academy notes list ${c.aka.length > 1 ? "them" : "it"} under ${c.aka.length > 1 ? "their" : "its"} own name.` }] : []),
     ...(heavy.length ? [{ q: `Which ${s.name} chapters carry the most marks?`, a: `In the UHS MDCAT ${data.paper.year} paper the most tested ${s.name} chapters were ${heavy.map((h) => `${h.chapter} (${h.n})`).join(", ")}.` }] : []),

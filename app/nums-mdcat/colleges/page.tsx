@@ -17,7 +17,7 @@ export const metadata = pageMeta({
 });
 
 const faqs = [
-  { q: "Which medical colleges come under NUMS?", a: `${numsColleges.map((c) => `${c.name} (${c.city})`).join(", ")}. ${numsDesignated.join(", ")} fill their designated seats through NUMS too.` },
+  { q: "Which medical colleges come under NUMS?", a: `${numsColleges.length} colleges, led by Army Medical College, Rawalpindi, and the CMH colleges; all are in the table above. ${numsDesignated.join(", ")} also fill their designated seats through NUMS.` },
   { q: "How is NUMS merit worked out?", a: `NUMS test ${w.mdcat}%, FSc ${w.hssc}% and matric ${w.ssc}%, the same weights as the MDCAT. NUMS ranks every candidate on one list and fills colleges in order of preference.` },
   { q: "What is the NUMS admission fee?", a: `A confirmation fee of ${rs(numsFee.open)} for open merit (${rs(numsFee.foreign)} for overseas and dual national seats), paid to NUMS within two days of selection. The rest of the year's dues go to the college.` },
   { q: "Can I apply to NUMS colleges with my provincial MDCAT result?", a: "Open merit seats at NUMS colleges go on the NUMS MDCAT. Check the NUMS admission notice for your year before applying." },

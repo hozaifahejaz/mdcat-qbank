@@ -21,12 +21,12 @@ const weight = (subject: string, chapter: string) => {
 };
 
 const faqs = [
-  { q: `What is the MDCAT syllabus for ${next.year}?`, a: `Until PMDC issues a new one, the ${next.year} syllabus is the current PMDC curriculum, the one the 2025 and 2026 papers followed. ${next.status}` },
-  { q: `Will the MDCAT syllabus change in ${next.year}?`, a: `Not so far. PMDC last revised the syllabus in June 2025 and has announced no change for ${next.year}. ${next.talk} This page will change the day PMDC publishes anything new.` },
+  { q: `What is the MDCAT syllabus for ${next.year}?`, a: `Until PMDC issues a new one, the ${next.year} syllabus is the current PMDC curriculum, the one the 2025 and 2026 papers followed.` },
+  { q: `Will the MDCAT syllabus change in ${next.year}?`, a: `Not so far. PMDC last revised the syllabus in June 2025 and has announced no change for ${next.year}. This page will change the day PMDC publishes anything new.` },
   { q: "What are the MDCAT passing marks?", a: `You need at least ${mdcat.pass.mbbs}% in the MDCAT to be eligible for MBBS and ${mdcat.pass.bds}% for BDS. On a ${mdcat.mcqs}-mark paper that is ${Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} marks for MBBS and ${Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} for BDS. Passing only makes you eligible; admission goes by aggregate.` },
   { q: "What was the MDCAT syllabus in 2026?", a: `PMDC's MDCAT curriculum has five subjects: ${subjects.map((s) => `${s.name} (${s.chapters.length} chapters)`).join(", ")}. The paper is ${mdcat.mcqs} MCQs: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}.` },
   { q: "Has the MDCAT syllabus changed since 2022 and 2023?", a: "Yes. The 2022 and 2023 papers had 200 MCQs, with Biology 68, Chemistry 54, Physics 54, English 18 and Logical Reasoning 6. The 2025 and 2026 papers had 180 MCQs in 3 hours, with a bigger share for Biology and Logical Reasoning and a smaller one for Physics and English. PMDC issued its current syllabus in June 2025." },
-  { q: "What was the MDCAT syllabus in 2025, 2023 and 2022?", a: "2025 was the first year of PMDC's syllabus of June 2025, the same one used in 2026: 180 MCQs. The 2022 and 2023 papers followed the PMC syllabus of those years with 200 MCQs. The chapters overlap heavily; the marks per subject changed." },
+  { q: "What was the MDCAT syllabus in 2025, 2023 and 2022?", a: "2025 was the first year of PMDC's June 2025 syllabus, the one used again in 2026 (180 MCQs). 2022 and 2023 followed the PMC syllabus of those years (200 MCQs). The chapters are mostly the same; only the marks per subject changed." },
   { q: "Is there negative marking in the MDCAT?", a: "No. There was no negative marking in the 2025 or 2026 MDCAT, so never leave a question blank." },
   { q: "Where can I download the official MDCAT syllabus PDF?", a: "PMDC publishes the official syllabus as a PDF on pmdc.pk, and the admitting university of each province (UHS in Punjab, for example) publishes an information guide before the test. The chapter list on this page follows that syllabus." },
   { q: "Is the syllabus the same in Punjab (UHS), KPK (KMU), Sindh and Balochistan?", a: "Yes. Each province holds its own paper through its admitting university, such as UHS in Punjab and KMU in Khyber Pakhtunkhwa, but all of them follow the same PMDC syllabus and the same marks per subject." },
@@ -49,8 +49,13 @@ export default function Syllabus() {
 
       <aside className="x3-card pub-box">
         <h2>MDCAT {next.year}: where things stand</h2>
-        <p>{next.status} Until it does, prepare on this syllabus: it is the one the 2025 and 2026 papers followed. {next.talk}</p>
-        <p>Passing marks: <b>{mdcat.pass.mbbs}% for MBBS</b> ({Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} of {mdcat.mcqs}) and <b>{mdcat.pass.bds}% for BDS</b> ({Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} of {mdcat.mcqs}). <a href="/mdcat/2027">Everything on MDCAT {next.year}</a> · <a href="/mdcat/aggregate-calculator">Aggregate calculator</a></p>
+        <ul>
+          <li><b>Date and registration:</b> not announced by PMDC yet.</li>
+          <li><b>Syllabus:</b> prepare on this one. The 2025 and 2026 papers followed it.</li>
+          <li><b>Timing:</b> the federal health minister wants the test closer to the FSc exams from {next.year}. PMDC has not confirmed it.</li>
+          <li><b>Passing marks:</b> {mdcat.pass.mbbs}% for MBBS ({Math.ceil((mdcat.mcqs * mdcat.pass.mbbs) / 100)} of {mdcat.mcqs}) and {mdcat.pass.bds}% for BDS ({Math.ceil((mdcat.mcqs * mdcat.pass.bds) / 100)} of {mdcat.mcqs}).</li>
+        </ul>
+        <p><a href="/mdcat/2027">Everything on MDCAT {next.year}</a> · <a href="/mdcat/aggregate-calculator">Aggregate calculator</a></p>
       </aside>
 
       <div className="pub-cols">
@@ -100,9 +105,9 @@ export default function Syllabus() {
           <tr><td>2022</td><td>PMC syllabus, 200-MCQ pattern</td><td className="n">200</td><td><a href="/mdcat/past-paper-2022">2022 paper</a></td></tr>
         </tbody>
       </table></div>
-      <p className="note">Looking for the syllabus PDF? PMDC&apos;s notice of the current syllabus, issued in June 2025 and used for 2025 and 2026, is on <a href="https://pmdc.pk/Documents/press/New%20Syllabus%20for%20MDCAT%202025.pdf" rel="noopener">pmdc.pk</a>. The 2021 to 2023 syllabus PDFs were on the website of the Pakistan Medical Commission, which closed when PMDC replaced it in 2023, so no official copy of them is online. The chapters on this page are the ones to study now: the 2022 and 2023 syllabus had the same subjects with a different marks split, shown in the table above.</p>
+      <p className="note">Syllabus PDF: PMDC&apos;s notice of June 2025, used for 2025 and 2026, is on <a href="https://pmdc.pk/Documents/press/New%20Syllabus%20for%20MDCAT%202025.pdf" rel="noopener">pmdc.pk</a>. The 2021 to 2023 PDFs went offline when the Pakistan Medical Commission&apos;s website closed in 2023. Those years had the same subjects with a different marks split, shown in the table above, so plan by the current split.</p>
 
-      <p className="note">How many questions each chapter really got, over every UHS paper since 2008: <a href="/mdcat/chapter-wise-weightage">MDCAT chapter-wise weightage</a>. The marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>. If you are reading an older syllabus or past paper from 2022 or 2023, the chapters are mostly the same but the marks per subject are not. Plan by the current split.</p>
+      <p className="note">Questions each chapter got in every UHS paper since 2008: <a href="/mdcat/chapter-wise-weightage">MDCAT chapter-wise weightage</a>. Marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>.</p>
 
       {subjects.map((s) => (
         <section key={s.slug}>
@@ -116,8 +121,7 @@ export default function Syllabus() {
       ))}
 
       <p className="note">
-        Chapter names follow the MDCAT curriculum. PMDC publishes the official syllabus on <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> and can revise it for {site.season}.
-        Always check the latest official document before you plan your revision.
+        Chapter names follow the MDCAT curriculum. PMDC can revise it for {site.season}, so check <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> before you plan your revision.
       </p>
 
       <h2>Common questions</h2>

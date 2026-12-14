@@ -73,6 +73,9 @@
 .x3.pub.bk h2.with-mark, .x3.pub.bk h3.with-mark { justify-content: flex-start; }
 .x3.pub.bk .pub-main > p:not([class]), .x3.pub.bk .note { max-width: none; margin: 16px 0 0; text-align: left; font-family: var(--bk-serif); font-size: 1.0625rem; line-height: 1.65; color: var(--x-mute); }
 .x3.pub.bk .pub-main > p:not([class]) a, .x3.pub.bk .note a, .x3.pub.bk .prose a { color: var(--x-ink); text-decoration: underline; text-decoration-color: var(--x-blue); text-underline-offset: 3px; }
+.x3.pub.bk .pub-main > ul:not([class]), .x3.pub.bk .pub-main > section > ul:not([class]), .x3.pub.bk .pub-box ul:not([class]) { margin: 14px 0 0; padding-left: 1.25em; list-style: disc; font-family: var(--bk-serif); font-size: 1.0625rem; line-height: 1.6; color: var(--x-mute); }
+.x3.pub.bk .pub-main > ul:not([class]) li + li, .x3.pub.bk .pub-main > section > ul:not([class]) li + li, .x3.pub.bk .pub-box ul:not([class]) li + li { margin-top: 6px; }
+.x3.pub.bk .pub-main > ul:not([class]) b, .x3.pub.bk .pub-box ul:not([class]) b { color: var(--x-ink); }
 
 /* Text set as reading: serif, a little larger */
 .x3.pub.bk .prose { max-width: none; font-family: var(--bk-serif); font-size: 1.1875rem; line-height: 1.65; gap: 14px; }
@@ -205,6 +208,7 @@
 .x3.pub.bk .tl-head { justify-items: start; text-align: left; gap: 8px; margin-bottom: 18px; }
 .x3.pub.bk .pub .tl-head h2, .x3.pub.bk .tl-head h2 { margin: 36px 0 0; font-size: 1.625rem; letter-spacing: -0.025em; line-height: 1.2; }
 .x3.pub.bk .tl-head p, .x3.pub.bk .tl .tl-note { text-align: left; margin-inline: 0; max-width: none; font-family: var(--bk-serif); font-size: 1.0625rem; color: var(--x-mute); }
+.x3.pub.bk .tl .tl-list { width: auto; margin: 8px 0 0; max-width: none; font-family: var(--bk-serif); font-size: 1.0625rem; color: var(--x-mute); line-height: 1.6; }
 .x3.pub.bk .tl-sum { justify-content: flex-start; }
 .x3.pub.bk .tl-sum .x3-card { box-shadow: none; border-radius: 0; background: none; border-top: 2px solid var(--x-ink); padding: 12px 4px 0 0; text-align: left; min-width: 120px; }
 .x3.pub.bk .tl-sum .total { background: none; color: var(--x-green); border-top-color: var(--x-green); }
@@ -281,6 +285,8 @@
 .bk-guides span { font-family: var(--bk-serif); font-size: 1.0625rem; color: var(--x-mute); line-height: 1.55; }
 .bk-guides em { font-style: normal; font-size: .8125rem; color: var(--x-faint); }
 @media (hover: hover) { .bk-guides a:hover b { color: var(--x-blue); } }
+.bk-gsec + .bk-gsec { margin-top: 40px; }
+.bk-gsec > .bk-guides { margin-top: 12px; }
 
 /* ---------- Calculator board tabs: underline tabs, like the past paper subject tabs ---------- */
 .x3.pub.bk .tl-tabs { width: auto; margin: 4px 0 24px; padding: 0; gap: 22px; justify-content: flex-start; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--x-line); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

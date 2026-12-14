@@ -112,6 +112,8 @@
 .tl-sum .total { background: var(--g); color: var(--x-on-green, #fff); }
 .tl-sum .total small, .tl-sum .total span { color: var(--x-on-green, #fff); opacity: .82; }
 .tl .tl-note { text-align: center; color: var(--x-mute); font-size: .875rem; max-width: 60ch; margin: 18px auto 0; }
+.tl .tl-list { width: fit-content; max-width: 60ch; margin: 10px auto 0; padding-left: 1.2em; text-align: left; color: var(--x-mute); font-size: .875rem; list-style: disc; }
+.tl .tl-list li + li { margin-top: 4px; }
 @media (max-width: 560px) {
   .tl-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
   .tl-tabs a { flex: none; padding-inline: 14px; }

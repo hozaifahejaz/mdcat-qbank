@@ -68,10 +68,19 @@ export default async function Place({ params }: { params: Params }) {
   const many = !!place.province || place.cities.length > 1;
   const trail = [{ name: "Home", href: "/" }, { name: "Medical colleges", href: "/medical-colleges" }, { name: place.name, href: `/medical-colleges/${place.slug}` }];
   const ranked = [...government].filter((c) => c.merit).sort(byMerit);
+  /* A FAQ answer that names 20 colleges in one sentence is unreadable; the tables above list them all. Name up to six,
+     highest merit first where there is merit, and point to the table for the rest. */
+  const names = (xs: typeof government) => {
+    const sorted = [...xs].sort((x, y) => (y.merit?.now ?? -1) - (x.merit?.now ?? -1));
+    const n = (c: (typeof xs)[number]) => (many ? `${c.name} (${c.city})` : c.name);
+    if (sorted.length <= 6) return `${sorted.length > 1 ? `${sorted.slice(0, -1).map(n).join(", ")} and ${n(sorted.at(-1)!)}` : n(sorted[0]!)}.`;
+    const top = sorted.slice(0, 4);
+    return `${xs.length} colleges. ${top.some((c) => c.merit) ? "The highest on merit" : "Among them"}: ${top.map(n).join(", ")}. All ${xs.length} are in the table above.`;
+  };
   const faqs = [
     { q: `How many medical colleges are in ${place.name}?`, a: `${total} MBBS colleges on PMDC's list: ${government.length} government and ${privates.length} private.` },
-    ...(government.length ? [{ q: `Which are the government medical colleges in ${place.name}?`, a: `${government.map((c) => (many ? `${c.name} (${c.city})` : c.name)).join(", ")}.` }] : []),
-    ...(privates.length ? [{ q: `Which are the private medical colleges in ${place.name}?`, a: `${privates.map((c) => (many ? `${c.name} (${c.city})` : c.name)).join(", ")}.` }] : []),
+    ...(government.length ? [{ q: `Which are the government medical colleges in ${place.name}?`, a: names(government) }] : []),
+    ...(privates.length ? [{ q: `Which are the private medical colleges in ${place.name}?`, a: names(privates) }] : []),
     ...(ranked.length ? [{ q: `Which government medical college in ${place.name} has the highest merit?`, a: `${ranked[0]!.name}, which closed at ${pct(ranked[0]!.merit!.now)} on open merit (${ranked[0]!.merit!.nowLabel}).` }] : []),
     { q: `How do I get admission to a medical college in ${place.name}?`, a: `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS, then apply through the admitting university. Seats go by aggregate: MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%.` },
   ];
