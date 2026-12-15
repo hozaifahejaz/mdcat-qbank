@@ -68,7 +68,7 @@ export default function MostRepeated() {
           );
         })}
       </div>
-      <p className="note">Counts are from the <a href="/mdcat/past-paper-2026">UHS MDCAT {p.year} paper analysis</a>. See the <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage over every UHS paper</a>, the <a href="/mdcat/syllabus">full syllabus</a> or sit the <a href="/mdcat/mock-test">free mock test</a>.</p>
+      <p className="note">Counts are from the <a href="/mdcat/past-paper-2026">UHS MDCAT {p.year} paper analysis</a>. See the <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage over every UHS paper</a>, the <a href="/mdcat/syllabus">full syllabus</a> or sit the <a href="/mdcat/mock-test">free mock test</a>. Every topic, subject by subject: {subjects.map((s, i) => <span key={s.slug}>{i ? ", " : ""}<a href={`/mdcat/most-repeated-mcqs/${s.slug}`}>{s.name}</a></span>)}, and the <a href="/mdcat/important-topics">important topics</a> list.</p>
 
       <h2>Common questions</h2>
       <div className="pub-faq">

@@ -48,7 +48,7 @@ export default function MockTest() {
           <div className="pub-faq">
             {faqs.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}
           </div>
-          <p className="tl-note">Ready for the whole paper? Sit the <a href="/mdcat/full-mock-test">free full-length mock</a>, {mdcat.mcqs} MCQs in {mdcat.hours} hours. Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>.</p>
+          <p className="tl-note">Ready for the whole paper? Sit the <a href="/mdcat/full-mock-test">free full-length mock</a>, {mdcat.mcqs} MCQs in {mdcat.hours} hours. Want to see where the marks are? Read the <a href="/mdcat/past-papers">solved past papers</a> or the <a href="/mdcat/syllabus">syllabus</a>. One subject at a time: {subjects.map((s, i) => <span key={s.slug}>{i ? ", " : ""}<a href={`/mdcat/mock-test/${s.slug}`}>{s.name}</a></span>)}.</p>
         </section>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqData(faqs))} />
