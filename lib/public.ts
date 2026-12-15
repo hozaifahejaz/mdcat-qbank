@@ -346,12 +346,14 @@ export const universities = [
 ] as const;
 export const universityBySlug = (s: string) => universities.find((u) => u.slug === s);
 
-/* NUMS MDCAT as announced for 2026: a 150-MCQ subject paper and a separate 50-item psychological test. */
+/* NUMS MDCAT as announced for 2026: a 150-MCQ subject paper and a separate 50-item psychological test. First set for
+   23 August, it was moved and held on 13 September 2026 at 10 AM (NUMS admit cards of 7 September: ProPakistani and
+   Bloom Pakistan, 7 September 2026). */
 export const nums = {
   mcqs: 150,
   time: "2 hours 45 minutes",
   split: [["Biology", 55], ["Chemistry", 40], ["Physics", 40], ["English", 15]] as const,
-  held2026: "23 August 2026",
+  held2026: "13 September 2026",
 };
 
 export const round = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString("en-GB")}+`;

@@ -1026,7 +1026,7 @@ export const guides: Guide[] = [
         </ul>
 
         <h2>NUMS and AKU register separately</h2>
-        <p>NUMS runs its own test and portal: in 2026 its registration opened on 18 May and its test was on 23 August. AKU has its own application too. If you want all three, keep each deadline. See <a href="/nums-mdcat">NUMS MDCAT</a> and the <a href="/guides/mdcat-vs-nums-vs-aku">three tests compared</a>.</p>
+        <p>NUMS runs its own test and portal: in 2026 its registration opened on 18 May and its test, first set for 23 August, was held on 13 September. AKU has its own application too. If you want all three, keep each deadline. See <a href="/nums-mdcat">NUMS MDCAT</a> and the <a href="/guides/mdcat-vs-nums-vs-aku">three tests compared</a>.</p>
 
         <h2>After you register</h2>
         <p>Registration is the easy part. Use the weeks before the test for timed papers: the <a href="/mdcat/full-mock-test">free full-length mock</a>, the <a href="/mdcat/past-papers">past papers with answers</a> and the <a href="/guides/mdcat-eligibility-criteria">eligibility rules</a>.</p>

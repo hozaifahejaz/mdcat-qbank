@@ -4,7 +4,7 @@
    - Test numbers, weights, pass marks, least FSc: lib/public.ts. Chapter weight: every UHS paper the site has solved,
      chapter per question from lib/paper-chapters.json.
    - NUMS 2026: NUMS MDCAT-2026 advertisement and table of specifications (numspak.edu.pk): registration 18 May to
-     8 June 2026 (late fee to 15 June), Rs 7,500 (late Rs 8,500; centres abroad Rs 40,000), test 23 August 2026,
+     8 June 2026 (late fee to 15 June), Rs 7,500 (late Rs 8,500; centres abroad Rs 40,000), test first set for 23 August, held 13 September 2026 (admit cards 7 September),
      Paper I 150 MCQs in 2 h 45 min, Paper II psychological test of 50 items in 15 minutes, no negative marking,
      20% easy, 60% moderate, 20% hard.
    - Army Medical College medical cadets: Pakistan Army's Medical Cadet Entry 2026 (ProPakistani, 15 June 2026): male,
