@@ -2,6 +2,7 @@
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
 import { degreeGuides } from "@/lib/guides-degrees";
+import { moreGuides } from "@/lib/guides-more";
 import { collegeFees } from "@/lib/college-fees";
 import { collegePage, collegePath } from "@/lib/college-pages";
 import { applyBy } from "@/lib/college-admission";
@@ -1093,6 +1094,7 @@ export const guides: Guide[] = [
     ),
   },
   ...degreeGuides,
+  ...moreGuides,
 ];
 
 export const guideBySlug = (s: string) => guides.find((g) => g.slug === s);

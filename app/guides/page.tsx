@@ -17,11 +17,11 @@ export const metadata = pageMeta({
    grouped by what a student comes for, so 29 guides are not one long list. A guide missing from every group still
    shows, under "More guides". */
 const groups: [string, string[]][] = [
-  ["Study plans", ["how-to-prepare-for-mdcat", "mdcat-and-fsc-together", "mdcat-preparation-during-fsc", "mdcat-preparation-in-one-month", "mdcat-preparation-in-15-days", "mdcat-preparation-for-repeaters"]],
-  ["How to study", ["how-to-practice-mcqs", "best-books-for-mdcat-preparation", "best-mdcat-apps-and-question-banks", "mdcat-academy-or-online-preparation"]],
-  ["The test", ["mdcat-vs-nums-vs-aku", "how-to-register-for-mdcat", "mdcat-eligibility-criteria", "mdcat-passing-marks"]],
-  ["Merit, colleges and fees", ["mdcat-expected-merit-2027", "top-medical-colleges-in-pakistan", "mbbs-fee-in-pakistan"]],
-  ["After FSc", ["careers-after-fsc-pre-medical", "mbbs-in-pakistan", "bds-in-pakistan", "pharm-d-in-pakistan", "dpt-in-pakistan", "nursing-admission-in-pakistan"]],
+  ["Study plans", ["how-to-prepare-for-mdcat", "mdcat-study-plan-2027", "mdcat-preparation-in-3-months", "mdcat-preparation-in-2-months", "mdcat-and-fsc-together", "mdcat-preparation-during-fsc", "mdcat-preparation-in-one-month", "mdcat-preparation-in-15-days", "mdcat-preparation-for-repeaters"]],
+  ["How to study", ["how-to-practice-mcqs", "mdcat-biology-preparation", "mdcat-chemistry-preparation", "mdcat-physics-preparation", "mdcat-english-preparation", "mdcat-logical-reasoning-preparation", "best-books-for-mdcat-preparation", "best-mdcat-apps-and-question-banks", "mdcat-academy-or-online-preparation"]],
+  ["The test", ["mdcat-vs-nums-vs-aku", "how-to-register-for-mdcat", "how-to-register-for-nums-mdcat", "mdcat-test-day", "mdcat-eligibility-criteria", "mdcat-passing-marks", "mdcat-for-a-level-students", "fsc-improvement-for-mdcat"]],
+  ["Merit, colleges and fees", ["mdcat-expected-merit-2027", "top-medical-colleges-in-pakistan", "mbbs-fee-in-pakistan", "self-finance-mbbs-seats", "mbbs-foreign-and-overseas-seats", "army-medical-college-admission"]],
+  ["After FSc", ["careers-after-fsc-pre-medical", "mbbs-in-pakistan", "bds-in-pakistan", "pharm-d-in-pakistan", "dpt-in-pakistan", "nursing-admission-in-pakistan", "mbbs-abroad-vs-pakistan"]],
   ["In Roman Urdu", ["mdcat-ki-tayari-kaise-karein", "mdcat-aggregate-kaise-nikalein", "mdcat-mein-kitne-marks-chahiye", "mbbs-ki-fees-kitni-hai", "fsc-pre-medical-ke-baad-kya-karein", "doctor-kaise-banein"]],
 ];
 
