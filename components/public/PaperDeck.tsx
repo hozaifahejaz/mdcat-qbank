@@ -8,8 +8,9 @@ import type { PublicQuestion } from "@/lib/public";
 /* With one group (a single subject's page) there are no subject tabs and the questions stay in paper order.
    `exam` (minutes) adds a timed mode: the questions in paper order against the clock, answers hidden until the end
    or until time runs out, then scored like the real thing. `print` adds a print button and an answer key that only
-   appears on paper. */
-export default function PaperDeck({ groups, title, more, all: allName = "Whole paper", exam, print }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string }; all?: string; exam?: number; print?: boolean }) {
+   appears on paper. `pdf` adds a download button for the paper's PDF (lib/paper-pdfs.ts): beside Print on laptops, and
+   under Start on the phone's card. */
+export default function PaperDeck({ groups, title, more, all: allName = "Whole paper", exam, print, pdf }: { groups: { name: string; qs: PublicQuestion[] }[]; title: string; more: { label: string; href: string }; all?: string; exam?: number; print?: boolean; pdf?: string }) {
   const all = groups.flatMap((g) => g.qs.map((q) => ({ q, sub: g.name })));
   const n = all.length;
   return (
@@ -19,6 +20,7 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
         <span>{n} questions · answers explained</span>
         <b>{title}</b>
         <button type="button" className="x3-btn x3-blue" data-qz-open>Start</button>
+        {pdf && <a className="x3-btn hm-ghost pd-dl" href={pdf} download>Download PDF</a>}
       </div>
       <div className="qz-top">
         <button type="button" className="qz-exit" data-qz-exit aria-label="Close the questions">Exit</button>
@@ -26,11 +28,12 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
           <button type="button" role="tab" data-pd-tab="" aria-selected="true">{allName}<span>{n}</span></button>
           {groups.length > 1 && groups.map((g) => <button key={g.name} type="button" role="tab" data-pd-tab={g.name} aria-selected="false">{g.name}<span>{g.qs.length}</span></button>)}
         </div>
-        {(exam || print) && (
+        {(exam || print || pdf) && (
           <div className="pd-tools">
             {exam && <button type="button" className="x3-btn hm-ghost" data-pd-exam={exam} aria-label={`Timed paper, ${exam} minutes`}>Timed<span className="pd-long">{"\u00a0"}paper,</span>{"\u00a0"}{exam} min</button>}
             <span className="pd-clock" data-pd-clock hidden></span>
             {print && <button type="button" className="x3-btn hm-ghost" data-pd-print>Print</button>}
+            {pdf && <a className="x3-btn hm-ghost pd-dl" href={pdf} download>Download PDF</a>}
           </div>
         )}
         <p><b data-pd-title>{title}</b> <span data-qz-count>Question 1 of {n}</span></p>

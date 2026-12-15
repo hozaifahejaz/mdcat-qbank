@@ -335,6 +335,7 @@
 .pd-tools .x3-btn { height: 36px; padding-inline: 14px; font: inherit; font-size: .875rem; font-weight: 600; border: 0; cursor: pointer; }
 .pd-clock { margin-right: auto; font-weight: 800; font-size: 1.125rem; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .pd-tools [data-pd-exam] { margin-right: auto; }
+.pd-tools a.x3-btn, .qz-launch a.pd-dl { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .qz.exam .pd-tabs { opacity: .45; pointer-events: none; }
 .qz-nav button.ans { color: var(--x-ink); background: var(--x-bg); box-shadow: inset 0 0 0 1px var(--x-ink); }
 .pd-key { display: none; }
@@ -345,21 +346,42 @@
 .pub-key ol { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
 .pub-key li { display: flex; justify-content: space-between; gap: 6px; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--x-ink) 4%, var(--x-card)); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--x-ink); }
 .pub-key li b { font-weight: 400; color: var(--x-mute); }
+/* Printing a paper (the Print button, or the browser's own print): the page's title, then every question of the paper
+   in order with its options, then the answer key on a page of its own. Everything else on the page (menus, the side
+   list, the player's controls, ads, the other sections) stays off the paper. The questions sit inside the player's
+   own box (#solve, or the side-panel frame on the AKU page), so the page's other blocks are hidden by what they
+   hold, not by being outside .pd (2026-12-15: that rule hid the box too and printed a blank page). */
 @media print {
-  .x3-nav, .x3-foot, .gd-close, .hm-waves, .pub-acts, .pp-jump, .qz-top, .qz-foot, .qz-done, .pub-main > :not(.pd):not(h1):not(header), .pub-main > h2 { display: none !important; }
+  .x3-nav, .x3-foot, .gd-close, .hm-waves, .pub-acts, .pp-jump, .bk-bar, .bk-rail, .ad, .bk-end, .pd-dl,
+  .qz-top, .qz-foot, .qz-done, .qz-sub, .qz-launch, .qz-scrim, .qz-verdict, .sd-side,
+  .pub-main > :not(:has(.pd)):not(.pub-head):not(.bk-head), .pub-head .lede, .bk-head > :not(.pub-head) { display: none !important; }
+  .bk-head { display: block !important; }
+  .bk-wrap { display: block !important; }
+  .pub-main { max-width: none !important; padding: 0 !important; }
+  .pub-head h1 { font-size: 20pt; margin: 0 0 10pt; }
   .pub-hero { padding: 0 !important; background: none !important; }
-  .qz.js .qz-cards, .qz-cards { display: block !important; padding: 0; }
+  .sd { display: block !important; }
+  .pub .qz, .pub .qz.js, .pub .qz.js.full { position: static !important; display: block !important; box-shadow: none !important; border-radius: 0 !important; background: none !important; overflow: visible !important; margin: 0 !important; }
+  .qz.js .qz-cards, .qz-cards { display: block !important; padding: 0 !important; columns: 2; column-gap: 24px; }
+  /* A phone prints at its own width, where the page shows only the Start card: bring the questions back. */
+  .pub .qz.js:not(.full) > .qz-cards, .pub .qz.js:not(.full) > .pd-key { display: block !important; }
+  .pub .qz.js:not(.full) > .qz-launch { display: none !important; }
   .qz.js .pd-q, .qz.js .pq { display: block !important; }
   .qz.js .pq h3 span:first-child { display: inline !important; margin-right: 6px; }
   .pq details, .pq details[open] { display: none !important; }
-  .pub .qz .pq { break-inside: avoid; box-shadow: none; padding: 8px 0; }
-  .pq ol.pick { display: block !important; margin: 4px 0 0 !important; }
+  .pub .qz .pq, .pub .qz.js .pq { break-inside: avoid; box-shadow: none !important; padding: 0 0 10px !important; margin: 0 !important; border-radius: 0 !important; background: none !important; }
+  .pub .qz .pq h3, .x3.gd .qz.js .pq h3 { margin: 0 0 3px !important; font-size: 10pt !important; line-height: 1.4 !important; }
+  .pq ol.pick { display: block !important; margin: 0 !important; padding: 0 0 0 14px !important; }
   .pq ol.pick li { margin: 0 !important; }
-  .pub .pq ol.pick button { box-shadow: none !important; background: none !important; padding: 1px 0 !important; }
-  .pub .qz .pq h3 { margin: 0 !important; font-size: 1rem; }
-  .qz, .pub .qz { box-shadow: none !important; }
+  .pub .pq ol.pick button, .x3.gd .qz.js .pq ol.pick button { display: block !important; min-height: 0 !important; box-shadow: none !important; background: none !important; padding: 1px 0 !important; font-size: 9.5pt !important; font-weight: 400 !important; color: #000 !important; text-align: left; }
+  .x3.gd .qz.js .pq ol.pick button::before { display: none !important; }
+  .pub .pq ol.pick button b, .pub .pq ol.pick button span, .x3.gd .qz.js .pq ol.pick button b { display: inline !important; width: auto !important; height: auto !important; margin: 0 6px 0 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; font-weight: 700 !important; color: #000 !important; }
+  .qz-cards { border: 0 !important; }
   .pd-key { display: block; break-before: page; }
-  .pd-key ol { columns: 6; font-size: .875rem; }
+  .pd-key h3 { font-size: 14pt; margin: 0 0 8pt; }
+  .pd-key ol { columns: 6; font-size: 9.5pt; padding-left: 2.6em; margin: 0; list-style: decimal outside; }
+  .pd-key li { break-inside: avoid; font-weight: 700; }
+  .pd-key li::marker { font-weight: 400; color: #666; }
 }
 /* The row of other papers on a paper page: small, so it guides without crowding the head. */
 .pub .pp-years { gap: 4px 14px; font-size: .8125rem; font-weight: 500; max-width: 720px; }
@@ -620,7 +642,8 @@
   .pub .qz.js.full .qz-top > p b { display: none; }
   .pub .qz.js.full .qz-top > p span { color: var(--x-ink); font-weight: 700; }
   .pub .qz.js.full .qz-top > .pd-tools { grid-column: 3; grid-row: 1; }
-  .qz.js.full [data-pd-print] { display: none; }
+  .qz.js.full [data-pd-print], .qz.js.full .pd-tools .pd-dl { display: none; }
+  .qz-launch a.pd-dl { margin-top: 0 !important; }
   .pub .qz.js.full .qz-bar { margin: 0 -12px; }
   .qz.js.full .qz-exit { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding-inline: 6px; font-weight: 600; font-size: .9375rem; color: var(--x-ink); }
   .qz.js.full .qz-exit::before { content: "\2715"; font-size: .8125rem; }
@@ -631,3 +654,28 @@
   html.qz-full .pub-main > * { z-index: auto !important; }
 }
 @media (max-width: 640px) { .pub .qz.js.full.sheet .qz-top { z-index: 70; } }
+
+/* PDF downloads (lib/paper-pdfs.ts, 2026-12-15): the list of every paper's PDF (/mdcat/past-papers-pdf) uses the past
+   papers' year cells, each with its file one tap away; a paper's own download page leads with a card of what the
+   file holds and the button. */
+.ppl li.pdl { position: relative; }
+.ppl li.pdl > a:first-child { padding-right: 64px; }
+.ppl .pdl-get { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 8px; font-size: .8125rem; font-weight: 700; color: var(--x-blue); background: color-mix(in srgb, var(--x-blue) 8%, var(--x-card)); text-decoration: none; }
+.ppl .pdl-get:hover { background: color-mix(in srgb, var(--x-blue) 14%, var(--x-card)); }
+.ppl li.pdl a b { font-size: 1.125rem; }
+.pdf-get { max-width: 760px; margin: 8px 0 0; padding: 22px 24px; display: grid; gap: 14px; }
+.pdf-get dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pdf-get dt { font-size: .8125rem; color: var(--x-mute); }
+.pdf-get dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--x-ink); }
+.pdf-split { margin: 0; font-size: .875rem; color: var(--x-mute); }
+.pdf-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.pdf-acts .x3-btn { text-decoration: none; }
+.pdf-in { max-width: 760px; padding-left: 1.3em; display: grid; gap: 6px; }
+.pdf-more { list-style: none; padding: 0; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.pdf-more li { display: flex; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--x-line); background: var(--x-card); }
+.pdf-more span { font-size: .8125rem; color: var(--x-mute); }
+@media (max-width: 600px) {
+  .pdf-get { padding: 18px; }
+  .pdf-get dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pdf-acts .x3-btn { flex: 1; justify-content: center; }
+}

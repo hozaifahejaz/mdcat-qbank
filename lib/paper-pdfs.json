@@ -1,0 +1,110 @@
+{
+ "uhs-2026": {
+  "pages": 42,
+  "kb": 388
+ },
+ "uhs-2025": {
+  "pages": 41,
+  "kb": 370
+ },
+ "uhs-2024": {
+  "pages": 44,
+  "kb": 402
+ },
+ "uhs-2023": {
+  "pages": 32,
+  "kb": 294
+ },
+ "uhs-2022": {
+  "pages": 34,
+  "kb": 303
+ },
+ "uhs-2019": {
+  "pages": 44,
+  "kb": 403
+ },
+ "uhs-2018": {
+  "pages": 46,
+  "kb": 422
+ },
+ "uhs-2017": {
+  "pages": 44,
+  "kb": 411
+ },
+ "uhs-2016": {
+  "pages": 44,
+  "kb": 399
+ },
+ "uhs-2015": {
+  "pages": 43,
+  "kb": 402
+ },
+ "uhs-2014": {
+  "pages": 43,
+  "kb": 398
+ },
+ "uhs-2013": {
+  "pages": 43,
+  "kb": 395
+ },
+ "uhs-2012": {
+  "pages": 43,
+  "kb": 389
+ },
+ "uhs-2011": {
+  "pages": 43,
+  "kb": 391
+ },
+ "uhs-2010": {
+  "pages": 41,
+  "kb": 384
+ },
+ "uhs-2009": {
+  "pages": 40,
+  "kb": 383
+ },
+ "uhs-2008": {
+  "pages": 40,
+  "kb": 374
+ },
+ "kmu-2025": {
+  "pages": 36,
+  "kb": 324
+ },
+ "kmu-2024": {
+  "pages": 34,
+  "kb": 311
+ },
+ "szabmu-2025": {
+  "pages": 35,
+  "kb": 318
+ },
+ "szabmu-2026": {
+  "pages": 33,
+  "kb": 296
+ },
+ "siba-2025": {
+  "pages": 31,
+  "kb": 288
+ },
+ "bumhs-2026": {
+  "pages": 27,
+  "kb": 249
+ },
+ "bumhs-2025": {
+  "pages": 26,
+  "kb": 237
+ },
+ "mdcat-sample-paper": {
+  "pages": 35,
+  "kb": 320
+ },
+ "nums-sample-paper": {
+  "pages": 29,
+  "kb": 273
+ },
+ "aku-sample-questions": {
+  "pages": 8,
+  "kb": 86
+ }
+}

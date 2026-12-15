@@ -1,6 +1,7 @@
 import Shell from "@/components/public/Shell";
 import { ToolHead, ToolHero } from "@/components/public/Drawn";
 import PaperList from "@/components/public/PaperList";
+import { pdfHub } from "@/lib/paper-pdfs";
 import { boards, data, faqData, ld, mdcat, papers, slug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { paper as split } from "@/lib/site";
@@ -24,7 +25,7 @@ const faqs = [
   { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers${otherList ? `, and the ${otherList} paper${boards.length > 1 ? "s" : ""}` : ""}, are here with answers and explanations for every question.` },
   { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and full explanations. Every question of each paper is free to solve." },
   { q: "Where is the MDCAT answer key?", a: "Each paper page here has its full answer key, question by question, and an explanation for every answer. The university that holds the test publishes its own key after the test, and that key decides your result." },
-  { q: "Can I download MDCAT past papers as a PDF?", a: "Each paper page has a Print button. It prints the paper with its answer key, and your browser can save that as a PDF." },
+  { q: "Can I download MDCAT past papers as a PDF?", a: "Yes. Every paper is a free PDF with the answer key and every answer explained: see MDCAT past papers PDF. Each paper page also has a Download PDF button and a Print button." },
   { q: "Do MDCAT questions repeat?", a: "Exact questions rarely repeat, but the same topics come up year after year. The chart above shows where the marks in the last paper came from." },
   { q: "Are other provinces' past papers here?", a: `Yes: ${otherList ? `the ${otherList} paper${boards.length > 1 ? "s are" : " is"} here too, solved in full` : "they are being added"}, and more are being added. NUMS has not published its papers, so the NUMS bank follows the NUMS syllabus chapter by chapter instead.` },
 ];
@@ -41,6 +42,7 @@ export default function PastPapers() {
           sub={<>Every question answered and explained, so you see <b>where the marks come from</b>.</>} />
 
         <PaperList />
+        <p className="tl-dl"><a className="x3-btn hm-ghost" href={pdfHub}>Download papers as PDF</a><span>Every paper, with the answer key and every answer explained.</span></p>
 
         <section className="tl-sec">
           <ToolHead title="Most tested chapters" sub={<>Questions per chapter in the {p.year} paper. Every paper since 2008: <a href="/mdcat/chapter-wise-weightage">chapter-wise weightage</a>.</>} />

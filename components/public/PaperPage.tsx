@@ -1,5 +1,6 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
+import { paperPdf, paperPdfPage } from "@/lib/paper-pdfs";
 import PaperList, { paperHours } from "@/components/public/PaperList";
 import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -45,7 +46,7 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
       {/* The player straight under the title (2026-12-12, phones first): the run of year links and the "Solve the
           paper" heading that used to stand above it moved below as "Other past papers". */}
       <div id="solve" className="pp-anchor pp-deck">
-        <PaperDeck exam={minutes(p)} print groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
+        <PaperDeck exam={minutes(p)} print pdf={paperPdf(p)} groups={sets.map((x) => ({ name: x.s.name, qs: x.qs }))} title={`${w.body} MDCAT ${p.year}`} more={{ label: "Practice more, free", href: start }} />
       </div>
 
       {/* The answer key on its own, in the order the player numbers the questions (subject by subject): what people
@@ -62,6 +63,8 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
           ));
         })()}
       </details>
+
+      <p className="note">Want it on paper? <a href={paperPdfPage(p)}>Download the {w.body} MDCAT {p.year} paper as a PDF</a>, with the answer key and every answer explained.</p>
 
       <p className="note">Or solve one section on its own: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`${w.path}/${s.slug}`}>{s.name}</a></span>)}.</p>
 
