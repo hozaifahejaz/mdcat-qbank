@@ -816,7 +816,7 @@ export const guides: Guide[] = [
     body: (
       <>
         <h2>FSc marks</h2>
-        <p>PMDC raised the least FSc pre-medical mark from 60% to {entry.hssc}% in June 2025. An equivalent qualification counts the same.</p>
+        <p>The least FSc pre-medical mark is {entry.hssc}%: PMDC confirmed in October 2026 that the rule stands and has not been relaxed. An equivalent qualification counts the same.</p>
         <p>Find your percentage with the <a href="/fsc-percentage-calculator">FSc percentage calculator</a>.</p>
 
         <h2>O and A level students</h2>

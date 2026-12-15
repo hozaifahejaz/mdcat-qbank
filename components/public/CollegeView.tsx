@@ -129,7 +129,7 @@ export default function CollegeView({ c }: { c: CollegePage }) {
         if (hospitals.length) cells.push([hospitals.length, `teaching ${hospitals.length === 1 ? "hospital" : "hospitals"}`]);
         if (c.body) cells.push([c.body, "admits to it"]);
         if (cells.length < 4) cells.push(["55%", "MDCAT pass mark for MBBS"]);
-        if (cells.length < 4) cells.push(["65%", "FSc pre-medical needed"]);
+        if (cells.length < 4) cells.push([`${entry.hssc}%`, "FSc pre-medical needed"]);
         return <div className="pub-stats">{cells.slice(0, 4).map(([v, l]) => <div key={l}><b>{v}</b> <span>{l}</span></div>)}</div>;
       })()}
 
