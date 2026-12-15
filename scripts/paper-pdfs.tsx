@@ -10,10 +10,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Blocks, isBlocks, StemText } from "@/lib/blocks";
 import { Figure } from "@/components/test/Figure";
 import { rich } from "@/lib/rich";
-import { REASONING, akuMathematics } from "@/lib/banks";
-import { boards, data, mdcat, nums, papers, subjects, type PaperData, type PublicQuestion } from "@/lib/public";
-import { paperPdf, samplePdfs } from "@/lib/paper-pdfs";
-import { paperMinutes, site } from "@/lib/site";
+import { pdfDocs, split, type PdfDoc } from "@/lib/paper-pdfs";
+import { site } from "@/lib/site";
 
 const root = path.join(__dirname, "..");
 const out = path.join(root, "public");
@@ -23,47 +21,8 @@ const faces = [400, 700, 800].map((w) => `@font-face { font-family: Jakarta; fon
 const logo = fs.readFileSync(path.join(root, "public/favicon.svg"), "utf8").replace(/<style>.*?<\/style>/, "").replace("<path ", '<path fill="#2445ff" ');
 const L = "ABCDE";
 
-type Group = { name: string; qs: PublicQuestion[] };
-type Doc = { file: string; title: string; kind: string; facts: string[]; online: string; groups: Group[] };
-
-const hrs = (m: number) => { const h = Math.floor(m / 60), r = m % 60; return [h ? `${h} hour${h > 1 ? "s" : ""}` : "", r ? `${r} minutes` : ""].filter(Boolean).join(" ").replace("1 hour 30 minutes", "1½ hours").replace(/(\d) hours 30 minutes/, "$1½ hours"); };
-const split = (groups: Group[]) => groups.map((g) => `${g.name} ${g.qs.length}`).join(", ");
-
-/* Every paper the site solves, grouped by subject in the player's order. */
-const paperDoc = (p: PaperData): Doc => {
-  const body = p.body ?? "UHS";
-  const groups = subjects.map((s) => ({ name: s.name, qs: p.samples.filter((q) => (q as { subject?: string }).subject === s.name) })).filter((g) => g.qs.length);
-  const minutes = p.body ? mdcat.hours * 60 : paperMinutes(p.year);
-  return {
-    file: paperPdf(p), title: `${body} MDCAT ${p.year}`, kind: "Past paper, solved",
-    facts: [`${p.samples.length} MCQs`, hrs(minutes), split(groups)],
-    online: p.body ? `/mdcat/${body.toLowerCase()}-past-paper-${p.year}` : `/mdcat/past-paper-${p.year}`,
-    groups,
-  };
-};
-
-/* A sample paper in a given split, taken chapter by chapter in turn (the first sample of every chapter, then the
-   second...), so it covers the whole syllabus and comes out the same every time. */
-const sample = (counts: Record<string, number>) => subjects.filter((s) => counts[s.name]).map((s) => {
-  const lists = s.chapters.map((c) => c.samples);
-  const qs: PublicQuestion[] = [];
-  for (let k = 0; qs.length < counts[s.name]! && lists.some((l) => l[k]); k++) for (const l of lists) if (l[k] && qs.length < counts[s.name]!) qs.push(l[k]!);
-  return { name: s.name, qs };
-});
-
-const aku = data.aku ?? {};
-const akuMaths = akuMathematics.flatMap((c) => aku.Mathematics?.[c]?.samples ?? []);
-const akuScience = ["Biology", "Chemistry", "Physics"].flatMap((s) => aku[s]?.[REASONING]?.samples.slice(0, 2) ?? []);
-
-const mdcatSample = sample(Object.fromEntries(subjects.map((s) => [s.name, s.count])));
-const numsSample = sample(Object.fromEntries(nums.split));
-const docs: Doc[] = [
-  ...papers.map(paperDoc),
-  ...boards.map(paperDoc),
-  { file: samplePdfs.mdcat, title: "MDCAT sample paper", kind: "Full-length practice paper", facts: [`${mdcat.mcqs} MCQs`, hrs(mdcat.hours * 60), split(mdcatSample)], online: "/mdcat/full-mock-test", groups: mdcatSample },
-  { file: samplePdfs.nums, title: "NUMS sample paper", kind: "Full-length practice paper", facts: [`${nums.mcqs} MCQs`, nums.time, split(numsSample)], online: "/nums-mdcat/past-papers", groups: numsSample },
-  { file: samplePdfs.aku, title: "AKU sample questions", kind: "Practice set", facts: [`${akuMaths.length + akuScience.length} questions`, "Maths reasoning and science reasoning"], online: "/aku-test/sample-questions", groups: [{ name: "Maths reasoning", qs: akuMaths }, { name: "Science reasoning", qs: akuScience }].filter((g) => g.qs.length) },
-];
+type Doc = PdfDoc;
+const facts = (d: Doc) => [`${d.count} ${d.slug.startsWith("aku") ? "questions" : "MCQs"}`, d.time, split(d.groups)];
 
 function Paper({ d }: { d: Doc }) {
   let n = 0;
@@ -74,7 +33,7 @@ function Paper({ d }: { d: Doc }) {
         <div className="brand"><span dangerouslySetInnerHTML={{ __html: logo }} /><b>Markhor Prep</b><span className="url">markhorprep.com</span></div>
         <p className="kind">{d.kind}</p>
         <h1>{d.title}</h1>
-        <p className="facts">{d.facts.map((f, i) => <span key={i}>{f}</span>)}</p>
+        <p className="facts">{facts(d).map((f, i) => <span key={i}>{f}</span>)}</p>
         <ol className="how">
           <li>Answer the questions first, against the clock.</li>
           <li>Mark them with the answer key at the end of the questions.</li>
@@ -206,13 +165,18 @@ const footer = (title: string) => `<div style="width:100%;padding:0 13mm;font:7.
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   const page = await browser.newPage();
   fs.mkdirSync(path.join(out, "pdf"), { recursive: true });
-  for (const d of docs) {
+  const manifest = path.join(root, "lib/paper-pdfs.json");
+  const made: Record<string, { pages: number; kb: number }> = JSON.parse(fs.readFileSync(manifest, "utf8"));
+  for (const d of pdfDocs) {
     if (only && !d.file.includes(only)) continue;
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${d.title} · Markhor Prep</title><style>${css}</style></head><body>${renderToStaticMarkup(<Paper d={d} />)}</body></html>`;
     await page.setContent(html, { waitUntil: "load" });
     const file = path.join(out, d.file);
     await page.pdf({ path: file, format: "A4", printBackground: true, displayHeaderFooter: true, headerTemplate: "<span></span>", footerTemplate: footer(d.title), margin: { top: "14mm", bottom: "16mm", left: "13mm", right: "13mm" } });
-    console.log(`${d.file}  ${d.groups.reduce((n, g) => n + g.qs.length, 0)} questions  ${Math.round(fs.statSync(file).size / 1024)} KB`);
+    const pages = (fs.readFileSync(file, "latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+    made[d.slug] = { pages, kb: Math.round(fs.statSync(file).size / 1024) };
+    console.log(`${d.file}  ${d.count} questions  ${pages} pages  ${made[d.slug]!.kb} KB`);
   }
+  fs.writeFileSync(manifest, JSON.stringify(made, null, 1) + "\n");
   await browser.close();
 })();

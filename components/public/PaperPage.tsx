@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
-import { paperPdf } from "@/lib/paper-pdfs";
+import { paperPdf, paperPdfPage } from "@/lib/paper-pdfs";
 import PaperList, { paperHours } from "@/components/public/PaperList";
 import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -63,6 +63,8 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
           ));
         })()}
       </details>
+
+      <p className="note">Want it on paper? <a href={paperPdfPage(p)}>Download the {w.body} MDCAT {p.year} paper as a PDF</a>, with the answer key and every answer explained.</p>
 
       <p className="note">Or solve one section on its own: {sets.map(({ s }, i) => <span key={s.slug}>{i > 0 && ", "}<a href={`${w.path}/${s.slug}`}>{s.name}</a></span>)}.</p>
 
