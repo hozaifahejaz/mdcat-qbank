@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
-import { boardPath, boards, bodyInfo, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
+import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 
@@ -60,7 +60,7 @@ export function paperSubjectRoute(p: PaperData) {
             <h2>Where the {f.s.name} questions came from</h2>
             <table className="pub-table">
               <thead><tr><th>Chapter</th><th className="n">Questions</th></tr></thead>
-              <tbody>{chapters.map((c) => <tr key={c.chapter}><td><a href={`/mdcat/${f.s.slug}/${slug(c.chapter)}`}>{c.chapter}</a></td><td className="n">{c.n}</td></tr>)}</tbody>
+              <tbody>{chapters.map((c) => <tr key={c.chapter}><td>{chapterPage(f.s.name, c.chapter) ? <a href={chapterPage(f.s.name, c.chapter)}>{c.chapter}</a> : c.chapter}</td><td className="n">{c.n}</td></tr>)}</tbody>
             </table>
           </>
         )}

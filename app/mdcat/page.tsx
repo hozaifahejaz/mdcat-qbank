@@ -72,6 +72,7 @@ export default function Mdcat() {
           { t: "Merit lists 2026", s: "Closing merit of every public college", href: "/mdcat/merit-list" },
           { t: "Most repeated MCQs", s: "The chapters tested most, with free questions", href: "/mdcat/most-repeated-mcqs" },
           { t: "Percentage calculator", s: "Marks to percentage and pass marks", href: "/mdcat/percentage-calculator" },
+          { t: "Admit card", s: "Where to get the roll number slip, then the answer key and result", href: "/mdcat/admit-card" },
           { t: "FSc pre-medical", s: "Subjects, marks and what comes after", href: "/fsc-pre-medical" },
           { t: "Medical colleges", s: "Public and private colleges, merit and fees", href: "/medical-colleges" },
           { t: "Guides", s: "Study plans and how to practice well", href: "/guides" },

@@ -54,6 +54,7 @@ export default function Aku() {
         <LinkRows title={["More for", "the AKU test."]} rows={[
           { t: "AKU and the UCAT", s: "What AKU has said about the UCAT from 2027, and what is not confirmed", href: "/aku-test/ucat" },
           { t: "Test pattern", s: "The two sections, negative marking and maths topics", href: "/aku-test/pattern" },
+          { t: "AKU MBBS fee", s: "Tuition and other charges for 2026-27, from AKU's admission information", href: "/aku-test/fee" },
           { t: "Sample questions", s: "Free maths and science reasoning questions with answers", href: "/aku-test/sample-questions" },
         ]} />
       ),

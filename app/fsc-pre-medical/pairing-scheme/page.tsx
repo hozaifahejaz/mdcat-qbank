@@ -17,7 +17,7 @@ import "../../public.css";
 const updated = "2026-12-11";
 
 export const metadata = pageMeta({
-  title: "FSc Pairing Scheme and Paper Pattern 2027: Biology, Chemistry, Physics",
+  title: "FSc Pairing Scheme 2027: Biology, Chemistry, Physics",
   description: "FSc 1st and 2nd year paper pattern for 2027: Punjab boards' 85-mark science papers, FBISE's new 50% MCQ pattern from 2027, the marks in each section, and what a chapter-wise pairing scheme can and cannot tell you.",
   path: "/fsc-pre-medical/pairing-scheme",
   updated,

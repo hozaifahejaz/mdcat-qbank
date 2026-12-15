@@ -40,7 +40,8 @@ export function collegeMeta(c: CollegePage) {
      UHS private range. */
   const ref = meritRefs(c).find((r) => r.list.startsWith(c.body ?? "-") && r.list.includes("private") === (c.kind === "private"));
   const facts = [
-    `${sector} medical college in ${where(c)}`,
+    /* The name first: without it 26 colleges with the same city, sector and seats shared one description. */
+    `${c.name}: ${sector.toLowerCase()} medical college in ${where(c)}`,
     c.seats ? `${c.seats} MBBS seats` : "",
     m ? "" : c.body === "AKU" ? "own admission test" : c.body ? `admission through ${c.body}` : "",
   ].filter(Boolean).join(", ");

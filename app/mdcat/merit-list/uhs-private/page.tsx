@@ -18,7 +18,7 @@ const fell = rows.filter((r) => r.now < r.first).length;
 const rs = (n: number) => `Rs ${n.toLocaleString("en-GB")}`;
 
 export const metadata = pageMeta({
-  title: `UHS Private Merit List 2026 (${last.name} List): College-wise Closing Merit`,
+  title: `UHS Private Merit List 2026 (${last.name} List): Closing Merit by College`,
   description: `UHS private ${last.name} list, ${last.date}: ${top.name} closed at ${fmt(top.now)}, ${low.name} at ${fmt(low.now)}. All ${p.colleges.length} Punjab private colleges, 1st to ${last.name} list, and the MDCAT marks each needed.`,
   path: "/mdcat/merit-list/uhs-private",
   updated: "2026-12-14",

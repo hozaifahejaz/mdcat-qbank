@@ -87,7 +87,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
       <p className="note">
         {sector !== "public" && <><a href="/medical-colleges/government">Government colleges only</a>. </>}
         {sector !== "private" && <><a href="/medical-colleges/private">Private colleges only</a>. </>}
-        Merit lists: <a href="/mdcat/merit-list/uhs">UHS</a>, <a href="/mdcat/merit-list/uhs-private">UHS private</a>, <a href="/mdcat/merit-list/kmu">KMU</a>. NUMS colleges: <a href="/nums-mdcat/colleges">list and admission</a>. Fees: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a>.
+        Merit lists: <a href="/mdcat/merit-list/uhs">UHS</a>, <a href="/mdcat/merit-list/uhs-private">UHS private</a>, <a href="/mdcat/merit-list/kmu">KMU</a>. NUMS colleges: <a href="/nums-mdcat/colleges">list and admission</a>. Fees: <a href="/guides/mbbs-fee-in-pakistan">MBBS fee guide</a> and <a href="/medical-colleges/lowest-fee">lowest fee colleges</a>. Also: <a href="/medical-colleges/girls">girls medical colleges</a>, <a href="/medical-colleges/dental">dental colleges</a>.
       </p>
 
       <h2>Common questions</h2>

@@ -78,7 +78,8 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
             cta={{ label: `Practice ${s.name} free`, href: signupHref({ area: "medical", exam: "mdcat" }) }}
             links={[
               { label: `${s.name} past papers by chapter`, href: `/mdcat/${s.slug}/past-papers` },
-              { label: "Free MDCAT mock test", href: "/mdcat/mock-test" },
+              { label: `${s.name} mock test`, href: `/mdcat/mock-test/${s.slug}` },
+              ...(s.slug === "physics" ? [{ label: "Physics formula sheet", href: "/mdcat/physics-formula-sheet" }] : []),
               { label: "Past papers with answers", href: "/mdcat/past-papers" },
             ]}
           >
