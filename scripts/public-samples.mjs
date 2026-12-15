@@ -96,7 +96,7 @@ function setOf(body, year) {
   p.total = rows.length;
   return p;
 }
-const boards = [setOf("KMU", 2025), setOf("KMU", 2024), setOf("SZABMU", 2025), setOf("SZABMU", 2026), setOf("SIBA", 2025)];
+const boards = [setOf("KMU", 2025), setOf("KMU", 2024), setOf("SZABMU", 2025), setOf("SZABMU", 2026), setOf("SIBA", 2025), setOf("BUMHS", 2026), setOf("BUMHS", 2025)];
 
 const aku = {};
 for (const g of all("SELECT b.subject, b.chapter, count(*) AS n FROM bank_served b WHERE b.bank = 'aku' AND (b.subject = 'Mathematics' OR b.chapter = 'Science reasoning') GROUP BY 1, 2")) {
@@ -113,13 +113,15 @@ const before = only ? JSON.parse(readFileSync(out, "utf8")) : null;
 const TOPIC_PER = 15;
 const shownOnChapters = new Set(Object.values((before ?? { chapters }).chapters).flatMap((s) => Object.values(s)).flatMap((c) => c.samples.map((q) => q.id)));
 const topics = {};
+const inSets = new Set(all("SELECT question_id AS id FROM paper_sets").map((r) => r.id));
 for (const t of JSON.parse(readFileSync(join("lib", "topic-match.json"), "utf8"))) {
   const yes = new RegExp(t.match, "i"), no = t.not ? new RegExp(t.not, "i") : null;
   const fits = (topic) => !!topic && yes.test(topic) && !(no && no.test(topic));
   const bankRows = all(`SELECT ${cols}, s.free, s.figure FROM served s WHERE ${inMdcat} AND s.subject = ? AND s.chapter = ? ORDER BY s.id`, t.subject, t.chapter).filter((r) => fits(r.topic));
   // Leave out near-repeats: a question whose stem opens the same way, or whose right answer is the same, as one before it.
   const seen = new Set();
-  const fresh = bankRows.filter((r) => !shownOnChapters.has(r.id) && !r.free && !r.figure && length(r.why) > 150).filter((r) => {
+  // Board papers' questions (paper_sets) are shown on their own paper pages, so they are never topic samples either.
+  const fresh = bankRows.filter((r) => !inSets.has(r.id) && !shownOnChapters.has(r.id) && !r.free && !r.figure && length(r.why) > 150).filter((r) => {
     const keys = [`s:${r.stem.toLowerCase().slice(0, 30)}`, `a:${JSON.parse(r.options)[r.answer].toLowerCase()}`];
     if (keys.some((k) => seen.has(k))) return false;
     keys.forEach((k) => seen.add(k));

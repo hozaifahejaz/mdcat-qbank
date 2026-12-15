@@ -2,6 +2,7 @@
    what a search engine quotes. Facts about the tests come from lib/public.ts so they change in one place. */
 import type { ReactNode } from "react";
 import { degreeGuides } from "@/lib/guides-degrees";
+import { moreGuides } from "@/lib/guides-more";
 import { collegeFees } from "@/lib/college-fees";
 import { collegePage, collegePath } from "@/lib/college-pages";
 import { applyBy } from "@/lib/college-admission";
@@ -816,7 +817,7 @@ export const guides: Guide[] = [
     body: (
       <>
         <h2>FSc marks</h2>
-        <p>PMDC raised the least FSc pre-medical mark from 60% to {entry.hssc}% in June 2025. An equivalent qualification counts the same.</p>
+        <p>The least FSc pre-medical mark is {entry.hssc}%: PMDC confirmed in October 2026 that the rule stands and has not been relaxed. An equivalent qualification counts the same.</p>
         <p>Find your percentage with the <a href="/fsc-percentage-calculator">FSc percentage calculator</a>.</p>
 
         <h2>O and A level students</h2>
@@ -1025,7 +1026,7 @@ export const guides: Guide[] = [
         </ul>
 
         <h2>NUMS and AKU register separately</h2>
-        <p>NUMS runs its own test and portal: in 2026 its registration opened on 18 May and its test was on 23 August. AKU has its own application too. If you want all three, keep each deadline. See <a href="/nums-mdcat">NUMS MDCAT</a> and the <a href="/guides/mdcat-vs-nums-vs-aku">three tests compared</a>.</p>
+        <p>NUMS runs its own test and portal: in 2026 its registration opened on 18 May and its test, first set for 23 August, was held on 13 September. AKU has its own application too. If you want all three, keep each deadline. See <a href="/nums-mdcat">NUMS MDCAT</a> and the <a href="/guides/mdcat-vs-nums-vs-aku">three tests compared</a>.</p>
 
         <h2>After you register</h2>
         <p>Registration is the easy part. Use the weeks before the test for timed papers: the <a href="/mdcat/full-mock-test">free full-length mock</a>, the <a href="/mdcat/past-papers">past papers with answers</a> and the <a href="/guides/mdcat-eligibility-criteria">eligibility rules</a>.</p>
@@ -1093,6 +1094,7 @@ export const guides: Guide[] = [
     ),
   },
   ...degreeGuides,
+  ...moreGuides,
 ];
 
 export const guideBySlug = (s: string) => guides.find((g) => g.slug === s);

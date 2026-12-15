@@ -2,7 +2,7 @@ import Shell from "@/components/public/Shell";
 import { places } from "@/lib/colleges";
 import { collegePages, collegePath, type CollegePage } from "@/lib/college-pages";
 import type { Province } from "@/lib/college-directory";
-import { abs, faqData, ld, mdcat, provinces as mdcatProvinces } from "@/lib/public";
+import { abs, entry, faqData, ld, mdcat, provinces as mdcatProvinces } from "@/lib/public";
 
 /* Lists of every MBBS college on PMDC's list: the whole country (/medical-colleges), or only government or only
    private colleges, grouped by province, with closing merit where published. */
@@ -25,7 +25,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
     { q: `How many ${word ? `${word} ` : ""}medical colleges are in Pakistan?`, a: sector ? `${all.length} on PMDC's list: ${provinces.map((p) => `${all.filter((c) => c.province === p).length} in ${p}`).join(", ")}.` : `${all.length} MBBS colleges on PMDC's list: ${gov.length} government and ${priv.length} private.` },
     ...(sector !== "private" ? [{ q: "Which is the top government medical college in Pakistan by merit?", a: `On the 2026-27 lists, ${topGov[0]!.name} (${topGov[0]!.city}) closed highest at ${pct(topGov[0]!.merit!.now)} on open merit.` }] : []),
     ...(sector !== "public" ? [{ q: "Which private medical college has the highest merit in Punjab?", a: `${topPriv[0]!.name}, ${topPriv[0]!.city}, closed at ${pct(topPriv[0]!.merit!.now)} on the UHS private first list.` }] : []),
-    { q: "How do I get admission to a medical college?", a: `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS and have at least 65% in FSc pre-medical. Seats go by aggregate: MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%.` },
+    { q: "How do I get admission to a medical college?", a: `Pass the MDCAT with at least ${mdcat.pass.mbbs}% for MBBS and have at least ${entry.hssc}% in FSc pre-medical. Seats go by aggregate: MDCAT ${mdcat.weights.mdcat}%, FSc ${mdcat.weights.hssc}%, matric ${mdcat.weights.ssc}%.` },
   ];
   const Top = ({ list, title }: { list: CollegePage[]; title: string }) => (
     <>
@@ -57,7 +57,7 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
           <h2>How admission works</h2>
           <ul>
             <li>Every college admits on one aggregate: MDCAT {mdcat.weights.mdcat}%, FSc {mdcat.weights.hssc}% and matric {mdcat.weights.ssc}%.</li>
-            <li>To apply you need at least 65% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS).</li>
+            <li>To apply you need at least {entry.hssc}% in FSc pre-medical and {mdcat.pass.mbbs}% in the MDCAT for MBBS ({mdcat.pass.bds}% for BDS).</li>
             <li>Each province&apos;s admitting university (UHS in Punjab, KMU in Khyber Pakhtunkhwa) fills government seats first, in order of aggregate.</li>
             <li>Private colleges use the same aggregate and fill after them, so government merit closes highest.</li>
           </ul>

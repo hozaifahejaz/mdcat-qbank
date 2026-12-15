@@ -5,6 +5,9 @@ import { useState } from "react";
 /* IBCC equivalence for O and A level students, on IBCC's grade table: A* 90 (from the 2021 session; IBCC sets a
    higher A* figure per subject each session), A 85, B 75, C 65, D 55, E 45. Matric equivalent: the eight O level
    subjects out of 800. FSc equivalent: those 800 plus the three A level subjects, out of 1,100. Nothing is sent. */
+/* PMDC's least FSc or equivalent for MBBS and BDS; the same figure as entry.hssc in lib/public.ts (kept here so the
+   client bundle does not pull in that file). */
+const minFsc = 60;
 const marks: Record<string, number> = { A: 85, B: 75, C: 65, D: 55, E: 45 };
 const grades = ["A*", "A", "B", "C", "D", "E"];
 const oLevel = ["English", "Urdu", "Islamiyat", "Pakistan Studies", "Mathematics", "Physics", "Chemistry", "Biology"];
@@ -53,7 +56,7 @@ export default function Ibcc({ weights }: { weights: { hssc: number; ssc: number
           <div><dt>Matric (SSC) equivalent</dt><dd>{oDone ? `${ssc.toFixed(2)}%` : "—"}</dd></div>
           <div><dt>O level marks, out of 800</dt><dd>{oDone ? oTotal : "—"}</dd></div>
           <div><dt>With A level, out of 1,100</dt><dd>{oDone && aDone ? oTotal + aTotal : "—"}</dd></div>
-          <div><dt>Eligible for MBBS (65% FSc)</dt><dd>{oDone && aDone ? (hssc >= 65 ? "Yes" : "No") : "—"}</dd></div>
+          <div><dt>Eligible for MBBS ({minFsc}% FSc)</dt><dd>{oDone && aDone ? (hssc >= minFsc ? "Yes" : "No") : "—"}</dd></div>
           <div><dt>Adds to your aggregate</dt><dd>{oDone && aDone ? (hssc * weights.hssc / 100 + ssc * weights.ssc / 100).toFixed(2) : "—"}</dd></div>
         </dl>
         {!(oDone && aDone) && <p className="note">Pick a grade for every subject.</p>}

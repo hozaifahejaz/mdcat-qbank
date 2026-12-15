@@ -57,6 +57,11 @@ export const collegeFees: Record<string, CollegeFee> = {
   "niazi-medical-and-dental-college": { session: "2025-26", year: 2400000, checked: R,
     items: [["Tuition fee", 2100000], ["Fixed annual charges", 300000]],
     note: "Non-filers pay 5% tax on top.", source: "https://nmdc.edu.pk/downloads/26-25/MBBS%20FEE%20STRUCTURE%202025-26%20(NMDC).pdf" },
+  /* AKU: its own fee structure for the 2027 class (lib/aku-fee.ts): tuition, university fee, health, activity,
+     admission, security, physical exam and immunisation. */
+  "aga-khan-university-medical-college": { session: "2027", year: 3921000, checked: "15 December 2026",
+    items: [["Tuition fee", 1704000], ["University fee", 1872000], ["Student health and activity", 37000], ["Admission fee (one time)", 255000], ["Security deposit (refundable)", 19000], ["Physical exam and immunisation", 34000]],
+    note: "AKU marks all but tuition and university fee as tentative. Hostel Rs 45,000 a month.", source: "https://www.aku.edu/admissions/Documents/fee-structure-MBBS.pdf" },
   /* Sindh's public colleges: the joint MBBS and BDS prospectus 2025-26 for all Sindh's public universities, published
      by DUHS (5 December 2025). Open merit (district merit) seats; self-finance and overseas seats in `note`. */
   "dow-medical-college": { session: "2025-26", year: 119500, checked: R,

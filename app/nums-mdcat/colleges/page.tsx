@@ -21,7 +21,7 @@ const faqs = [
   { q: "How is NUMS merit worked out?", a: `NUMS test ${w.mdcat}%, FSc ${w.hssc}% and matric ${w.ssc}%, the same weights as the MDCAT. NUMS ranks every candidate on one list and fills colleges in order of preference.` },
   { q: "What is the NUMS admission fee?", a: `A confirmation fee of ${rs(numsFee.open)} for open merit (${rs(numsFee.foreign)} for overseas and dual national seats), paid to NUMS within two days of selection. The rest of the year's dues go to the college.` },
   { q: "Can I apply to NUMS colleges with my provincial MDCAT result?", a: "Open merit seats at NUMS colleges go on the NUMS MDCAT. Check the NUMS admission notice for your year before applying." },
-  { q: "Do NUMS colleges publish closing merit?", a: "NUMS publishes selection lists by candidate, in rounds, on numspak.edu.pk. Merit falls a little with each list as seats move." },
+  { q: "Do NUMS colleges publish closing merit?", a: "NUMS publishes selection lists by candidate, in rounds, on numspak.edu.pk, one per college. Merit falls a little with each list as seats move. The NUMS merit list page sets the last aggregate of every college side by side." },
 ];
 
 export default function NumsColleges() {

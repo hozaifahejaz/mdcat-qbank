@@ -12,7 +12,7 @@ const table: [string, string][] = [["A*", "90 (higher in some subjects, set by I
 
 export const metadata = pageMeta({
   title: "IBCC Equivalence Calculator: O and A Level to Matric and FSc",
-  description: "Turn your O level and A level grades into matric and FSc percentages on IBCC's grade table, see if you meet the 65% for MBBS, and what they add to your MDCAT aggregate.",
+  description: "Turn your O level and A level grades into matric and FSc percentages on IBCC's grade table, see if you meet the 60% for MBBS, and what they add to your MDCAT aggregate.",
   path: "/ibcc-equivalence-calculator",
   updated: "2026-12-14",
 });

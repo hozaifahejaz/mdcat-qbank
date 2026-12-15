@@ -19,7 +19,7 @@ export const metadata = pageMeta({
 });
 
 const faqs = [
-  { q: "When is NUMS MDCAT 2027?", a: `NUMS has not announced it yet. In 2026 registration opened on 18 May and the test was held on ${nums.held2026}, about a month before the provincial MDCAT. Expect the 2027 notice on numspak.edu.pk in spring, and register for both tests if you want both.` },
+  { q: "When is NUMS MDCAT 2027?", a: `NUMS has not announced it yet. In 2026 registration opened on 18 May and the test, first set for 23 August, was held on ${nums.held2026}, a week before the provincial MDCAT. Expect the 2027 notice on numspak.edu.pk in spring, and register for both tests if you want both.` },
   { q: "What is NUMS MDCAT?", a: `It is the admission test of the National University of Medical Sciences (NUMS), Rawalpindi, for MBBS and BDS at Army Medical College, the CMH medical colleges and its other affiliated colleges. It is ${nums.mcqs} MCQs in ${nums.time} on the NUMS syllabus, held on its own date apart from the provincial MDCAT.` },
   { q: "Is the NUMS entry test the same as NUMS MDCAT?", a: "Yes. Students call it the NUMS entry test, the NUMS MDCAT or the NUMS test: all three mean the admission test that NUMS holds for MBBS and BDS at its own and affiliated colleges." },
   { q: "Where do I get the NUMS roll number slip and result?", a: "Both come out on the NUMS admission portal at numspak.edu.pk, where you registered. The roll number slip appears about a week before the test, and the result a few weeks after it. Keep your registration email and password ready." },
@@ -80,6 +80,8 @@ export default function Nums() {
           { t: "NUMS syllabus", s: "Every unit, beside the MDCAT syllabus", href: "/nums-mdcat/syllabus" },
           { t: "Paper pattern and passing marks", s: `${nums.mcqs} MCQs in ${nums.time}`, href: "/nums-mdcat/paper-pattern" },
           { t: "NUMS colleges, admission and fee", s: "Army Medical College and the affiliated colleges", href: "/nums-mdcat/colleges" },
+          { t: "NUMS merit lists", s: "Closing merit for every college, list by list", href: "/nums-mdcat/merit" },
+          { t: "NUMS past papers", s: "What exists, and a free NUMS-pattern paper", href: "/nums-mdcat/past-papers" },
           { t: "NUMS aggregate calculator", s: "Your merit from the test, FSc and matric", href: "/mdcat/aggregate-calculator/nums" },
         ]} />
         </>

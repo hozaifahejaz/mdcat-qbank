@@ -51,7 +51,7 @@ export default function Mdcat2027() {
 
         <section className="tl-sec">
           <ToolHead title={`MDCAT ${next.year} registration`} sub={`Not open yet. Checked ${checkedText}.`} />
-          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test. In 2026 it ran from 22 June to 8 July for Rs 9,000, and to 13 July for Rs 13,000. Step by step: <a href="/guides/how-to-register-for-mdcat">how to register for MDCAT {next.year}</a>.</p>
+          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test. In 2026 it ran from 22 June to 8 July for Rs 9,000, and to 13 July for Rs 13,000. Step by step: <a href="/guides/how-to-register-for-mdcat">how to register for MDCAT {next.year}</a>. After that come the <a href="/mdcat/admit-card">admit card</a>, the <a href="/mdcat/answer-key">answer key</a> and the <a href="/mdcat/result">result</a>.</p>
           <p className="tl-note">Have these ready to apply on the first day:</p>
           <ul className="tl-list">
             <li>CNIC or B-form</li>

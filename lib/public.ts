@@ -88,10 +88,11 @@ export const patternHistory = [
   { year: "2025", total: 180, time: "3 hours", split: [81, 45, 36, 9, 9] },
 ];
 
-/* Who may sit the test and how long a result lasts. PMDC raised the least FSc (pre-medical) or equivalent marks from
-   60% to 65% by its notification of June 2025. A result stays valid for three years (PMDC statement, The News,
-   20 November 2025). PMDC requires the test for MBBS and BDS only. */
-export const entry = { hssc: 65, validYears: 3 };
+/* Who may sit the test and how long a result lasts. The least FSc (pre-medical) or equivalent marks for MBBS and BDS
+   is 60%: PMDC said on 23 October 2026 that the 60% rule stands and has not been changed (APP, 23 October 2026), and
+   its revised admission rules for 2026-27 repeat it (APP, 27 October 2026). A result stays valid for three years (PMDC
+   statement, The News, 20 November 2025). PMDC requires the test for MBBS and BDS only. */
+export const entry = { hssc: 60, validYears: 3 };
 
 /* UHS closing merit for MBBS on open merit in Punjab's public colleges, first selection list of each year, as UHS
    announced it: 2026 list of 18 November 2026 (Pakistan Observer), 2025 list of 9 December 2025 (Dawn, 10 December
@@ -345,12 +346,14 @@ export const universities = [
 ] as const;
 export const universityBySlug = (s: string) => universities.find((u) => u.slug === s);
 
-/* NUMS MDCAT as announced for 2026: a 150-MCQ subject paper and a separate 50-item psychological test. */
+/* NUMS MDCAT as announced for 2026: a 150-MCQ subject paper and a separate 50-item psychological test. First set for
+   23 August, it was moved and held on 13 September 2026 at 10 AM (NUMS admit cards of 7 September: ProPakistani and
+   Bloom Pakistan, 7 September 2026). */
 export const nums = {
   mcqs: 150,
   time: "2 hours 45 minutes",
   split: [["Biology", 55], ["Chemistry", 40], ["Physics", 40], ["English", 15]] as const,
-  held2026: "23 August 2026",
+  held2026: "13 September 2026",
 };
 
 export const round = (n: number) => `${(Math.floor(n / 100) * 100).toLocaleString("en-GB")}+`;
@@ -385,4 +388,5 @@ export const bodyInfo: Record<string, { full: string; region: string }> = {
   KMU: { full: "Khyber Medical University", region: "Khyber Pakhtunkhwa" },
   SZABMU: { full: "Shaheed Zulfiqar Ali Bhutto Medical University", region: "Islamabad, AJK and Gilgit-Baltistan" },
   SIBA: { full: "SIBA Testing Services (Sukkur IBA University)", region: "Sindh" },
+  BUMHS: { full: "Bolan University of Medical and Health Sciences, Quetta", region: "Balochistan" },
 };

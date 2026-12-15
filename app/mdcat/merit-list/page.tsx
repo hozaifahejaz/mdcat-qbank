@@ -2,13 +2,14 @@ import Shell from "@/components/public/Shell";
 import { faqData, ld, merit, meritKmu, meritPrivate } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { lumhs, sindhRange } from "@/lib/merit-sindh";
+import { numsLists2026, numsMbbs } from "@/lib/merit-nums";
 
 const meritChecked = { date: "2026-12-06", text: "6 December 2026" };
 import "../../landing-new.css";
 import "../../public.css";
 
 /* MBBS merit lists across Pakistan in one place: the closing merit range in each province, with links to the full
-   tables. Sindh and NUMS publish no college-wise closing merit, which the page says plainly. */
+   tables. Sindh publishes no college-wise closing merit, which the page says plainly. */
 const fmt = (n: number) => `${n.toFixed(2)}%`;
 const uhsTop = merit.colleges[0]!, uhsLow = merit.colleges.at(-1)!;
 const kmuTop = meritKmu.colleges[0]!, kmuLow = meritKmu.colleges.at(-1)!;
@@ -51,7 +52,8 @@ export default function MeritLists() {
         <tbody>
           {rows.map((r) => <tr key={r.body}><td><a href={r.href}>{r.region} ({r.body})</a><small>{r.n} colleges, {r.list}</small></td><td className="n">{fmt(r.top)}</td><td className="n">{fmt(r.low)}</td></tr>)}
           <tr><td><a href="/mdcat/merit-list/sindh">Sindh (LUMHS)</a><small>{lumhs.length} districts, final list 2026-27; Sindh merit goes by district</small></td><td className="n">{fmt(sindhRange.top)}</td><td className="n">{fmt(sindhRange.low)}</td></tr>
-          <tr><td>NUMS colleges<small>No college-wise closing merit published</small></td><td className="n"></td><td className="n"></td></tr>
+          <tr><td><a href="/nums-mdcat/merit">NUMS colleges</a><small>{numsMbbs.length} colleges, {numsLists2026.at(-1)!.name} list, {numsLists2026.at(-1)!.date}</small></td><td className="n">{fmt(Math.max(...numsMbbs.map((c) => c.closing.at(-1)!)))}</td><td className="n">{fmt(Math.min(...numsMbbs.map((c) => c.closing.at(-1)!)))}</td></tr>
+          <tr><td><a href="/mdcat/merit-list/bds">BDS (dental)</a><small>UHS, KMU and NUMS dental colleges</small></td><td className="n"></td><td className="n"></td></tr>
         </tbody>
       </table>
       <p className="note">Open the <a href="/mdcat/merit-list/uhs">UHS merit list</a> the <a href="/mdcat/merit-list/kmu">KMU merit list</a> the <a href="/mdcat/merit-list/uhs-private">UHS private merit list</a> or the <a href="/mdcat/merit-list/sindh">Sindh merit list by district</a> for every college, last year&apos;s figure and the MDCAT marks each one needed. See the <a href="/mdcat/marks-needed">MDCAT marks needed</a> with your own FSc and matric, or read how the test works in <a href="/mdcat/punjab">Punjab</a>, <a href="/mdcat/kpk">KPK</a>, <a href="/mdcat/sindh">Sindh</a> and <a href="/mdcat/balochistan">Balochistan</a>.</p>
