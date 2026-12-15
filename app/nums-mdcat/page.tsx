@@ -80,6 +80,8 @@ export default function Nums() {
           { t: "NUMS syllabus", s: "Every unit, beside the MDCAT syllabus", href: "/nums-mdcat/syllabus" },
           { t: "Paper pattern and passing marks", s: `${nums.mcqs} MCQs in ${nums.time}`, href: "/nums-mdcat/paper-pattern" },
           { t: "NUMS colleges, admission and fee", s: "Army Medical College and the affiliated colleges", href: "/nums-mdcat/colleges" },
+          { t: "NUMS merit lists", s: "Closing merit for every college, list by list", href: "/nums-mdcat/merit" },
+          { t: "NUMS past papers", s: "What exists, and a free NUMS-pattern paper", href: "/nums-mdcat/past-papers" },
           { t: "NUMS aggregate calculator", s: "Your merit from the test, FSc and matric", href: "/mdcat/aggregate-calculator/nums" },
         ]} />
         </>
