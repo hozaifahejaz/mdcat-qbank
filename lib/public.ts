@@ -67,6 +67,13 @@ export const subjects = (Object.keys(mdcatSyllabus) as (keyof typeof mdcatSyllab
   })),
 }));
 export const subjectBySlug = (s: string) => subjects.find((x) => x.slug === s);
+/* The page of a chapter by its names, or undefined when the current syllabus has no such chapter: older papers
+   carry chapters that were dropped (Biodiversity, Ecology, Plant physiology...), and a link to them would be a 404. */
+export const chapterPage = (subject: string, chapter: string) => {
+  const s = subjects.find((x) => x.name === subject || x.slug === subject);
+  const c = s?.chapters.find((x) => x.name === chapter || x.slug === slug(chapter));
+  return s && c ? `/mdcat/${s.slug}/${c.slug}` : undefined;
+};
 
 /* The MDCAT as held in 2026: 180 MCQs in three hours with no negative marking (PMDC notice of June 2026). */
 export const mdcat = {

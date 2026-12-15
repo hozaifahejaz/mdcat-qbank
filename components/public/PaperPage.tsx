@@ -1,7 +1,7 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
 import PaperList, { paperHours } from "@/components/public/PaperList";
-import { boardPath, boards, bodyInfo, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
+import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 
@@ -72,7 +72,7 @@ export default function PaperPage({ p, note }: { p: PaperData; note: string; pat
             <thead><tr><th>{s.name}</th><th className="n">Questions</th></tr></thead>
             <tbody>
               {p.chapters[s.name].map((c) => (
-                <tr key={c.chapter}><td><a href={`/mdcat/${s.slug}/${slug(c.chapter)}`}>{c.chapter}</a></td><td className="n">{c.n}</td></tr>
+                <tr key={c.chapter}><td>{chapterPage(s.name, c.chapter) ? <a href={chapterPage(s.name, c.chapter)}>{c.chapter}</a> : c.chapter}</td><td className="n">{c.n}</td></tr>
               ))}
             </tbody>
             <tfoot><tr><td>Total</td><td className="n">{p.chapters[s.name].reduce((n, c) => n + c.n, 0)}</td></tr></tfoot>

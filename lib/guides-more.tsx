@@ -22,7 +22,7 @@
      phones, calculators, smart watches and any device banned; no leaving before the end.
    - FSc improvement: the Lahore High Court ordered UHS in February 2022 to make its lists on improved marks (Dawn,
      7 February 2022). */
-import { mdcat, entry, subjects, nums, merit, data, papers, meritPrivate } from "@/lib/public";
+import { mdcat, entry, subjects, nums, merit, data, papers, meritPrivate, chapterPage } from "@/lib/public";
 import placed from "@/lib/paper-chapters.json";
 import { numsFee } from "@/lib/colleges";
 import { site } from "@/lib/site";
@@ -38,7 +38,6 @@ const weight = (subject: string) => {
   return [...n].sort((a, b) => b[1] - a[1]);
 };
 const top = (subject: string, k = 5) => weight(subject).slice(0, k).map(([c, n]) => `${c} (${n})`).join(", ");
-const chapterHref = (subject: string, chapter: string) => `/mdcat/${subject.toLowerCase().replace(/ /g, "-")}/${chapter.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 const nPapers = papers.length;
 const lowPublic = merit.colleges.at(-1)![2];
 const lowPrivate = Math.min(...meritPrivate.colleges.map((c) => meritPrivate.lists.at(-1)!.closing[c[0]] ?? c[2]));
@@ -47,7 +46,7 @@ function SubjectTable({ subject, k = 8 }: { subject: string; k?: number }) {
   return (
     <div className="pub-scroll"><table className="pub-table">
       <thead><tr><th>Chapter</th><th className="n">Questions in {nPapers} UHS papers</th></tr></thead>
-      <tbody>{weight(subject).slice(0, k).map(([c, n]) => <tr key={c}><td><a href={chapterHref(subject, c)}>{c}</a></td><td className="n">{n}</td></tr>)}</tbody>
+      <tbody>{weight(subject).slice(0, k).map(([c, n]) => <tr key={c}><td>{chapterPage(subject, c) ? <a href={chapterPage(subject, c)}>{c}</a> : c}</td><td className="n">{n}</td></tr>)}</tbody>
     </table></div>
   );
 }
