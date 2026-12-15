@@ -20,7 +20,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 /* The free mini mock on /mdcat/mock-test: a short timed paper drawn from the public sample questions, in the same
    subject proportions as the MDCAT. One question at a time with a numbered palette, then a score ring, a bar per
    subject and every answer explained. Runs entirely in the browser; no account and nothing sent anywhere. */
-export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minutes: number; fullMcqs: number }) {
+export default function MiniMock({ pool, minutes, fullMcqs, note = "Same pace and subject mix as the real paper. No negative marking.", fullLabel = "On a full paper" }: { pool: Pool; minutes: number; fullMcqs: number; note?: string; fullLabel?: string }) {
   const total = pool.reduce((n, p) => n + p.count, 0);
   const colour = Object.fromEntries(pool.map((p) => [p.subject, p.colour]));
   const [stage, setStage] = useState<"start" | "test" | "done">("start");
@@ -65,7 +65,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
         <ul className="tm-keys">
           {pool.map((p) => <li key={p.subject}><i style={{ background: p.colour }} />{p.subject}<b>{p.count}</b></li>)}
         </ul>
-        <p>Same pace and subject mix as the real paper. No negative marking.</p>
+        <p>{note}</p>
         <button type="button" className="x3-btn x3-blue x3-big" onClick={start}>Start the mock</button>
       </div>
     );
@@ -124,7 +124,7 @@ export default function MiniMock({ pool, minutes, fullMcqs }: { pool: Pool; minu
           <div><b>{score}<small>/{qs.length}</small></b> <span>{pct}%</span></div>
         </div>
         <div className="tm-sum">
-          <p>On a full paper, about <b>{Math.round((score / qs.length) * fullMcqs)} / {fullMcqs}</b></p>
+          <p>{fullLabel}, about <b>{Math.round((score / qs.length) * fullMcqs)} / {fullMcqs}</b></p>
           <div className="tm-subs">
             {bySubject.filter((s) => s.n > 0).map((s) => (
               <div key={s.subject} style={{ "--c": colour[s.subject] } as React.CSSProperties}>
