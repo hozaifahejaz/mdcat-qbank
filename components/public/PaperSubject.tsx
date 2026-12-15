@@ -1,5 +1,6 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
+import { paperPdf } from "@/lib/paper-pdfs";
 import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
@@ -48,7 +49,7 @@ export function paperSubjectRoute(p: PaperData) {
         </header>
 
         <div id="solve" className="pp-anchor pp-deck">
-          <PaperDeck exam={f.qs.length} all={f.s.name} groups={[{ name: f.s.name, qs: f.qs }]} title={`${w.body} MDCAT ${p.year} · ${f.s.name}`} more={{ label: `Practice more ${f.s.name}, free`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+          <PaperDeck exam={f.qs.length} print pdf={paperPdf(p)} all={f.s.name} groups={[{ name: f.s.name, qs: f.qs }]} title={`${w.body} MDCAT ${p.year} · ${f.s.name}`} more={{ label: `Practice more ${f.s.name}, free`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
         </div>
         <nav className="pp-jump pp-after" aria-label="Other sections of this paper">
           {parts.map((x) => x.s.slug === f.s.slug ? <b key={x.s.slug}>{x.s.name}</b> : <a key={x.s.slug} href={`${w.path}/${x.s.slug}`}>{x.s.name}</a>)}

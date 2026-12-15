@@ -1,5 +1,6 @@
 import Shell from "@/components/public/Shell";
 import MiniMock from "@/components/public/MiniMock";
+import { samplePdfs } from "@/lib/paper-pdfs";
 import { faqData, ld, mdcat, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { paper, site } from "@/lib/site";
@@ -42,6 +43,9 @@ export default function MockTest() {
           sub={<><b>{minutes} MCQs in {minutes} minutes</b>, in the real paper&apos;s subject mix. See your score by subject at the end.</>} />
 
         <MiniMock pool={pool} minutes={minutes} fullMcqs={mdcat.mcqs} />
+
+        {/* The same kind of paper to print: fixed questions, answer key and explanations (scripts/paper-pdfs.tsx). */}
+        <p className="tl-dl"><a className="x3-btn hm-ghost" href={samplePdfs.mdcat} download>Download a sample paper (PDF)</a><span>{mdcat.mcqs} MCQs, answer key and every answer explained, to print.</span></p>
 
         <section className="tl-sec">
           <ToolHead title="Questions" />

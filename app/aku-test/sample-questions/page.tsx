@@ -1,5 +1,6 @@
 import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
+import { samplePdfs } from "@/lib/paper-pdfs";
 import StudyDeck from "@/components/public/StudyDeck";
 import { akuMathematics, REASONING } from "@/lib/banks";
 import { signupHref } from "@/lib/exams";
@@ -64,6 +65,8 @@ export default function AkuSamples() {
       >
         <PaperDeck
           all="All sets"
+          print
+          pdf={samplePdfs.aku}
           groups={[
             ...sets.map((set, i) => ({ name: `Maths ${i + 1}`, qs: set.flatMap((m) => m.samples) })).filter((g) => g.qs.length),
             ...(science.length ? [{ name: "Science", qs: science }] : []),

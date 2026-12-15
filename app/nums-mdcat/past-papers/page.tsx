@@ -1,5 +1,6 @@
 import Shell from "@/components/public/Shell";
 import MiniMock from "@/components/public/MiniMock";
+import { samplePdfs } from "@/lib/paper-pdfs";
 import { ToolHead, ToolHero } from "@/components/public/Drawn";
 import { boardPath, boards, faqData, ld, nums, paperPath, papers, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -46,6 +47,9 @@ export default function NumsPastPapers() {
           sub={<><b>NUMS does not publish its papers.</b> Practice with {n} MCQs in the NUMS subject split, timed at the NUMS pace.</>} />
 
         <MiniMock pool={pool} minutes={minutes} fullMcqs={nums.mcqs} fullLabel="On a full NUMS paper" note={`NUMS split and pace: ${nums.mcqs} MCQs in ${nums.time} on the real test. No Logical Reasoning.`} />
+
+        {/* The same kind of paper to print: fixed questions, answer key and explanations (scripts/paper-pdfs.tsx). */}
+        <p className="tl-dl"><a className="x3-btn hm-ghost" href={samplePdfs.nums} download>Download a sample paper (PDF)</a><span>{nums.mcqs} MCQs, answer key and every answer explained, to print.</span></p>
 
         <section className="tl-sec">
           <ToolHead title="What the NUMS past papers online are" />
