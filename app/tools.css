@@ -188,3 +188,6 @@
 /* Closing merit: the college with its city under it, then the two years; fits a phone without scrolling sideways */
 .tl-merit td small { display: block; font-size: .8125rem; font-weight: 400; color: var(--x-mute); }
 @media (max-width: 480px) { .pub .tl-merit th, .pub .tl-merit td { padding: 12px 14px; } }
+/* College predictor: rows the aggregate reaches. */
+.tl .pub-table tr.ok td { background: color-mix(in srgb, var(--g, #1f8a4c) 8%, transparent); }
+.tl .pub-table tr.ok td b { color: var(--g, #1f8a4c); }
