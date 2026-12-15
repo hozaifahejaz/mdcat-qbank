@@ -49,7 +49,7 @@ export default function NumsPastPapers() {
 
         <section className="tl-sec">
           <ToolHead title="What the NUMS past papers online are" />
-          <ul>
+          <ul className="tl-list">
             <li>NUMS has not released official question papers or keys for its entry test.</li>
             <li>The 2012 to 2020 &ldquo;papers&rdquo; shared online were retyped from memory after the test, so some questions and answers are incomplete or wrong.</li>
             <li>The best real practice is the solved MDCAT papers below: same FSc content, with every answer explained.</li>
@@ -58,7 +58,7 @@ export default function NumsPastPapers() {
 
         <section className="tl-sec">
           <ToolHead title="Solved papers on the same syllabus" />
-          <ul>
+          <ul className="tl-list">
             {recent.map((p) => <li key={p.year}><a href={paperPath(p.year)}>UHS MDCAT {p.year}</a></li>)}
             {boards.slice(0, 5).map((b) => <li key={`${b.body}${b.year}`}><a href={boardPath(b.body!, b.year)}>{b.body} MDCAT {b.year}</a></li>)}
             <li><a href="/mdcat/past-papers">Every past paper</a></li>
