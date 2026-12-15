@@ -658,11 +658,12 @@
 /* PDF downloads (lib/paper-pdfs.ts, 2026-12-15): the list of every paper's PDF (/mdcat/past-papers-pdf) uses the past
    papers' year cells, each with its file one tap away; a paper's own download page leads with a card of what the
    file holds and the button. */
-.ppl li.pdl { position: relative; }
-.ppl li.pdl > a:first-child { padding-right: 64px; }
-.ppl .pdl-get { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 8px; font-size: .8125rem; font-weight: 700; color: var(--x-blue); background: color-mix(in srgb, var(--x-blue) 8%, var(--x-card)); text-decoration: none; }
-.ppl .pdl-get:hover { background: color-mix(in srgb, var(--x-blue) 14%, var(--x-card)); }
+.ppl li.pdl { display: grid; align-content: start; padding-bottom: 16px; }
+.ppl li.pdl > a:first-child { padding-bottom: 10px; }
+.ppl a.pdl-get { display: flex; align-items: center; justify-content: center; margin: 0 16px 0 0; height: 40px; padding: 0 14px; border-radius: 10px; font-size: .875rem; font-weight: 700; color: #fff; background: var(--x-blue); text-decoration: none; }
+.ppl a.pdl-get:hover { background: color-mix(in srgb, var(--x-blue) 88%, #000); }
 .ppl li.pdl a b { font-size: 1.125rem; }
+.pub .ppl:has(.pdl) ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .pdf-get { max-width: 760px; margin: 8px 0 0; padding: 22px 24px; display: grid; gap: 14px; }
 .pdf-get dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .pdf-get dt { font-size: .8125rem; color: var(--x-mute); }

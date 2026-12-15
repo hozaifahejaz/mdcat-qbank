@@ -32,7 +32,7 @@ const cell = (d: PdfDoc) => (
       <b>{d.year ?? d.title.split(" ")[0]}</b>
       <span>{d.count} {d.slug.startsWith("aku") ? "Qs" : "MCQs"} · {d.pages} pages</span>
     </a>
-    <a className="pdl-get" href={d.file} download aria-label={`Download the ${d.title} PDF`}>PDF</a>
+    <a className="pdl-get" href={d.file} download aria-label={`Download the ${d.title} PDF`}>Download PDF</a>
   </li>
 );
 
