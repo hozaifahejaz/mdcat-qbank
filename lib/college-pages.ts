@@ -96,3 +96,16 @@ export const collegeHref = (name: string) => {
 
 /* MDCAT marks out of 180 that reach a college's closing merit at a few FSc and matric percentages. */
 export const marksTable = (agg: number, rows = [98, 96, 94, 92, 90]) => rows.map((p) => ({ p, need: mdcatNeeded(agg, p, p) }));
+
+/* Which college pages Google should index. A page with nothing of its own (no closing merit for the college and no
+   fee it publishes) reads like every other college page, and on 15-16 Dec 2026 Google crawled several of those and
+   left them out of its index ("Crawled - currently not indexed"). Such a page stays on the site, in the city and
+   province tables, with noindex (so it is also out of the sitemap), until it gets its own merit or fee. The few thin
+   pages that already drew Google searches (Search Console, 19 Nov to 15 Dec 2026) stay indexed. */
+const earning = new Set([
+  "ziauddin-medical-college", "wah-medical-college", "jinnah-medical-college", "federal-medical-college", "baqai-medical-college",
+  "women-medical-college", "cmh-institute-of-medical-sciences", "suleman-roshan-medical-college", "ghulam-muhammad-mahar-medical-college",
+  "mohtarma-benazir-bhutto-shaheed-medical-college", "shaikh-khalifa-bin-zayed-al-nahyan-medical-and-dental-college",
+  "shaheed-mohtarma-benazir-bhutto-medical-college", "muhammad-medical-college",
+]);
+export const collegeIndexed = (c: CollegePage, hasFee: boolean) => !!c.merit || hasFee || earning.has(c.slug);
