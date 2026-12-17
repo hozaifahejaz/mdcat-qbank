@@ -1,5 +1,5 @@
 import Shell from "@/components/public/Shell";
-import { collegePages, collegePath, marksTable, type CollegePage } from "@/lib/college-pages";
+import { collegeIndexed, collegePages, collegePath, marksTable, type CollegePage } from "@/lib/college-pages";
 import { entry, faqData, ld, mdcat, mdcatNeeded, meritPrivate, provinces } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { collegeFees } from "@/lib/college-fees";
@@ -61,6 +61,7 @@ export function collegeMeta(c: CollegePage) {
     description: [`${facts}.`, meritLine, feeLine, "Marks needed, hospitals and how to apply."].filter(Boolean).join(" "),
     path: collegePath(c),
     updated,
+    index: collegeIndexed(c, !!fee),
   });
 }
 
