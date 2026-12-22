@@ -507,7 +507,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             It stays picked here and is sent as soon as the connection is back.
           </p>
         )}
-        <Protected user={user}>
+        <Protected user={user} soft={wide}>
           <article key={i} className="qpage" aria-labelledby="stem">
             {!wide && <div className="qhead">
               <h1 className="qno">Question {i + 1}</h1>

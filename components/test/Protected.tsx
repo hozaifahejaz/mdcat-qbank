@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { formatPhone } from "@/lib/auth";
 import { site } from "@/lib/site";
 import type { AccountUser } from "@/lib/user";
-import { shortId, tileUrl } from "@/lib/watermark";
+import { SOFT, shortId, tileUrl } from "@/lib/watermark";
 
 /* The student's mark on every question: phone (or email) and a short account ID, so a leaked screenshot traces back. */
 export function markFor(user: AccountUser) {
@@ -17,20 +17,25 @@ export function markFor(user: AccountUser) {
    - Text: the phone number and ID, readable once /admin/reveal amplifies a clean screenshot.
    - Code: the ID as repeating blocks over the whole screen (lib/watermark.ts), which /admin/reveal decodes even after
      compression or resizing. */
-function textTile(text: string) {
+function textTile(text: string, fill: string) {
   const t = text.replace(/[<&>]/g, "");
   const line = (x: number, y: number) => `<text x="${x}" y="${y}">${t}</text>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120"><g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#fff" fill-opacity="0.005">${line(8, 38)}${line(-212, 98)}${line(228, 98)}</g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120"><g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="${fill}" fill-opacity="0.005">${line(8, 38)}${line(-212, 98)}${line(228, 98)}</g></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
 /* Question protection from the plan's anti-piracy section: an invisible watermark, no copy, cut, right-click or drag,
-   questions blurred while the page is in the background, and a warning (never a strike) on PrintScreen. */
-export default function Protected({ user, children }: { user: AccountUser; children: React.ReactNode }) {
+   questions blurred while the page is in the background, and a warning (never a strike) on PrintScreen.
+   `soft` uses the softest marks (SOFT in lib/watermark.ts), for the laptop player with its large empty areas. */
+export default function Protected({ user, soft, children }: { user: AccountUser; soft?: boolean; children: React.ReactNode }) {
   const [hidden, setHidden] = useState(false);
   const [warned, setWarned] = useState(false);
-  const text = useMemo(() => textTile(markFor(user)), [user]);
-  const code = useMemo(() => ({ "--wm-light": tileUrl(shortId(user.id)), "--wm-dark": tileUrl(shortId(user.id), 0.01) }) as React.CSSProperties, [user]);
+  const text = useMemo(() => textTile(markFor(user), soft ? SOFT.fill : "#fff"), [user, soft]);
+  const code = useMemo(() => {
+    const id = shortId(user.id);
+    const quiet = soft && tileUrl(id, SOFT.opacity, SOFT.fill);
+    return { "--wm-light": quiet || tileUrl(id), "--wm-dark": quiet || tileUrl(id, 0.01) } as React.CSSProperties;
+  }, [user, soft]);
 
   useEffect(() => {
     // Tab from the last control moves focus to the browser's own bar, which reads as the window losing focus. That
