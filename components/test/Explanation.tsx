@@ -30,7 +30,7 @@ export function AnsweredOptions({ q, chosen, stats }: { q: Question; chosen: num
               <span className="oletter">{letters[k]}.</span>
               <span className="otext" {...script(o)}>
                 {rich(o)}
-                {pct !== null && <span className="opct"> ({pct}%)</span>}
+                {pct !== null && <span className="opct"> <i>(</i>{pct}%<i>)</i></span>}
                 <span className="sr">{key ? (mine ? " Your answer, correct" : " Correct answer") : mine ? " Your answer" : ""}</span>
               </span>
             </div>
@@ -68,18 +68,18 @@ export function ResultStrip({ q, chosen, stats, seconds }: { q: Question; chosen
 }
 
 /* The explanation under an answered question: why the key is right, why each other option is wrong, then where it
-   comes from in the book. */
-export default function Explanation({ q, chosen, onReport }: { q: Question; chosen?: number | null; onReport?: () => void }) {
+   comes from in the book. With `split` (the player on laptops) the wrong options stand in a column of their own beside
+   the rest. */
+export default function Explanation({ q, chosen, split, onReport }: { q: Question; chosen?: number | null; split?: boolean; onReport?: () => void }) {
   const others = q.options.map((_, i) => i).filter((i) => i !== q.answer && q.wrong[i]);
-  return (
-    <section className="expl" aria-label="Explanation">
-      <h2 className="expl-tab">Explanation</h2>
-      {isBlocks(q.why)
-        ? <div className="xpart"><p><b>{letters[q.answer]} is correct.</b></p><Blocks text={q.why} /></div>
-        : <p {...script(q.why)}><b>{letters[q.answer]} is correct.</b> {rich(q.why)}</p>}
-      {others.map((i) => isBlocks(q.wrong[i])
-        ? <div key={i} className={`xpart${i === chosen ? " mine" : ""}`}><p><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b></p><Blocks text={q.wrong[i]!} /></div>
-        : <p key={i} className={i === chosen ? "mine" : undefined} {...script(q.wrong[i])}><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b> {rich(q.wrong[i])}</p>)}
+  const why = isBlocks(q.why)
+    ? <div className="xpart"><p><b>{letters[q.answer]} is correct.</b></p><Blocks text={q.why} /></div>
+    : <p {...script(q.why)}><b>{letters[q.answer]} is correct.</b> {rich(q.why)}</p>;
+  const wrong = others.map((i) => isBlocks(q.wrong[i])
+    ? <div key={i} className={`xpart${i === chosen ? " mine" : ""}`}><p><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b></p><Blocks text={q.wrong[i]!} /></div>
+    : <p key={i} className={i === chosen ? "mine" : undefined} {...script(q.wrong[i])}><b>Choice {letters[i]}{i === chosen ? " (your answer)" : ""}:</b> {rich(q.wrong[i])}</p>);
+  const about = (
+    <>
       <div className="expl-ref">
         <b>Reference</b>
         <p>{q.source}</p>
@@ -91,6 +91,22 @@ export default function Explanation({ q, chosen, onReport }: { q: Question; chos
         {q.difficulty && <div><dd className="cap">{q.difficulty}</dd><dt>Difficulty</dt></div>}
       </dl>
       {onReport && <p className="expl-src"><button type="button" className="link quiet" onClick={onReport}>Report a problem with this question</button></p>}
+    </>
+  );
+  if (split && others.length) {
+    return (
+      <section className="expl-split" aria-label="Explanation">
+        <div className="expl"><h2>Why it&apos;s {letters[q.answer]}</h2>{why}{about}</div>
+        <div className="expl"><h2>Why not the others</h2>{wrong}</div>
+      </section>
+    );
+  }
+  return (
+    <section className="expl" aria-label="Explanation">
+      <h2 className="expl-tab">Explanation</h2>
+      {why}
+      {wrong}
+      {about}
     </section>
   );
 }
