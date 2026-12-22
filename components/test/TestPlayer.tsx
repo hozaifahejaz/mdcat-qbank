@@ -2,7 +2,7 @@
 
 import { StemText } from "@/lib/blocks";
 import { ZoomFigure as Figure } from "@/components/test/ZoomFigure";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { go as leave } from "@/components/Nav";
 import Explanation, { AnsweredOptions, ResultStrip } from "@/components/test/Explanation";
 import Protected from "@/components/test/Protected";
@@ -414,6 +414,17 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     return runs.length === new Set(runs.map((r) => r.s)).size ? runs : [{ s: "", idx: items.map((_, k) => k) }];
   }, [items]);
   const low = left !== null && left < 5 * 60;
+
+  // Laptops: the numbers stand in a rail down the left edge, with the question on screen always in view.
+  const wide = useSyncExternalStore(watchLaptop, isLaptop, () => false);
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = railRef.current;
+    const cell = box?.querySelector<HTMLElement>(".cell.now");
+    if (box && cell) box.scrollTop += cell.getBoundingClientRect().top - box.getBoundingClientRect().top - (box.clientHeight - cell.offsetHeight) / 2;
+  }, [i, wide]);
+  // On laptops Next takes Submit's place, so the second click of a double click must not skip the explanation.
+  const checkedAt = useRef(0);
   const cellState = (k: number) => {
     if (!tutor) return answers[k] !== null ? " done" : "";
     const r = reveals[k];
@@ -427,8 +438,37 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const marked = marks.has(q.id);
   const skippedCell = (k: number) => oneWay && k !== i && behind.has(k) && answers[k] === null && !returned.has(k);
 
+  const cell = (k: number) => (
+    <button
+      key={k}
+      type="button"
+      className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}${oneWay && k !== i ? " shut" : ""}${skippedCell(k) ? " skipped" : ""}${(attempt.negFirst ?? 0) > items[k]!.idx && !tutor ? " neg" : ""}`}
+      aria-label={`Question ${k + 1}${cellWord(k)}${skippedCell(k) ? ", skipped, comes back at the end" : ""}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
+      aria-current={k === i || undefined}
+      disabled={oneWay && k !== i}
+      onClick={(e) => { go(k); if (e.detail > 0) e.currentTarget.blur(); }}
+    >{k + 1}</button>
+  );
+  const acts = (
+    <span className="qacts">
+      {!oneWay && <button type="button" className={`qact${flagged[i] ? " on" : ""}`} aria-pressed={flagged[i]} title="Flag this question to come back to it in this test" onClick={(e) => { toggleFlag(); if (e.detail > 0) e.currentTarget.blur(); }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill={flagged[i] ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>
+        <span>{flagged[i] ? "Flagged" : "Flag"}</span>
+      </button>}
+      <button type="button" className={`qact${marked ? " on" : ""}`} aria-pressed={marked} title={marked ? "Remove this bookmark" : "Bookmark this question to find it again under My mistakes"} onClick={(e) => { toggleMark(); if (e.detail > 0) e.currentTarget.blur(); }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill={marked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+        <span>{marked ? "Bookmarked" : "Bookmark"}</span>
+      </button>
+    </span>
+  );
+  // The counter is the page's heading on laptops, where the question has no "Question 4" line of its own.
+  const Place = wide ? "h1" : "b";
+  const place = returning
+    ? <>Skipped {skippedAll.indexOf(i) + 1} <span className="muted">of {skippedAll.length}</span></>
+    : <>{wide && "Question "}{i + 1} <span className="muted">of {n}</span></>;
+
   return (
-    <div className={`player ${tutor ? "is-tutor" : "is-timed"} qsize-${size}`}>
+    <div className={`player ${tutor ? "is-tutor" : "is-timed"} qsize-${size}${wide ? " is-rail" : ""}`}>
       <header className="ptop-wrap">
         <div className="ptop dwrap">
           <button type="button" className="pbtn" onClick={() => (answered ? setDialog("exit") : leave("/dashboard"))}>
@@ -436,7 +476,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             <span>Exit</span>
           </button>
           <div className="ptitle">
-            <b>{returning ? <>Skipped {skippedAll.indexOf(i) + 1} <span className="muted">of {skippedAll.length}</span></> : <>{i + 1} <span className="muted">of {n}</span></>}{!tutor && <span className={`psaved${waiting.length ? " wait" : ""}`} title={waiting.length ? "Waiting to save" : "All answers saved"} aria-label={waiting.length ? `${waiting.length} waiting to save` : "All answers saved"}>{waiting.length ? `${waiting.length} unsaved` : "✓"}</span>}</b>
+            <Place>{place}{!tutor && <span className={`psaved${waiting.length ? " wait" : ""}`} title={waiting.length ? "Waiting to save" : "All answers saved"} aria-label={waiting.length ? `${waiting.length} waiting to save` : "All answers saved"}>{waiting.length ? `${waiting.length} unsaved` : "✓"}</span>}</Place>
             <span className="muted hide-xs">{modeName} · {title}</span>
           </div>
           <div className="ptop-end">
@@ -446,15 +486,16 @@ export default function TestPlayer({ user, attempt, note }: Props) {
                 {clock(left)}
               </span>
             )}
-            {/* Timed tests and mocks can be ended from any question, not only from the last one. */}
-            {!tutor && <button type="button" className="pbtn pend" disabled={busy} onClick={finish}><span>End test</span></button>}
+            {/* Timed tests and mocks can be ended from any question, not only from the last one. On laptops every set can. */}
+            {(!tutor || wide) && <button type="button" className="pbtn pend" disabled={busy} onClick={finish}><span>End test</span></button>}
             <button type="button" className="pbtn ptext" onClick={nextSize} aria-label={`Text size: ${sizeNames[size]}. Change`} title="Text size">
               <span aria-hidden="true">A<small>A</small></span>
             </button>
             <span className="hide-xs"><ThemeToggle /></span>
+            {wide && acts}
           </div>
         </div>
-        <div className="pbar" role="progressbar" aria-label={tutor ? "Questions answered" : "Questions answered"} aria-valuemin={0} aria-valuemax={n} aria-valuenow={answered}><i style={{ width: `${(answered / n) * 100}%` }} /></div>
+        {!wide && <div className="pbar" role="progressbar" aria-label={tutor ? "Questions answered" : "Questions answered"} aria-valuemin={0} aria-valuemax={n} aria-valuenow={answered}><i style={{ width: `${(answered / n) * 100}%` }} /></div>}
       </header>
 
       <main className="pbody dwrap">
@@ -466,24 +507,15 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             It stays picked here and is sent as soon as the connection is back.
           </p>
         )}
-        <Protected user={user}>
+        <Protected user={user} soft={wide}>
           <article key={i} className="qpage" aria-labelledby="stem">
-            <div className="qhead">
+            {!wide && <div className="qhead">
               <h1 className="qno">Question {i + 1}</h1>
-              <span className="qacts">
-                {!oneWay && <button type="button" className={`qact${flagged[i] ? " on" : ""}`} aria-pressed={flagged[i]} title="Flag this question to come back to it in this test" onClick={(e) => { toggleFlag(); if (e.detail > 0) e.currentTarget.blur(); }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill={flagged[i] ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" /></svg>
-                  <span>{flagged[i] ? "Flagged" : "Flag"}</span>
-                </button>}
-                <button type="button" className={`qact${marked ? " on" : ""}`} aria-pressed={marked} title={marked ? "Remove this bookmark" : "Bookmark this question to find it again under My mistakes"} onClick={(e) => { toggleMark(); if (e.detail > 0) e.currentTarget.blur(); }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill={marked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
-                  <span>{marked ? "Bookmarked" : "Bookmark"}</span>
-                </button>
-              </span>
-            </div>
+              {acts}
+            </div>}
             {!tutor && (attempt.negFirst ?? 0) > item.idx && <p className="neg-note">Minus {NEG_MARK} if wrong</p>}
             {returning && <p className="neg-note">Skipped question, shown once more. After Next it closes.</p>}
-            <div id="stem" className="stem" {...script(q.stem)}><StemText text={q.stem} /></div>
+            <div id="stem" className={`stem${q.stem.length > 220 ? " long" : ""}`} {...script(q.stem)}><StemText text={q.stem} /></div>
             <Figure svg={q.figure} />
 
             {reveal ? (
@@ -508,7 +540,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
               </ul>
             )}
 
-            {tutor && !reveal && (
+            {tutor && !reveal && !wide && (
               <div className="qsubmit-row">
                 <button type="button" className="dpill dark qsubmit" disabled={chosen === null || busy} onClick={check}>{busy ? "Checking…" : "Submit"}</button>
               </div>
@@ -517,7 +549,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             {reveal && (
               <div ref={resultRef} className="qresult">
                 <ResultStrip q={reveal} chosen={chosen} stats={stats[i]} seconds={times[i]} />
-                <Explanation q={reveal} chosen={chosen} onReport={() => setDialog("report")} />
+                <Explanation q={reveal} chosen={chosen} split={wide} onReport={() => setDialog("report")} />
               </div>
             )}
 
@@ -532,6 +564,21 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         </Protected>
       </main>
 
+      {wide && (
+        <nav className="rail" aria-label="Questions">
+          <div ref={railRef} className="rail-list">
+            {groups.map((g) => (
+              <div key={g.s} className="rail-group">
+                {groups.length > 1 && <span className="rail-s">{g.s}</span>}
+                {g.idx.map(cell)}
+              </div>
+            ))}
+          </div>
+          {/* A long set doesn't fit in one column: this opens all the numbers at once, with what each colour means. */}
+          {(n > RAIL_FITS || !tutor) && <button ref={palBtn} type="button" className="rail-all" onClick={() => setSheet(true)} aria-expanded={sheet}>{gridIcon}View all</button>}
+        </nav>
+      )}
+
       <aside ref={palRef} className={`palette dcard${sheet ? " open" : ""}`} aria-label="Navigator" aria-hidden={!sheet || undefined}>
         <div className="pal-h">
           <b>Navigator</b>
@@ -543,17 +590,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
           <div key={g.s} className="pal-group">
             {groups.length > 1 && <span className="pal-s">{g.s}</span>}
             <div className="pal-grid">
-              {g.idx.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className={`cell${cellState(k)}${flagged[k] ? " flag" : ""}${k === i ? " now" : ""}${waiting.includes(k) ? " unsaved" : ""}${oneWay && k !== i ? " shut" : ""}${skippedCell(k) ? " skipped" : ""}${(attempt.negFirst ?? 0) > items[k]!.idx && !tutor ? " neg" : ""}`}
-                  aria-label={`Question ${k + 1}${cellWord(k)}${skippedCell(k) ? ", skipped, comes back at the end" : ""}${flagged[k] ? ", flagged" : ""}${waiting.includes(k) ? ", not saved yet" : ""}`}
-                  aria-current={k === i || undefined}
-                  disabled={oneWay && k !== i}
-                  onClick={() => go(k)}
-                >{k + 1}</button>
-              ))}
+              {g.idx.map(cell)}
             </div>
           </div>
         ))}
@@ -598,14 +635,19 @@ export default function TestPlayer({ user, attempt, note }: Props) {
               <span className="pnav-t">Previous</span>
             </button>
           )}
-          <button ref={palBtn} type="button" className="pnavb pall" onClick={() => setSheet(true)} aria-expanded={sheet}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg>
+          {!wide && <button ref={palBtn} type="button" className="pnavb pall" onClick={() => setSheet(true)} aria-expanded={sheet}>
+            {gridIcon}
             Navigator
-          </button>
-          {last ? (
-            <button type="button" className="pnavb pnext main" disabled={busy} onClick={finish}>End test</button>
+          </button>}
+          {wide && tutor && !reveal ? (
+            <span className="pfoot-end">
+              {!last && <button type="button" className="pnavb pskip" onClick={(e) => { forward(); if (e.detail > 0) e.currentTarget.blur(); }}>Skip</button>}
+              <button type="button" className="pnavb pnext main qsubmit" disabled={chosen === null || busy} onClick={() => { checkedAt.current = Date.now(); check(); }}>{busy ? "Checking…" : "Submit"}</button>
+            </span>
+          ) : last ? (
+            <button type="button" className="pnavb pnext main" disabled={busy} onClick={() => { if (Date.now() - checkedAt.current > 400) finish(); }}>End test</button>
           ) : (
-            <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => forward()}>
+            <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => { if (Date.now() - checkedAt.current > 400) forward(); }}>
               Next
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
@@ -660,6 +702,18 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     </div>
   );
 }
+
+/* The number rail is for laptops: a wide window and a mouse or trackpad. Phones and tablets keep the bottom sheet. */
+const LAPTOP = "(min-width: 1000px) and (pointer: fine)";
+const isLaptop = () => window.matchMedia(LAPTOP).matches;
+const watchLaptop = (changed: () => void) => {
+  const m = window.matchMedia(LAPTOP);
+  m.addEventListener("change", changed);
+  return () => m.removeEventListener("change", changed);
+};
+// About as many numbers as one column shows without scrolling.
+const RAIL_FITS = 10;
+const gridIcon = <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg>;
 
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null);

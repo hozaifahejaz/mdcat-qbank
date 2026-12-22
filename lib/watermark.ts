@@ -50,12 +50,17 @@ export function encode(id: string): number[] {
   });
 }
 
+/* The softest mark: one level of red and blue, and none of green, which carries most of the brightness an eye sees.
+   About a seventh as strong to look at as the grey mark, so large empty areas stay plain. A screenshot that is both
+   shrunk and compressed can lose it, so small screens keep the grey one. */
+export const SOFT = { fill: "#f0f", opacity: 0.004 };
+
 /* One tile as an SVG data URL, for a repeating CSS background. Shown with mix-blend-mode: difference, so on a light
    page the blocks are a touch darker and on a dark page a touch lighter. Dark pages need a little more opacity for
    the same shift (see .wm-code in app.css). */
-export function tileUrl(id: string, opacity = 0.006) {
+export function tileUrl(id: string, opacity = 0.006, fill = "#fff") {
   const rects = encode(id).map((b, i) => (b ? `<rect x="${(i % GRID) * CELL}" y="${Math.floor(i / GRID) * CELL}" width="${CELL}" height="${CELL}"/>` : "")).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}" shape-rendering="crispEdges"><g fill="#fff" fill-opacity="${opacity}">${rects}</g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}" shape-rendering="crispEdges"><g fill="${fill}" fill-opacity="${opacity}">${rects}</g></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
@@ -63,10 +68,10 @@ export function tileUrl(id: string, opacity = 0.006) {
 
 export type Residual = { r: Float32Array; ok: Uint8Array; w: number; h: number; scale: number };
 
-/* Brightness per pixel from RGBA image data. */
+/* Brightness per pixel from RGBA image data, as the average of red and blue: both marks shift those two in full. */
 export function luminance(d: Uint8ClampedArray, n: number) {
   const l = new Float32Array(n);
-  for (let p = 0; p < n; p++) l[p] = 0.299 * d[p * 4]! + 0.587 * d[p * 4 + 1]! + 0.114 * d[p * 4 + 2]!;
+  for (let p = 0; p < n; p++) l[p] = (d[p * 4]! + d[p * 4 + 2]!) / 2;
   return l;
 }
 
@@ -105,7 +110,7 @@ export function residual(full: Float32Array, fw: number, fh: number): Residual {
   // unevenly (a cell near the edge of a question would look fainter than one in the middle).
   const R = Math.max(32, Math.round(span / 24));
   const trace = new Float32Array(w * h), flat = new Float32Array(w * h);
-  for (let i = 0; i < ok.length; i++) if (ok[i]) { flat[i] = 1; if (Math.abs(out[i]!) >= 1) trace[i] = 1; }
+  for (let i = 0; i < ok.length; i++) if (ok[i]) { flat[i] = 1; if (Math.abs(out[i]!) >= 0.3) trace[i] = 1; }
   const tr = boxSum(trace, w, h, R), fl = boxSum(flat, w, h, R);
   for (let i = 0; i < ok.length; i++) if (ok[i] && tr[i]! < fl[i]! * 0.08) ok[i] = 0;
   return { r: out, ok, w, h, scale: k };
