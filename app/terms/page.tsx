@@ -34,7 +34,7 @@ export default function Page() {
 
       <h2>4. Plans and payment</h2>
       <ul>
-        <li>The free plan gives limited access. A paid plan unlocks the full bank, mocks and past papers for the period shown when you buy it: 30 days for the 1-month plan, or 90 days for the 3-month plan.</li>
+        <li>A new account gets 7 days of full access from its first sign-in, once per person, with no card needed. After that the free plan gives limited access. A paid plan unlocks the full bank, mocks and past papers for the period shown when you buy it: 30 days for the 1-month plan, or 90 days for the 3-month plan.</li>
         <li>Plans are one-off payments. Nothing is charged automatically and we never charge you again without you buying again.</li>
         <li>When you buy again while your plan is running, that is a renewal. A renewal costs 25% less than the listed price.</li>
         <li>Prices are in Pakistani rupees and are shown before you pay. Refunds follow our <a href="/refunds">Refund policy</a>.</li>

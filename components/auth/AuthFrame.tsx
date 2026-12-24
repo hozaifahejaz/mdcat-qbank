@@ -39,7 +39,7 @@ function SidePanel() {
     <aside className="auth-side" aria-label="What you get">
       <h2>One account, on your phone and laptop.</h2>
       <ul>
-        <li>100 free MCQs to start, with a full explanation on every one.</li>
+        <li>7 days of full access to start, then 100 free MCQs, with a full explanation on every one.</li>
         <li>Your progress, mocks and weak chapters follow you to either device.</li>
       </ul>
       <div className="devices-sketch" aria-hidden="true">

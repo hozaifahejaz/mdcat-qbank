@@ -29,6 +29,7 @@ describe("Whop payments", () => {
     expect(priceFor("season", "free")).toBe(1999);
     expect(priceFor("season", "season")).toBe(1499);
     expect(priceFor("monthly", "monthly")).toBe(599);
+    expect(priceFor("monthly", "trial")).toBe(799); // the free trial is not a paid plan: no renewal price
     expect(priceFor("season", "bundle")).toBe(1999);
   });
 

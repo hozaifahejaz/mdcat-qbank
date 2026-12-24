@@ -17,7 +17,7 @@ const Check = () => (
 /* plan: the plan of a student who is signed in (pricing page), so their own plan is named and the buttons go straight
    on instead of through sign-up. */
 export default function Plans({ href, plan }: { href: { free: string; month: string; three: string }; plan?: string | null }) {
-  const yours = (p: string) => plan === p && <small className="hm-yours">Your plan</small>;
+  const yours = (p: string) => (plan === p || (p === "free" && plan === "trial")) && <small className="hm-yours">Your plan</small>;
   return (
     <>
       <div className="hm-plans">
@@ -27,7 +27,8 @@ export default function Plans({ href, plan }: { href: { free: string; month: str
           <p>Try it first.</p>
           <a className="x3-btn hm-ghost" href={href.free}>{plan ? "Open the app" : "Start free"}</a>
           <ul>
-            <li><Check />100 free questions</li>
+            <li><Check />7 days of full access</li>
+            <li><Check />Then 100 free questions</li>
             <li><Check />One mini mock</li>
             <li><Check />Every answer explained</li>
           </ul>

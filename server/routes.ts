@@ -18,7 +18,7 @@ import { offlineRoutes, revokeDevicePacks, revokeUserPacks } from "./offline";
 import { checkCode, sendCode, smsConfigured } from "./sms";
 import { checkCaptcha } from "./turnstile";
 import { checkIntegrity, integrityMode } from "./integrity";
-import { type UserRow, createUser, publicUser, publicUserById, tolerant, userByEmail, userById, userByPhone, userColumns, userForOAuth } from "./users";
+import { type UserRow, createUser, startTrial, publicUser, publicUserById, tolerant, userByEmail, userById, userByPhone, userColumns, userForOAuth } from "./users";
 import { normalisePhone } from "../lib/phone";
 import { site } from "../lib/site";
 
@@ -71,7 +71,8 @@ async function enter(c: Ctx, b: Record<string, unknown>, who: string | { user: U
   const deviceKey = str(b.deviceKey, 64);
   const userId = typeof who === "string" ? who : who.user.id;
   if (isApp(c.request) || !/^[0-9a-f-]{36}$/i.test(deviceKey)) return signedIn(c.request, await createSession(c.db, userId, c.request), extra);
-  let known = typeof who === "string" ? null : who;
+  // A new account's first sign-in starts its free trial; the account is read again so the session and answer have it.
+  let known = typeof who === "string" || (await startTrial(c.db, userId)) ? null : who;
   if (!known) {
     const [user, linked] = await tolerant(() => c.db.batch([
       c.db.prepare(`SELECT ${userColumns()} FROM users WHERE id = ?`).bind(userId),

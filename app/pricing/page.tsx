@@ -9,7 +9,7 @@ import "@/app/landing-hero.css";
 import "@/app/landing-areas.css";
 import "@/app/home.css";
 
-export const metadata: Metadata = plainMeta("Pricing", "Start free with 100 questions. A 1-month or 3-month plan opens the full MDCAT, NUMS and AKU question bank, mocks and past papers. One payment.", "/pricing");
+export const metadata: Metadata = plainMeta("Pricing", "Start free with 7 days of full access, then 100 questions. A 1-month or 3-month plan opens the full MDCAT, NUMS and AKU question bank, mocks and past papers. One payment.", "/pricing");
 
 /* The plans in the form search engines read, so the price can show beside the result. */
 const offers = {
