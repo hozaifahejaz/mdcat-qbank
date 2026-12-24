@@ -83,9 +83,12 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
   const chip = !user ? null
     : admin ? <span className="plan-chip">{roleNames[user.role]}</span>
     : user.plan === "free" ? <span className="plan-chip free">Free</span>
+    : user.plan === "trial" ? <span className="plan-chip free" title={planNames.trial}>Trial</span>
     : <span className="plan-chip" title={planNames[user.plan]}>Paid</span>;
-  /* A paid plan in its last week: the days left, with the way to renew. Nothing is charged by itself, so this is the reminder. */
-  const ending = user && (user.plan === "season" || user.plan === "monthly") && user.planExpiresAt
+  /* A paid plan in its last week: the days left, with the way to renew. Nothing is charged by itself, so this is the reminder.
+     The free trial is a week long, so its days left show as a line under Upgrade all through it. */
+  const trial = user?.plan === "trial";
+  const ending = user && (user.plan === "season" || user.plan === "monthly" || trial) && user.planExpiresAt
     ? ((d) => (d <= 7 ? Math.max(0, d) : null))(Math.ceil((new Date(user.planExpiresAt).getTime() - Date.now()) / 86_400_000))
     : null;
   /* From the student app to the admin panel for staff, and back again from the admin panel. */
@@ -124,8 +127,10 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
           })}
         </nav>
         <div className="side-foot">
-          {!admin && user?.plan === "free" && path !== "/checkout" && <a className="dpill dark small" href="/pricing">Upgrade</a>}
-          {!admin && ending !== null && <a className="dpill light small" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>}
+          {!admin && (user?.plan === "free" || trial) && path !== "/checkout" && <a className="dpill dark small" href="/pricing">Upgrade</a>}
+          {!admin && ending !== null && (trial
+            ? <p className="muted small">Free trial · {ending <= 0 ? "ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`}</p>
+            : <a className="dpill light small" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>)}
           <ul>
             {switchLink && <li><a href={switchLink.href}><Icon name={switchLink.icon} />{switchLink.label}</a></li>}
             <li><a href={supportHref}><Icon name="help" />Help</a></li>
@@ -153,7 +158,7 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
           </a>
           <p className="m-title" aria-hidden="true">{title ?? here?.label ?? (admin ? "Admin" : "Study")}</p>
           <div className="topbar-end">
-            {!admin && user?.plan === "free" && path !== "/checkout" && <a className="dpill dark small hide-xs" href="/pricing">Upgrade</a>}
+            {!admin && (user?.plan === "free" || trial) && path !== "/checkout" && <a className="dpill dark small hide-xs" href="/pricing">Upgrade</a>}
             <ThemeToggle />
             <a className="avatar m-avatar" href="/account" aria-label="Account">{user ? initials(user.name) : ""}</a>
           </div>
@@ -197,8 +202,10 @@ export function AppFrame({ active, title, user, aside, nav = studentNav, bare, h
               <li><a href={supportHref}><Icon name="help" />Help<span className="chev"><Icon name="chevron" size={16} /></span></a></li>
               <li><button type="button" className="danger" onClick={async () => { await signOut(); window.location.replace("/"); }}><Icon name="signout" />Sign out</button></li>
             </ul>
-            {!admin && user?.plan === "free" && path !== "/checkout" && <a className="dpill dark block" href="/pricing">Upgrade</a>}
-            {!admin && ending !== null && <a className="dpill light block" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>}
+            {!admin && (user?.plan === "free" || trial) && path !== "/checkout" && <a className="dpill dark block" href="/pricing">Upgrade</a>}
+            {!admin && ending !== null && (trial
+            ? <p className="muted small">Free trial · {ending <= 0 ? "ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`}</p>
+            : <a className="dpill light block" href={`/checkout?plan=${user!.plan}`}>{ending <= 0 ? "Plan ends today" : `${ending} ${ending === 1 ? "day" : "days"} left`} · Renew</a>)}
           </div>
         </>
       )}

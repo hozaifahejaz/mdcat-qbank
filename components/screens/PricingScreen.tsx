@@ -18,7 +18,8 @@ export default function PricingScreen() {
   useEffect(() => {
     const u = lastUser();
     setInside(!!u);
-    if (u) setPlan(u.plan !== "free" && u.planExpiresAt && new Date(u.planExpiresAt).getTime() < Date.now() ? "free" : u.plan);
+    // The free trial is still the free plan here: it has no plan of its own to buy or renew.
+    if (u) setPlan(u.plan === "trial" || (u.plan !== "free" && u.planExpiresAt && new Date(u.planExpiresAt).getTime() < Date.now()) ? "free" : u.plan);
   }, []);
   return (
     <div className="x3 x4 x8 hm">

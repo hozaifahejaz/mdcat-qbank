@@ -63,7 +63,8 @@ function Billing({ user }: { user: AccountUser }) {
   }, []);
   const open = site.payments || card;
 
-  const paid = user.plan !== "free";
+  const trial = user.plan === "trial";
+  const paid = user.plan !== "free" && !trial;
   return (
     <div className="dgrid">
       <PageHead title="Plan and billing" />
@@ -79,12 +80,13 @@ function Billing({ user }: { user: AccountUser }) {
         <section className={`dcard panel plan${paid ? "" : " free"}`} aria-labelledby="plan-h">
           <div className="panel-h">
             <h2 id="plan-h">Your plan</h2>
-            <span className={`badge ${paid ? "good" : ""}`}>{paid ? "Active" : "Free"}</span>
+            <span className={`badge ${paid ? "good" : ""}`}>{paid ? "Active" : trial ? "Trial" : "Free"}</span>
           </div>
           <p className="plan-name">{planNames[user.plan]}</p>
           <p className="muted">
             {paid
               ? (user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. Nothing is charged automatically.</> : "Every question bank, mock and past paper, with no end date.")
+              : trial && user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. After that you keep 100 free questions.</>
               : "100 free questions, one mini mock and every answer explained."}
           </p>
           <div className="hello-ctas">

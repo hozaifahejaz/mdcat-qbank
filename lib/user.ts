@@ -7,7 +7,9 @@ export type StudentUser = {
   name: string;
   email?: string;
   phone?: string;
-  plan: "free" | "season" | "bundle" | "monthly";
+  /* "trial": a new account's free week (server/users.ts, startTrial). It opens what a paid plan opens and ends on
+     planExpiresAt, but it is not a paid plan: nothing to renew. */
+  plan: "free" | "trial" | "season" | "bundle" | "monthly";
   planExpiresAt?: string /* ISO */;
 };
 
