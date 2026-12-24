@@ -14,6 +14,8 @@ export type Catalog = {
   /* answered and correct: this student's latest answer to each question of the chapter. */
   chapters: { subject: string; chapter: string; total: number; open: number; answered: number; correct: number }[];
   papers: { year: number; count: number }[];
+  /* Provincial papers. Missing on a copy kept from before they were listed. */
+  sets?: { body: string; year: number; count: number }[];
   mocks: number;
   mockReady: boolean;
   miniReady: boolean;
@@ -38,7 +40,7 @@ export type StartOptions = {
   kind: Kind; bank?: string; subject?: string; subjects?: string[]; chapters?: string[]; topic?: string; count?: number; from?: "all" | "unseen" | "wrong";
   /* Practice sets: which questions to draw from, and the two switches (explanations as you go, and a clock). */
   filters?: Filter[]; tutor?: boolean; timed?: boolean;
-  ids?: string[]; mock?: number; paper?: number; title?: string;
+  ids?: string[]; mock?: number; paper?: number; body?: string; title?: string;
   /* A one-question "Try it again" from My mistakes: no limit, and kept out of Results. */
   retry?: boolean;
 };
@@ -135,7 +137,7 @@ export const warmReview = (id: string) => { if (seen(`review:${id}`) === undefin
 export const getHistory = () => api<{ tests: TestResult[] }>("/api/study/history").then((r) => r.tests);
 export const watchHistory = (show: (t: TestResult[]) => void) => fresh("history", getHistory, show, true);
 /* Sets and tests started and not ended yet (Results, "In progress"). */
-export type OpenTest = { id: string; kind: TestResult["kind"]; mode: string; title: string; date: string; total: number; done: number };
+export type OpenTest = { id: string; kind: TestResult["kind"]; mode: string; title: string; date: string; total: number; done: number; /* seconds left on the clock; null without one */ left?: number | null };
 export const getOpenTests = () => api<{ open: OpenTest[] }>("/api/study/open").then((r) => r.open);
 export const warmHistory = () => warm("history", getHistory, true);
 /* These two carry answers and explanations, so they are remembered only while the tab stays open on the site. */
@@ -163,6 +165,7 @@ export function testHref(o: StartOptions): string {
   if (o.ids?.length) p.set("ids", o.ids.join(","));
   if (o.mock) p.set("mock", String(o.mock));
   if (o.paper) p.set("paper", String(o.paper));
+  if (o.body) p.set("body", o.body);
   if (o.title) p.set("title", o.title);
   if (o.retry) p.set("retry", "1");
   return `/test?${p}`;
@@ -189,6 +192,7 @@ export function readTestHref(search: string): StartOptions {
     ids: list("ids", ","),
     mock: Number(p.get("mock")) || undefined,
     paper: Number(p.get("paper")) || undefined,
+    body: p.get("body") ?? undefined,
     title: p.get("title") ?? undefined,
     retry: p.get("retry") === "1" || undefined,
   };

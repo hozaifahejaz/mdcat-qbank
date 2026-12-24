@@ -30,7 +30,7 @@ export const metadata = pageMeta({
 const faqs = [
   { q: "Is this a full-length MDCAT paper (FLP)?", a: `Yes. It has ${total} MCQs in ${mdcat.hours} hours with the real paper's split: ${subjects.map((s) => `${s.name} ${s.count}`).join(", ")}. There is no negative marking.` },
   { q: "Is it free?", a: "Yes, with no account. Each time you start, you get a new mix of questions." },
-  { q: "Can I pause and come back?", a: "No. Like the real test, it runs in one sitting, and closing the tab ends it. Set aside three hours, ideally at 10 in the morning, when the MDCAT starts." },
+  { q: "Can I pause and come back?", a: "Yes. Your answers and the time left are kept on your device, and the clock waits while the page is closed. The real test runs in one sitting, so set aside three hours if you can, ideally at 10 in the morning, when the MDCAT starts." },
   { q: "How should I review it?", a: "Spend as long reviewing as you spent sitting it. Read the explanation of every wrong and every guessed answer, then practice the weakest chapter it shows." },
   { q: "Is there a shorter version?", a: "Yes. The 30-minute mini mock has 30 MCQs in the same proportions, for a quick check." },
 ];

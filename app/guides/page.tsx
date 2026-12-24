@@ -1,4 +1,5 @@
 import { readMinutes } from "@/components/guide/GuideFrame";
+import Fold from "@/components/public/Fold";
 import { Book, BookEnd } from "@/components/public/Shell";
 import { guides } from "@/lib/guides";
 import { pageMeta } from "@/lib/public-meta";
@@ -41,8 +42,7 @@ export default function Guides() {
         </header>
       </div>
       {sections.filter(([, xs]) => xs.length).map(([t, xs]) => (
-        <section key={t} className="bk-gsec">
-          <h2>{t}</h2>
+        <Fold key={t} title={t} note={`${xs.length} guides`}>
           <ol className="bk-guides">
             {xs.map((g) => (
               <li key={g.slug}>
@@ -50,7 +50,7 @@ export default function Guides() {
               </li>
             ))}
           </ol>
-        </section>
+        </Fold>
       ))}
     </Book>
   );

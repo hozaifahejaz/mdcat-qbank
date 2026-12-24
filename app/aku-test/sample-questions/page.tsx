@@ -56,7 +56,7 @@ export default function AkuSamples() {
           { n: all, label: "MCQs in the test", href: "/aku-test/pattern" },
           { n: NEG_MARK, label: "Off for a wrong answer in section 1" },
         ]}
-        cta={{ label: `Practice all ${size} free`, href: start }}
+        cta={{ label: "Start practicing free", href: start }}
         links={[
           { label: "AKU test pattern", href: "/aku-test/pattern" },
           { label: "AKU question bank", href: "/aku-test" },
@@ -72,7 +72,7 @@ export default function AkuSamples() {
             ...(science.length ? [{ name: "Science", qs: science }] : []),
           ]}
           title="AKU sample questions"
-          more={{ label: `Practice all ${size} AKU MCQs`, href: start }}
+          more={{ label: `Practice more AKU MCQs`, href: start }}
         />
       </StudyDeck>
 

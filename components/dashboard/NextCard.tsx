@@ -1,5 +1,5 @@
 import type { Dashboard } from "@/lib/dashboard-data";
-import { pct } from "@/lib/format";
+import { pct, span } from "@/lib/format";
 
 /* The one thing to do next, at the top of the home screen on every device: finish the open test if there is one,
    otherwise start today's practice. */
@@ -8,14 +8,15 @@ export default function NextCard({ data }: { data: Dashboard }) {
   const today = data.daily.at(-1)?.answered ?? 0;
   const left = Math.max(0, data.dailyGoal - today);
   if (r) {
+    const running = typeof r.left === "number";
     return (
-      <section className="next-card" aria-label="Continue your test">
+      <section className={`next-card${running ? " running" : ""}`} aria-label="Continue your test">
         <div className="next-txt">
-          <span className="next-k">Pick up where you left off</span>
+          <span className="next-k">{running ? "The clock is running" : "Pick up where you left off"}</span>
           <b>{r.title}</b>
           <span className="next-meter">
             <span className="meter" role="img" aria-label={`${r.done} of ${r.total} answered`}><i style={{ width: `${pct(r.done, r.total)}%` }} /></span>
-            <span>{r.done} of {r.total} answered</span>
+            <span>{running && <><b>{span(r.left!)} left</b> · </>}{r.done} of {r.total} answered</span>
           </span>
         </div>
         <div className="next-act">

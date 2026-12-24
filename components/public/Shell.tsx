@@ -82,7 +82,7 @@ export function BookEnd({ href = "/signup", title, text = "100 questions free, e
   return (
     <section className="bk-end" data-nosnippet data-notoc>
       <div>
-        <p className="bk-end-t">{title ?? "Practice in the app."}</p>
+        <p className="bk-end-t">{title ?? "Practice with a free account."}</p>
         <p>{text}</p>
       </div>
       <a className="x3-btn x3-blue x3-big" href={href}>Start free</a>
@@ -93,7 +93,7 @@ export function BookEnd({ href = "/signup", title, text = "100 questions free, e
 /* Fills the contents list (rail and phone bar) from the page's section headings, gives each heading an id, and marks
    the section being read. A page with fewer than two sections shows no list. */
 const TOC = `(function(){var s=document.currentScript,me=s&&s.closest(".bk");function run(root){if(!root||root.dataset.toc)return;root.dataset.toc=1;
-var m=root.querySelector(".bk-main"),seen={},hs=[].slice.call(m.querySelectorAll("h2,[data-toc-label]")).filter(function(h){return (h.dataset.tocLabel||h.textContent.trim())&&(h.dataset.tocLabel||!h.closest(".qz,.bk-side,.sd-side,.bk-end,[data-notoc],details,.pub-box,.tl-hero"))});
+var m=root.querySelector(".bk-main"),seen={},hs=[].slice.call(m.querySelectorAll("h2,[data-toc-label]")).filter(function(h){return (h.dataset.tocLabel||h.textContent.trim())&&(h.dataset.tocLabel||!h.closest(".qz,.bk-side,.sd-side,.bk-end,[data-notoc],details:not(.fold),.pub-box,.tl-hero"))});
 if(hs.length<2)return;root.classList.add("bk-toc");
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var items=hs.map(function(h,i){var t=(h.dataset.tocLabel||h.textContent).replace(/\\s+/g," ").trim();if(!h.id){var id=t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"part";while(seen[id]||document.getElementById(id))id+="-"+(i+1);h.id=id}seen[h.id]=1;return{h:h,t:t}});
@@ -103,10 +103,13 @@ toc.innerHTML=html;list.innerHTML=html;cur.textContent=items[0].t;
 function mark(id){[].forEach.call(root.querySelectorAll("[data-bk-toc] a,[data-bk-list] a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id)});var x=items.filter(function(i){return i.h.id===id})[0];if(x)cur.textContent=x.t}
 function close(){bar.classList.remove("open");btn.setAttribute("aria-expanded","false")}
 btn.addEventListener("click",function(){var o=bar.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});
-list.addEventListener("click",function(e){if(e.target.closest("a"))close()});
+function unfold(id){var h=document.getElementById(id),d=h&&h.closest("details.fold");if(d)d.open=true}
+root.addEventListener("click",function(e){var a=e.target.closest("[data-bk-toc] a,[data-bk-list] a");if(a){unfold(a.getAttribute("href").slice(1));close()}});if(location.hash)unfold(decodeURIComponent(location.hash.slice(1)));
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 mark(items[0].h.id);
-if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)})},{rootMargin:"-20% 0px -70% 0px"});items.forEach(function(x){io.observe(x.h)})}
+var on="",due=0;function read(){due=0;var line=Math.max(150,innerHeight*.25),now=items[0],end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;items.forEach(function(x){var r=x.h.getBoundingClientRect();if((r.width||r.height)&&(r.top<=line||end&&r.top<innerHeight))now=x});if(now.h.id!==on)mark(on=now.h.id)}
+function later(){if(!due)due=requestAnimationFrame(read)}
+addEventListener("scroll",later,{passive:true});addEventListener("resize",later);later();
 }window.__bkToc=run;if(me&&me.dataset.plain)run(me);})();`;
 
 type El = React.ReactElement<{ className?: string; children?: React.ReactNode }>;

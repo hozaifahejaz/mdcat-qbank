@@ -60,14 +60,16 @@ export function forgetAll() {
 /* After the student answers, finishes or bookmarks something: copies still show, but the next look asks again. */
 export function outdated() {
   loadedAt.clear();
+  // A request sent before the change would bring back the old numbers, so the next look sends its own.
+  loading.clear();
 }
 
 /* One request per key at a time; its answer is kept for the next look. */
 function load<T>(key: string, get: () => Promise<T>, persist: boolean): Promise<T> {
   const on = loading.get(key) as Promise<T> | undefined;
   if (on) return on;
-  const p = get().then(
-    (v) => { keep(key, v, persist); loadedAt.set(key, Date.now()); return v; },
+  const p: Promise<T> = get().then(
+    (v) => { if (loading.get(key) === p) { keep(key, v, persist); loadedAt.set(key, Date.now()); } return v; },
   ).finally(() => { if (loading.get(key) === p) loading.delete(key); });
   loading.set(key, p);
   return p;

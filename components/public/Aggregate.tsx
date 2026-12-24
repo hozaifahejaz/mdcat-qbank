@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { markProblem } from "@/lib/marks";
 
 type Row = { key: string; label: string; weight: number; got: string; of: string; eg: string };
 
@@ -20,6 +21,7 @@ export default function Aggregate({ weights, mdcatTotal, test = "MDCAT" }: { wei
     const ok = Number.isFinite(got) && Number.isFinite(of) && of > 0 && got >= 0 && got <= of;
     return { ...r, ok, pct: ok ? (got / of) * 100 : 0, share: ok ? (got / of) * r.weight : 0 };
   });
+  const bad = rows.map((r) => markProblem(r.got, r.of, r.label));
   const ready = parts.every((p) => p.ok);
   const weightSum = rows.reduce((n, r) => n + r.weight, 0);
   const total = parts.reduce((n, p) => n + p.share, 0);
@@ -31,10 +33,11 @@ export default function Aggregate({ weights, mdcatTotal, test = "MDCAT" }: { wei
           <fieldset key={r.key}>
             <legend>{r.label} ({r.weight}%)</legend>
             <div className="pair">
-              <label><span>Marks obtained</span><input inputMode="decimal" value={r.got} onChange={(e) => set(i, "got", e.target.value)} placeholder={r.eg} aria-invalid={r.got !== "" && !parts[i].ok} /></label>
+              <label><span>Marks obtained</span><input inputMode="decimal" value={r.got} onChange={(e) => set(i, "got", e.target.value)} placeholder={r.eg} aria-invalid={!!bad[i]} aria-describedby={bad[i] ? `bad-${r.key}` : undefined} /></label>
               <span>out of</span>
               <label><span>Total marks</span><input inputMode="decimal" value={r.of} onChange={(e) => set(i, "of", e.target.value)} /></label>
             </div>
+            {bad[i] && <small className="bad" id={`bad-${r.key}`} role="alert">{bad[i]}</small>}
           </fieldset>
         ))}
         <details>
@@ -51,11 +54,11 @@ export default function Aggregate({ weights, mdcatTotal, test = "MDCAT" }: { wei
         <b className="big">{ready ? `${total.toFixed(2)}%` : "—"}</b>
         <dl>
           {parts.map((p) => (
-            <div key={p.key}><dt>{p.label} ({p.ok ? `${p.pct.toFixed(1)}%` : "not entered"})</dt><dd>{p.ok ? p.share.toFixed(2) : "—"}</dd></div>
+            <div key={p.key}><dt>{p.label} ({p.ok ? `${p.pct.toFixed(1)}%` : (p.got ? "check the marks" : "not entered")})</dt><dd>{p.ok ? p.share.toFixed(2) : "—"}</dd></div>
           ))}
         </dl>
         {weightSum !== 100 && <p className="note">The weights add up to {weightSum}%, not 100%.</p>}
-        {!ready && <p className="note">Enter all three marks to see your aggregate. Marks obtained cannot be more than the total.</p>}
+        {!ready && <p className="note">{bad.some(Boolean) ? "Correct the marks shown in red to see your aggregate." : "Enter all three marks to see your aggregate."}</p>}
       </div>
     </div>
   );

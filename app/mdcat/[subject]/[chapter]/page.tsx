@@ -97,7 +97,7 @@ export default async function Chapter({ params }: { params: Params }) {
           { n: inPaper, label: `In the ${data.paper.year} paper`, href: inPaper > 0 ? `/mdcat/past-paper-${data.paper.year}` : undefined },
           { n: allPapers, label: `In ${years.length} past ${years.length === 1 ? "paper" : "papers"} since ${papers.at(-1)!.year}`, href: pastHref },
         ]}
-        cta={{ label: `Practice all ${c.total} free`, href: signupHref({ area: "medical", exam: "mdcat" }) }}
+        cta={{ label: "Start practicing free", href: signupHref({ area: "medical", exam: "mdcat" }) }}
         links={[
           { label: "Past paper questions", href: pastHref },
           { label: "Free MDCAT mock test", href: "/mdcat/mock-test" },
@@ -105,7 +105,7 @@ export default async function Chapter({ params }: { params: Params }) {
           { label: "Aggregate calculator", href: "/mdcat/aggregate-calculator" },
         ]}
       >
-        <QuizDeck questions={c.samples} title={`${c.name} · ${s.name}`} more={{ label: `Practice all ${c.total} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+        <QuizDeck questions={c.samples} title={`${c.name} · ${s.name}`} more={{ label: `Practice more ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
       </StudyDeck>
 
       {note && <Notes note={note} chapter={c.name} />}

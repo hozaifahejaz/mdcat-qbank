@@ -13,6 +13,8 @@ import { type Question, subjects } from "@/lib/bank";
 import { type Review as Data, type Scored, setBookmark, testHref, watchReview } from "@/lib/study";
 import { band, clock, day, kindNames, letters, pct, script } from "@/lib/format";
 import { NEG_MARK, mockFormats, paper } from "@/lib/site";
+import { REASONING } from "@/lib/banks";
+import { useMyBanks } from "@/lib/my-banks";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
 
@@ -65,6 +67,8 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
   const right = rows.filter((r) => r.status === "correct").length;
   const wrong = rows.filter((r) => r.status === "wrong").length;
   const skipped = rows.filter((r) => r.status === "skipped").length;
+  // Practice: questions left without an answer. The server leaves them out of the list and the score.
+  const unanswered = data.unanswered ?? 0;
   // AKU mocks take marks off for a wrong answer in their first part, so the headline is the marked score the server
   // stored, the same number every other screen shows, with a line on what was taken off.
   const neg = attempt.negFirst ?? 0;
@@ -86,6 +90,19 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
     const r = rows.filter((x) => x.q.subject === s);
     return { s, n: r.length, right: r.filter((x) => x.status === "correct").length };
   }).filter((x) => x.n);
+
+  // After a whole paper: the chapters that cost the most marks, one tap from practice. MDCAT chapters only, which is
+  // how every paper's questions are filed.
+  const mine = useMyBanks();
+  const weak = attempt.mode !== "mock" || !mine.some((b) => b.id === "mdcat") ? [] : [...rows.reduce((m, r) => {
+    const k = `${r.q.subject}|${r.q.chapter}`;
+    const c = m.get(k) ?? { subject: r.q.subject as string, chapter: r.q.chapter, n: 0, right: 0 };
+    c.n++; if (r.status === "correct") c.right++;
+    return m.set(k, c);
+  }, new Map<string, { subject: string; chapter: string; n: number; right: number }>()).values()]
+    .filter((c) => c.n > c.right && c.chapter !== REASONING)
+    .sort((a, b) => (b.n - b.right) - (a.n - a.right) || a.right / a.n - b.right / b.n)
+    .slice(0, 3);
 
   const counts: Record<Filter, number> = { all: rows.length, wrong, skipped, flagged: rows.filter((r) => r.flagged).length, correct: right };
   const shown = rows.map((r, i) => ({ r, i })).filter(({ r }) => filter === "all" || (filter === "flagged" ? r.flagged : r.status === filter));
@@ -115,16 +132,14 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
         <dl className="result-facts">
           <div><dt>Correct</dt><dd className="up">{right}</dd></div>
           <div><dt>Wrong</dt><dd className="down">{wrong}</dd></div>
-          <div><dt>Skipped</dt><dd>{skipped}</dd></div>
-          <div><dt>Time</dt><dd>{clock(Math.round(spentSecs))}</dd></div>
-          <div><dt>Per question</dt><dd>{per}s</dd></div>
+          <div><dt>Skipped</dt><dd>{skipped + unanswered}</dd></div>
+          {spentSecs > 0 && <div><dt>Time</dt><dd>{clock(Math.round(spentSecs))}</dd></div>}
+          {spentSecs > 0 && <div><dt>Per question</dt><dd>{per}s</dd></div>}
         </dl>
       </section>
 
-      {(data.unanswered ?? 0) > 0 && (
-        <p className="note-chip">
-          {data.unanswered} question{data.unanswered === 1 ? " in this set wasn't" : "s in this set weren't"} answered, so {data.unanswered === 1 ? "it isn't" : "they aren't"} counted here.
-        </p>
+      {unanswered > 0 && (
+        <p className="note-chip">You skipped {unanswered} of {rows.length + unanswered + data.withdrawn} questions. Your score is out of the {rows.length} you answered.</p>
       )}
       {data.withdrawn > 0 && (
         <p className="note-chip">
@@ -150,6 +165,22 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
         </ul>
       </section>
 
+      {weak.length > 0 && (
+        <section className="dcard panel" aria-labelledby="weak-h">
+          <div className="panel-h"><h2 id="weak-h">Practice these chapters next</h2></div>
+          <ul className="weak">
+            {weak.map((w) => (
+              <li key={`${w.subject}|${w.chapter}`}>
+                <div><b>{w.chapter}</b><span className="muted">{w.subject} · {w.right} of {w.n} right</span></div>
+                <a className="dpill light small" aria-label={`Practice ${w.chapter}`} href={user.plan === "free"
+                  ? `/practice?${new URLSearchParams({ subject: w.subject, chapter: w.chapter })}`
+                  : testHref({ kind: "practice", subject: w.subject, chapters: [w.chapter], count: 15 })}>Practice</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="dcard panel" aria-labelledby="qs-h">
         <div className="panel-h">
           <h2 id="qs-h">Questions</h2>
@@ -164,7 +195,7 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
         {shown.length > 0 && <button type="button" className="link rlist-all" onClick={() => setOpenAll((v) => !v)}>{openAll ? "Close all" : "Open all explanations"}</button>}
         <Protected user={user}>
           <ol className="rlist">
-            {shown.map(({ r, i }) => <ReviewItem key={`${r.q.id}-${i}-${openAll}`} open={openAll} r={r} n={i + 1} saved={saved.has(r.q.id)} onSave={() => toggleSave(r.q.id)} onReport={() => setReport(r.q)} />)}
+            {shown.map(({ r, i }) => <ReviewItem key={`${r.q.id}-${i}-${openAll}`} open={openAll} r={r} n={(r.idx ?? i) + 1} saved={saved.has(r.q.id)} onSave={() => toggleSave(r.q.id)} onReport={() => setReport(r.q)} />)}
             {!shown.length && <li className="muted">Nothing here.</li>}
           </ol>
         </Protected>

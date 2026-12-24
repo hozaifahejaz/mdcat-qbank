@@ -1,3 +1,4 @@
+import Fold from "@/components/public/Fold";
 import Shell from "@/components/public/Shell";
 import { places } from "@/lib/colleges";
 import { collegePages, collegePath, type CollegePage } from "@/lib/college-pages";
@@ -10,6 +11,12 @@ const provinces: Province[] = ["Punjab", "Khyber Pakhtunkhwa", "Sindh", "Islamab
 const pct = (n: number) => `${n.toFixed(2)}%`;
 const byMerit = (a: CollegePage, b: CollegePage) => (b.merit?.now ?? 0) - (a.merit?.now ?? 0) || a.name.localeCompare(b.name);
 const provinceSlug: Record<Province, string> = { "Punjab": "punjab", "Khyber Pakhtunkhwa": "kpk", "Sindh": "sindh", "Islamabad": "islamabad", "Balochistan": "balochistan", "Azad Kashmir": "azad-kashmir" };
+/* The box above the lists: hides the rows that don't match, opens the provinces that have one, and puts everything back
+   when it is cleared. Without script the lists are simply all there. */
+const FIND = `(function(){var b=document.querySelector("[data-find-box]");if(!b)return;var i=b.querySelector("input"),none=b.querySelector("[data-find-none]"),rows=[].slice.call(document.querySelectorAll("tr[data-find]")),folds=[].slice.call(document.querySelectorAll("details.fold")),was=null;
+i.addEventListener("input",function(){var q=i.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0;if(q.length&&!was)was=folds.map(function(d){return d.open});
+rows.forEach(function(r){var ok=q.every(function(w){return r.dataset.find.indexOf(w)>=0});r.hidden=!ok;if(ok)n++});
+folds.forEach(function(d,k){if(!q.length){d.hidden=false;if(was)d.open=was[k];return}var any=!!d.querySelector("tr[data-find]:not([hidden])");d.hidden=!any;d.open=any});if(!q.length)was=null;none.hidden=n>0})})()`;
 /* The provinces with their own MDCAT page (/mdcat/<slug>): who holds the test there, merit formula and papers. */
 const mdcatPage = (p: Province) => mdcatProvinces.find((x) => x.region === p);
 
@@ -30,9 +37,9 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
   const Top = ({ list, title }: { list: CollegePage[]; title: string }) => (
     <>
       <h2>{title}</h2>
-      <div className="pub-scroll"><table className="pub-table">
-        <thead><tr><th>Rank</th><th>College</th><th>City</th><th className="n">Closing merit</th></tr></thead>
-        <tbody>{list.map((c, i) => <tr key={c.slug}><td>{i + 1}</td><td><a href={collegePath(c)}>{c.name}</a></td><td>{c.city}</td><td className="n">{pct(c.merit!.now)}</td></tr>)}</tbody>
+      <div className="pub-scroll"><table className="pub-table fit">
+        <thead><tr><th>Rank</th><th>College</th><th className="wide-only">City</th><th className="n">Closing merit</th></tr></thead>
+        <tbody>{list.map((c, i) => <tr key={c.slug}><td>{i + 1}</td><td><a href={collegePath(c)}>{c.name}</a><small className="phone-only">{c.city}</small></td><td className="wide-only">{c.city}</td><td className="n">{pct(c.merit!.now)}</td></tr>)}</tbody>
       </table></div>
     </>
   );
@@ -65,20 +72,27 @@ export default function CollegeLists({ sector }: { sector?: "public" | "private"
         </>
       )}
 
+      <div className="find-row" data-find-box>
+        <label htmlFor="find-college">Find a college</label>
+        <input id="find-college" type="search" placeholder="Name or city" autoComplete="off" />
+        <p data-find-none hidden>No college on PMDC&apos;s list matches that.</p>
+      </div>
       {provinces.map((p) => {
         const list = all.filter((c) => c.province === p).sort((a, b) => (a.kind === b.kind ? byMerit(a, b) : a.kind === "public" ? -1 : 1));
         if (!list.length) return null;
         return (
-          <section key={p}>
-            <h2><a href={`/medical-colleges/${provinceSlug[p]}`}>{p}</a></h2>
+          <Fold key={p} title={p} note={`${list.length} colleges`}>
             {mdcatPage(p) && <p className="note">The MDCAT in {p} is held by {mdcatPage(p)!.body}: <a href={`/mdcat/${mdcatPage(p)!.slug}`}>MDCAT {mdcatPage(p)!.short}, merit and past papers</a>.</p>}
-            <div className="pub-scroll"><table className="pub-table">
-              <thead><tr><th>College</th><th>City</th>{!sector && <th>Sector</th>}<th className="n">Closing merit</th></tr></thead>
-              <tbody>{list.map((c) => <tr key={c.slug}><td><a href={collegePath(c)}>{c.name}</a></td><td>{c.city}</td>{!sector && <td>{c.kind === "public" ? "Government" : "Private"}</td>}<td className="n">{c.merit ? pct(c.merit.now) : ""}</td></tr>)}</tbody>
+            <p className="note"><a href={`/medical-colleges/${provinceSlug[p]}`}>Medical colleges in {p}: seats, fees and merit</a></p>
+            <div className="pub-scroll"><table className="pub-table fit">
+              <thead><tr><th>College</th><th className="wide-only">City</th>{!sector && <th className="wide-only">Sector</th>}<th className="n">Closing merit</th></tr></thead>
+              <tbody>{list.map((c) => <tr key={c.slug} data-find={`${c.name} ${c.city}`.toLowerCase()}><td><a href={collegePath(c)}>{c.name}</a><small className="phone-only">{c.city}{!sector && `, ${c.kind === "public" ? "government" : "private"}`}</small></td><td className="wide-only">{c.city}</td>{!sector && <td className="wide-only">{c.kind === "public" ? "Government" : "Private"}</td>}<td className="n">{c.merit ? pct(c.merit.now) : <span className="none">Not listed</span>}</td></tr>)}</tbody>
             </table></div>
-          </section>
+          </Fold>
         );
       })}
+
+      <script dangerouslySetInnerHTML={{ __html: FIND }} />
 
       <h2>By city</h2>
       <div className="pub-grid">

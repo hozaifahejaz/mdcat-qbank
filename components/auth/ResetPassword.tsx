@@ -33,7 +33,7 @@ export default function ResetPassword() {
     e.preventDefault();
     if (busy) return;
     if (password.length < 8) return setError("Use at least 8 characters.");
-    if (password !== confirm) return setError("The two passwords don't match.");
+    if (!first && password !== confirm) return setError("The two passwords don't match.");
     setBusy(true); setError("");
     try {
       await api("/api/auth/reset", { body: { token, password } });
@@ -52,7 +52,7 @@ export default function ResetPassword() {
       <div className="card auth-card">
         <div>
           <h1>{first ? "Choose your password" : "Choose a new password"}</h1>
-          <p className="lede">{first ? "Your email is confirmed. Choose a password of at least 8 characters to finish." : "At least 8 characters. This signs you out everywhere else."}</p>
+          <p className="lede">{first ? "Your email is confirmed. You opened the link in a different browser from the one you signed up in, so choose your password here to finish. At least 8 characters." : "At least 8 characters. This signs you out everywhere else."}</p>
         </div>
         {missing ? (
           <>
@@ -67,16 +67,16 @@ export default function ResetPassword() {
         ) : (
           <form className="stack" onSubmit={submit} noValidate>
             <div className="field">
-              <label htmlFor="new-pw" style={{ fontSize: "0.8125rem", fontWeight: 600 }}>New password</label>
+              <label htmlFor="new-pw" style={{ fontSize: "0.8125rem", fontWeight: 600 }}>{first ? "Password" : "New password"}</label>
               <div className="pw">
                 <input id="new-pw" className="input" type={show ? "text" : "password"} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} maxLength={200} />
                 <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide passwords" : "Show passwords"}>{show ? "Hide" : "Show"}</button>
               </div>
             </div>
-            <label className="field">
+            {!first && <label className="field">
               <span>Type it again</span>
               <input className="input" type={show ? "text" : "password"} autoComplete="new-password" maxLength={200} value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={8} />
-            </label>
+            </label>}
             {error && <p className="note bad" role="alert">{error}</p>}
             <button className="pill pill-dark block" disabled={busy || !token || !password}>{busy ? "Saving…" : "Save and continue"}</button>
           </form>

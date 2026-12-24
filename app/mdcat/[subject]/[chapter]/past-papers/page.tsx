@@ -70,7 +70,7 @@ export default async function ChapterPapers({ params }: { params: Params }) {
         <h1>{c.name} past papers{" "}<br /><span>MDCAT {s.name}, {n} solved MCQs</span></h1>
       </header>
 
-      <PaperDeck all="All papers" groups={groups} title={`${c.name} past papers`} more={{ label: `Practice all ${c.total.toLocaleString("en-GB")} ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+      <PaperDeck all="All papers" groups={groups} title={`${c.name} past papers`} more={{ label: `Practice more ${c.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
 
       {top.length > 0 && (
         <>

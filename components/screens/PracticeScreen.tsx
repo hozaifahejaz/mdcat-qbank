@@ -257,6 +257,7 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
           <div className="setup-h">
             <h2 id="ch-h">{isBook ? "Books" : "Subjects"}</h2>
             {(sel.kind === "chapters" || sel.set.size > 0) && <button type="button" className="link" onClick={() => setSel({ kind: "subjects", set: new Set() })}>Clear</button>}
+            {sel.kind === "subjects" && sel.set.size === 0 && !topic && <span className="muted small">{isBook ? "All chapters" : "All subjects"}</span>}
           </div>
           {topic && (
             <p className="note-chip">Topic: <b>{topic}</b> <button type="button" className="link" onClick={() => setTopic(null)}>Remove</button></p>

@@ -70,14 +70,14 @@ export default async function TopicPage({ params }: { params: Params }) {
           { n: t.inPapers, label: `Asked in UHS papers, ${oldest} to ${newest}`, href: "/mdcat/past-papers" },
           { n: `${t.years.length} of ${papers.length}`, label: "Papers with a question on it" },
         ]}
-        cta={{ label: `Practice all ${t.total} free`, href: signupHref({ area: "medical", exam: "mdcat" }) }}
+        cta={{ label: "Start practicing free", href: signupHref({ area: "medical", exam: "mdcat" }) }}
         links={[
           { label: `${t.chapter.name}, whole chapter`, href: chapterHref },
           { label: "Past papers with answers", href: "/mdcat/past-papers" },
           { label: "MDCAT syllabus", href: "/mdcat/syllabus" },
         ]}
       >
-        <QuizDeck questions={t.samples} title={`${t.name} · ${s.name}`} more={{ label: `Practice all ${t.total} ${lower(t.name)} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+        <QuizDeck questions={t.samples} title={`${t.name} · ${s.name}`} more={{ label: `Practice more ${lower(t.name)} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
       </StudyDeck>
 
       <section className="cn" aria-label={`${t.name} key points`}>

@@ -9,7 +9,7 @@ import Protected from "@/components/test/Protected";
 import ThemeToggle from "@/components/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
-import { clock, letters, script } from "@/lib/format";
+import { clock, letters, script, span } from "@/lib/format";
 import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, savePosition, setBookmark } from "@/lib/study";
 import type { Question } from "@/lib/bank";
 import type { AccountUser } from "@/lib/user";
@@ -61,6 +61,9 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const [dialog, setDialog] = useState<null | "submit" | "exit" | "report" | "skip" | "returning">(null);
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
+  // When an answer was last submitted: Next can stand where Submit was, and the second click of a double click must
+  // not skip the explanation.
+  const checkedAt = useRef(0);
   const pending = useRef(0);
   // Options the student has ruled out, per question. A thinking aid only: nothing is saved or marked.
   const [struck, setStruck] = useState<Record<number, number[]>>({});
@@ -96,11 +99,14 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   const timeUp = useRef(false);
   // Answers still being locked in behind a result that is already on screen.
   const locks = useRef(new Set<Promise<void>>());
+  // Practice: an answer picked but never submitted counts too, so it is locked in before the set is marked.
+  const lockPicksRef = useRef<() => Promise<void>>(async () => {});
   const submit = useCallback(async () => {
     if (leaving.current) return;
     leaving.current = true;
     setBusy(true);
     try {
+      await lockPicksRef.current();
       await Promise.allSettled([...locks.current]);
       // Every answer must be on the server before the test is marked. With the clock run out the server marks it
       // anyway, so then it goes ahead with what it has.
@@ -275,6 +281,13 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     locks.current.add(p);
   };
 
+  lockPicksRef.current = async () => {
+    if (!tutor) return;
+    const open = answers.map((a, k) => ({ a, k })).filter((x) => x.a !== null && !reveals[x.k]);
+    await Promise.all(open.map(({ a, k }) => lockAnswer(attempt.id, items[k]!.idx, a!, Math.max(1, Math.round(spent.current[k] ?? 0)))
+      .catch((e) => { if (!(e instanceof ApiError && (e.code === "time_up" || e.code === "finished" || e.code === "locked"))) throw e; })));
+  };
+
   const check = async () => {
     if (chosen === null || reveal) return;
     const ahead = peeks.current.get(i);
@@ -330,6 +343,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     setBookmark(q.id, on).catch((e) => setProblem(friendlyError(e)));
   };
 
+  const canSubmit = tutor && !reveal && chosen !== null;
   const nextUp = ahead();
   const last = nextUp === null;
   /* One-way mock: the skipped questions still to come back, and where the student is among the ones coming back. */
@@ -345,6 +359,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
   /* Next. In a one-way mock it may first ask (step 0: passing a question unanswered the first time; step 1: leaving
      the last new question for the skipped ones). */
   const forward = (step = 0) => {
+    // Practice: Next on an answer that was picked but not submitted shows its result first, so it is never lost.
+    if (canSubmit) { if (!busy) { checkedAt.current = Date.now(); check(); } return; }
     if (nextUp === null) return;
     if (oneWay && step < 1 && !returning && answers[i] === null && !warned.current) { setDialog("skip"); return; }
     if (step === 1) { warned.current = true; try { sessionStorage.setItem(warnedKey, "1"); } catch {} }
@@ -353,8 +369,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     go(nextUp);
   };
   // A practice set ends at once only when every question has been checked; otherwise it asks first, like a timed test.
+  const picked = tutor ? items.filter((_, k) => reveals[k] || answers[k] !== null).length : answered;
   const finish = () => (tutor && answered === n ? submit() : setDialog("submit"));
-  const canSubmit = tutor && !reveal && chosen !== null;
 
   // Keyboard: A–E or 1–5 to answer, Enter to submit then move on, arrows to move.
   useEffect(() => {
@@ -423,8 +439,6 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     const cell = box?.querySelector<HTMLElement>(".cell.now");
     if (box && cell) box.scrollTop += cell.getBoundingClientRect().top - box.getBoundingClientRect().top - (box.clientHeight - cell.offsetHeight) / 2;
   }, [i, wide]);
-  // On laptops Next takes Submit's place, so the second click of a double click must not skip the explanation.
-  const checkedAt = useRef(0);
   const cellState = (k: number) => {
     if (!tutor) return answers[k] !== null ? " done" : "";
     const r = reveals[k];
@@ -471,7 +485,7 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     <div className={`player ${tutor ? "is-tutor" : "is-timed"} qsize-${size}${wide ? " is-rail" : ""}`}>
       <header className="ptop-wrap">
         <div className="ptop dwrap">
-          <button type="button" className="pbtn" onClick={() => (answered ? setDialog("exit") : leave("/dashboard"))}>
+          <button type="button" className="pbtn" onClick={() => (picked || left !== null ? setDialog("exit") : leave("/dashboard"))}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
             <span>Exit</span>
           </button>
@@ -641,11 +655,11 @@ export default function TestPlayer({ user, attempt, note }: Props) {
           </button>}
           {wide && tutor && !reveal ? (
             <span className="pfoot-end">
-              {!last && <button type="button" className="pnavb pskip" onClick={(e) => { forward(); if (e.detail > 0) e.currentTarget.blur(); }}>Skip</button>}
+              {!last && chosen === null && <button type="button" className="pnavb pskip" onClick={(e) => { forward(); if (e.detail > 0) e.currentTarget.blur(); }}>Skip</button>}
               <button type="button" className="pnavb pnext main qsubmit" disabled={chosen === null || busy} onClick={() => { checkedAt.current = Date.now(); check(); }}>{busy ? "Checking…" : "Submit"}</button>
             </span>
           ) : last ? (
-            <button type="button" className="pnavb pnext main" disabled={busy} onClick={() => { if (Date.now() - checkedAt.current > 400) finish(); }}>End test</button>
+            <button type="button" className="pnavb pnext main" disabled={busy} onClick={() => { if (Date.now() - checkedAt.current <= 400) return; if (canSubmit) forward(); else finish(); }}>{canSubmit ? "Submit" : "End test"}</button>
           ) : (
             <button type="button" className={`pnavb pnext${!tutor || reveal ? " main" : ""}`} onClick={() => { if (Date.now() - checkedAt.current > 400) forward(); }}>
               Next
@@ -659,8 +673,8 @@ export default function TestPlayer({ user, attempt, note }: Props) {
         <Dialog title="End this test?" onClose={() => setDialog(null)}>
           <p className="muted">
             {oneWay ? (n - answered ? <><b>{n - answered} not answered</b>.</> : <>Every question answered.</>) : <>
-              {n - answered ? <><b>{n - answered} not answered</b> and </> : null}
-              <b>{flagged.filter(Boolean).length} flagged</b>.</>}{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null}{(attempt.negFirst ?? 0) > 0 && !tutor ? <> Each wrong answer in Q1 to Q{attempt.negFirst} loses {NEG_MARK}.</> : null} {tutor ? "Only the questions you checked count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : attempt.kind === "mini-mock" ? "This is your one mini mock: it can't be sat again once it ends." : "There's no negative marking, so an answer on every question can only help."}
+              {n - picked ? <><b>{n - picked} not answered</b> and </> : null}
+              <b>{flagged.filter(Boolean).length} flagged</b>.</>}{waiting.length ? <> <b>{waiting.length} waiting to save.</b></> : null}{(attempt.negFirst ?? 0) > 0 && !tutor ? <> Each wrong answer in Q1 to Q{attempt.negFirst} loses {NEG_MARK}.</> : null} {tutor ? "Only the questions you answered count in your result." : attempt.kind === "mock" ? "You can't come back to this test once it ends." : attempt.kind === "mini-mock" ? "This is your one mini mock: it can't be sat again once it ends." : "There's no negative marking, so an answer on every question can only help."}
           </p>
           {problem && <p className="note-bad" role="alert">{problem}</p>}
           <div className="dlg-actions">
@@ -672,7 +686,9 @@ export default function TestPlayer({ user, attempt, note }: Props) {
       {dialog === "exit" && (
         <Dialog title="Leave this test?" onClose={() => setDialog(null)}>
           <p className="muted">
-            Your answers so far are saved. Pick up where you left off from the dashboard{left !== null ? ", but the clock keeps running while you're away" : ""}.
+            {left !== null
+              ? <>The clock keeps running while you&apos;re away: <b>{span(left)} left</b>. {picked ? "Your answers so far are saved. " : ""}Continue from your home screen before it runs out.</>
+              : "Your answers so far are saved. Pick up where you left off from your home screen."}
           </p>
           <div className="dlg-actions">
             <button type="button" className="dpill light" onClick={() => setDialog(null)}>Stay</button>
