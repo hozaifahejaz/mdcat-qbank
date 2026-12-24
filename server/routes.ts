@@ -73,7 +73,9 @@ async function enter(c: Ctx, b: Record<string, unknown>, who: string | { user: U
   const userId = typeof who === "string" ? who : who.user.id;
   if (isApp(c.request) || !/^[0-9a-f-]{36}$/i.test(deviceKey)) return signedIn(c.request, await createSession(c.db, userId, c.request), extra);
   // A new account's first sign-in starts its free trial; the account is read again so the session and answer have it.
-  let known = typeof who === "string" || (await startTrial(c.db, userId)) ? null : who;
+  // Asked before anything else: most first sign-ins (the confirmation link) come with only the account's id.
+  const started = await startTrial(c.db, userId);
+  let known = started || typeof who === "string" ? null : who;
   if (!known) {
     const [user, linked] = await tolerant(() => c.db.batch([
       c.db.prepare(`SELECT ${userColumns()} FROM users WHERE id = ?`).bind(userId),
