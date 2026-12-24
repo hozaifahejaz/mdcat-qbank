@@ -62,7 +62,7 @@ export default async function SubjectPapers({ params }: { params: Promise<{ subj
       </header>
 
       <div className="pp-deck">
-        <PaperDeck groups={recent} title={`MDCAT ${s.name} past papers`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+        <PaperDeck groups={recent} title={`MDCAT ${s.name} past papers`} more={{ label: `Practice more ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
       </div>
 
       <h2>Chapters tested most</h2>

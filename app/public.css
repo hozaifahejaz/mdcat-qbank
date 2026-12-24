@@ -680,3 +680,67 @@
   .pdf-get dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pdf-acts .x3-btn { flex: 1; justify-content: center; }
 }
+
+/* Tables that fit a phone (2026-12-25): the columns a phone has no room for go, and what they said moves under the name. */
+.phone-only { display: none !important; }
+@media (max-width: 640px) {
+  .wide-only { display: none !important; }
+  .phone-only { display: block !important; }
+  .x3.pub.bk .pub-scroll .pub-table.fit, .pub-scroll .pub-table.fit { min-width: 0; }
+  .pub-table.fit td:first-child:not(:has(a)) { width: 2.5rem; }
+}
+.pub-table .none { color: var(--x-mute); font-size: .875em; white-space: nowrap; }
+
+/* A group that folds (components/public/Fold.tsx): a plain section on laptops, a row to tap on phones. */
+.fold > summary { list-style: none; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+/* The section's own line and space sit on the whole row, not only over its name. */
+.x3.pub.bk .pub-main .fold > summary h2 { margin: 0; padding: 0; border: 0; }
+.x3.pub.bk .pub-main .fold { margin-top: 56px; border-top: 1px solid var(--x-line); }
+.x3.pub.bk .pub-main .fold > summary { padding: 22px 0 16px; }
+.fold > summary h2:has(svg, img) { display: flex; align-items: center; gap: 10px; }
+.fold > summary > span { margin-left: auto; font-size: .875rem; color: var(--x-mute); white-space: nowrap; }
+.fold > summary > i { flex: none; width: 9px; height: 9px; margin: -4px 4px 0 2px; border-right: 2px solid var(--x-mute); border-bottom: 2px solid var(--x-mute); transform: rotate(45deg); }
+.fold[open] > summary > i { transform: rotate(-135deg); margin-top: 4px; }
+.fold > summary:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 4px; border-radius: 6px; }
+.fold[hidden] { display: none; }
+@media (max-width: 640px) {
+  .x3.pub.bk .pub-main .fold { margin-top: 0; }
+  .x3.pub.bk .pub-main .fold > summary { min-height: 60px; padding: 0; }
+  .x3.pub.bk .pub-main .fold > summary h2 { font-size: 1.1875rem; }
+  .x3.pub.bk .fold > .fold-in { padding-bottom: 22px; }
+}
+
+/* Find a college */
+.find-row { display: grid; gap: 8px; max-width: 420px; margin-top: 40px; }
+.find-row label { font-weight: 700; }
+.find-row input, .srch input { box-sizing: border-box; width: 100%; height: 50px; padding: 0 16px; border: 0; border-radius: 12px; font: inherit; font-size: 1rem; color: var(--x-ink); background: var(--x-card); box-shadow: inset 0 0 0 1.5px var(--x-line); }
+.find-row input:focus, .srch input:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--x-blue); }
+.find-row p { color: var(--x-mute); }
+
+/* Site search (/search) */
+.srch { max-width: 720px; display: grid; gap: 18px; }
+.srch ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--x-ink); }
+.srch ol:empty { display: none; }
+.srch li { border-bottom: 1px solid var(--x-line); }
+.srch li a { display: grid; gap: 2px; padding: 14px 0; color: var(--x-ink); text-decoration: none; }
+.srch li b { font-weight: 600; font-size: 1.0625rem; }
+.srch li span, .srch p { color: var(--x-mute); font-size: .875rem; }
+@media (hover: hover) { .srch li a:hover b { color: var(--x-blue); } }
+
+/* A calculator box with a mark that cannot be right */
+.calc label .bad, .calc .bad { display: block; margin-top: 6px; font-size: .8125rem; font-weight: 600; color: #c93434; }
+:root[data-theme="dark"] .calc .bad { color: #ff8a8a; }
+.calc input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #d23c3c; }
+
+/* The player's own memory: carrying on, last time's score, and looking back at the wrong answers */
+.qz-last { font-size: .875rem; color: var(--x-mute); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.qz-top p.qz-last { justify-content: flex-start; }
+.qz-last[hidden] { display: none; }
+.qz-last button, .qz-launch .qz-anew { all: unset; cursor: pointer; font-weight: 600; font-size: .875rem; color: var(--x-blue); }
+.qz-last button:focus-visible, .qz-launch .qz-anew:focus-visible { outline: 2px solid var(--x-blue); outline-offset: 2px; }
+.qz-launch .qz-anew { justify-self: center; padding: 12px 8px 2px; }
+.qz-launch .qz-anew[hidden], .qz-acts button[hidden] { display: none; }
+@media (max-width: 640px) { .pub .qz.js.full .qz-top > .qz-last { display: none; } }
+.tm-new { all: unset; cursor: pointer; justify-self: center; align-self: center; padding: 10px; font-weight: 600; font-size: .9375rem; color: var(--x-blue); }
+.tm-new:focus-visible { outline: 2px solid var(--x-blue); border-radius: 8px; }

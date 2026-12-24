@@ -670,3 +670,18 @@
   .side-admin ul a, .side-admin ul button { padding-block: 6px; }
   .side-admin .side-foot { gap: 6px; }
 }
+
+/* A test whose clock is running, on Home and Mocks */
+.next-card.running .next-k { color: var(--bad); }
+.next-card .next-meter b { font: inherit; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+/* The one question a new account is asked */
+.first-q { display: grid; gap: 14px; justify-items: start; padding: 20px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.first-q h2 { margin: 0; font-size: 1.125rem; }
+.first-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 560px; }
+.first-row button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px; border-radius: 12px; font-weight: 700; font-size: .9375rem; text-align: center; box-shadow: inset 0 0 0 1.5px var(--line); }
+.first-row button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (hover: hover) { .first-row button:hover { box-shadow: inset 0 0 0 2px var(--blue); } }
+@media (max-width: 420px) { .first-row button { flex-direction: column; gap: 4px; padding: 10px 4px; } }
+/* The line at the top of the phone's Home */
+.m-today { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .875rem; color: var(--muted); }
+.m-today b { color: var(--ink); font-variant-numeric: tabular-nums; }

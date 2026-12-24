@@ -1,5 +1,6 @@
 /* The bar and footer every public page shares. Kept apart from Shell.tsx so pages that run in the browser
    (pricing) can use them without carrying the study pages' data. */
+import { Fragment } from "react";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/lib/site";
@@ -67,13 +68,13 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
         {medical && (
           <p className="x3-more">
             <b>Past papers</b>{" "}
-            {[2026, 2025, 2024, 2023, 2022, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008].map((y) => <a key={y} href={`/mdcat/past-paper-${y}`}>{y}</a>)}
+            {[2026, 2025, 2024, 2023, 2022, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008].map((y) => <Fragment key={y}><a href={`/mdcat/past-paper-${y}`}>{y}</a>{" "}</Fragment>)}
             <br />
             <b>Calculators</b>{" "}
-            <a href="/mdcat/aggregate-calculator/uhs">UHS</a><a href="/mdcat/aggregate-calculator/kmu">KMU</a><a href="/mdcat/aggregate-calculator/nums">NUMS</a><a href="/mdcat/aggregate-calculator/sindh">Sindh</a><a href="/fsc-percentage-calculator">FSc percentage</a>
+            <a href="/mdcat/aggregate-calculator/uhs">UHS</a>{" "}<a href="/mdcat/aggregate-calculator/kmu">KMU</a>{" "}<a href="/mdcat/aggregate-calculator/nums">NUMS</a>{" "}<a href="/mdcat/aggregate-calculator/sindh">Sindh</a>{" "}<a href="/fsc-percentage-calculator">FSc percentage</a>
             <br />
             <b>Merit lists</b>{" "}
-            <a href="/mdcat/merit-list/uhs">UHS</a><a href="/mdcat/merit-list/uhs-private">UHS private</a><a href="/mdcat/merit-list/kmu">KMU</a><a href="/mdcat/merit-list/sindh">Sindh</a>
+            <a href="/mdcat/merit-list/uhs">UHS</a>{" "}<a href="/mdcat/merit-list/uhs-private">UHS private</a>{" "}<a href="/mdcat/merit-list/kmu">KMU</a>{" "}<a href="/mdcat/merit-list/sindh">Sindh</a>
           </p>
         )}
         <p className="x3-fine">{medical ? "Not affiliated with PMDC, NUMS, AKU, FBISE or any university. Logos belong to their owners." : area === "doctors" ? "Not affiliated with UHS, CPSP or any university." : "Not affiliated with any exam body or university."} © {new Date().getFullYear()} {site.name}</p>
@@ -82,10 +83,15 @@ export function PublicFooter({ home = "/", area }: { home?: string; area?: Track
   );
 }
 
-const navLinks = [
+/* more: shown in the bar only where there is room for all of them (1160px and up); below that they are in the menu. */
+const navLinks: { href: string; label: string; more?: boolean }[] = [
   { href: "/mdcat", label: "MDCAT" },
   { href: "/nums-mdcat", label: "NUMS" },
   { href: "/aku-test", label: "AKU" },
+  { href: "/mdcat/past-papers", label: "Past papers", more: true },
+  { href: "/mdcat/mock-test", label: "Mock test", more: true },
+  { href: "/mdcat/aggregate-calculator", label: "Calculator", more: true },
+  { href: "/medical-colleges", label: "Colleges", more: true },
   { href: "/guides", label: "Guides" },
   { href: "/pricing", label: "Pricing" },
 ];
@@ -99,14 +105,17 @@ export function PublicNav({ inside = false, start = "/signup", home = "/" }: { i
       <div className="x3-wrap x3-navin" data-nosnippet>
         <Logo href={home} size={22} />
         <ul>
-          {navLinks.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
+          {navLinks.map((l) => <li key={l.href} className={l.more ? "nav-more" : undefined}><a href={l.href}>{l.label}</a></li>)}
         </ul>
         <div className="x3-navend">
+          <a className="x3-find" href="/search" aria-label="Search" title="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+          </a>
           <ThemeToggle />
-          {inside ? <a className="x3-btn x3-dark" href="/dashboard">Open<span className="nav-long"> the</span> app</a> : <>
+          {inside ? <a className="x3-btn x3-dark" href="/dashboard"><span>Open<span className="nav-long"> the</span> app</span></a> : <>
             <a className="x3-signin nav-out" href="/signin">Sign in</a>
             <a className="x3-btn x3-dark nav-out" href={start}>Start free</a>
-            <a className="x3-btn x3-dark nav-in" href="/dashboard">Open<span className="nav-long"> the</span> app</a>
+            <a className="x3-btn x3-dark nav-in" href="/dashboard"><span>Open<span className="nav-long"> the</span> app</span></a>
           </>}
           <details className="x3-menu">
             <summary aria-label="Menu">
@@ -114,6 +123,7 @@ export function PublicNav({ inside = false, start = "/signup", home = "/" }: { i
             </summary>
             <div>
               {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+              <a className="x3-find-m" href="/search">Search</a>
               <hr />
               {inside ? <a href="/dashboard">Open the app</a> : <>
                 <a className="nav-out" href="/signin">Sign in</a>

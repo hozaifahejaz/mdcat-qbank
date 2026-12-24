@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { markProblem } from "@/lib/marks";
 
 export type PredictGroup = { key: string; name: string; label: string; colleges: { name: string; href?: string; merit: number }[] };
 
@@ -14,6 +15,7 @@ export default function CollegePredictor({ groups, weights, total }: { groups: P
   const [g, setG] = useState(groups[0]!.key);
   const pct = (a: string, b: string) => { const x = parseFloat(a), y = parseFloat(b); return Number.isFinite(x) && Number.isFinite(y) && y > 0 && x >= 0 && x <= y ? (x / y) * 100 : null; };
   const s = pct(score, String(total)), f = pct(fsc, fscOf), m = pct(mat, matOf);
+  const bad = { s: markProblem(score, total, "MDCAT"), f: markProblem(fsc, fscOf, "FSc or HSSC"), m: markProblem(mat, matOf, "Matric or SSC") };
   const agg = s !== null && f !== null && m !== null ? (s * weights.mdcat + f * weights.hssc + m * weights.ssc) / 100 : null;
   const group = groups.find((x) => x.key === g)!;
   const fits = (c: { merit: number }) => agg !== null && agg >= c.merit;
@@ -25,28 +27,31 @@ export default function CollegePredictor({ groups, weights, total }: { groups: P
         <form className="x3-card" onSubmit={(e) => e.preventDefault()}>
           <fieldset>
             <legend>MDCAT ({weights.mdcat}%)</legend>
-            <label><span>Your score out of {total}</span><input inputMode="decimal" value={score} onChange={(e) => setScore(e.target.value)} placeholder="e.g. 160" aria-invalid={score !== "" && s === null} /></label>
+            <label><span>Your score out of {total}</span><input inputMode="decimal" value={score} onChange={(e) => setScore(e.target.value)} placeholder="e.g. 160" aria-invalid={!!bad.s} /></label>
+            {bad.s && <small className="bad" role="alert">{bad.s}</small>}
           </fieldset>
           <fieldset>
             <legend>FSc or HSSC ({weights.hssc}%)</legend>
             <div className="pair">
-              <label><span>Marks obtained</span><input inputMode="decimal" value={fsc} onChange={(e) => setFsc(e.target.value)} placeholder="e.g. 1050" aria-invalid={fsc !== "" && f === null} /></label>
+              <label><span>Marks obtained</span><input inputMode="decimal" value={fsc} onChange={(e) => setFsc(e.target.value)} placeholder="e.g. 1050" aria-invalid={!!bad.f} /></label>
               <span>out of</span>
               <label><span>Total marks</span><input inputMode="decimal" value={fscOf} onChange={(e) => setFscOf(e.target.value)} /></label>
             </div>
+            {bad.f && <small className="bad" role="alert">{bad.f}</small>}
           </fieldset>
           <fieldset>
             <legend>Matric or SSC ({weights.ssc}%)</legend>
             <div className="pair">
-              <label><span>Marks obtained</span><input inputMode="decimal" value={mat} onChange={(e) => setMat(e.target.value)} placeholder="e.g. 1120" aria-invalid={mat !== "" && m === null} /></label>
+              <label><span>Marks obtained</span><input inputMode="decimal" value={mat} onChange={(e) => setMat(e.target.value)} placeholder="e.g. 1120" aria-invalid={!!bad.m} /></label>
               <span>out of</span>
               <label><span>Total marks</span><input inputMode="decimal" value={matOf} onChange={(e) => setMatOf(e.target.value)} /></label>
             </div>
+            {bad.m && <small className="bad" role="alert">{bad.m}</small>}
           </fieldset>
         </form>
         <div className="out x3-card" aria-live="polite">
           <span>Your aggregate</span>
-          <b className="big">{agg !== null ? `${agg.toFixed(4)}%` : "—"}</b>
+          <b className="big">{agg !== null ? `${agg.toFixed(2)}%` : "—"}</b>
           <dl>
             {groups.map((x) => {
               const n = counts.find((c) => c.key === x.key)!.n;

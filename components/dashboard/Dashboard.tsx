@@ -7,15 +7,17 @@ import Icon from "@/components/app/Icon";
 import BarChart from "@/components/dashboard/BarChart";
 import MobileHome from "@/components/dashboard/MobileHome";
 import ExamLabel, { examOfBank, usersExams } from "@/components/exams/ExamLabel";
+import FirstQuestion from "@/components/dashboard/FirstQuestion";
 import NextCard from "@/components/dashboard/NextCard";
 import { GoalStrip, Stand, Subjects, daysUntil } from "@/components/dashboard/Insights";
 import { BankButtons } from "@/components/screens/PracticeScreen";
 import { getDashboard, type Dashboard as Data, type SubjectStat } from "@/lib/dashboard-data";
-import { band, day, fullDay, kindNames, pct, tz } from "@/lib/format";
+import { band, day, fullDay, kindNames, mins, pct, tz } from "@/lib/format";
 import { paper, site } from "@/lib/site";
 import { useNarrow } from "@/lib/narrow";
 import { testHref, watchCatalog } from "@/lib/study";
 import { fresh, keep } from "@/lib/cache";
+import { CARRIED } from "@/lib/carry";
 import { examDateFor } from "@/lib/prefs";
 import { type AccountUser, getCurrentUser, lastUser } from "@/lib/user";
 
@@ -35,6 +37,9 @@ function useMockReady() {
   return ready;
 }
 
+/* The Progress tab says something from here on. */
+const FIRST_ANSWERS = 20;
+
 const COACH_KEY = "dash-coach-hidden";
 
 /* Any questions open to this student yet? Before launch every screen says they're coming. */
@@ -47,6 +52,8 @@ export default function Dashboard() {
   const [coach, setCoach] = useState(false);
   // Whose subjects and chapters to show: the student's own choice until they pick another tab.
   const [bank, setBank] = useState<string | null>(null);
+  const [turn, setTurn] = useState(0);
+  const again = () => setTurn((n) => n + 1);
   // Phones get their own home: the bank buttons and one progress card (MobileHome). Laptops get the full dashboard.
   const narrow = useNarrow();
 
@@ -64,7 +71,10 @@ export default function Dashboard() {
     let live = true;
     fresh(bank ? `dashboard:${bank}` : "dashboard", () => getDashboard(undefined, bank), (d) => { if (live) setData(d); }, true).catch(() => {});
     return () => { live = false; };
-  }, [bank]);
+  }, [bank, turn]);
+  // Answers brought in from the free pages, or a new choice of test: the numbers are read again.
+  useEffect(() => { window.addEventListener(CARRIED, again); return () => window.removeEventListener(CARRIED, again); }, []);
+
 
 
   function setGoal(n: number) {
@@ -84,7 +94,7 @@ export default function Dashboard() {
   const aside = narrow === false && user && data && coach ? <Coach data={data} onHide={() => toggleCoach(false)} /> : null;
   return (
     <Framed active="/dashboard" aside={aside}>
-      {user && data && narrow !== null ? narrow ? <MobileHome data={data} onBank={setBank} /> : <Body data={data} name={user.name} free={user.plan === "free"} coachHidden={!coach} onShowCoach={() => toggleCoach(true)} onBank={setBank} onGoal={setGoal} /> : <Skeleton />}
+      {user && data && narrow !== null ? narrow ? <MobileHome data={data} onChosen={again} /> : <Body data={data} name={user.name} free={user.plan === "free"} coachHidden={!coach} onShowCoach={() => toggleCoach(true)} onBank={setBank} onGoal={setGoal} onChosen={again} /> : <Skeleton />}
     </Framed>
   );
 }
@@ -101,7 +111,7 @@ export function Skeleton() {
 
 /* The full dashboard on laptops. progress: the phone's Progress tab, which shows the same numbers under its own
    heading, without the exam header and the Up next strip. */
-export function Body({ data, name, free, coachHidden, onShowCoach, progress, onBank, onGoal }: { data: Data; name?: string; free?: boolean; coachHidden?: boolean; onShowCoach?: () => void; progress?: boolean; onBank?: (bank: string) => void; onGoal?: (n: number) => void }) {
+export function Body({ data, name, free, coachHidden, onShowCoach, progress, onBank, onGoal, onChosen }: { data: Data; name?: string; free?: boolean; coachHidden?: boolean; onShowCoach?: () => void; progress?: boolean; onBank?: (bank: string) => void; onGoal?: (n: number) => void; onChosen?: () => void }) {
   const totals = data.subjects.map(sumChapters).reduce((t, s) => ({ answered: t.answered + s.answered, available: t.available + s.available, correct: t.correct + s.correct }), { answered: 0, available: 0, correct: 0 });
   const month = data.daily.slice(-30).reduce((t, d) => ({ answered: t.answered + d.answered, correct: t.correct + d.correct }), { answered: 0, correct: 0 });
   const mocks = data.recent.filter((t) => t.kind === "mock").sort((a, b) => a.date.localeCompare(b.date));
@@ -115,6 +125,28 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
   const exam = examOfBank(usersExams(), data.bank);
   // A new account sees one thing to do and the banks, not a page of empty charts.
   const brandNew = !progress && hasQuestions(data) && totals.answered === 0 && data.recent.length === 0 && !data.resume;
+
+  // The Progress tab before there is anything to draw: one line on what fills it, instead of a page of empty charts.
+  const ever = Math.max(data.answeredEver ?? 0, totals.answered);
+  if (progress && hasQuestions(data) && ever < FIRST_ANSWERS && !data.recent.some((t) => t.kind === "mock")) {
+    return (
+      <div className="dgrid home">
+        <section className="hello page-head"><div><h1>Progress</h1></div></section>
+        <section className="next-card" aria-label="Your progress">
+          <div className="next-txt">
+            <b>Answer {FIRST_ANSWERS} questions to see your progress</b>
+            <span className="next-meter">
+              <span className="meter" role="img" aria-label={`${ever} of ${FIRST_ANSWERS} answered`}><i style={{ width: `${pct(ever, FIRST_ANSWERS)}%` }} /></span>
+              <span>{ever} of {FIRST_ANSWERS} answered</span>
+            </span>
+          </div>
+          <div className="next-act">
+            {data.resume ? <a className="dpill dark" href={data.resume.href}>Continue</a> : <a className="dpill dark" href={testHref({ kind: "practice", count: 10, title: "Quick practice" })}>Start 10 questions</a>}
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="dgrid home">
@@ -133,6 +165,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
       </section>
       )}
 
+      {!progress && onChosen && <FirstQuestion data={data} onDone={onChosen} />}
       {brandNew && (
         <section className="next-card" aria-label="Start practicing">
           <div className="next-txt">
@@ -212,7 +245,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
                 <a href={`/review?id=${t.id}`}>
                   <span className="m-main">
                     <b>{t.title}</b>
-                    <span className="muted">{kindNames[t.kind]} · {day(t.date)} · {t.minutes} min</span>
+                    <span className="muted">{kindNames[t.kind]} · {day(t.date)}{t.minutes > 0 && ` · ${mins(t.minutes)}`}</span>
                   </span>
                   <span className="m-side">
                     <b>{t.score}<small>/{t.total}</small></b>
@@ -236,7 +269,7 @@ export function Body({ data, name, free, coachHidden, onShowCoach, progress, onB
                     <th scope="row"><a className="row-link" href={`/review?id=${t.id}`}>{t.title}</a></th>
                     <td><span className="kind">{kindNames[t.kind]}</span></td>
                     <td>{day(t.date)}</td>
-                    <td className="num">{t.minutes} min</td>
+                    <td className="num">{mins(t.minutes)}</td>
                     <td className="num"><b>{t.score}</b>/{t.total} <span className={`acc ${band(p).cls}`}>{p}%</span></td>
                   </tr>
                 );

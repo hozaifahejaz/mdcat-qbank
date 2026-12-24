@@ -55,10 +55,10 @@
 .x3-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--x-bg) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--x-line) 70%, transparent); }
 .x3-navin { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .x3 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.03em; font-size: 1.0625rem; white-space: nowrap; }
-.x3-nav ul { display: flex; gap: 32px; font-size: .9375rem; color: var(--x-mute); }
+.x3-nav ul { display: flex; gap: 16px; white-space: nowrap; font-size: .9375rem; color: var(--x-mute); }
 @media (hover: hover) { .x3-nav ul a:hover { color: var(--x-ink); } }
 .x3-navend { display: flex; align-items: center; gap: 10px; }
-.x3-signin { font-size: .9375rem; font-weight: 500; color: var(--x-mute); padding-inline: 6px; }
+.x3-signin { white-space: nowrap; font-size: .9375rem; font-weight: 500; color: var(--x-mute); padding-inline: 6px; }
 @media (hover: hover) { .x3-signin:hover { color: var(--x-ink); } }
 .x3 .theme-toggle { width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--x-mute); cursor: pointer; }
 @media (hover: hover) { .x3 .theme-toggle:hover { color: var(--x-ink); background: var(--x-card); } }
@@ -82,7 +82,13 @@
 :root[data-in] .x3-menu .nav-out { display: none; }
 .x3-menu .nav-in { display: none; }
 :root[data-in] .x3-menu .nav-in { display: flex; }
-@media (max-width: 860px) { .x3-menu { display: block; } }
+/* Below 1160px the bar has no room for every link: the rest are in the menu, which stands beside the bar's own links. */
+@media (max-width: 1159px) { .x3-menu { display: block; } .x3-nav .nav-more { display: none; } .x3-nav ul { gap: 28px; } }
+.x3 .x3-find { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; color: var(--x-mute); }
+@media (hover: hover) { .x3 .x3-find:hover { color: var(--x-ink); background: var(--x-card); } }
+.x3-menu > div .x3-find-m { display: none; }
+@media (max-width: 860px) { .x3 .x3-find { display: none; } .x3-menu > div .x3-find-m { display: flex; } }
+@media (max-height: 640px) { .x3-menu > div { max-height: calc(100dvh - 84px); overflow-y: auto; } .x3-menu > div a { min-height: 42px; } }
 /* The narrowest phones (folding phones' outer screens, 280-360px): logo, theme switch and button all fit on one line */
 @media (max-width: 360px) { .x3-nav .x3-wrap { padding-inline: 12px; } .x3-navend { gap: 4px; } .x3-navend .x3-btn { height: 38px; padding-inline: 12px; } .x3 .logo { font-size: 1rem; gap: 6px; } }
 /* Phones: the wordmark never shrinks under the buttons beside it (it did at 340-430px, most of all when signed in).

@@ -8,6 +8,7 @@ import { hit, overLimit, rateLimit } from "./ratelimit";
 import { type NewSession, type Session, appPlatform, appVersion, bearer, clearSessionCookie, createSession, forgetReusedSessions, getSession, isAndroid, isApp, newSession, note, requireSession, reuseSession, rotateSession } from "./session";
 import { adminRoutes } from "./admin";
 import { visitRoutes } from "./visits";
+import { carryRoutes } from "./carry";
 import { studyRoutes } from "./study";
 import { prefRoutes } from "./prefs";
 import { insightRoutes } from "./insights";
@@ -72,7 +73,9 @@ async function enter(c: Ctx, b: Record<string, unknown>, who: string | { user: U
   const userId = typeof who === "string" ? who : who.user.id;
   if (isApp(c.request) || !/^[0-9a-f-]{36}$/i.test(deviceKey)) return signedIn(c.request, await createSession(c.db, userId, c.request), extra);
   // A new account's first sign-in starts its free trial; the account is read again so the session and answer have it.
-  let known = typeof who === "string" || (await startTrial(c.db, userId)) ? null : who;
+  // Asked before anything else: most first sign-ins (the confirmation link) come with only the account's id.
+  const started = await startTrial(c.db, userId);
+  let known = started || typeof who === "string" ? null : who;
   if (!known) {
     const [user, linked] = await tolerant(() => c.db.batch([
       c.db.prepare(`SELECT ${userColumns()} FROM users WHERE id = ?`).bind(userId),
@@ -561,7 +564,7 @@ async function answer(request: Request, env: Env, db: D1Database): Promise<Respo
       throw fail(426, "update_required", "Please update Markhor Prep to keep going.");
     }
     const key = `${request.method} ${url.pathname}`;
-    const route = routes[key] ?? adminRoutes[key] ?? visitRoutes[key] ?? studyRoutes[key] ?? prefRoutes[key] ?? insightRoutes[key] ?? appRoutes[key] ?? offlineRoutes[key] ?? supportRoutes[key] ?? payRoutes[key];
+    const route = routes[key] ?? adminRoutes[key] ?? visitRoutes[key] ?? studyRoutes[key] ?? carryRoutes[key] ?? prefRoutes[key] ?? insightRoutes[key] ?? appRoutes[key] ?? offlineRoutes[key] ?? supportRoutes[key] ?? payRoutes[key];
     if (!route) throw fail(404, "not_found", "Not found.");
     // Cookies are sent by the browser on their own, so a cookie request must come from our own pages. The app sends no
     // cookies, and marks its requests with headers (X-Client, Authorization) that another site's page can't add without

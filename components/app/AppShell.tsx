@@ -9,6 +9,7 @@ import Logo, { Markhor } from "@/components/Logo";
 import { go, usePageTurn } from "@/components/Nav";
 import ThemeToggle from "@/components/ThemeToggle";
 import { signOut } from "@/lib/auth";
+import { carryAnswers } from "@/lib/carry";
 import { planNames } from "@/lib/format";
 import { LEGACY, banksFor, examById } from "@/lib/exams";
 import { isStaff, roleNames } from "@/lib/qc";
@@ -244,6 +245,9 @@ function SharedFrame({ children }: { children: React.ReactNode }) {
     window.addEventListener(USER_EVENT, changed);
     return () => window.removeEventListener(USER_EVENT, changed);
   }, []);
+  // Answers given on the free pages before signing in come into the account, once (lib/carry.ts).
+  const student = user?.role === "student";
+  useEffect(() => { if (student) void carryAnswers(); }, [student]);
   const set = useCallback((m: Meta) => setMeta((o) => (o.active === m.active && o.title === m.title && o.bare === m.bare && o.aside === m.aside ? o : m)), []);
   const ctx = useMemo(() => ({ user, set, slot }), [user, set, slot]);
   return (

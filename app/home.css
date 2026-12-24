@@ -56,10 +56,11 @@
   .hm-plan:not(.best) { border-top: 1px solid var(--x-line); }
   .hm-plan:first-child { border-right: 1px solid var(--x-line); }
   .hm-plan.best { border-radius: 24px 24px 0 0; }
-  .hm-plan:not(.best) ul { display: none; }
+  .hm-plan:not(.best) ul { margin-top: 16px; gap: 8px; font-size: .8125rem; }
+  .hm-plan:not(.best) li { gap: 7px; }
   .hm-plan:not(.best) .hm-price { font-size: 2.25rem; }
   .hm-plan:not(.best) .x3-btn { margin-top: 16px; }
-  .hm-plan ul { margin-top: 18px; }
+  .hm-plan.best ul { margin-top: 18px; }
 }
 
 /* Ways to pay: one line, then each brand's mark on a white tile (same marks as checkout, components/app/PayLogo.tsx). */

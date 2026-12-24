@@ -56,3 +56,11 @@ export const planNames: Record<StudentUser["plan"], string> = {
 };
 
 export const letters = ["A", "B", "C", "D", "E"];
+
+/* "2 h 41 min", "18 min": time left or taken, for reading rather than counting down. */
+export const span = (seconds: number) => {
+  const m = Math.max(1, Math.round(seconds / 60));
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`;
+};
+/* A finished test's minutes; empty when no time was kept for it. */
+export const mins = (n: number) => (n > 0 ? `${n} min` : "");

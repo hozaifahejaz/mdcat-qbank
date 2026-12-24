@@ -43,7 +43,7 @@ export type Dashboard = {
   mistakesToRetry: number;
   /* The mock this student can start now: a full one, the mini mock, or none yet. */
   nextMock: "full" | "mini" | null;
-  resume?: { title: string; done: number; total: number; href: string };
+  resume?: { title: string; done: number; total: number; href: string; /* seconds left on its clock; null without one */ left?: number | null };
   subjects: SubjectStat[];
   weakTopics: WeakTopic[];
   recent: TestResult[];

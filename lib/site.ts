@@ -132,3 +132,12 @@ export const hoursText = (minutes: number) => minutes % 60 ? `${Math.floor(minut
 /* Where Help links go: WhatsApp when there's a number, otherwise the contact form (each message becomes a support ticket). */
 export const supportHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : "/contact";
 export const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : "";
+
+/* The provincial MDCAT papers in the bank, by the university that set them (paper_sets.body in the database). Each has
+   its free page at /mdcat/<slug>-past-paper-<year>. */
+export const provincialPapers = [
+  { body: "KMU", short: "KMU", slug: "kmu", place: "Khyber Pakhtunkhwa" },
+  { body: "SZABMU", short: "SZABMU", slug: "szabmu", place: "Islamabad" },
+  { body: "SIBA", short: "SIBA", slug: "siba", place: "Sindh" },
+  { body: "BUMHS", short: "BUMHS", slug: "bumhs", place: "Balochistan" },
+] as const;

@@ -167,7 +167,9 @@
   .x5-main { padding: 24px 16px 32px; max-width: 440px; }
   .x5-foot { padding: 0 16px 24px; }
 }
+/* Phones: the band is half as tall, cropped to the ridge, so the form starts on the first screen. */
 @media (max-width: 520px) {
+  .x5-b { aspect-ratio: 16 / 5; }
   .x5-main { gap: 18px; padding-top: 22px; }
 }
 /* Short phone screens (a 320 x 568 phone): the band goes, so the form and its button fit the first screen. */

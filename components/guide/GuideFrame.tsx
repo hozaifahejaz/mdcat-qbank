@@ -78,7 +78,7 @@ export function ClosePanel({ href = "/signup", title, text = "100 questions free
     <section className="gd-close">
       <div className="x3-wrap">
         <div className="gd-panel" data-nosnippet>
-          <h2>{title ?? <>Practice<br />in the app.</>}</h2>
+          <h2>{title ?? <>Practice with<br />a free account.</>}</h2>
           <p>{text}</p>
           <a className="x3-btn x3-white x3-big" href={href}>Start free</a>
         </div>

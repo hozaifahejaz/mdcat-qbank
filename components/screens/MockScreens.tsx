@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import AppShell, { PageHead } from "@/components/app/AppShell";
 import Empty from "@/components/app/Empty";
 import type { TestResult } from "@/lib/dashboard-data";
-import { band, day, dayTime, kindNames, pct } from "@/lib/format";
+import { band, day, dayTime, kindNames, mins, pct, span } from "@/lib/format";
 import { friendlyError } from "@/lib/auth";
 import { useMyBanks } from "@/lib/my-banks";
-import { hoursText, paperMinutes, type MockFormat, type MockFormatId, mockFormat, mockFormats, NEG_MARK } from "@/lib/site";
+import { hoursText, paperMinutes, type MockFormat, type MockFormatId, mockFormat, mockFormats, NEG_MARK, provincialPapers } from "@/lib/site";
 import { type Catalog, type OpenTest, finishTest, getOpenTests, testHref, watchCatalog, watchHistory } from "@/lib/study";
 import type { AccountUser } from "@/lib/user";
 
@@ -26,6 +26,27 @@ function useCatalog(bank: MockFormatId = "mdcat") {
     return () => { live = false; };
   }, [bank]);
   return catalog;
+}
+
+/* The timed test whose clock is running now, if there is one. Only one can be open at a time. */
+function useRunning() {
+  const [running, setRunning] = useState<OpenTest | null>(null);
+  useEffect(() => { getOpenTests().then((o) => setRunning(o.find((t) => t.mode !== "tutor" && (t.left ?? 0) > 0) ?? null), () => {}); }, []);
+  return running;
+}
+const testLink = (t: OpenTest) => `/test?id=${encodeURIComponent(t.id)}`;
+
+function RunningTest({ test }: { test: OpenTest }) {
+  return (
+    <section className="next-card running" aria-label="Test in progress">
+      <div className="next-txt">
+        <span className="next-k">The clock is running</span>
+        <b>{test.title}</b>
+        <span>{span(test.left ?? 0)} left · {test.done} of {test.total} answered</span>
+      </div>
+      <div className="next-act"><a className="dpill dark" href={testLink(test)}>Continue</a></div>
+    </section>
+  );
 }
 
 type Format = MockFormat;
@@ -82,6 +103,7 @@ function Mocks({ user }: { user: AccountUser }) {
   const mocks = catalog?.mocks ?? 12;
   const link = bank === "mdcat" ? "" : `&bank=${bank}`;
   const takenHere = Array.from({ length: mocks }, (_, k) => byTitle.has(`${format.name} ${k + 1}`)).filter(Boolean).length;
+  const running = useRunning();
   const nextMock = Array.from({ length: mocks }, (_, k) => k + 1).find((k) => !byTitle.has(`${format.name} ${k}`)) ?? 1;
   if (!formats.length) {
     return (
@@ -98,8 +120,9 @@ function Mocks({ user }: { user: AccountUser }) {
   return (
     <div className="dgrid">
       <PageHead title="Full mocks" sub={`${countOf(format)} MCQs in ${hoursText(format.minutes)}, split by subject like the real paper.`}>
-        {ready && paid && <a className="dpill dark" href={`/mocks/new?n=${nextMock}${link}`}>Start the next mock</a>}
+        {ready && paid && !running && <a className="dpill dark" href={`/mocks/new?n=${nextMock}${link}`}>Start the next mock</a>}
       </PageHead>
+      {running && <RunningTest test={running} />}
       <section className="dcard panel">
         <div className="chips" role="group" aria-label="Paper">
           {formats.length > 1 && formats.map((f) => (
@@ -150,18 +173,24 @@ function Mocks({ user }: { user: AccountUser }) {
           const t = byTitle.get(title);
           // A free student sees the mocks they have taken; the locked ones are one line below, not a wall of buttons.
           if (!paid && !t) return null;
-          const next = paid && k + 1 === nextMock;
+          const on = running?.title === title ? running : null;
+          const next = paid && !running && k + 1 === nextMock;
           const p = t ? pct(t.score, t.total) : 0;
           return (
             <article key={title} className={`dcard mock${t ? " done" : ""}${next ? " next" : ""}`}>
               <div className="panel-h">
                 <h2>{title}</h2>
-                {t ? <span className={`acc ${band(p).cls}`}>{p}%</span> : next ? <span className="badge good">Up next</span> : null}
+                {on ? <span className="badge good">Running</span> : t ? <span className={`acc ${band(p).cls}`}>{p}%</span> : next ? <span className="badge good">Up next</span> : null}
               </div>
-              {t ? (
+              {on ? (
+                <>
+                  <p className="muted small">{span(on.left ?? 0)} left · {on.done} of {on.total} answered</p>
+                  <a className="dpill dark small" href={testLink(on)}>Continue</a>
+                </>
+              ) : t ? (
                 <>
                   <p className="mock-score"><b>{t.score}</b>/{t.total}</p>
-                  <p className="muted small">Taken {day(t.date)} · {t.minutes} min</p>
+                  <p className="muted small">Taken {day(t.date)} · {mins(t.minutes)}</p>
                   <a className="link" href={`/review?id=${t.id}`}>Review answers</a>
                 </>
               ) : (
@@ -207,6 +236,7 @@ function MockIntro() {
     setMini(p.get("mini") === "1");
     setBank(mockFormat(p.get("bank")).id);
   }, []);
+  const running = useRunning();
   const title = mini ? "Mini mock" : `${format.name} ${n}`;
   const ready = mini ? catalog?.miniReady : catalog?.mockReady;
   return (
@@ -235,7 +265,9 @@ function MockIntro() {
           {mini && <li>Free accounts get one mini mock, so sit it when you have 30 quiet minutes.</li>}
           {!mini && format.negFirst > 0 && <li>Questions 1 to {format.negFirst} are Science Achievement (Biology, Chemistry, Physics): a wrong answer takes off {NEG_MARK} marks. Questions {format.negFirst + 1} to {countOf(format)} are Science and Mathematics Reasoning, with no negative marking. Attempt them in any order.</li>}
         </ul>
-        {!catalog ? <button type="button" className="dpill dark block" disabled>Loading…</button>
+        {running && running.title !== title && <p className="note-chip">{running.title} is still running, with {span(running.left ?? 0)} left. Finish it before you start another.</p>}
+        {running ? <a className="dpill dark block" href={testLink(running)}>Continue {running.title}</a>
+          : !catalog ? <button type="button" className="dpill dark block" disabled>Loading…</button>
           : !mini && !catalog.paid ? <a className="dpill dark block" href="/pricing">Full mocks come with a paid plan</a>
           : mini && !catalog.paid && catalog.miniUsed && !catalog.miniOpen ? <a className="dpill dark block" href="/pricing">You&apos;ve sat your free mini mock. See plans</a>
           : mini && catalog.miniOpen ? <a className="dpill dark block" href={`/test?id=${encodeURIComponent(catalog.miniOpen)}`}>Resume the mini mock</a>
@@ -256,6 +288,15 @@ function PastPapers({ user }: { user: AccountUser }) {
   const recent = useRecent();
   const catalog = useCatalog();
   const papers = catalog?.papers ?? [];
+  const running = useRunning();
+  /* UHS papers first, then each province's, all in one kind of row. */
+  const groups = [
+    { name: "UHS, Punjab", list: papers.map((p) => ({ title: `UHS MDCAT ${p.year}`, year: p.year, count: p.count, body: undefined as string | undefined, page: `/mdcat/past-paper-${p.year}` })) },
+    ...provincialPapers.map((b) => ({
+      name: `${b.short}, ${b.place}`,
+      list: (catalog?.sets ?? []).filter((s) => s.body === b.body).map((s) => ({ title: `${b.short} MDCAT ${s.year}`, year: s.year, count: s.count, body: b.body as string | undefined, page: `/mdcat/${b.slug}-past-paper-${s.year}` })),
+    })),
+  ].filter((g) => g.list.length > 0);
   const paid = catalog?.paid ?? user.plan !== "free";
   const mine = useMyBanks();
   if (!mine.some((b) => b.id === "mdcat")) {
@@ -275,28 +316,34 @@ function PastPapers({ user }: { user: AccountUser }) {
       <PageHead title="Past papers" sub="Real MDCAT papers, rebuilt in our own words with a full explanation on every question. Every answer is worked out and explained by us." />
       <section className="dcard panel">
         {catalog && !papers.length && <Empty title="Past papers coming soon" text="Real MDCAT papers, each with a full explanation on every question." />}
-        {papers.length > 0 && <ul className="pp">
-          {papers.map(({ year: y, count }) => {
-            const t = recent?.find((r) => r.kind === "past-paper" && r.title.endsWith(String(y)));
-            return (
-              <li key={y}>
-                <div>
-                  <b>UHS MDCAT {y}</b>
-                  <span className="muted">{count} MCQ{count === 1 ? "" : "s"} · {hoursText(paperMinutes(y))}</span>
-                </div>
-                {t ? <span className="pp-score"><b>{t.score}</b>/{t.total} <span className="muted">· {day(t.date)}</span></span> : <span className="muted small">Not taken</span>}
-                <div className="pp-act">
-                  {t && <a className="link" href={`/review?id=${t.id}`}>Review</a>}
-                  {paid
-                    ? <a className="dpill light small" href={testHref({ kind: "past-paper", paper: y })}>{t ? "Retake" : "Start"}</a>
-                    : <a className="dpill light small" href={`/mdcat/past-paper-${y}`}>Solve free</a>}
-                </div>
-              </li>
-            );
-          })}
-        </ul>}
+        {groups.map((g) => (
+          <div key={g.name} className="pp-group">
+            <h2>{g.name}</h2>
+            <ul className="pp">
+              {g.list.map((x) => {
+                const t = recent?.find((r) => r.kind === "past-paper" && r.title === x.title);
+                const on = running?.title === x.title ? running : null;
+                return (
+                  <li key={x.title}>
+                    <div>
+                      <b>{x.title}</b>
+                      <span className="muted">{x.count} MCQ{x.count === 1 ? "" : "s"} · {hoursText(paperMinutes(x.year))}</span>
+                    </div>
+                    {on ? <span className="muted small">{span(on.left ?? 0)} left</span> : t ? <span className="pp-score"><b>{t.score}</b>/{t.total} <span className="muted">· {day(t.date)}</span></span> : <span className="muted small">Not taken</span>}
+                    <div className="pp-act">
+                      {t && <a className="link" href={`/review?id=${t.id}`}>Review</a>}
+                      {on ? <a className="dpill dark small" href={testLink(on)}>Continue</a>
+                        : paid ? <a className="dpill light small" href={testHref({ kind: "past-paper", paper: x.year, body: x.body })}>{t ? "Retake" : "Start"}</a>
+                        : <a className="dpill light small" href={x.page}>Solve free</a>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
         {/* Every paper is free to solve on its public page; a paid plan adds the timed sitting, the score and the review here. */}
-        {papers.length > 0 && !paid && <p className="muted small pp-note">Every paper is free to solve on its own page. <a className="link" href="/pricing">A paid plan</a> lets you sit it timed here, with your score and review saved.</p>}
+        {papers.length > 0 && !paid && <p className="muted small pp-note">Every paper is free to solve on its own page, and your answers there are added to Results when you come back. <a className="link" href="/pricing">A paid plan</a> lets you sit it timed here, like the real test.</p>}
       </section>
     </div>
   );
@@ -342,7 +389,7 @@ function History() {
                     <td className="num"><b>{t.score}</b>/{t.total} <span className={`acc ${band(p).cls}`}>{p}%</span></td>
                     <td><span className="kind">{kindNames[t.kind]}</span></td>
                     <td>{dayTime(t.date)}</td>
-                    <td className="num">{t.minutes} min</td>
+                    <td className="num">{mins(t.minutes)}</td>
                     <td className="num"><a className="link" href={`/review?id=${t.id}`}>Review</a></td>
                   </tr>
                 );

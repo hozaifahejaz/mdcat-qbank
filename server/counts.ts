@@ -10,11 +10,14 @@ export type ChapterCount = { bank: string; subject: string; chapter: string; tot
 export type Counts = {
   chapters: ChapterCount[];
   papers: { year: number; n: number }[];
+  /* The provincial papers (KMU, SZABMU, SIBA, BUMHS), listed question by question in paper_sets. */
+  sets: { body: string; year: number; n: number }[];
   /* Every question a student can be served, whichever bank it's in. */
   questions: number;
 };
 
-const KEY = "counts";
+/* A new name when the shape changes, so a copy kept by the last version is never read as this one. */
+const KEY = "counts2";
 /* A copy is trusted this long without looking at the database at all. */
 const MEMORY_MS = 30 * 1000;
 /* And a stored copy is rebuilt after this long whatever the version says, in case a change slipped past the triggers. */
@@ -28,7 +31,10 @@ async function count(db: D1Database): Promise<Counts> {
     db.prepare(`SELECT paper AS year, count(*) AS n FROM served WHERE paper IS NOT NULL AND open_reports < ${REPORT_HIDE} GROUP BY paper ORDER BY paper DESC`),
     db.prepare(`SELECT count(*) AS n FROM served WHERE open_reports < ${REPORT_HIDE}`),
   ]);
+  const sets = await db.prepare(`SELECT p.body, p.year, count(*) AS n FROM paper_sets p JOIN served s ON s.id = p.question_id WHERE s.open_reports < ${REPORT_HIDE} GROUP BY p.body, p.year ORDER BY p.year DESC`)
+    .all<{ body: string; year: number; n: number }>().then((r) => r.results, () => []);
   return {
+    sets,
     chapters: (chapters!.results as ChapterCount[]).map((r) => ({ ...r, free: r.free ?? 0 })),
     papers: papers!.results as { year: number; n: number }[],
     questions: (all!.results[0] as { n: number } | undefined)?.n ?? 0,

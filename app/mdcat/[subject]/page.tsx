@@ -83,7 +83,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
               { label: "Past papers with answers", href: "/mdcat/past-papers" },
             ]}
           >
-            <QuizDeck questions={mixed} title={`MDCAT ${s.name} · mixed`} more={{ label: `Practice all ${s.total.toLocaleString("en-GB")} ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
+            <QuizDeck questions={mixed} title={`MDCAT ${s.name} · mixed`} more={{ label: `Practice more ${s.name} MCQs`, href: signupHref({ area: "medical", exam: "mdcat" }) }} />
           </StudyDeck>
         </>
       )}

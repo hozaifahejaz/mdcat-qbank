@@ -13,7 +13,7 @@ export default function Question({ q, n }: { q: PublicQuestion; n: number }) {
     <article className="pq x3-card">
       <h3><span data-nosnippet>Q{n}</span>{" "}<span className="pq-stem" {...script(q.stem)}><StemText text={q.stem} /></span></h3>
       <Figure svg={q.figure} />
-      <ol className="pick" data-a={q.answer}>
+      <ol className="pick" data-a={q.answer} data-q={q.id}>
         {q.options.map((o, i) => <li key={i}><button type="button"><b>{letters[i]}</b>{" "}<span {...script(o)}>{rich(o)}</span></button></li>)}
       </ol>
       <details>

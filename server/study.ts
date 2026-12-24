@@ -1,6 +1,7 @@
 import { normalisePhone } from "../lib/phone";
 import { type Bank, REASONING, bankById } from "../lib/banks";
-import { MOCKS, apartMocks, mockCount, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes } from "../lib/site";
+import { MOCKS, apartMocks, mockCount, mockFormat, mockFormats, NEG_MARK, paper, paperMinutes, provincialPapers } from "../lib/site";
+import { isPublic } from "./carry";
 import { REPORT_HIDE, bankCounts, chaptersOf, subjectTotals } from "./counts";
 import { uuid } from "./crypto";
 import { requireActiveSession } from "./devices";
@@ -185,7 +186,8 @@ async function stillOpen(db: D1Database, a: AttemptRow | undefined): Promise<Att
 
 const result = (a: AttemptRow) => ({
   id: a.id, kind: a.kind, title: a.title, date: new Date(a.finished_at ?? a.started_at).toISOString(),
-  score: a.score ?? 0, total: a.total, minutes: Math.max(1, Math.round((a.seconds ?? 0) / 60)),
+  score: a.score ?? 0, total: a.total, // 0: no time was kept (answers brought in from the public pages, server/carry.ts).
+  minutes: a.seconds === null ? 0 : Math.max(1, Math.round(a.seconds / 60)),
 });
 
 /* The latest counted answer to each question the student has answered, with whether it was right. */
@@ -333,7 +335,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
         c.db.prepare("SELECT id, finished_at FROM attempts WHERE user_id = ? AND kind = 'mini-mock' ORDER BY started_at DESC LIMIT 1").bind(me.id),
         // This student's latest answer to each question in the bank, by the bank's subject and chapter.
         c.db.prepare(`SELECT x.subject, x.chapter, count(*) AS answered, sum(CASE WHEN x.answer = x.key THEN 1 ELSE 0 END) AS correct
-          FROM (${latestIn(bank)}) x GROUP BY x.subject, x.chapter`).bind(me.id),
+          FROM (${latestIn(bank)}) x${me.paid ? "" : " JOIN questions q ON q.id = x.question_id AND q.free = 1"} GROUP BY x.subject, x.chapter`).bind(me.id),
       ]),
     ]);
     const lastMini = mini!.results[0] as { id: string; finished_at: number | null } | undefined;
@@ -353,6 +355,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       chapters: rows,
       // Past papers are MDCAT papers, so they come with MDCAT.
       papers: mayUse(me.banks, "mdcat") ? counts.papers.map((p) => ({ year: p.year, count: p.n })) : [],
+      sets: mayUse(me.banks, "mdcat") ? counts.sets.map((p) => ({ body: p.body, year: p.year, count: p.n })) : [],
       mocks: bank in mockFormats ? mockCount(mockFormat(bank), (s) => rows.filter((r) => r.subject === s).reduce((n, r) => n + r.total, 0)) : MOCKS,
       // The NUMS mock draws on the NUMS bank's own chapters; every other bank shows the MDCAT mocks.
       mockReady: bank !== "mdcat" && bank in mockFormats
@@ -469,17 +472,26 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       if (!me.paid) picks.push(c.db.prepare("SELECT 1 FROM attempts WHERE user_id = ? AND kind = 'mini-mock'").bind(me.id));
     } else if (kind === "past-paper") {
       year = Number(b.paper) || 0;
-      title = `UHS MDCAT ${year}`;
-      if (me.paid) picks.push(c.db.prepare(`SELECT id, subject FROM served WHERE paper = ? AND open_reports < ${REPORT_HIDE} ORDER BY id`).bind(year));
+      // A provincial paper is named by its university; its questions are listed in paper_sets.
+      const by = provincialPapers.find((p) => p.body === b.body);
+      title = `${by?.short ?? "UHS"} MDCAT ${year}`;
+      if (me.paid && by) picks.push(c.db.prepare(`SELECT s.id, s.subject FROM paper_sets p JOIN served s ON s.id = p.question_id WHERE p.body = ? AND p.year = ? AND s.open_reports < ${REPORT_HIDE} ORDER BY p.n`).bind(by.body, year));
+      else if (me.paid) picks.push(c.db.prepare(`SELECT id, subject FROM served WHERE paper = ? AND open_reports < ${REPORT_HIDE} ORDER BY id`).bind(year));
     } else {
       const count = Math.min(100, Math.max(1, Number(b.count) || 25));
-      const sc = scope(asked.length ? { bank: b.bank } : b, me.pool, me.banks);
+      const sc = scope(asked.length ? { bank: b.bank } : b, asked.length ? "" : me.pool, me.banks);
       const { bank, where, args } = sc;
       where.push(`id NOT IN (${IN_OPEN_TEST})`);
       args.push(me.id);
       if (asked.length) {
         where.push("id IN (SELECT value FROM json_each(?))");
         args.push(JSON.stringify(asked));
+        // On the free plan: the free set, and the questions free to solve on the public pages, whose answers can be
+        // in this account (server/carry.ts) and so among its mistakes to try again.
+        if (!me.paid) {
+          where.push("(free = 1 OR id IN (SELECT value FROM json_each(?)))");
+          args.push(JSON.stringify(asked.filter(isPublic)));
+        }
       } else {
         const { subject, several, chapters, topic } = sc;
         // Older links say from=unseen or from=wrong; the practice screen sends the list.
@@ -811,11 +823,11 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
   "GET /api/study/open": async (c) => {
     const me = await student(c, false);
     const [open] = await afterClosing(c.db, me.id, () => [
-      c.db.prepare(`SELECT a.id, a.kind, a.mode, a.title, a.started_at, a.total, (SELECT count(*) FROM answers x WHERE x.attempt_id = a.id AND x.answer IS NOT NULL) AS done
+      c.db.prepare(`SELECT a.id, a.kind, a.mode, a.title, a.started_at, a.deadline_at, a.total, (SELECT count(*) FROM answers x WHERE x.attempt_id = a.id AND x.answer IS NOT NULL) AS done
         FROM attempts a WHERE a.user_id = ? AND a.finished_at IS NULL AND a.total > 0 AND a.retry = 0 ORDER BY a.started_at DESC LIMIT 20`).bind(me.id),
     ]);
-    return json({ open: (open!.results as { id: string; kind: string; mode: string; title: string; started_at: number; total: number; done: number }[])
-      .map((a) => ({ id: a.id, kind: a.kind, mode: a.mode, title: a.title, date: new Date(a.started_at).toISOString(), total: a.total, done: a.done })) });
+    return json({ open: (open!.results as { id: string; kind: string; mode: string; title: string; started_at: number; deadline_at: number | null; total: number; done: number }[])
+      .map((a) => ({ id: a.id, kind: a.kind, mode: a.mode, title: a.title, date: new Date(a.started_at).toISOString(), left: a.deadline_at === null ? null : Math.max(0, Math.round((a.deadline_at - Date.now()) / 1000)), total: a.total, done: a.done })) });
   },
 
   "GET /api/study/history": async (c) => {
@@ -839,8 +851,9 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare(`SELECT date((a.counted_at + ${PKT}) / 1000, 'unixepoch') AS d, count(*) AS n, sum(CASE WHEN a.answer = s.answer THEN 1 ELSE 0 END) AS c
         FROM answers a JOIN served s ON s.id = a.question_id WHERE a.user_id = ? AND a.counted_at >= ? AND a.answer IS NOT NULL GROUP BY d`).bind(me.id, since),
       c.db.prepare("SELECT * FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL AND total > 0 AND retry = 0 ORDER BY finished_at DESC LIMIT 10").bind(me.id),
+      // A timed test comes first however many practice sets were opened since: its clock is running.
       c.db.prepare(`SELECT a.*, (SELECT count(*) FROM answers x WHERE x.attempt_id = a.id AND x.answer IS NOT NULL) AS done
-        FROM attempts a WHERE a.user_id = ? AND a.finished_at IS NULL ORDER BY a.started_at DESC LIMIT 1`).bind(me.id),
+        FROM attempts a WHERE a.user_id = ? AND a.finished_at IS NULL ORDER BY a.deadline_at IS NULL, a.started_at DESC LIMIT 1`).bind(me.id),
       c.db.prepare("SELECT count(*) AS n FROM bookmarks WHERE user_id = ?").bind(me.id),
       c.db.prepare("SELECT 1 FROM attempts WHERE user_id = ? AND kind = 'mini-mock' LIMIT 1").bind(me.id),
       // Everything the student has ever answered, and how long a question takes them lately.
@@ -909,7 +922,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       daily: series,
       bookmarks: (marks!.results[0] as { n: number }).n,
       mistakesToRetry: (wrong!.results[0] as { n: number } | undefined)?.n ?? 0,
-      resume: o ? { title: o.title, done: o.done, total: o.total, href: `/test?id=${o.id}` } : undefined,
+      resume: o ? { title: o.title, done: o.done, total: o.total, href: `/test?id=${o.id}`, left: o.deadline_at === null ? null : Math.max(0, Math.round((o.deadline_at - now) / 1000)) } : undefined,
       subjects: bank.subjects.map(({ name: s, chapters: order }) => {
         const names = [...new Set([...avail.filter((x) => x.subject === s).map((x) => x.chapter), ...sub(s).map((x) => x.chapter)])]
           .sort((x, y) => (order.indexOf(x) + 1 || 999) - (order.indexOf(y) + 1 || 999));
@@ -917,7 +930,8 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
           subject: s,
           chapters: names.map((ch) => {
             const mine = sub(s).filter((x) => x.chapter === ch);
-            return { chapter: ch, answered: mine.length, correct: mine.filter((x) => x.answer === x.key).length, available: avail.find((x) => x.subject === s && x.chapter === ch)?.n ?? 0 };
+            return { chapter: ch, answered: mine.length, correct: mine.filter((x) => x.answer === x.key).length, // Never fewer than answered: on the free plan the free pages' questions can be in here too.
+              available: Math.max(mine.length, avail.find((x) => x.subject === s && x.chapter === ch)?.n ?? 0) };
           }),
         };
       }),
@@ -940,7 +954,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const results = list!.results as { question_id: string; answer: number; at: number; tries: number }[];
     const qs = byId(served!.results);
     return json({
-      mistakes: results.filter((r) => qs.has(r.question_id) && (me.paid || qs.get(r.question_id)!.free))
+      mistakes: results.filter((r) => qs.has(r.question_id) && (me.paid || qs.get(r.question_id)!.free || isPublic(r.question_id)))
         .map((r) => ({ q: full(qs.get(r.question_id)!), chosen: r.answer, date: new Date(r.at).toISOString(), tries: r.tries })),
     });
   },
@@ -953,7 +967,7 @@ export const studyRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
       c.db.prepare(`SELECT * FROM served WHERE id IN (SELECT question_id FROM (${mine}))`).bind(me.id),
     ]);
     const qs = byId(served!.results);
-    return json({ bookmarks: (list!.results as { question_id: string }[]).map((r) => qs.get(r.question_id)).filter((q): q is Served => !!q && (me.paid || !!q.free)).map(full) });
+    return json({ bookmarks: (list!.results as { question_id: string }[]).map((r) => qs.get(r.question_id)).filter((q): q is Served => !!q && (me.paid || !!q.free || isPublic(q.id))).map(full) });
   },
 
   "POST /api/study/bookmark": async (c) => {

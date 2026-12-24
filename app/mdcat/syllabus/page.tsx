@@ -1,4 +1,5 @@
 import { PubMark } from "@/components/public/Mark";
+import Fold from "@/components/public/Fold";
 import Shell from "@/components/public/Shell";
 import { checkedText, data, faqData, ld, mdcat, next, patternHistory as history, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
@@ -110,14 +111,13 @@ export default function Syllabus() {
       <p className="note">Questions each chapter got in every UHS paper since 2008: <a href="/mdcat/chapter-wise-weightage">MDCAT chapter-wise weightage</a>. Marks, time and passing marks on one page: <a href="/mdcat/paper-pattern">MDCAT paper pattern</a>.</p>
 
       {subjects.map((s) => (
-        <section key={s.slug}>
-          <h2 className="with-mark"><PubMark subject={s.name} size="sm" />{s.name}: {s.chapters.length} chapters</h2>
+        <Fold key={s.slug} title={<><PubMark subject={s.name} size="sm" />{s.name}</>} note={`${s.chapters.length} chapters`}>
           <div className="pub-grid">
             {s.chapters.map((c, i) => (
               <a key={c.slug} className="tile wrap" href={`/mdcat/${s.slug}/${c.slug}`}><b>{i + 1}. {c.name}</b><em>{weight(s.name, c.name)}{c.total} MCQs to practice</em></a>
             ))}
           </div>
-        </section>
+        </Fold>
       ))}
 
       <p className="note">

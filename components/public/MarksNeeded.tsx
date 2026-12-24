@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { markProblem } from "@/lib/marks";
 
 type Group = { key: string; name: string; label: string; colleges: [string, number][] };
 
@@ -13,6 +14,7 @@ export default function MarksNeeded({ groups, weights, total, pass }: { groups: 
   const [g, setG] = useState(groups[0]!.key);
   const pct = (a: string, b: string) => { const x = parseFloat(a), y = parseFloat(b); return Number.isFinite(x) && Number.isFinite(y) && y > 0 && x >= 0 && x <= y ? (x / y) * 100 : null; };
   const f = pct(fsc, fscOf), m = pct(mat, matOf);
+  const bad = { f: markProblem(fsc, fscOf, "FSc or HSSC"), m: markProblem(mat, matOf, "Matric or SSC") };
   const ready = f !== null && m !== null;
   const floor = Math.ceil((total * pass) / 100);
   const need = (agg: number) => {
@@ -32,18 +34,20 @@ export default function MarksNeeded({ groups, weights, total, pass }: { groups: 
           <fieldset>
             <legend>FSc or HSSC ({weights.hssc}%)</legend>
             <div className="pair">
-              <label><span>Marks obtained</span><input inputMode="decimal" value={fsc} onChange={(e) => setFsc(e.target.value)} placeholder="e.g. 1000" aria-invalid={fsc !== "" && f === null} /></label>
+              <label><span>Marks obtained</span><input inputMode="decimal" value={fsc} onChange={(e) => setFsc(e.target.value)} placeholder="e.g. 1000" aria-invalid={!!bad.f} /></label>
               <span>out of</span>
               <label><span>Total marks</span><input inputMode="decimal" value={fscOf} onChange={(e) => setFscOf(e.target.value)} /></label>
             </div>
+            {bad.f && <small className="bad" role="alert">{bad.f}</small>}
           </fieldset>
           <fieldset>
             <legend>Matric or SSC ({weights.ssc}%)</legend>
             <div className="pair">
-              <label><span>Marks obtained</span><input inputMode="decimal" value={mat} onChange={(e) => setMat(e.target.value)} placeholder="e.g. 1100" aria-invalid={mat !== "" && m === null} /></label>
+              <label><span>Marks obtained</span><input inputMode="decimal" value={mat} onChange={(e) => setMat(e.target.value)} placeholder="e.g. 1100" aria-invalid={!!bad.m} /></label>
               <span>out of</span>
               <label><span>Total marks</span><input inputMode="decimal" value={matOf} onChange={(e) => setMatOf(e.target.value)} /></label>
             </div>
+            {bad.m && <small className="bad" role="alert">{bad.m}</small>}
           </fieldset>
           <fieldset>
             <legend>Your own target (optional)</legend>
