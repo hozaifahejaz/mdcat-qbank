@@ -10,6 +10,8 @@ export type UserRow = {
   area?: string | null; exams?: string | null;
   /* Set while an admin is testing the site as a student (testing() below). */
   test?: string | null;
+  /* When the free trial ends (startTrial below). NULL: never had one. Missing when the column couldn't be read. */
+  trial_ends_at?: number | null;
 };
 
 const BASE_COLUMNS = "id, name, email, email_verified_at, phone, password_hash, plan, plan_expires_at, role";
@@ -19,9 +21,9 @@ const BASE_COLUMNS = "id, name, email, email_verified_at, phone, password_hash, 
    left out for the next minute. An account read that way counts as it did before exams were chosen. */
 let plainUntil = 0;
 const withExams = () => Date.now() >= plainUntil;
-export const userColumns = () => (withExams() ? `${BASE_COLUMNS}, area, exams, test` : BASE_COLUMNS);
+export const userColumns = () => (withExams() ? `${BASE_COLUMNS}, area, exams, test, trial_ends_at` : BASE_COLUMNS);
 /* The same two columns for a query that joins users under another name (the session lookup). */
-export const examColumns = (prefix = "") => (withExams() ? `, ${prefix}area, ${prefix}exams, ${prefix}test` : "");
+export const examColumns = (prefix = "") => (withExams() ? `, ${prefix}area, ${prefix}exams, ${prefix}test, ${prefix}trial_ends_at` : "");
 export async function tolerant<T>(run: () => Promise<T>): Promise<T> {
   try {
     return await run();
@@ -124,11 +126,32 @@ export async function userForOAuth(db: D1Database, provider: Provider, p: OAuthP
 /* Admin accounts always have everything, with no end date, whatever the plan column says. */
 export const hasLifetimeAccess = (u: Pick<UserRow, "role">) => u.role === "admin";
 
-/* The plan in force now: a paid plan whose end date has passed counts as free. */
-export const effectivePlan = (u: Pick<UserRow, "plan" | "plan_expires_at" | "role" | "test">, now = Date.now()) =>
+/* The free trial: a new account gets everything a paid plan opens for its first 7 days, from the first time it signs in
+   (so an email address nobody confirmed never starts one). Once per account: trial_ends_at stays set after it ends.
+   Students who signed up before the trial existed got theirs in migration 0370. The plan column is left alone: the
+   trial is its own end date. */
+export const TRIAL_DAYS = 7;
+export async function startTrial(db: D1Database, userId: string, now = Date.now()): Promise<boolean> {
+  try {
+    const r = await db
+      .prepare(`UPDATE users SET trial_ends_at = ?1, trial_mailed_at = ?2 WHERE id = ?3 AND trial_ends_at IS NULL
+                AND role = 'student' AND plan = 'free'`)
+      .bind(now + TRIAL_DAYS * 86_400_000, now, userId)
+      .run();
+    return r.meta.changes > 0;
+  } catch {
+    return false; // the column isn't there yet (its migration didn't go through): no trial, everything else works
+  }
+}
+const onTrial = (u: { trial_ends_at?: number | null }, now: number) => !!u.trial_ends_at && u.trial_ends_at > now;
+
+/* The plan in force now: a paid plan whose end date has passed counts as free. "trial" is a free account in its trial:
+   it opens what a paid plan opens, but it is not a paid plan (no renewal price, no renewal reminder). */
+export const effectivePlan = (u: Pick<UserRow, "plan" | "plan_expires_at" | "role" | "test" | "trial_ends_at">, now = Date.now()) =>
   testing(u) ? (testing(u)!.plan === "free" ? "free" : "bundle") :
   hasLifetimeAccess(u) ? "bundle" :
-  u.plan !== "free" && (u.plan_expires_at === null || u.plan_expires_at > now) ? u.plan : "free";
+  u.plan !== "free" && (u.plan_expires_at === null || u.plan_expires_at > now) ? u.plan :
+  onTrial(u, now) ? "trial" : "free";
 
 /* The account as the pages see it (matches StudentUser in lib/user.ts, plus sign-in methods). */
 export async function publicUser(db: D1Database, u: UserRow, linked?: { provider: string }[]) {
@@ -145,7 +168,8 @@ export async function publicUser(db: D1Database, u: UserRow, linked?: { provider
     phone: u.phone ?? undefined,
     plan: effectivePlan(u),
     role: u.role,
-    planExpiresAt: u.plan_expires_at && !hasLifetimeAccess(u) && effectivePlan(u) !== "free" ? new Date(u.plan_expires_at).toISOString() : undefined,
+    planExpiresAt: effectivePlan(u) === "trial" ? new Date(u.trial_ends_at!).toISOString()
+      : u.plan_expires_at && !hasLifetimeAccess(u) && effectivePlan(u) !== "free" ? new Date(u.plan_expires_at).toISOString() : undefined,
     methods,
     ...chosen(u),
     ...(testing(u) ? { testing: true } : {}),

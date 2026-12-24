@@ -183,7 +183,7 @@ function Detail({ id, me, onClose, onChanged }: { id: string; me: AccountUser; o
           <label className="fld">
             <span>Plan</span>
             <select value={plan} onChange={(e) => { const p = e.target.value as AdminUser["plan"]; setP(p); if (p !== "free") setUntil(endFrom(u, p)); }} disabled={busy}>
-              {(Object.keys(planNames) as AdminUser["plan"][]).map((p) => <option key={p} value={p}>{planNames[p]}</option>)}
+              {(Object.keys(planNames).filter((p) => p !== "trial") as AdminUser["plan"][]).map((p) => <option key={p} value={p}>{planNames[p]}</option>)}
             </select>
           </label>
           {plan !== "free" && <label className="fld"><span>Ends on</span><input type="date" value={until} min={isoDay(new Date())} onChange={(e) => setUntil(e.target.value)} disabled={busy} /></label>}

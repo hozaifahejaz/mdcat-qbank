@@ -49,6 +49,7 @@ export const kindNames: Record<TestResult["kind"], string> = {
 
 export const planNames: Record<StudentUser["plan"], string> = {
   free: "Free plan",
+  trial: "Free trial",
   season: "3-month plan",
   bundle: "Full access",
   monthly: "1-month plan",

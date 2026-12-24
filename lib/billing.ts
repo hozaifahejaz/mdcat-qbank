@@ -7,7 +7,7 @@ import { prices } from "@/lib/site";
 import type { StudentUser } from "@/lib/user";
 
 /* "season" is the 3-month plan. The id is the one the accounts table has always used for the longer plan. */
-export type PlanId = Exclude<StudentUser["plan"], "free" | "bundle">;
+export type PlanId = Exclude<StudentUser["plan"], "free" | "trial" | "bundle">;
 export type Method = "card" | "transfer";
 /* How a transfer was sent. */
 export type Via = "bank" | "raast" | "jazzcash" | "easypaisa";
@@ -39,7 +39,7 @@ export function plansFor(u: { area?: string | null; exams?: string[] }): typeof 
 }
 
 /* What the free plan gives, in the same words everywhere. */
-export const freeItems = ["100 free questions", "One mini mock", "Every answer explained"];
+export const freeItems = ["7 days of full access", "Then 100 free questions", "Every answer explained"];
 export const paidItems = ["The full question bank, every chapter", "MDCAT, NUMS and AKU banks", "Full-length timed mocks", "Past papers", "My mistakes and bookmarks"];
 export const doctorItems = ["Every question in your exams' banks", "Five-option questions like the real papers", "Paper-by-paper timed mocks", "Every answer explained", "My mistakes and bookmarks"];
 export const paidItemsFor = (u: { area?: string | null }) => (u.area === "doctors" ? doctorItems : paidItems);

@@ -49,8 +49,8 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
               <div className="price"><small>Rs. </small>0</div>
               <a className="x3-btn x3-blue" href={startHref(id)}>Start free</a>
               <ul>
-                <li><Check />100 free questions</li>
-                <li><Check />One mini mock</li>
+                <li><Check />7 days of full access</li>
+                <li><Check />Then 100 free questions</li>
                 <li><Check />Every answer explained</li>
               </ul>
             </div>
