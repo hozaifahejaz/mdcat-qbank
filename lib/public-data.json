@@ -409,16 +409,16 @@
       "stem": "During conversion of one pyruvic acid to acetyl CoA, which is produced?",
       "options": [
        "One CO₂ and one NADH",
-       "Two ATP",
-       "One FADH2",
-       "Oxygen"
+       "Two ATP and one NADH",
+       "One FADH₂ and one CO₂",
+       "Oxygen and water"
       ],
       "answer": 0,
       "why": "When one pyruvic acid is changed to acetyl CoA, one CO₂ is removed and acetaldehyde is oxidised, which reduces one NAD⁺ to NADH. So each pyruvic acid gives one CO₂ and one NADH, or two of each per glucose.",
       "wrong": {
        "1": "No ATP is made at this stage. ATP comes from glycolysis, the Krebs cycle and chemiosmosis.",
-       "2": "FADH₂ is made in the Krebs cycle, when succinic acid is oxidised to fumaric acid.",
-       "3": "Oxygen is consumed at the end of the electron transport chain, never produced in respiration."
+       "2": "One CO₂ is released, but no FADH₂ is made here. FADH₂ is made in the Krebs cycle, when succinic acid is oxidised to fumaric acid.",
+       "3": "Oxygen is consumed at the end of the electron transport chain, never produced in respiration, and no water is made at this step."
       }
      },
      {
@@ -2166,10 +2166,10 @@
       "topic": "Enzymes",
       "stem": "The enzymes of glycolysis are located",
       "options": [
-       "bound to ribosomes",
+       "bound to the ribosomes",
        "inside the nucleus",
        "dissolved in the cytoplasm",
-       "in the cell wall"
+       "fixed in the cell wall"
       ],
       "answer": 2,
       "why": "Inside a cell, enzymes are found in different places according to the job they do. Many are dissolved in the cytoplasm, such as the enzymes of glycolysis. Others are bound to organelle membranes, such as those of the Krebs and Calvin cycles, and some are part of ribosomes.",
@@ -2811,16 +2811,16 @@
       "topic": "CO2 transport",
       "stem": "Inside red blood cells, CO₂ combines with water to form carbonic acid in the presence of",
       "options": [
-       "pepsin",
+       "carboxypeptidase",
        "carbonic anhydrase",
-       "rubisco",
+       "ribulose bisphosphate carboxylase",
        "trypsin"
       ],
       "answer": 1,
       "why": "About 72% of CO₂ travels as bicarbonate. CO₂ enters red blood cells and combines with water to form carbonic acid, CO₂ + H₂O → H₂CO₃, catalysed by the enzyme carbonic anhydrase. Carbonic acid then splits into H⁺ and HCO₃⁻.",
       "wrong": {
-       "0": "Pepsin is a protein-digesting enzyme of the stomach.",
-       "2": "Rubisco is a plant enzyme that fixes CO₂ in the Calvin cycle of photosynthesis.",
+       "0": "Carboxypeptidase is a protein-digesting enzyme from the pancreas, active in the small intestine.",
+       "2": "Ribulose bisphosphate carboxylase (rubisco) is a plant enzyme that fixes CO₂ in the Calvin cycle of photosynthesis.",
        "3": "Trypsin is a protein-digesting enzyme from the pancreas, active in the duodenum."
       }
      },
@@ -3194,9 +3194,9 @@
       "topic": "Third line of defence",
       "stem": "The third line of defence differs from the first two because it",
       "options": [
-       "is present at birth in full",
-       "consists only of skin and mucus",
-       "acts equally against all microbes",
+       "is fully present at birth and needs no exposure",
+       "consists only of skin, mucus and other barriers",
+       "acts in the same way against every microbe",
        "targets specific microbes and remembers them"
       ],
       "answer": 3,
@@ -4093,7 +4093,7 @@
       "topic": "Reactions of alcohols",
       "stem": "Which alcohol gives no colour change with acidified K₂Cr₂O₇?",
       "options": [
-       "Propan-1-ol",
+       "2-Methylpropan-1-ol",
        "Propan-2-ol",
        "2-Methylpropan-2-ol",
        "Ethanol"
@@ -4101,7 +4101,7 @@
       "answer": 2,
       "why": "Oxidation of an alcohol removes the hydrogen from the carbon carrying the –OH. 2-Methylpropan-2-ol, (CH₃)₃COH, is a tertiary alcohol: that carbon has no hydrogen. So it is not oxidized, and the dichromate stays orange.",
       "wrong": {
-       "0": "Propan-1-ol is a primary alcohol. It is oxidized to propanal and then propanoic acid, turning the solution green.",
+       "0": "2-Methylpropan-1-ol is a primary alcohol: its –OH is on an end carbon that carries two hydrogens. It is oxidized to 2-methylpropanal and then 2-methylpropanoic acid, turning the solution green.",
        "1": "Propan-2-ol is a secondary alcohol. It is oxidized to propanone, turning the solution green.",
        "3": "Ethanol is a primary alcohol. It is oxidized to ethanal and then ethanoic acid, turning the solution green."
       }
@@ -4900,10 +4900,10 @@
       "topic": "Shapes of orbitals",
       "stem": "What is the general shape of an orbital with ℓ = 2?",
       "options": [
-       "Spherical",
-       "Dumb-bell",
+       "Spherical (like a ball)",
+       "Dumb-bell (two lobes)",
        "Cloverleaf (double dumb-bell)",
-       "Linear"
+       "Linear (a straight line)"
       ],
       "answer": 2,
       "why": "The azimuthal quantum number ℓ fixes the shape of an orbital. ℓ = 2 means a d orbital, which has a cloverleaf, or double dumb-bell, shape with four lobes in most cases.",
@@ -8132,7 +8132,7 @@
       "stem": "Standard enthalpy changes are measured at",
       "options": [
        "0 °C and 1 atm.",
-       "298 K and 1 atm (101 kPa).",
+       "298 K and 101 kPa.",
        "273 K and 101 kPa.",
        "25 K and 1 atm."
       ],
@@ -10097,7 +10097,7 @@
        "an adverb",
        "an adjective",
        "the object",
-       "the subject (a noun)"
+       "the subject"
       ],
       "answer": 3,
       "why": "In \"To err is human\", the infinitive \"To err\" (to make mistakes) is what the sentence is about. It comes before the verb is and acts as its subject, so it works as a noun. A quick test: replace it with a noun, as in \"Error is human\".",
@@ -11470,14 +11470,14 @@
       "stem": "Read the passage and answer the question.\nDengue fever is spread by the bite of the female Aedes mosquito, which breeds in clean, still water such as that collected in flower pots, old tyres and water coolers. Unlike the mosquito that spreads malaria, it bites mostly during the day, especially in the early morning and late afternoon. Most patients recover with rest and fluids, but in a small number the platelet count falls sharply. Because there is no specific antiviral cure, prevention depends largely on removing breeding sites.\nIn the passage, the word \"sharply\" most nearly means:",
       "options": [
        "suddenly and steeply",
-       "painfully",
-       "slightly",
-       "slowly"
+       "in a painful way",
+       "only slightly",
+       "slowly and steadily"
       ],
       "answer": 0,
       "why": "When a number \"falls sharply\", it drops suddenly and by a large amount, as on a steep graph. The passage contrasts these patients with most who recover easily, so the fall in platelets is a serious, steep drop. Suddenly and steeply is the closest meaning.",
       "wrong": {
-       "1": "Sharp can describe pain, as in a sharp pain, but a platelet count is a number and cannot fall painfully.",
+       "1": "Sharp can describe pain, as in a sharp pain, but a platelet count is a number and cannot fall in a painful way.",
        "2": "Slightly means by a small amount, which is the opposite of sharply in this sense.",
        "3": "Slowly suggests a gradual drop, the opposite of a sudden, steep fall."
       }
@@ -12366,9 +12366,9 @@
       "topic": "Synonyms",
       "stem": "Choose the word closest in meaning to AMBIGUOUS.",
       "options": [
-       "completely certain",
-       "very ambitious",
-       "openly hostile",
+       "completely certain and clear",
+       "very ambitious and eager",
+       "openly hostile and rude",
        "open to more than one meaning"
       ],
       "answer": 3,
@@ -13012,9 +13012,9 @@
       "stem": "In the sentence below, the word \"deft\" most nearly means:\n\"Even after a twelve-hour operation, the surgeon's movements remained deft and precise.\"",
       "options": [
        "skilful and quick",
-       "clumsy",
-       "slow",
-       "hesitant"
+       "clumsy and awkward",
+       "slow and steady",
+       "hesitant and unsure"
       ],
       "answer": 0,
       "why": "Deft means skilful, neat and quick, especially in using the hands. The sentence says the surgeon's movements stayed deft \"and precise\" even after twelve hours, so the word must describe skilful, controlled movement. Skilful and quick is the closest meaning.",
@@ -13119,16 +13119,16 @@
       "topic": "Meaning from context",
       "stem": "In the sentence below, the word \"meagre\" most nearly means:\n\"The village's water supply was so meagre that families had to ration every bucket.\"",
       "options": [
-       "polluted",
+       "polluted and unsafe",
        "scanty; not enough",
-       "plentiful",
-       "far away"
+       "more than enough",
+       "located far away"
       ],
       "answer": 1,
       "why": "Meagre means small in amount and not enough. The families had to ration every bucket, which means they had to share out a limited supply carefully. This only makes sense if the water supply was scanty.",
       "wrong": {
        "0": "Polluted water is a problem of quality. Rationing every bucket points to a problem of quantity.",
-       "2": "Plentiful means more than enough, the opposite of meagre. With plenty of water there would be no need to ration it.",
+       "2": "More than enough is the meaning of plentiful, the opposite of meagre. With plenty of water there would be no need to ration it.",
        "3": "Meagre does not describe distance. A faraway source is a different problem from having too little water."
       }
      },
@@ -13191,10 +13191,10 @@
       "topic": "Meaning from context",
       "stem": "In the sentence below, the word \"reticent\" most nearly means:\n\"Mehwish was reticent about her achievements and rarely mentioned them, even to friends.\"",
       "options": [
-       "boastful",
-       "reserved; unwilling to speak",
-       "unaware",
-       "proud"
+       "boastful and loud",
+       "unwilling to talk",
+       "unaware of them",
+       "proud of herself"
       ],
       "answer": 1,
       "why": "Reticent means reserved, not willing to talk openly about oneself or one's feelings. Mehwish rarely mentioned her achievements, even to friends, which shows she did not like to talk about them. Reserved and unwilling to speak is the meaning.",
@@ -13967,7 +13967,7 @@
        "\"Washing hands reduces the spread of germs.\"",
        "\"Vaccines help the body build immunity.\"",
        "\"Smoking increases the risk of lung cancer.\"",
-       "\"Antibiotics cure viral infections such as the common cold.\""
+       "\"Antibiotics cure viral infections like colds.\""
       ],
       "answer": 3,
       "why": "Antibiotics kill or stop bacteria, but they have no effect on viruses. The common cold is caused by viruses, so antibiotics cannot cure it. Evidence and reasoning therefore show this belief to be false, while the other three are well supported.",
@@ -16570,7 +16570,7 @@
       "topic": "PN junction",
       "stem": "A light-emitting diode (LED) gives out light when it is:",
       "options": [
-       "Forward biased, as electrons and holes recombine at the junction",
+       "Forward biased, as electrons and holes recombine",
        "Reverse biased, as the depletion region widens",
        "Not connected, as it absorbs heat from the air",
        "Reverse biased beyond breakdown, as it melts"
@@ -91997,9 +91997,9 @@
      "topic": "Neuroglia",
      "stem": "Which of these is a function of neuroglia?",
      "options": [
-      "Conducting nerve impulses to effectors",
-      "Detecting stimuli as receptors",
-      "Releasing acetylcholine at synapses",
+      "Conducting nerve impulses from the CNS to effectors",
+      "Detecting stimuli as sensory receptors in the skin",
+      "Releasing acetylcholine into the synaptic cleft",
       "Supplying nutrients to neurons and removing wastes"
      ],
      "answer": 3,
@@ -92504,7 +92504,7 @@
      "topic": "Chemical nature",
      "stem": "Which hormone is a glycoprotein?",
      "options": [
-      "Insulin",
+      "Adrenocorticotropic hormone",
       "Thyroid-stimulating hormone",
       "Thyroxine",
       "Cortisol"
@@ -92512,7 +92512,7 @@
      "answer": 1,
      "why": "Glycoproteins are conjugated proteins: a protein joined to a carbohydrate group. Thyroid-stimulating hormone (TSH), follicle-stimulating hormone (FSH) and luteinizing hormone (LH) from the anterior pituitary are glycoprotein hormones. They are large and polar, so they cannot enter cells.",
      "wrong": {
-      "0": "Insulin is a peptide hormone, a chain of amino acids without a carbohydrate group.",
+      "0": "Adrenocorticotropic hormone (ACTH) is a peptide hormone, a chain of 39 amino acids without a carbohydrate group.",
       "2": "Thyroxine is an amino acid derivative made from tyrosine, not a glycoprotein.",
       "3": "Cortisol is a steroid hormone made from cholesterol by the adrenal cortex."
      }
@@ -92779,10 +92779,10 @@
      "topic": "Transplant",
      "stem": "The best kidney donor is usually a",
      "options": [
-      "genetically related person such as a parent or sibling",
+      "blood relative such as a parent or sibling",
       "co-worker with a different blood group",
       "unrelated friend with no tissue matching",
-      "person of any age without testing"
+      "person of any age, without any testing"
      ],
      "answer": 0,
      "why": "A genetically related person such as a parent, sibling or child is usually the best kidney donor. Relatives are more likely to share blood group and tissue type with the recipient, so the risk of the immune system rejecting the new kidney is lower.",
@@ -93002,16 +93002,16 @@
      "topic": "Halogenation of alkenes",
      "stem": "Decolourization of red-brown bromine solution is used as a test for",
      "options": [
-      "alkanes",
-      "alcohols",
+      "alkanes such as hexane",
+      "primary alcohols",
       "carbon–carbon unsaturation",
       "carboxylic acids"
      ],
      "answer": 2,
      "why": "When bromine solution is added to an alkene, bromine adds across the C=C double bond and its red-brown colour disappears at once. For example, ethene gives colourless 1,2-dibromoethane. This quick colour change is used to detect carbon–carbon unsaturation.",
      "wrong": {
-      "0": "Alkanes have no double bonds and do not decolourize bromine solution in the dark.",
-      "1": "Alcohols have no C=C bond and do not decolourize bromine. This is not a test for alcohols.",
+      "0": "Alkanes such as hexane have no double bonds and do not decolourize bromine solution in the dark.",
+      "1": "Primary alcohols have no C=C bond and do not decolourize bromine. This is not a test for alcohols.",
       "3": "Carboxylic acids are identified by tests such as fizzing with NaHCO₃, not by bromine."
      }
     },
@@ -93092,10 +93092,10 @@
      "topic": "Epoxidation",
      "stem": "Ethene reacts with oxygen over a silver catalyst to form a product that gives ethane-1,2-diol on acid hydrolysis. The product is",
      "options": [
-      "ethanol",
+      "ethanol (an alcohol)",
       "ethylene oxide (an epoxide)",
-      "ethanal",
-      "ethanoic acid"
+      "ethanal (an aldehyde)",
+      "ethanoic acid (acetic acid)"
      ],
      "answer": 1,
      "why": "Passing ethene and oxygen over a silver catalyst adds one oxygen atom across the double bond, giving ethylene oxide (epoxyethane). This is an epoxide, a three-membered ring of two carbons and one oxygen. Acid hydrolysis opens the strained ring to give ethane-1,2-diol, HOCH₂CH₂OH.",
@@ -94171,7 +94171,7 @@
      "options": [
       "is an orbital electron knocked out of the atom",
       "was stored inside the nucleus before the decay",
-      "is created in the nucleus when a neutron changes into a proton",
+      "is created when a neutron changes into a proton",
       "comes from a proton changing into a neutron"
      ],
      "answer": 2,
@@ -94677,10 +94677,10 @@
      "topic": "Other fuels",
      "stem": "When fats are respired, glycerol enters respiration as",
      "options": [
-      "acetyl CoA",
+      "acetyl coenzyme A",
       "glyceraldehyde 3-phosphate",
       "pyruvic acid",
-      "citric acid"
+      "citric acid in the Krebs cycle"
      ],
      "answer": 1,
      "why": "Fats are first hydrolysed into glycerol and fatty acids. Glycerol is converted to glyceraldehyde 3-phosphate (G3P), an intermediate of glycolysis, and enters there. Fatty acids are changed into acetyl CoA and enter the Krebs cycle.",
@@ -95831,7 +95831,7 @@
      "options": [
       "3 red : 1 white",
       "1 red : 2 pink : 1 white",
-      "all pink",
+      "all pink, like the parents",
       "3 pink : 1 white"
      ],
      "answer": 1,
@@ -95937,10 +95937,10 @@
      "topic": "Independent assortment",
      "stem": "How many kinds of gametes can a dihybrid RrYy plant produce?",
      "options": [
-      "Four: RY, Ry, rY and ry",
+      "Four: RY, Ry, rY, ry",
       "Two: R and r",
-      "Two: RY and ry",
-      "Sixteen"
+      "Two: RY and ry only",
+      "Sixteen, as in the Punnett square"
      ],
      "answer": 0,
      "why": "During gamete formation the R/r alleles separate independently of the Y/y alleles. Each gamete gets one allele of each gene, giving 2 × 2 = 4 kinds: RY, Ry, rY and ry, in equal proportions.",
@@ -96631,7 +96631,7 @@
      "options": [
       "progesterone from the corpus luteum",
       "oxytocin from the posterior pituitary",
-      "estrogen secreted by the growing Graafian follicle",
+      "estrogen from the growing Graafian follicle",
       "testosterone from the adrenal glands"
      ],
      "answer": 2,
@@ -101167,15 +101167,15 @@
      "topic": "Mechanism",
      "stem": "Sucrose is hydrolysed into glucose and fructose whether or not sucrase is present. This shows that enzymes",
      "options": [
-      "are consumed in the reaction",
+      "are used up during the reaction",
       "do not change the nature of the products",
-      "only work in acidic conditions",
-      "make reactions irreversible"
+      "work only in strongly acidic conditions",
+      "make the reaction go one way only"
      ],
      "answer": 1,
      "why": "An enzyme only speeds up a reaction; it does not change what the reaction makes. Sucrose is always hydrolysed into glucose and fructose, whether sucrase is present or not. Sucrase just makes this happen much faster.",
      "wrong": {
-      "0": "Enzymes are not consumed. They leave the reaction unaltered, but this example is about the products, not the enzyme.",
+      "0": "Enzymes are not used up. They leave the reaction unaltered, but this example is about the products, not the enzyme.",
       "2": "The sucrose example says nothing about pH. Optimum pH differs from one enzyme to another.",
       "3": "The example does not concern reversibility. It shows that the products are the same with or without the enzyme."
      }
@@ -101641,15 +101641,15 @@
      "stem": "Unlike eukaryotic membranes, the bacterial cell membrane lacks",
      "options": [
       "sterols such as cholesterol",
-      "phospholipids",
-      "proteins",
+      "phospholipids with fatty acid tails",
+      "transport proteins",
       "a lipid bilayer"
      ],
      "answer": 0,
      "why": "The bacterial cell membrane is a phospholipid bilayer with proteins, but unlike the membranes of eukaryotes it does not contain sterols such as cholesterol.",
      "wrong": {
-      "1": "Phospholipids are the main lipids of the bacterial membrane, forming its bilayer.",
-      "2": "The bacterial membrane contains many proteins, for example for transport and respiration.",
+      "1": "Phospholipids, with their fatty acid tails, are the main lipids of the bacterial membrane, forming its bilayer.",
+      "2": "The bacterial membrane contains many proteins, including transport proteins and the enzymes of respiration.",
       "3": "The bacterial membrane is a lipid bilayer, like other cell membranes."
      }
     },
@@ -101924,17 +101924,17 @@
      "topic": "Sperm structure",
      "stem": "The midpiece of a sperm contains",
      "options": [
-      "the acrosome",
-      "the nucleus",
-      "Golgi enzymes only",
+      "the acrosome and its enzymes",
+      "the nucleus with its chromosomes",
+      "Golgi bodies and stored enzymes",
       "mitochondria and a centriole"
      ],
      "answer": 3,
      "why": "The midpiece of a sperm contains mitochondria and a centriole. The mitochondria supply ATP for swimming, and the microtubules of the tail, called the axial filament, arise from the centriole.",
      "wrong": {
-      "0": "The acrosome is the cap on the head, not part of the midpiece.",
-      "1": "The nucleus with the genetic material is in the head of the sperm.",
-      "2": "The midpiece is not just a store of Golgi enzymes. Its key contents are mitochondria and a centriole."
+      "0": "The acrosome, with its enzymes, is the cap on the head, not part of the midpiece.",
+      "1": "The nucleus with its chromosomes is in the head of the sperm.",
+      "2": "The midpiece is not a store of Golgi bodies or enzymes. Its key contents are mitochondria and a centriole."
      }
     },
     {
@@ -102463,16 +102463,16 @@
      "topic": "Transgenic bacteria",
      "stem": "Which product made by transgenic bacteria is used to dissolve blood clots?",
      "options": [
-      "Erythropoietin",
+      "Erythropoietin (EPO)",
       "Tissue plasminogen activator",
-      "Interferon",
+      "Human growth hormone (HGH)",
       "Chymosin"
      ],
      "answer": 1,
      "why": "Transgenic bacteria are used to make many medicines from human genes. Tissue plasminogen activator (tPA) is one of them; it dissolves blood clots. Others include insulin, clotting factors, growth hormone, interferon and erythropoietin.",
      "wrong": {
-      "0": "Erythropoietin made by transgenic bacteria is used to treat anaemia, by stimulating red blood cell production.",
-      "2": "Interferon made by transgenic bacteria is used to treat some cancers.",
+      "0": "Erythropoietin (EPO) made by transgenic bacteria is used to treat anaemia, by stimulating red blood cell production.",
+      "2": "Human growth hormone made by transgenic bacteria is used to treat children who are not growing because of pituitary dwarfism.",
       "3": "Chymosin made by transgenic bacteria clots milk protein for cheese making."
      }
     },
@@ -102664,7 +102664,7 @@
       "produce spider silk proteins in milk",
       "kill insect pests inside cotton plants",
       "make milk like human breast milk",
-      "leach copper from ore and clean up mercury pollution"
+      "leach copper and clean up mercury spills"
      ],
      "answer": 3,
      "why": "Transgenic bacteria are also used to help the environment and mining. They can make enzymes that break down toxins into less harmful forms. They can also leach copper from ore, clean up mercury pollution and detect arsenic in drinking water.",
@@ -103803,7 +103803,7 @@
      "stem": "When finding the limiting reactant, after calculating the moles of each reactant, how is the limiting reactant identified?",
      "options": [
       "It is the reactant present in the larger mass.",
-      "It is the reactant that would produce the least amount of product.",
+      "It is the one that would give the least product.",
       "It is the reactant with the larger molar mass.",
       "It is the reactant written first in the equation."
      ],
@@ -104432,17 +104432,17 @@
      "topic": "Functional groups",
      "stem": "Which class of compounds has no functional group?",
      "options": [
-      "Alkenes",
+      "Alkenes and cycloalkenes",
       "Carboxylic acids",
       "Alkanes and cycloalkanes",
-      "Alcohols"
+      "Alcohols and phenols"
      ],
      "answer": 2,
      "why": "A functional group is an atom, group of atoms, or a double or triple bond that gives a compound its typical reactions. Alkanes and cycloalkanes contain only C–C and C–H single bonds, with no charges, polar groups or multiple bonds, so they have no functional group.",
      "wrong": {
-      "0": "The C=C double bond is the functional group of alkenes.",
+      "0": "The C=C double bond is the functional group of alkenes and cycloalkenes.",
       "1": "Carboxylic acids contain the –COOH (carboxyl) functional group.",
-      "3": "Alcohols contain the –OH (hydroxyl) functional group."
+      "3": "Alcohols and phenols contain the –OH (hydroxyl) functional group."
      }
     },
     {
@@ -104487,9 +104487,9 @@
      "stem": "Cyclohexene is best classified as",
      "options": [
       "alicyclic, homocyclic and unsaturated",
-      "heterocyclic and saturated",
-      "aromatic and unsaturated",
-      "open-chain and unsaturated"
+      "heterocyclic, alicyclic and saturated",
+      "aromatic, homocyclic and unsaturated",
+      "open-chain, branched and unsaturated"
      ],
      "answer": 0,
      "why": "Cyclohexene's ring is made only of carbon atoms, so it is homocyclic. It is a non-aromatic ring compound, so it is alicyclic. It contains a C=C double bond, so it is unsaturated.",
@@ -105937,7 +105937,7 @@
       "ΔH is positive, because the system releases heat to the surroundings",
       "ΔH is negative, because the temperature of the solution falls",
       "No energy change occurs; the cooling is due to evaporation",
-      "ΔH is positive, and the energy absorbed by the system comes from the water and the beaker"
+      "ΔH is positive, and the heat absorbed comes from the water and beaker"
      ],
      "answer": 3,
      "why": "Dissolving ammonium nitrate is endothermic, so ΔH is positive. The system (the dissolving salt) takes in heat from its surroundings, the water and the beaker. Losing that heat makes the surroundings, and so the beaker, feel cold.",
