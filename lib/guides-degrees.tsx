@@ -82,7 +82,7 @@ export const degreeGuides: Guide[] = [
   },
   {
     slug: "bds-in-pakistan",
-    title: "BDS in Pakistan: admission, MDCAT passing marks, merit and scope",
+    title: "BDS in Pakistan: admission, passing marks, merit and scope",
     description: `How to get BDS admission in Pakistan: ${entry.hssc}% in FSc pre-medical, ${mdcat.pass.bds}% in the MDCAT, how dental merit compares with MBBS, and what dentists do after the degree.`,
     answer: `BDS (dentistry) is a four-year degree followed by a one-year house job. You need ${entry.hssc}% in FSc pre-medical and only ${mdcat.pass.bds}% in the MDCAT, against ${mdcat.pass.mbbs}% for MBBS, and Punjab's public dental colleges are hard to get into: with only 235 open merit seats, their 2025-26 list closed at ${bdsMerit.at(-1)![2].toFixed(2)}%.`,
     updated: "2026-12-11",
@@ -166,7 +166,7 @@ export const degreeGuides: Guide[] = [
   },
   {
     slug: "dpt-in-pakistan",
-    title: "DPT in Pakistan: admission, MDCAT requirement, merit and scope",
+    title: "DPT in Pakistan: admission, merit, MDCAT and scope",
     description: "How to get DPT (Doctor of Physical Therapy) admission in Pakistan: when the MDCAT is required, the merit formula, last year's closing merit at KEMU, and what physiotherapists do.",
     answer: "DPT is a five-year degree in physiotherapy. Public colleges affiliated with UHS, such as KEMU, require a valid MDCAT and at least 60% in matric and FSc, with merit worked out as matric 10%, FSc 45% and MDCAT 45%. Some universities use their own test instead.",
     updated: "2026-12-11",
@@ -238,7 +238,7 @@ export const degreeGuides: Guide[] = [
   },
   {
     slug: "best-mdcat-apps-and-question-banks",
-    title: `Best MDCAT apps ${site.season}: Maqsad vs Nearpeer vs KIPS vs Markhor Prep`,
+    title: `Best MDCAT apps ${site.season}: Maqsad vs Nearpeer vs KIPS`,
     description: `An honest comparison of MDCAT preparation in Pakistan: Maqsad, Nearpeer, KIPS, STEP, MDCAT books and Markhor Prep, by price, questions, past papers and what each is best at.`,
     answer: `Pick by what you need. Maqsad and Nearpeer sell video courses with live classes (Rs 30,000 to 70,000 a batch). KIPS and STEP teach on campus. Markhor Prep is a question bank: ${mdcatQs}+ MDCAT MCQs, ${paperYears} solved UHS papers and an explanation for every option, for Rs ${prices.three} for three months.`,
     updated: "2026-12-11",
@@ -265,7 +265,7 @@ export const degreeGuides: Guide[] = [
 
         <h2>Where Markhor Prep is stronger</h2>
         <ul>
-          <li><b>Price:</b> three months costs Rs {prices.three}, a small part of a course fee. You can start with 100 free questions after signing up.</li>
+          <li><b>Price:</b> three months costs Rs {prices.three}, a small part of a course fee. A new account gets 7 days of full access free, then keeps 100 free questions.</li>
           <li><b>Real past papers, free:</b> every UHS MDCAT paper from 2008 to 2019 and 2022 to 2026 is solved with explanations on the open site, no account needed. <a href="/mdcat/past-papers">See them here</a>.</li>
           <li><b>Every option explained:</b> each question says why the right answer is right and why each wrong option is wrong, which is where marks are learned.</li>
           <li><b>Built on the syllabus:</b> questions are mapped to the official PMDC, NUMS and AKU syllabi chapter by chapter, and checked against the FSc textbooks.</li>
@@ -293,7 +293,7 @@ export const degreeGuides: Guide[] = [
   {
     slug: "mdcat-academy-or-online-preparation",
     title: "MDCAT academy or online preparation: which is better?",
-    description: "Should you join an MDCAT academy, take an online course or prepare at home? What each costs you in money and time, who each suits, and a home plan that works.",
+    description: "Should you join an MDCAT academy, take an online course or prepare at home? What each costs in money and time, who it suits, and a plan for home.",
     answer: "Join an academy if you need a fixed timetable or have not studied the FSc chapters. Prepare online or at home if you have covered the syllabus and need practice: most marks come from solving MCQs and past papers, not from more lectures.",
     updated: "2026-12-11",
     facts: [

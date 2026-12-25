@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import { faqData, ld, nums } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { firstFit, pageMeta } from "@/lib/public-meta";
 import { numsFee } from "@/lib/colleges";
 import { numsBds, numsFinal2025, numsLists2026, numsMbbs, numsMeritChecked, numsOverseas, numsQimsBalochistan } from "@/lib/merit-nums";
 import "../../landing-new.css";
@@ -16,7 +16,11 @@ const seats = numsMbbs.reduce((n, c) => n + c.seats, 0);
 
 export const metadata = pageMeta({
   title: "NUMS Merit List 2026-27: Closing Merit by College",
-  description: `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} at ${low.name} to ${fmt(last(top))} at ${top.name}. Every list, 2025-26 final merit, BDS and overseas seats.`,
+  description: firstFit([
+    `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} at ${low.name} to ${fmt(last(top))} at ${top.name}. Every list, 2025-26 final merit, BDS and overseas seats.`,
+    `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} to ${fmt(last(top))} by college. Every list, 2025-26 final merit, BDS and overseas seats.`,
+    `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} to ${fmt(last(top))} by college, with every earlier list.`,
+  ]),
   path: "/nums-mdcat/merit",
   updated: numsMeritChecked.date,
 });

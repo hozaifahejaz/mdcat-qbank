@@ -6,8 +6,12 @@ import { body, clientIp, fail, json, str } from "./http";
 import { rateLimit } from "./ratelimit";
 import { mailConfigured, messageEmail, sendMail } from "./mail";
 import { forgetReusedSessions, requireSession } from "./session";
-import { chosen, effectivePlan, userById } from "./users";
+import { chosen, userById } from "./users";
 import { type PlanPrices, planPrices } from "../lib/prices";
+
+/* How emails name a plan: "your 3-month plan". */
+const planNames: Record<PlanId, string> = { season: "3-month plan", monthly: "1-month plan" };
+const longDate = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
 
 /* Card payments through Whop. The checkout page asks /api/pay/start for a payment page made for this account and plan,
    the student pays there, and Whop sends them back to /account/billing?payment=pay_... . The plan opens when either
@@ -41,24 +45,41 @@ const VIA_NAMES: Record<Via, string> = { bank: "bank transfer", raast: "Raast", 
 /* A screenshot is shrunk in the browser before it is sent; this is the most the server keeps (about 500 KB of picture). */
 const PROOF_MAX = 700_000;
 
+/* Any trouble reaching Whop (an error answer, no answer at all, or an answer that isn't JSON) reads to the student
+   as the written "couldn't be opened" message, never as a general error. */
 async function whop<T>(env: Env, path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-  const res = await fetch(`${API}${path}`, {
-    method: init.method ?? "GET",
-    headers: { authorization: `Bearer ${env.WHOP_API_KEY}`, "content-type": "application/json" },
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
-  });
-  if (!res.ok) {
-    console.error("whop", path, res.status, (await res.text()).slice(0, 500));
-    throw fail(502, "pay_unavailable", "The payment page couldn't be opened. Please try again in a minute.");
+  const down = () => fail(502, "pay_unavailable", "The payment page couldn't be opened. Please try again in a minute, or pay by bank transfer.");
+  let res: Response;
+  try {
+    res = await fetch(`${API}${path}`, {
+      method: init.method ?? "GET",
+      headers: { authorization: `Bearer ${env.WHOP_API_KEY}`, "content-type": "application/json" },
+      body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    });
+  } catch (e) {
+    console.error("whop", path, "unreachable", e);
+    throw down();
   }
-  return res.json() as Promise<T>;
+  if (!res.ok) {
+    console.error("whop", path, res.status, (await res.text().catch(() => "")).slice(0, 500));
+    throw down();
+  }
+  try {
+    return (await res.json()) as T;
+  } catch {
+    console.error("whop", path, "not json");
+    throw down();
+  }
 }
 
 /* What this account pays for a plan right now: the plan's price for what it is preparing for (lib/prices.ts), less
    the renewal discount while a paid plan runs. `table` defaults to the pre-medical prices. */
-export const priceFor = (planId: PlanId, currentPlan: string, table?: PlanPrices) => {
+/* What a plan costs this account. heldPlan is the plan saved on the account (users.plan), not its effective plan:
+   it stays "season" or "monthly" after a paid plan ends, so anyone who has paid before renews at the discount,
+   while the plan runs or after (lib/site.ts, prices). The free week is "free" here and pays full price. */
+export const priceFor = (planId: PlanId, heldPlan: string, table?: PlanPrices) => {
   const price = table ? table[planId] : plans[planId].price;
-  return currentPlan === "season" || currentPlan === "monthly" ? Math.floor(price * (100 - prices.renewOff) / 100) : price;
+  return heldPlan === "season" || heldPlan === "monthly" ? Math.floor(price * (100 - prices.renewOff) / 100) : price;
 };
 /* The price table of an account as it is saved (never the admin's test). */
 const tableOf = (u: { area?: string | null; exams?: string | null; role?: string }) => { const c = chosen({ area: u.area, exams: u.exams }); return planPrices(c.area, c.exams); };
@@ -137,8 +158,8 @@ async function settle(env: Env, db: D1Database, paymentId: string, forUser?: str
     try {
       const u = await db.prepare("SELECT email, plan_expires_at FROM users WHERE id = ?").bind(userId).first<{ email: string | null; plan_expires_at: number | null }>();
       if (u?.email) {
-        const until = u.plan_expires_at ? ` It runs until ${new Date(u.plan_expires_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" })} and does not renew by itself.` : "";
-        const m = messageEmail("Your plan is open", `We received your card payment of Rs. ${Math.round(amount).toLocaleString("en-GB")} for the ${plans[planId].name} plan.${until}\n\nYour receipts are under Plan and billing in your account.`, "Start practicing", `${site.url}/dashboard`, site.name);
+        const until = u.plan_expires_at ? ` It runs until ${longDate(u.plan_expires_at)} and does not renew by itself.` : "";
+        const m = messageEmail("Your plan is open", `We received your card payment of Rs ${Math.round(amount).toLocaleString("en-GB")} for the ${planNames[planId]}.${until}\n\nYour receipts are under Plan and billing in your account.`, "Start practicing", `${site.url}/dashboard`, site.name);
         await sendMail(env, u.email, `Your ${site.name} receipt`, m.text, m.html, { replyTo: env.SUPPORT_EMAIL ?? site.supportEmail });
       }
     } catch (e) { console.error("receipt email failed", e); }
@@ -195,7 +216,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const u = await userById(db, s.user_id);
     if (!u) throw fail(401, "signed_out", "Please sign in.");
     if (u.plan !== "free" && u.plan_expires_at === null) throw fail(409, "lifetime", "Your account already has lifetime access.");
-    const amount = priceFor(planId, effectivePlan({ ...u, test: null }), tableOf(u));
+    const amount = priceFor(planId, u.plan, tableOf(u));
     const plan = plans[planId];
     const made = await whop<{ id: string; purchase_url?: string | null }>(env, "/checkout_configurations", {
       method: "POST",
@@ -255,11 +276,10 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const s = await requireSession(db, request);
     const u = await userById(db, s.user_id);
     if (!u) throw fail(401, "signed_out", "Please sign in.");
-    const current = effectivePlan({ ...u, test: null });
     const waiting = await db.prepare("SELECT count(*) AS n FROM transfers WHERE user_id = ? AND status = 'pending'").bind(u.id).first<{ n: number }>();
     return json({
       account: { bank: env.BANK_NAME ?? "", title: env.BANK_TITLE ?? "", number: env.BANK_ACCOUNT ?? "", iban: env.BANK_IBAN ?? "" },
-      amounts: { season: priceFor("season", current, tableOf(u)), monthly: priceFor("monthly", current, tableOf(u)) },
+      amounts: { season: priceFor("season", u.plan, tableOf(u)), monthly: priceFor("monthly", u.plan, tableOf(u)) },
       waiting: waiting?.n ?? 0,
     });
   },
@@ -285,14 +305,17 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     const recent = await db.prepare("SELECT sum(status = 'pending') AS waiting, count(*) AS today FROM transfers WHERE user_id = ? AND created_at > ?").bind(u.id, now - DAY).first<{ waiting: number | null; today: number }>();
     if ((recent?.waiting ?? 0) >= 2) throw fail(429, "waiting", "We are already checking a payment from you. Your plan opens as soon as it is approved.");
     if ((recent?.today ?? 0) >= 5) throw fail(429, "too_many", "That's a lot of uploads for one day. Please message support.");
-    const amount = priceFor(planId, effectivePlan({ ...u, test: null }), tableOf(u));
+    // The same screenshot sent again (by this account or another) is the same payment: it is already being checked.
+    const seen = await db.prepare("SELECT user_id, status FROM transfers WHERE proof = ? LIMIT 1").bind(proof).first<{ user_id: string; status: string }>();
+    if (seen) throw fail(409, "same_proof", seen.user_id === u.id ? "We already have this screenshot from you. Your plan opens as soon as it is checked." : "This screenshot was already sent for another account. Please send the screenshot of your own payment.");
+    const amount = priceFor(planId, u.plan, tableOf(u));
     const id = `tr_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
     await db.prepare("INSERT INTO transfers (id, user_id, plan, amount, via, reference, proof, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
       .bind(id, u.id, planId, amount, via, str(b.reference, 80), proof, now).run();
     // Tell the support inbox there is a payment to check. Never fails the upload.
     if (mailConfigured(env)) {
-      const m = messageEmail("A payment to check", `${u.name || "A student"} (${u.email ?? u.phone ?? u.id}) says they sent Rs. ${amount.toLocaleString("en-GB")} for ${plans[planId].name} by ${VIA_NAMES[via]}.`, "Open payments", `${origin}/admin/payments`, site.name);
-      await sendMail(env, env.SUPPORT_EMAIL ?? site.supportEmail, `Payment to check · Rs. ${amount.toLocaleString("en-GB")}`, m.text, m.html).catch((e) => console.error("transfer email failed", e));
+      const m = messageEmail("A payment to check", `${u.name || "A student"} (${u.email ?? u.phone ?? u.id}) says they sent Rs ${amount.toLocaleString("en-GB")} for ${plans[planId].name} by ${VIA_NAMES[via]}.`, "Open payments", `${origin}/admin/payments`, site.name);
+      await sendMail(env, env.SUPPORT_EMAIL ?? site.supportEmail, `Payment to check · Rs ${amount.toLocaleString("en-GB")}`, m.text, m.html).catch((e) => console.error("transfer email failed", e));
     }
     return json({ id });
   },
@@ -343,7 +366,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
         WHERE id = ?3 AND plan_expires_at IS NOT NULL`).bind(cut, now, t.user_id),
       db.prepare("DELETE FROM payments WHERE id = ?").bind(t.id),
       db.prepare("UPDATE transfers SET status = 'pending', decided_at = NULL, decided_by = NULL WHERE id = ?").bind(t.id),
-      db.prepare("INSERT INTO admin_log (actor_id, action, target, detail, created_at) VALUES (?, 'payment.undo', ?, ?, ?)").bind(me.id, t.user_id, `${plans[t.plan].name} · Rs. ${t.amount}`, now),
+      db.prepare("INSERT INTO admin_log (actor_id, action, target, detail, created_at) VALUES (?, 'payment.undo', ?, ?, ?)").bind(me.id, t.user_id, `${plans[t.plan].name} · Rs ${t.amount}`, now),
     ]);
     forgetReusedSessions();
     return json({ ok: true });
@@ -362,7 +385,7 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     if (!approve && note.length < 3) throw fail(400, "bad_note", "Write a short reason the student will see.");
     const now = Date.now();
     const mark = db.prepare("UPDATE transfers SET status = ?, note = ?, decided_at = ?, decided_by = ? WHERE id = ? AND status = 'pending'").bind(approve ? "approved" : "rejected", approve ? "" : note, now, me.id, t.id);
-    const logged = db.prepare("INSERT INTO admin_log (actor_id, action, target, detail, created_at) VALUES (?, ?, ?, ?, ?)").bind(me.id, approve ? "payment.approve" : "payment.reject", t.user_id, `${plans[t.plan].name} · Rs. ${t.amount} · ${VIA_NAMES[t.via]}${approve ? "" : ` · ${note}`}`, now);
+    const logged = db.prepare("INSERT INTO admin_log (actor_id, action, target, detail, created_at) VALUES (?, ?, ?, ?, ?)").bind(me.id, approve ? "payment.approve" : "payment.reject", t.user_id, `${plans[t.plan].name} · Rs ${t.amount} · ${VIA_NAMES[t.via]}${approve ? "" : ` · ${note}`}`, now);
     if (approve) {
       await db.batch([
         db.prepare("INSERT OR IGNORE INTO payments (id, user_id, plan, amount, currency, method, status, created_at) VALUES (?, ?, ?, ?, 'pkr', ?, 'paid', ?)").bind(t.id, t.user_id, t.plan, t.amount, t.via, now),
@@ -382,9 +405,10 @@ export const payRoutes: Record<string, (c: Ctx) => Promise<Response>> = {
     // Let the student know, when we can email them. Never fails the decision.
     const u = await userById(db, t.user_id);
     if (u?.email && mailConfigured(env)) {
+      const until = u.plan_expires_at ? ` It runs until ${longDate(u.plan_expires_at)} and does not renew by itself.` : "";
       const m = approve
-        ? messageEmail("Your plan is open", `We received your payment of Rs. ${t.amount.toLocaleString("en-GB")}. Your ${plans[t.plan].name} plan is open now.`, "Start practicing", `${origin}/dashboard`, site.name)
-        : messageEmail("We couldn't confirm your payment", `We couldn't match your payment of Rs. ${t.amount.toLocaleString("en-GB")}.\n\n${note}\n\nYou can upload it again from checkout, or reply to this email.`, "Open checkout", `${origin}/checkout?plan=${t.plan}`, site.name);
+        ? messageEmail("Your plan is open", `We received your payment of Rs ${t.amount.toLocaleString("en-GB")}. Your ${planNames[t.plan]} is open now.${until}\n\nYour receipts are under Plan and billing in your account.`, "Start practicing", `${origin}/dashboard`, site.name)
+        : messageEmail("We couldn't confirm your payment", `We couldn't match your payment of Rs ${t.amount.toLocaleString("en-GB")}.\n\n${note}\n\nYou can upload it again from checkout, or reply to this email.`, "Open checkout", `${origin}/checkout?plan=${t.plan}`, site.name);
       await sendMail(env, u.email, approve ? `Your ${site.name} plan is open` : `About your ${site.name} payment`, m.text, m.html, { replyTo: env.SUPPORT_EMAIL ?? site.supportEmail }).catch((e) => console.error("decision email failed", e));
     }
     return json({ ok: true });

@@ -15,8 +15,8 @@ const aku = mockFormats.aku;
 const all = aku.split.reduce((n, p) => n + p.count, 0);
 
 export const metadata = pageMeta({
-  title: "AKU Entry Test Preparation: MCQs for the Aga Khan MBBS Test",
-  description: `Practice MCQs for the AKU entry test, the Aga Khan University admission test for MBBS: ${size} questions in Biology, Chemistry, Physics and Mathematics reasoning, each with a full explanation.`,
+  title: "AKU Entry Test Preparation: QBank MCQs and Full Mocks",
+  description: `Practice for the Aga Khan University MBBS entry test: ${size} MCQs in Biology, Chemistry, Physics and maths reasoning, each fully explained.`,
   path: "/aku-test",
 });
 
@@ -37,7 +37,7 @@ export default function Aku() {
       path: "/aku-test",
       name: "AKU test",
       kicker: "Aga Khan University's own MBBS admission test",
-      h1: ["AKU Test QBank", "Science and Reasoning MCQs with Full Mocks"],
+      h1: ["AKU Entry Test QBank", "Science and reasoning MCQs, with full mocks"],
       lede: "Both sections covered, with every answer explained.",
       second: { label: "Test pattern", href: "/aku-test/pattern" },
       stats: [

@@ -79,6 +79,7 @@
 .nothing b { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
 .nothing p { margin: 0; max-width: 46ch; font-size: .875rem; }
 .nothing .dpill { margin-top: 8px; }
+.nothing-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 /* Quick start tiles */
 .quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -685,3 +686,7 @@
 /* The line at the top of the phone's Home */
 .m-today { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .875rem; color: var(--muted); }
 .m-today b { color: var(--ink); font-variant-numeric: tabular-nums; }
+/* The free week's days left, or a paid plan that ended (MobileHome PlanLine): one quiet row that opens Plan and billing. */
+.m-plan { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; font-size: .9375rem; }
+.m-plan .muted { font-size: .8125rem; }
+.m-plan:active { background: var(--bg); }

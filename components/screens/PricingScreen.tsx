@@ -32,7 +32,7 @@ export default function PricingScreen() {
               <p>One payment, no automatic charges.{site.payments ? "" : " Payments open soon."}</p>
             </div>
             {plan === "bundle" && <p className="hm-pay">Your account has full access, so there is nothing to buy.</p>}
-            <Plans plan={plan} href={inside ? { free: "/dashboard", month: "/checkout?plan=monthly", three: "/checkout?plan=season" } : { free: "/signup", month: buy("monthly"), three: buy("season") }} />
+            <Plans level="h2" plan={plan} href={inside ? { free: "/dashboard", month: "/checkout?plan=monthly", three: "/checkout?plan=season" } : { free: "/signup", month: buy("monthly"), three: buy("season") }} />
           </div>
         </section>
       </main>

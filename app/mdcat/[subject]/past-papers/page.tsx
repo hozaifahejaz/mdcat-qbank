@@ -4,7 +4,7 @@ import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
 import { signupHref } from "@/lib/exams";
 import { faqData, ld, paperPath, papers, subjectBySlug, subjects } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { pageMeta, titleFits } from "@/lib/public-meta";
 import { chapterPapers, chapterPapersPath } from "@/lib/chapter-papers";
 import "../../../landing-new.css";
 import "../../../public.css";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ subject: 
   const list = inPapers(s.name);
   const n = list.reduce((t, p) => t + p.samples.filter((q) => q.subject === s.name).length, 0);
   return pageMeta({
-    title: [`MDCAT ${s.name} Past Papers: Chapter-wise MCQs with Answers`, `MDCAT ${s.name} Past Papers: Chapter-wise, with Answers`, `MDCAT ${s.name} Past Papers, Chapter-wise`].find((x) => x.length <= 60)!,
+    title: [`MDCAT ${s.name} Past Papers: Chapter-wise MCQs with Answers`, `MDCAT ${s.name} Past Papers: Chapter-wise, with Answers`, `MDCAT ${s.name} Past Papers, Chapter-wise`].find(titleFits)!,
     description: `${n.toLocaleString("en-GB")} ${s.name} MCQs from ${list.length} UHS MDCAT papers (${list.at(-1)!.year} to ${list[0]!.year}), solved with full explanations and sorted by chapter, with the chapters tested most.`,
     path: `/mdcat/${s.slug}/past-papers`,
   });

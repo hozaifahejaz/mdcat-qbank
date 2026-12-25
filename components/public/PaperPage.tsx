@@ -3,7 +3,7 @@ import PaperDeck from "@/components/public/PaperDeck";
 import { paperPdf, paperPdfPage } from "@/lib/paper-pdfs";
 import PaperList, { paperHours } from "@/components/public/PaperList";
 import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { firstFit, pageMeta, titleFits } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 
 /* A whole past paper, free to solve: one player with a tab per subject and a whole-paper mixed tab, every question
@@ -18,8 +18,12 @@ const who = (p: PaperData) => {
 export const paperMeta = (p: PaperData) => {
   const w = who(p);
   return pageMeta({
-    title: `${w.body} MDCAT ${p.year} Question Paper and Answer Key (Solved)`,
-    description: `All ${p.samples.length} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}) with the answer key and a full explanation for each. Free to solve, with the chapter each question came from.`,
+    title: [`${w.body} MDCAT ${p.year} Past Paper with Answers and Explanations`, `${w.body} MDCAT ${p.year} Past Paper with Answers (Solved)`, `${w.body} MDCAT ${p.year} Past Paper with Answers`].find(titleFits) ?? `${w.body} MDCAT ${p.year} Solved Paper`,
+    description: firstFit([
+      `All ${p.samples.length} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}) with the answer key and a full explanation for each. Free to solve, chapter by chapter.`,
+      `All ${p.samples.length} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}) with the answer key and a full explanation for each. Free to solve.`,
+      `All ${p.samples.length} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}) with the answer key and a full explanation for each.`,
+    ]),
     path: w.path,
   });
 };

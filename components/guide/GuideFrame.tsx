@@ -73,7 +73,7 @@ export function titleParts(title: string): [string, string?] {
 }
 
 /* The blue panel that closes a public page, above the footer. */
-export function ClosePanel({ href = "/signup", title, text = "100 questions free, each with a full explanation. No card needed." }: { href?: string; title?: React.ReactNode; text?: string }) {
+export function ClosePanel({ href = "/signup", title, text = "7 days of full access free, then 100 questions free, each with a full explanation. No card needed." }: { href?: string; title?: React.ReactNode; text?: string }) {
   return (
     <section className="gd-close">
       <div className="x3-wrap">

@@ -11,6 +11,9 @@ export type StudentUser = {
      planExpiresAt, but it is not a paid plan: nothing to renew. */
   plan: "free" | "trial" | "season" | "bundle" | "monthly";
   planExpiresAt?: string /* ISO */;
+  /* A paid plan that has run out (plan is then "free"): which one, and when it ended. Buying again is a renewal. */
+  endedPlan?: "season" | "monthly";
+  planEndedAt?: string /* ISO */;
 };
 
 /* role is "student" for everyone except Markhor Prep staff (lib/qc.ts). */

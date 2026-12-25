@@ -8,6 +8,7 @@ import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
 import { go } from "@/components/Nav";
 import { type OpenAttempt, getOpenAttempt, readTestHref, startTest } from "@/lib/study";
+import { keepOpen, keptOpen } from "@/lib/open-copy";
 
 type State =
   | { kind: "loading" }
@@ -37,10 +38,21 @@ export default function TestScreen() {
           id = started.id;
           if (started.short) note = `Only ${started.count} question${started.count === 1 ? "" : "s"} match what you picked, so this set has ${started.count}.`;
           window.history.replaceState(null, "", `/test?id=${encodeURIComponent(id)}`);
-          if (started.attempt.items.length) return setState({ kind: "ready", attempt: started.attempt, note });
+          if (started.attempt.items.length) { keepOpen(started.attempt); return setState({ kind: "ready", attempt: started.attempt, note }); }
         }
-        const a = await getOpenAttempt(id);
+        let a: Awaited<ReturnType<typeof getOpenAttempt>>;
+        try {
+          a = await getOpenAttempt(id);
+        } catch (e) {
+          // Offline: a reload of a test opened in this tab carries on from this tab's copy (answers picked offline
+          // come back from the device in the player, and are sent once the connection is back).
+          const kept = e instanceof ApiError && e.status === 0 ? keptOpen(id) : null;
+          if (!kept) throw e;
+          a = kept;
+          note = "You're offline. Your answers are kept on this device and sent when you're back online.";
+        }
         if ("finished" in a) return go(`/review?id=${encodeURIComponent(a.id)}`, true);
+        keepOpen(a);
         if (!a.items.length) return setState({ kind: "problem", title: "These questions were taken down", text: "They're being fixed after a report. Start a new set from Practice.", pass: false });
         setState({ kind: "ready", attempt: a, note });
       } catch (e) {

@@ -8,7 +8,7 @@ import "@/app/app.css";
 import "@/app/landing-new.css";
 import "@/app/public.css";
 
-export const metadata: Metadata = plainMeta("Privacy", "What Markhor Prep collects, why, how long it is kept and how to have your data deleted.", "/privacy");
+export const metadata: Metadata = plainMeta("Privacy", "What Markhor Prep collects when you sign up and practice, why, who processes it, how long it is kept, and how to have all of it deleted.", "/privacy");
 
 export default function Page() {
   return (

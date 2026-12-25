@@ -4,6 +4,7 @@ import { SubjectMark } from "@/components/Marks";
 import Plans from "@/components/landing/Plans";
 import { crumbData, faqData, ld } from "@/lib/public";
 import { signupHref } from "@/lib/exams";
+import { freeOffer } from "@/lib/site";
 
 /* One page per test (/mdcat, /nums-mdcat, /aku-test), built 2026-12-01 in the home page's style: a centred hero for
    that test, its subjects and chapters, anything only that test needs, the
@@ -51,7 +52,7 @@ export default function ExamLanding({ d }: { d: ExamPageData }) {
             <a className="x3-btn x3-blue x3-big" href={start()}>Start free</a>
             <a className="x3-btn hm-ghost x3-big" href={d.second.href}>{d.second.label}</a>
           </div>
-          <small className="hm-proof"><span data-nosnippet>100 questions free. No card needed.</span></small>
+          <small className="hm-proof"><span data-nosnippet>{freeOffer.line}</span></small>
           <ul className="hm-stats">
             {d.stats.map((s) => <li key={s.s}><b>{s.b}</b> <span>{s.s}</span></li>)}
           </ul>

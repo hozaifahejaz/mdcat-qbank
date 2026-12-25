@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { MARKHOR, Markhor } from "@/components/Logo";
 import { site } from "@/lib/site";
 
@@ -91,6 +92,12 @@ function Scene() {
 }
 
 export default function NotFoundPage() {
+  /* Every address on the site is lower case, so /MDCAT or /Mdcat/Biology is a typed or pasted address: send it to the
+     page it means. The lower-case address has no capitals, so this can't loop. */
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    if (/[A-Z]/.test(pathname)) window.location.replace(pathname.toLowerCase() + search + hash);
+  }, []);
   return (
     <main className="nf">
       <style dangerouslySetInnerHTML={{ __html: css }} />

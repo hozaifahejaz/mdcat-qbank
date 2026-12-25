@@ -3,7 +3,7 @@ import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
 import { signupHref } from "@/lib/exams";
 import { faqData, ld, mdcat, subjects } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { pageMeta, titleFits } from "@/lib/public-meta";
 import { firstYear, lastYear, repeated, repeatedOf, solved } from "@/lib/repeated";
 import { site } from "@/lib/site";
 import { topicPath } from "@/lib/topics";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
   const r = repeatedOf((await params).subject)!;
   const top = r.topicRows.length ? r.topicRows.slice(0, 3).map((x) => x.t.name) : r.chapterRows.slice(0, 3).map((x) => x.c.name);
   return pageMeta({
-    title: `MDCAT ${r.s.name} Most Repeated MCQs and Topics (${solved.length} Papers)`,
+    title: [`MDCAT ${r.s.name} Most Repeated MCQs and Topics (${solved.length} Papers)`, `MDCAT ${r.s.name} Most Repeated MCQs (${solved.length} Papers)`].find(titleFits) ?? `MDCAT ${r.s.name} Most Repeated MCQs`,
     description: `The ${r.s.name} topics UHS asked again and again, ${firstYear} to ${lastYear}: ${top.join(", ")} and more, counted from ${solved.length} solved papers, with free MCQs and answers.`,
     path: `/mdcat/most-repeated-mcqs/${r.s.slug}`,
   });

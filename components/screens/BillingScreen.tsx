@@ -65,14 +65,19 @@ function Billing({ user }: { user: AccountUser }) {
 
   const trial = user.plan === "trial";
   const paid = user.plan !== "free" && !trial;
+  // A transfer waiting for its check: nothing more to buy until it is decided, so the student can't pay twice.
+  const checking = receipts?.find((r) => r.status === "pending");
+  const ended = !paid && !trial && user.endedPlan && user.planEndedAt ? { plan: user.endedPlan, at: user.planEndedAt } : null;
+  const renewing = isRenewal(user);
+  const cost = (id: "season" | "monthly") => (renewing ? renewPrice(plans[id].price) : plans[id].price);
   return (
     <div className="dgrid">
       <PageHead title="Plan and billing" />
       <AccountTabs active="/account/billing" />
       {back && <p className={back === "failed" ? "note-bad" : "note-good"} role="status">{backWords[back]}</p>}
-      {!back && receipts?.some((r) => r.status === "pending") && (
+      {!back && checking && (
         <p className="note-good" role="status">
-          Your payment sent on {day(receipts.find((r) => r.status === "pending")!.date)} is being checked. Your plan opens as soon as it is approved, usually within a few hours.
+          Your payment sent on {day(checking.date)} is being checked. Your plan opens as soon as it is approved, usually within a few hours.
         </p>
       )}
 
@@ -80,20 +85,22 @@ function Billing({ user }: { user: AccountUser }) {
         <section className={`dcard panel plan${paid ? "" : " free"}`} aria-labelledby="plan-h">
           <div className="panel-h">
             <h2 id="plan-h">Your plan</h2>
-            <span className={`badge ${paid ? "good" : ""}`}>{paid ? "Active" : trial ? "Trial" : "Free"}</span>
+            <span className={`badge ${paid ? "good" : checking ? "warn" : ""}`}>{paid ? "Active" : checking ? "Checking payment" : trial ? "Trial" : ended ? "Ended" : "Free"}</span>
           </div>
-          <p className="plan-name">{planNames[user.plan]}</p>
+          <p className="plan-name">{ended ? `${planNames[ended.plan]} ended` : planNames[user.plan]}</p>
           <p className="muted">
             {paid
               ? (user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. Nothing is charged automatically.</> : "Every question bank, mock and past paper, with no end date.")
-              : trial && user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. After that you keep 100 free questions.</>
+              : checking ? <>We are checking your payment of <b>{money(checking.amount)}</b>. Your plan opens as soon as it is approved, so there is nothing more to pay.</>
+              : trial && user.planExpiresAt ? <>Full access until <b>{fullDay(user.planExpiresAt)}</b>. After that you keep 100 free questions, and your answers and progress stay.</>
+              : ended ? <>Your plan ended on <b>{fullDay(ended.at)}</b>. Your answers and progress are kept, and 100 free questions stay open. Renewing costs {renewOff}% less.</>
               : "100 free questions, one mini mock and every answer explained."}
           </p>
           <div className="hello-ctas">
-            {/* Lifetime access (no end date) has nothing to buy. */}
-            {!paid && <a className="dpill dark" href="/checkout?plan=season">Get 3 months · {money(plans.season.price)}</a>}
-            {!paid && <a className="dpill light" href="/checkout?plan=monthly">1 month · {money(plans.monthly.price)}</a>}
-            {isRenewal(user.plan) && user.planExpiresAt && <a className="dpill dark" href={`/checkout?plan=${user.plan}`}>Renew · {money(renewPrice(plans[user.plan as "season" | "monthly"].price))}</a>}
+            {/* Lifetime access (no end date) has nothing to buy, and a payment being checked needs nothing more. */}
+            {!paid && !checking && <a className="dpill dark" href="/checkout?plan=season">{renewing ? "Renew 3 months" : "Get 3 months"} · {money(cost("season"))}</a>}
+            {!paid && !checking && <a className="dpill light" href="/checkout?plan=monthly">1 month · {money(cost("monthly"))}</a>}
+            {paid && renewing && user.planExpiresAt && <a className="dpill dark" href={`/checkout?plan=${user.plan}`}>Renew · {money(cost(user.plan as "season" | "monthly"))}</a>}
           </div>
         </section>
 

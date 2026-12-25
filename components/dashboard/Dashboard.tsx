@@ -94,7 +94,7 @@ export default function Dashboard() {
   const aside = narrow === false && user && data && coach ? <Coach data={data} onHide={() => toggleCoach(false)} /> : null;
   return (
     <Framed active="/dashboard" aside={aside}>
-      {user && data && narrow !== null ? narrow ? <MobileHome data={data} onChosen={again} /> : <Body data={data} name={user.name} free={user.plan === "free"} coachHidden={!coach} onShowCoach={() => toggleCoach(true)} onBank={setBank} onGoal={setGoal} onChosen={again} /> : <Skeleton />}
+      {user && data && narrow !== null ? narrow ? <MobileHome data={data} user={user} onChosen={again} /> : <Body data={data} name={user.name} free={user.plan === "free"} coachHidden={!coach} onShowCoach={() => toggleCoach(true)} onBank={setBank} onGoal={setGoal} onChosen={again} /> : <Skeleton />}
     </Framed>
   );
 }

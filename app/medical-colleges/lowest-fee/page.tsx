@@ -16,7 +16,7 @@ const pub = rows.filter((r) => r.c.kind === "public").sort((a, b) => a.f.year - 
 const rs = (n: number) => `Rs ${n.toLocaleString("en-GB")}`;
 
 export const metadata = pageMeta({
-  title: "Lowest Fee Private Medical Colleges in Pakistan 2026",
+  title: "Lowest Fee Private Medical Colleges in Pakistan 2026-27",
   description: `Private MBBS colleges ranked by the first-year fee they publish, from ${rs(priv[0]!.f.year)} at ${priv[0]!.c.name}. PMDC's cap is ${privateFee.cap}; public colleges cost from ${govFees[0]!.first.replace("About ", "about ")} a year.`,
   path: "/medical-colleges/lowest-fee",
   updated: "2026-12-15",

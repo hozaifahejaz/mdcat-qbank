@@ -38,7 +38,7 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
           <div className="x3-card x8-later" key={id}>
             <span className="x8-soonbadge">Coming soon</span>
             <h3>{area.name} opens soon.</h3>
-            <p>{fixed ? "Its prices will show here when it opens. You'll pay only for the tests you sit." : "Its prices will show here when it opens. Pre-medical is open now, with 100 questions free."}</p>
+            <p>{fixed ? "Its prices will show here when it opens. You'll pay only for the tests you sit." : "Its prices will show here when it opens. Pre-medical is open now, with 7 days free, then 100 questions free."}</p>
             <a className="x3-btn x3-blue" href={startHref(id)}>Start free</a>
           </div>
         ) : (
@@ -46,7 +46,7 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
             <div className="x3-card plan">
               <h3>Free</h3>
               <p>Try it first.</p>
-              <div className="price"><small>Rs. </small>0</div>
+              <div className="price"><small>Rs </small>0</div>
               <a className="x3-btn x3-blue" href={startHref(id)}>Start free</a>
               <ul>
                 <li><Check />7 days of full access</li>
@@ -57,24 +57,24 @@ export default function Pricing({ payments, soon = false }: { payments: boolean;
             <div className="x3-card plan">
               <h3>1 month</h3>
               <p>A last push before the paper.</p>
-              <div className="price"><small>Rs. </small>{rs(month)}</div>
+              <div className="price"><small>Rs </small>{rs(month)}</div>
               <a className="x3-btn x3-blue" href={startHref(id, "/checkout?plan=monthly")}>Get 1 month</a>
               <ul>
                 <li><Check />Every bank and mock</li>
                 <li><Check />30 days of full access</li>
-                <li><Check />Renew for {prices.renewOff}% less when it ends</li>
+                <li><Check />Renew for {prices.renewOff}% less, before or after it ends</li>
               </ul>
             </div>
             <div className="x3-card plan best">
               <span className="bolt" aria-hidden="true"><Markhor height={22} /></span>
               <h3>3 months</h3>
               <p>Time to cover the whole syllabus.</p>
-              <div className="price"><small>Rs. </small>{rs(three)}</div>
-              <span className="early">Rs. {rs(Math.round(three / 3))} a month{save > 0 ? `, ${save}% less than monthly` : ""}</span>
+              <div className="price"><small>Rs </small>{rs(three)}</div>
+              <span className="early">Rs {rs(Math.round(three / 3))} a month{save > 0 ? `, ${save}% less than monthly` : ""}</span>
               <a className="x3-btn x3-white" href={startHref(id, "/checkout?plan=season")}>Get 3 months</a>
               <ul>
                 {page.perks.map((p) => <li key={p}><Check />{p}</li>)}
-                <li><Check />Renew for {prices.renewOff}% less when it ends</li>
+                <li><Check />Renew for {prices.renewOff}% less, before or after it ends</li>
               </ul>
             </div>
           </div>

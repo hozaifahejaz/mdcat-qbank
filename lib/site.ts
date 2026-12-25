@@ -23,8 +23,18 @@ export const site = {
   examDate: "2027-08-15",
 };
 
+/* The free offer, in the same words everywhere: a new account's free week of full access (server/users.ts,
+   startTrial), then the free set of questions, which every test's bank holds at least this many of. */
+export const freeOffer = {
+  days: 7,
+  questions: 100,
+  line: "7 days of full access free, then 100 questions free. No card needed.",
+  short: "7 days free, then 100 questions",
+};
+
 /* The two paid plans, as the landing page shows them for pre-medical (lib/track-pages.ts keeps the same numbers).
-   Buying again while a plan is running, or after it has ended, is a renewal and costs renewOff percent less. */
+   Buying again while a paid plan is running, or any time after one has ended, is a renewal and costs renewOff percent
+   less (server/pay.ts, priceFor). The free week is not a paid plan. */
 export const prices = {
   three: "1,999",
   monthly: "799",

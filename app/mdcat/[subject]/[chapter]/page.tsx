@@ -5,7 +5,7 @@ import QuizDeck from "@/components/public/QuizDeck";
 import StudyDeck from "@/components/public/StudyDeck";
 import Notes from "@/components/public/Notes";
 import { data, faqData, ld, abs, papers, subjectBySlug, subjects } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { firstFit, pageMeta, titleFits } from "@/lib/public-meta";
 import { noteFor } from "@/lib/notes";
 import { topicPath, topicsOf } from "@/lib/topics";
 import "../../../landing-new.css";
@@ -37,10 +37,12 @@ function chapterDescription(subject: string, chapter: string, free: number, tota
   const years = papers.map((p) => p.chapters[subject]?.find((x) => x.chapter === chapter)?.n ?? 0).filter((n) => n > 0);
   const asked = years.reduce((t, n) => t + n, 0);
   const name = /^[A-Z][a-z]/.test(chapter) ? chapter[0]!.toLowerCase() + chapter.slice(1) : chapter;
-  const past = asked ? `${asked} ${name} ${asked === 1 ? "question" : "questions"} came in ${years.length} UHS MDCAT papers, ${papers.at(-1)!.year} to ${papers[0]!.year}. ` : "";
+  const q = asked === 1 ? "question" : "questions";
+  const past = asked ? `${asked} ${name} ${q} came in ${years.length} UHS MDCAT papers, ${papers.at(-1)!.year} to ${papers[0]!.year}. ` : "";
+  const brief = asked ? `${asked} ${q} came in ${years.length} UHS MDCAT papers since ${papers.at(-1)!.year}. ` : "";
   const also = aka.length ? ` Covers ${list(aka.slice(0, 2))}.` : "";
-  const d = `${past}Solve ${free} free with full explanations, then ${total} in the full bank.`;
-  return (d + also).length <= 160 ? d + also : d;
+  const d = `Solve ${free} free with full explanations, then ${total} in the full bank.`;
+  return firstFit([past + d + also, past + d, brief + d + also, brief + d, d + also, d]);
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
@@ -48,7 +50,9 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!f) return {};
   const aka = f.c.aka;
   return pageMeta({
-    title: [`${f.c.name} MCQs: ${aka.slice(0, 2).join(", ")} | MDCAT ${f.s.name}`, `${f.c.name} MCQs: ${aka[0]} | MDCAT ${f.s.name}`, `${f.c.name} MCQs with answers | MDCAT ${f.s.name}`, `${f.c.name} MCQs | MDCAT ${f.s.name}`, `${f.c.name} MCQs for MDCAT`].filter((t, i) => i > 1 || aka.length > i).find((t) => t.length <= 60) ?? `${f.c.name} MCQs for MDCAT`,
+    /* The title starts with the page's heading, so Google keeps it instead of writing its own; the older names of the
+       chapter follow when there is room. */
+    title: [`${f.c.name} MCQs for MDCAT ${f.s.name}: ${aka.slice(0, 2).join(", ")}`, `${f.c.name} MCQs for MDCAT ${f.s.name}: ${aka[0]}`, `${f.c.name} MCQs for MDCAT ${f.s.name}, with Answers`, `${f.c.name} MCQs for MDCAT ${f.s.name}`, `${f.c.name} MCQs for MDCAT`].filter((t, i) => i > 1 || aka.length > i).find(titleFits) ?? `${f.c.name} MCQs for MDCAT`,
     description: chapterDescription(f.s.name, f.c.name, f.c.samples.length, f.c.total, aka),
     path: `/mdcat/${f.s.slug}/${f.c.slug}`,
   });
@@ -76,7 +80,7 @@ export default async function Chapter({ params }: { params: Params }) {
     { q: `How many ${c.name} MCQs come in the MDCAT?`, a: inPaper > 0
       ? `${paperLine(inPaper, s.name)} The ${s.name} section has ${s.count} MCQs in all.`
       : `None of the UHS MDCAT ${data.paper.year} questions came from this chapter, but it is on the PMDC syllabus and can be tested in any year. The ${s.name} section has ${s.count} MCQs in all.` },
-    { q: `Where can I practice ${c.name} MCQs with answers?`, a: `This page has ${c.samples.length} free MCQs with answers and explanations. The full bank has ${c.total} questions on ${c.name}, and a free account opens 100 questions across the syllabus.` },
+    { q: `Where can I practice ${c.name} MCQs with answers?`, a: `This page has ${c.samples.length} free MCQs with answers and explanations. The full bank has ${c.total} questions on ${c.name}, and a free account gets 7 days of full access, then 100 free questions across the syllabus.` },
     { q: `How often does ${c.name} come in MDCAT past papers?`, a: years.length
       ? `${allPapers} ${allPapers === 1 ? "question" : "questions"} in ${years.length === sat ? `all ${sat}` : `${years.length} of the ${sat}`} UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year}, about ${Math.max(1, Math.round(allPapers / sat))} a paper. The most in one paper was ${peak}, in ${peakYears.length > 3 ? `${peakYears.length} papers` : list(peakYears)}.`
       : `No question in the UHS MDCAT papers from ${papers.at(-1)!.year} to ${papers[0]!.year} came from this chapter, but it is on the current syllabus and can be tested.` },

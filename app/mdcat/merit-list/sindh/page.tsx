@@ -18,7 +18,7 @@ const fmt = (n: number) => n.toFixed(2);
 
 export const metadata = pageMeta({
   title: "Sindh MBBS Merit List 2026-27: Closing Merit by District",
-  description: `Sindh MBBS closing merit 2026-27 by district: LUMHS's ${lumhs.length} districts closed between ${fmt(sindhRange.low)} and ${fmt(sindhRange.top)}. How district quota works at DUHS, JSMU, LUMHS, SMBBMU and PUMHSW.`,
+  description: `Sindh MBBS closing merit 2026-27 by district: LUMHS's ${lumhs.length} districts closed between ${fmt(sindhRange.low)} and ${fmt(sindhRange.top)}. How district quota works at DUHS, JSMU and LUMHS.`,
   path: "/mdcat/merit-list/sindh",
   updated: sindhChecked.date,
 });

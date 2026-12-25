@@ -7,6 +7,7 @@ import TrackMark from "./TrackMark";
 import { ExamMark } from "@/components/Marks";
 import { startHref } from "@/lib/exams";
 import { areaHref } from "@/lib/area-slugs";
+import { freeOffer } from "@/lib/site";
 
 /* The heart of experiment 4: "I'm preparing for ___". The blank is an area (medical college, engineering university,
    residency...). Until the visitor touches it, it turns through the areas so they can see the page adapt. Picking one
@@ -169,7 +170,7 @@ function AreaCard({ area, soon, pinned = false, cards }: { area: Area; soon: boo
       </ul>}
       <div className="x4-go">
         <a className="x3-btn x3-blue x3-big" href={startHref(area.id)}>Start free</a>
-        <small className="x3-proof">{soon && !area.exams.some((e) => e.live) ? (pinned ? `${area.name} is coming soon. Sign up free and start the day it opens.` : `${area.name} is coming soon. Pre-medical is open now, with 100 questions free.`) : "100 questions free. No card needed."}</small>
+        <small className="x3-proof">{soon && !area.exams.some((e) => e.live) ? (pinned ? `${area.name} is coming soon. Sign up free and start the day it opens.` : `${area.name} is coming soon. Pre-medical is open now: ${freeOffer.short} free.`) : freeOffer.line}</small>
         {!pinned && areaHref(area.id) !== "/" && <a className="x4-more" href={areaHref(area.id)}>Everything for {area.name.toLowerCase()}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>}
       </div>
     </div>

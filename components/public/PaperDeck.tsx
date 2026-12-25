@@ -59,9 +59,9 @@ export default function PaperDeck({ groups, title, more, all: allName = "Whole p
       <div className="qz-sub"><button type="button" className="qz-submit" data-qz-submit disabled>Submit</button></div>
       <div className="qz-foot">
         <button type="button" className="x3-btn hm-ghost" data-qz-prev>Previous</button>
-        <span className="qz-hint">Pick an answer, then check it.</span>
+        <span className="qz-hint">Pick an answer, then press Submit.</span>
         <button type="button" className="qz-pal" data-qz-pal aria-label="Navigator">Navigator</button>
-        <button type="button" className="x3-btn x3-blue" data-qz-main>Check answer</button>
+        <button type="button" className="x3-btn x3-blue" data-qz-main>Next question</button>
       </div>
       <div className="qz-done" hidden>
         <p className="qz-score"><b data-qz-score>0</b> <span data-pd-of>of {n} right</span></p>
@@ -89,7 +89,7 @@ var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),subs=cards.map(func
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),of=r.querySelector("[data-pd-of]"),ttl=r.querySelector("[data-pd-title]"),base=ttl.textContent;
 var L=[],go=[],cur=0,sel=[],ok=[],done=[],mode="",rev=null,ex=0,tick=0,left=0,exB=r.querySelector("[data-pd-exam]"),clock=r.querySelector("[data-pd-clock]"),prB=r.querySelector("[data-pd-print]"),bar=r.querySelector("[data-qz-bar]"),allB=r.querySelector("[data-qz-all]");
 var sub=r.querySelector("[data-qz-submit]"),subW=sub.parentNode,palB=r.querySelector("[data-qz-pal]"),ph=window.matchMedia("(max-width: 640px)");
-function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b> <span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
+function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b> "+(g?"":"<span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>")}
 var M=mem("paper"),D=M.d,qid=cards.map(function(c){return c.querySelector("ol.pick").dataset.q}),wrB=r.querySelector("[data-qz-wrong]"),anB=r.querySelector("[data-qz-anew]"),info=r.querySelector("[data-qz-info]"),lastP=r.querySelector("[data-qz-last]");D.n=r.getAttribute("aria-label");
 function pack(){var s={},d=[];qid.forEach(function(q,i){if(sel[i]!=null)s[q]=sel[i];if(done[i])d.push(q)});return{s:s,d:d,c:cur,m:mode,o:L.map(function(c){return qid[c]})}}
 function keep(){if(ex){D.e=pack();D.e.x=left}else{var p=pack();D.s=p.s;D.d=p.d;D.c=p.c;D.m=p.m;D.o=p.o}M.put()}
@@ -120,8 +120,8 @@ function show(i){cur=i;var c=L[i];cards.forEach(function(x,k){x.classList.toggle
 count.textContent="Question "+(i+1)+" of "+L.length;bar.style.width=(i+1)/L.length*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=go[i].getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+18;
 if(ex){main.disabled=false;main.textContent=i<L.length-1?"Next question":"Finish the paper";hint.textContent=sel[c]!=null?"Answer saved.":"Pick an answer, or move on."}
 else if(done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score";hint.textContent=ok[c]?"Right.":"Not quite. Read why below."}
-else{main.textContent="Check answer";main.disabled=sel[c]==null;hint.textContent="Pick an answer, then check it."}
-subW.hidden=!!(ex||done[c]);sub.disabled=sel[c]==null;if(ph.matches&&!ex&&!done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next":"See your score"}if(ph.matches){if(main.textContent==="Next question")main.textContent="Next";else if(main.textContent==="Finish the paper")main.textContent="Finish"}if(rev)main.textContent=rev.indexOf(i)<rev.length-1?(ph.matches?"Next":"Next wrong answer"):"Back to your score"}
+else{hint.textContent="Pick an answer, then press Submit."}
+subW.hidden=!!(ex||done[c]);sub.disabled=sel[c]==null;if(!ex&&!done[c]){main.disabled=false;main.textContent=i<L.length-1?"Next question":"See your score"}if(ph.matches){if(main.textContent==="Next question")main.textContent="Next";else if(main.textContent==="Finish the paper")main.textContent="Finish"}if(rev)main.textContent=rev.indexOf(i)<rev.length-1?(ph.matches?"Next":"Next wrong answer"):"Back to your score"}
 function pick(c,k){if(done[c])return;sel[c]=k;btns(c).forEach(function(b,j){b.classList.toggle("on",j===k)});if(ex)mark(cur);show(cur);keep()}
 function grade(c){var a=+cards[c].querySelector("ol.pick").dataset.a,bs=btns(c);done[c]=1;ok[c]=sel[c]===a;
 bs.forEach(function(b,j){b.classList.remove("on");if(j===a)b.classList.add("right");else if(j===sel[c])b.classList.add("wrong");b.disabled=true});
@@ -158,7 +158,7 @@ if(t.hasAttribute("data-qz-go")){rev=null;r.classList.remove("over");fin.hidden=
 if(t===prev){var b0=rev?rev[rev.indexOf(cur)-1]:cur-1;if(b0>=0)show(b0);return}
 if(t===main&&rev){var n0=rev[rev.indexOf(cur)+1];if(n0==null)finish();else show(n0);top();return}
 if(t===main&&ex){if(cur<L.length-1){show(cur+1);top()}else end();return}
-if(t===main){var c2=L[cur];if(!done[c2]&&(sel[c2]!=null||!ph.matches)){if(sel[c2]!=null)check(c2)}else if(cur<L.length-1){show(cur+1);top()}else{finish();top()}return}
+if(t===main){var c2=L[cur];if(!ex&&!done[c2]&&sel[c2]!=null){check(c2)}else if(cur<L.length-1){show(cur+1);top()}else{finish();top()}return}
 if(t.hasAttribute("data-qz-again"))reset()});
 r.addEventListener("keydown",function(e){if(e.target.closest("input,textarea,summary,[role=tab]"))return;var k=e.key.toUpperCase(),m="ABCD".indexOf(k),c=L[cur];if(m<0&&/^[1-4]$/.test(k))m=+k-1;
 if(m>=0&&m<btns(c).length&&!r.classList.contains("over")){pick(c,m);e.preventDefault()}else if(e.key==="Enter"&&e.target.tagName!=="A"&&!e.target.closest("ol.pick")&&e.target!==main){main.click();e.preventDefault()}});

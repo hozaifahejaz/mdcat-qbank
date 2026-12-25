@@ -8,12 +8,12 @@ import "@/app/app.css";
 import "@/app/landing-new.css";
 import "@/app/public.css";
 
-export const metadata: Metadata = plainMeta("Refunds", "When and how Markhor Prep refunds a paid plan.", "/refunds");
+export const metadata: Metadata = plainMeta("Refunds", "A full refund within 7 days of paying if you have opened fewer than 100 questions, plus double charges and plans that never opened. How to ask.", "/refunds");
 
 export default function Page() {
   return (
-    <LegalPage title="Refund policy" updated="21 November 2026">
-      <p>We want you to be sure before you pay, which is why there is a free plan to try {site.name} first. If a paid plan still isn&apos;t right for you, here is when you can get your money back.</p>
+    <LegalPage title="Refund policy" updated="25 December 2026">
+      <p>We want you to be sure before you pay, which is why every new account gets 7 days of full access free, with no card, before you decide. The free week costs nothing, so there is nothing to refund for it. If a paid plan still isn&apos;t right for you, here is when you can get your money back.</p>
 
       <h2>When you can get a refund</h2>
       <ul>
@@ -29,8 +29,8 @@ export default function Page() {
       </ul>
 
       <h2>How to ask</h2>
-      <p><a href="/contact?topic=payment">Send us a message</a> (topic: Payments and plans) from the email on your account, with the date you paid and how you paid. We usually answer within one working day, on your ticket page.</p>
-      <p>Approved refunds go back to the card or account you paid from within 14 working days. Your plan ends when the refund is made.</p>
+      <p><a href="/contact?topic=payment">Send us a message</a> (topic: Payments and plans) from the email on your account, with the date you paid and how you paid. We answer on your ticket page.</p>
+      <p>Approved refunds go back to the card or account you paid from within 14 working days: to your card for a card payment, or to the bank, JazzCash or Easypaisa account you sent a transfer from. Your plan ends when the refund is made.</p>
     </LegalPage>
   );
 }

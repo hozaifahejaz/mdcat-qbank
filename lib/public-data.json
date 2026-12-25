@@ -1,24 +1,24 @@
 {
  "made": "2026-12-02",
- "bank": 11835,
+ "bank": 12192,
  "banks": {
-  "aku": 5968,
-  "fsc1": 3576,
+  "aku": 5965,
+  "fsc1": 3574,
   "fsc2": 3305,
-  "mdcat": 9888,
+  "mdcat": 10246,
   "nums": 4287
  },
  "totals": {
-  "Biology": 1977,
-  "Chemistry": 1727,
-  "English": 814,
-  "Logical Reasoning": 606,
-  "Physics": 1226
+  "Biology": 2139,
+  "Chemistry": 1817,
+  "English": 832,
+  "Logical Reasoning": 624,
+  "Physics": 1296
  },
  "chapters": {
   "Biology": {
    "Acellular life": {
-    "total": 50,
+    "total": 55,
     "samples": [
      {
       "id": "BIO-0740",
@@ -293,7 +293,7 @@
     ]
    },
    "Bioenergetics": {
-    "total": 73,
+    "total": 76,
     "samples": [
      {
       "id": "BIO-1049",
@@ -568,7 +568,7 @@
     ]
    },
    "Biological molecules": {
-    "total": 139,
+    "total": 153,
     "samples": [
      {
       "id": "BIO-0931",
@@ -702,9 +702,9 @@
       "stem": "The empirical formula of carbohydrates is",
       "options": [
        "CnH2n+2",
-       "(CH2)nCOOH",
+       "(CH₂)nCOOH",
        "CnH2nO2N",
-       "C(H2O)n"
+       "C(H₂O)n"
       ],
       "answer": 3,
       "why": "Carbohydrates contain carbon, hydrogen and oxygen in the ratio 1:2:1, so they look like \"hydrated carbon\". Their empirical formula is C(H₂O)n, where n is the number of carbon atoms. Glucose, C₆H₁₂O₆, fits this with n = 6.",
@@ -843,7 +843,7 @@
     ]
    },
    "Biotechnology": {
-    "total": 92,
+    "total": 97,
     "samples": [
      {
       "id": "BIO-0458",
@@ -1118,7 +1118,7 @@
     ]
    },
    "Cell structure and function": {
-    "total": 127,
+    "total": 133,
     "samples": [
      {
       "id": "BIO-0773",
@@ -1393,7 +1393,7 @@
     ]
    },
    "Chromosomes and DNA": {
-    "total": 162,
+    "total": 177,
     "samples": [
      {
       "id": "BIO-0376",
@@ -1668,7 +1668,7 @@
     ]
    },
    "Coordination and control": {
-    "total": 292,
+    "total": 311,
     "samples": [
      {
       "id": "BIO-0105",
@@ -1943,7 +1943,7 @@
     ]
    },
    "Enzymes": {
-    "total": 86,
+    "total": 96,
     "samples": [
      {
       "id": "BIO-1002",
@@ -2218,7 +2218,7 @@
     ]
    },
    "Evolution": {
-    "total": 95,
+    "total": 99,
     "samples": [
      {
       "id": "BIO-0603",
@@ -2493,7 +2493,7 @@
     ]
    },
    "Homeostasis": {
-    "total": 184,
+    "total": 194,
     "samples": [
      {
       "id": "BIO-0001",
@@ -2768,7 +2768,7 @@
     ]
    },
    "Human physiology": {
-    "total": 308,
+    "total": 350,
     "samples": [
      {
       "id": "BIO-1307",
@@ -3043,7 +3043,7 @@
     ]
    },
    "Immunity": {
-    "total": 111,
+    "total": 116,
     "samples": [
      {
       "id": "BIO-0480",
@@ -3318,7 +3318,7 @@
     ]
    },
    "Inheritance": {
-    "total": 161,
+    "total": 174,
     "samples": [
      {
       "id": "BIO-0294",
@@ -3593,7 +3593,7 @@
     ]
    },
    "Reproduction": {
-    "total": 97,
+    "total": 105,
     "samples": [
      {
       "id": "BIO-0263",
@@ -3870,7 +3870,7 @@
   },
   "Chemistry": {
    "Alcohols and phenols": {
-    "total": 51,
+    "total": 55,
     "samples": [
      {
       "id": "CHE-0874",
@@ -4145,7 +4145,7 @@
     ]
    },
    "Aldehydes, ketones and carboxylic acids": {
-    "total": 92,
+    "total": 101,
     "samples": [
      {
       "id": "CHE-0922",
@@ -4420,7 +4420,7 @@
     ]
    },
    "Alkyl halides": {
-    "total": 48,
+    "total": 52,
     "samples": [
      {
       "id": "CHE-0870",
@@ -4695,7 +4695,7 @@
     ]
    },
    "Atomic structure": {
-    "total": 86,
+    "total": 92,
     "samples": [
      {
       "id": "CHE-0101",
@@ -4970,7 +4970,7 @@
     ]
    },
    "Chemical bonding": {
-    "total": 95,
+    "total": 105,
     "samples": [
      {
       "id": "CHE-0134",
@@ -5245,7 +5245,7 @@
     ]
    },
    "Chemical equilibrium": {
-    "total": 125,
+    "total": 129,
     "samples": [
      {
       "id": "CHE-0358",
@@ -5520,7 +5520,7 @@
     ]
    },
    "Electrochemistry": {
-    "total": 67,
+    "total": 70,
     "samples": [
      {
       "id": "CHE-0445",
@@ -5795,7 +5795,7 @@
     ]
    },
    "Fundamental concepts": {
-    "total": 91,
+    "total": 95,
     "samples": [
      {
       "id": "CHE-0163",
@@ -6070,7 +6070,7 @@
     ]
    },
    "Fundamental principles of organic chemistry": {
-    "total": 78,
+    "total": 83,
     "samples": [
      {
       "id": "CHE-0785",
@@ -6345,7 +6345,7 @@
     ]
    },
    "Industrial chemistry": {
-    "total": 88,
+    "total": 90,
     "samples": [
      {
       "id": "CHE-1148",
@@ -6620,7 +6620,7 @@
     ]
    },
    "Macromolecules": {
-    "total": 93,
+    "total": 95,
     "samples": [
      {
       "id": "CHE-1029",
@@ -6895,7 +6895,7 @@
     ]
    },
    "Organic chemistry": {
-    "total": 228,
+    "total": 238,
     "samples": [
      {
       "id": "CHE-0478",
@@ -7227,7 +7227,7 @@
     ]
    },
    "Periodic table and periodicity": {
-    "total": 73,
+    "total": 75,
     "samples": [
      {
       "id": "CHE-0046",
@@ -7502,7 +7502,7 @@
     ]
    },
    "Reaction kinetics": {
-    "total": 79,
+    "total": 84,
     "samples": [
      {
       "id": "CHE-0337",
@@ -7777,7 +7777,7 @@
     ]
    },
    "States of matter": {
-    "total": 143,
+    "total": 155,
     "samples": [
      {
       "id": "CHE-0227",
@@ -8052,7 +8052,7 @@
     ]
    },
    "Thermochemistry": {
-    "total": 82,
+    "total": 84,
     "samples": [
      {
       "id": "CHE-0286",
@@ -8327,7 +8327,7 @@
     ]
    },
    "Transition elements": {
-    "total": 50,
+    "total": 52,
     "samples": [
      {
       "id": "CHE-0768",
@@ -8602,7 +8602,7 @@
     ]
    },
    "p-block elements": {
-    "total": 108,
+    "total": 110,
     "samples": [
      {
       "id": "CHE-0539",
@@ -8877,7 +8877,7 @@
     ]
    },
    "s-block elements": {
-    "total": 50,
+    "total": 52,
     "samples": [
      {
       "id": "CHE-0713",
@@ -9154,7 +9154,7 @@
   },
   "English": {
    "Active and passive voice": {
-    "total": 47,
+    "total": 48,
     "samples": [
      {
       "id": "ENG-0215",
@@ -9429,7 +9429,7 @@
     ]
    },
    "Adverbs": {
-    "total": 38,
+    "total": 39,
     "samples": [
      {
       "id": "ENG-0125",
@@ -9704,7 +9704,7 @@
     ]
    },
    "Direct and indirect speech": {
-    "total": 40,
+    "total": 41,
     "samples": [
      {
       "id": "ENG-0232",
@@ -9979,7 +9979,7 @@
     ]
    },
    "Infinitives and gerunds": {
-    "total": 52,
+    "total": 54,
     "samples": [
      {
       "id": "ENG-0597",
@@ -10084,7 +10084,7 @@
       "answer": 1,
       "why": "A gerund is a verb form ending in -ing that works as a noun. In the sentence, swimming is the subject: it is the thing that \"is excellent exercise\". So swimming is the gerund.",
       "wrong": {
-       "0": "Is is the main verb of the sentence, a form of be. It is not an -ing form.",
+       "0": "\"Is\" is the main verb of the sentence, a form of be. It is not an -ing form.",
        "2": "Excellent is an adjective describing exercise.",
        "3": "Exercise is an ordinary noun here, the complement after is. It is not an -ing verb form."
       }
@@ -10254,7 +10254,7 @@
     ]
    },
    "Phrases, clauses and inversion": {
-    "total": 59,
+    "total": 60,
     "samples": [
      {
       "id": "ENG-0194",
@@ -10529,7 +10529,7 @@
     ]
    },
    "Prepositions": {
-    "total": 49,
+    "total": 50,
     "samples": [
      {
       "id": "ENG-0141",
@@ -10560,7 +10560,7 @@
        "since"
       ],
       "answer": 0,
-      "why": "In is used with years, months, seasons and other long periods, as in in May or in winter. 2008 is a year, so \"She was born in 2008\" is correct. A memory hook: at for clock times, on for days and dates, in for months and years.",
+      "why": "In is used with years, months, seasons and other long periods, as in \"in May\" or \"in winter\". 2008 is a year, so \"She was born in 2008\" is correct. A memory hook: at for clock times, on for days and dates, in for months and years.",
       "wrong": {
        "1": "On is used for days and dates, as in \"born on 3 March 2008\". A year on its own takes in.",
        "2": "At is used for exact clock times, as in at 5 p.m. It does not go with years.",
@@ -11354,7 +11354,7 @@
     ]
    },
    "Reading and figurative language": {
-    "total": 67,
+    "total": 70,
     "samples": [
      {
       "id": "ENG-0057",
@@ -11629,7 +11629,7 @@
     ]
    },
    "Sentence correction and spelling": {
-    "total": 84,
+    "total": 89,
     "samples": [
      {
       "id": "ENG-0464",
@@ -11935,7 +11935,7 @@
        "have been"
       ],
       "answer": 2,
-      "why": "The verb agrees with the main subject, not with a noun in a phrase that comes between them. The subject is quality, which is singular; \"of these medicines\" only describes it. So the singular verb is is correct.",
+      "why": "The verb agrees with the main subject, not with a noun in a phrase that comes between them. The subject is quality, which is singular; \"of these medicines\" only describes it. So the singular verb \"is\" is correct.",
       "wrong": {
        "0": "Are agrees with medicines, but medicines is inside the phrase \"of these medicines\". The subject is quality.",
        "1": "Were is plural and agrees with medicines. The real subject, quality, is singular.",
@@ -12009,7 +12009,7 @@
       "answer": 2,
       "why": "\"A number of\" means many or several, so it refers to more than one and takes a plural verb. \"A number of students are absent today\" means several students are absent. A memory hook: a number of = plural, the number of = singular.",
       "wrong": {
-       "0": "Is is singular. \"A number of students\" means many students, which needs a plural verb.",
+       "0": "\"Is\" is singular. \"A number of students\" means many students, which needs a plural verb.",
        "1": "Was is singular. \"A number of\" takes a plural verb.",
        "3": "\"Has been\" is singular. \"A number of\" would take \"have been\"."
       }
@@ -12027,7 +12027,7 @@
       "answer": 0,
       "why": "In sentences beginning with there, the verb agrees with the real subject that follows it. Here the real subject is \"many reasons\", which is plural. So \"There are many reasons for his failure\" is correct.",
       "wrong": {
-       "1": "Is is singular. The real subject, many reasons, is plural.",
+       "1": "\"Is\" is singular. The real subject, many reasons, is plural.",
        "2": "Was is singular. The real subject, many reasons, is plural, so it needs are.",
        "3": "\"Has been\" is singular. A plural subject would need \"have been\"."
       }
@@ -12097,7 +12097,7 @@
        "have been"
       ],
       "answer": 2,
-      "why": "Phrases such as \"along with\", \"as well as\" and \"together with\" add information but do not change the subject. The subject is still \"the teacher\", which is singular. So the singular verb is is correct.",
+      "why": "Phrases such as \"along with\", \"as well as\" and \"together with\" add information but do not change the subject. The subject is still \"the teacher\", which is singular. So the singular verb \"is\" is correct.",
       "wrong": {
        "0": "Are treats \"her students\" as part of the subject. Words after \"along with\" do not change the subject, teacher.",
        "1": "Were is plural. The subject, teacher, is singular.",
@@ -12135,7 +12135,7 @@
       "answer": 1,
       "why": "Nouns for things made of two matching parts, such as scissors, trousers, glasses and pliers, are treated as plural. They take a plural verb. So \"The scissors are on the table\" is correct.",
       "wrong": {
-       "0": "Is is singular. Scissors always takes a plural verb.",
+       "0": "\"Is\" is singular. Scissors always takes a plural verb.",
        "2": "Was is singular. Scissors takes a plural verb.",
        "3": "\"Has been\" is singular. Scissors would take \"have been\"."
       }
@@ -12171,7 +12171,7 @@
       "answer": 2,
       "why": "Physics and chemistry are two separate subjects joined by and, so together they form a plural subject. A plural subject takes a plural verb. So \"Physics and chemistry are both compulsory\" is correct.",
       "wrong": {
-       "0": "Is is singular. Two separate subjects joined by and need a plural verb.",
+       "0": "\"Is\" is singular. Two separate subjects joined by and need a plural verb.",
        "1": "Was is singular. The compound subject is plural.",
        "3": "\"Has been\" is singular. A plural subject would need \"have been\"."
       }
@@ -12179,7 +12179,7 @@
     ]
    },
    "Synonyms and antonyms": {
-    "total": 75,
+    "total": 74,
     "samples": [
      {
       "id": "ENG-0032",
@@ -12729,7 +12729,7 @@
     ]
    },
    "Transitional devices": {
-    "total": 48,
+    "total": 49,
     "samples": [
      {
       "id": "ENG-0163",
@@ -13004,7 +13004,7 @@
     ]
    },
    "Vocabulary in context": {
-    "total": 66,
+    "total": 69,
     "samples": [
      {
       "id": "ENG-0010",
@@ -13281,7 +13281,7 @@
   },
   "Logical Reasoning": {
    "Cause and effect": {
-    "total": 75,
+    "total": 76,
     "samples": [
      {
       "id": "LR-0116",
@@ -13556,7 +13556,7 @@
     ]
    },
    "Course of action": {
-    "total": 77,
+    "total": 79,
     "samples": [
      {
       "id": "LR-0197",
@@ -13831,7 +13831,7 @@
     ]
    },
    "Critical thinking": {
-    "total": 82,
+    "total": 83,
     "samples": [
      {
       "id": "LR-0232",
@@ -14106,7 +14106,7 @@
     ]
    },
    "Logical deductions": {
-    "total": 87,
+    "total": 91,
     "samples": [
      {
       "id": "LR-0349",
@@ -14381,7 +14381,7 @@
     ]
    },
    "Logical problems": {
-    "total": 91,
+    "total": 97,
     "samples": [
      {
       "id": "LR-0077",
@@ -14656,7 +14656,7 @@
     ]
    },
    "Patterns and sequences": {
-    "total": 194,
+    "total": 198,
     "samples": [
      {
       "id": "LR-0032",
@@ -14990,7 +14990,7 @@
   },
   "Physics": {
    "Alternating current": {
-    "total": 54,
+    "total": 55,
     "samples": [
      {
       "id": "PHY-0184",
@@ -15036,7 +15036,7 @@
        "At the positive peak",
        "At the negative peak",
        "At the zero (crossover) points",
-       "It changes at the same rate throughout."
+       "It changes at the same rate throughout"
       ],
       "answer": 2,
       "why": "The rate of change of a sine wave is given by the steepness of its graph. The curve is steepest where it crosses zero, so the voltage changes most rapidly at the zero (crossover) points. At the peaks the curve is momentarily flat, so the change is slowest there.",
@@ -15265,7 +15265,7 @@
     ]
    },
    "Circular motion": {
-    "total": 86,
+    "total": 89,
     "samples": [
      {
       "id": "PHY-0575",
@@ -15540,7 +15540,7 @@
     ]
    },
    "Current electricity": {
-    "total": 83,
+    "total": 89,
     "samples": [
      {
       "id": "PHY-0945",
@@ -15815,7 +15815,7 @@
     ]
    },
    "Electromagnetic induction": {
-    "total": 59,
+    "total": 62,
     "samples": [
      {
       "id": "PHY-0983",
@@ -16090,7 +16090,7 @@
     ]
    },
    "Electromagnetism": {
-    "total": 47,
+    "total": 50,
     "samples": [
      {
       "id": "PHY-6059",
@@ -16365,7 +16365,7 @@
     ]
    },
    "Electronics": {
-    "total": 34,
+    "total": 37,
     "samples": [
      {
       "id": "PHY-0228",
@@ -16640,7 +16640,7 @@
     ]
    },
    "Electrostatics": {
-    "total": 148,
+    "total": 157,
     "samples": [
      {
       "id": "PHY-0152",
@@ -16915,7 +16915,7 @@
     ]
    },
    "Fluid dynamics": {
-    "total": 55,
+    "total": 60,
     "samples": [
      {
       "id": "PHY-7164",
@@ -17190,7 +17190,7 @@
     ]
    },
    "Force and motion": {
-    "total": 130,
+    "total": 137,
     "samples": [
      {
       "id": "PHY-0564",
@@ -17503,7 +17503,7 @@
     ]
    },
    "Modern and nuclear physics": {
-    "total": 122,
+    "total": 130,
     "samples": [
      {
       "id": "PHY-0333",
@@ -17778,7 +17778,7 @@
     ]
    },
    "Thermodynamics": {
-    "total": 86,
+    "total": 90,
     "samples": [
      {
       "id": "PHY-0757",
@@ -18053,7 +18053,7 @@
     ]
    },
    "Vectors and equilibrium": {
-    "total": 37,
+    "total": 42,
     "samples": [
      {
       "id": "PHY-0510",
@@ -18328,7 +18328,7 @@
     ]
    },
    "Waves": {
-    "total": 201,
+    "total": 209,
     "samples": [
      {
       "id": "PHY-0069",
@@ -18603,7 +18603,7 @@
     ]
    },
    "Work and energy": {
-    "total": 84,
+    "total": 89,
     "samples": [
      {
       "id": "PHY-0626",
@@ -20231,7 +20231,7 @@
     "stem": "The main products of the Krebs cycle are",
     "options": [
      "glucose and oxygen",
-     "NADH and FADH2 (with CO2)",
+     "NADH and FADH₂ (with CO₂)",
      "ATP and G3P",
      "pyruvate and acetyl CoA"
     ],
@@ -25214,7 +25214,7 @@
      "subject": "Chemistry",
      "id": "CHE-9109",
      "topic": "Percentage yield",
-     "stem": "In the reaction 2H₂ + O₂ → 2H₂O, 4 g of hydrogen reacts completely with 32 g of oxygen, and 28 g of water is collected. What is the percentage yield? (H2 = 2, O₂ = 32, H₂O = 18 g mol⁻¹)",
+     "stem": "In the reaction 2H₂ + O₂ → 2H₂O, 4 g of hydrogen reacts completely with 32 g of oxygen, and 28 g of water is collected. What is the percentage yield? (H₂ = 2, O₂ = 32, H₂O = 18 g mol⁻¹)",
      "options": [
       "63.6%",
       "77.8%",
@@ -27346,17 +27346,17 @@
      "topic": "Carbohydrates",
      "stem": "Which general formula represents the monosaccharides?",
      "options": [
-      "(CH2O)n",
+      "(CH₂O)n",
       "CnH2n+2",
-      "Cn(H2O)n−1",
-      "(C6H10O5)n"
+      "Cn(H₂O)n−1",
+      "(C₆H₁₀O₅)n"
      ],
      "answer": 0,
-     "why": "Carbohydrates contain carbon, hydrogen and oxygen, with hydrogen and oxygen in the same 2 to 1 ratio as in water, which is where the name hydrated carbon comes from. For the simple sugars, the monosaccharides, the general formula is (CH2O)n, where n is a whole number from 3 to 7. With n = 3 the sugar is a triose, C₃H₆O₃, such as glyceraldehyde. With n = 5 it is a pentose, C₅H₁₀O₅, such as ribose. With n = 6 it is a hexose, C₆H₁₂O₆, such as glucose and fructose. A disaccharide has lost one water molecule, so its formula is C₁₂H₂₂O₁₁.",
+     "why": "Carbohydrates contain carbon, hydrogen and oxygen, with hydrogen and oxygen in the same 2 to 1 ratio as in water, which is where the name hydrated carbon comes from. For the simple sugars, the monosaccharides, the general formula is (CH₂O)n, where n is a whole number from 3 to 7. With n = 3 the sugar is a triose, C₃H₆O₃, such as glyceraldehyde. With n = 5 it is a pentose, C₅H₁₀O₅, such as ribose. With n = 6 it is a hexose, C₆H₁₂O₆, such as glucose and fructose. A disaccharide has lost one water molecule, so its formula is C₁₂H₂₂O₁₁.",
      "wrong": {
       "1": "CnH2n+2 is the general formula of the alkanes.",
       "2": "One water short, as in C₁₂H₂₂O₁₁, describes a disaccharide.",
-      "3": "(C6H10O5)n is the formula of starch and cellulose."
+      "3": "(C₆H₁₀O₅)n is the formula of starch and cellulose."
      }
     },
     {
@@ -34294,7 +34294,7 @@
       "are"
      ],
      "answer": 0,
-     "why": "A shoal of fish is a collective noun phrase, and the subject is shoal, which is singular. So it takes a singular verb: A shoal of fish has been caught. The noun fish in the of-phrase does not change the number of the subject. Have and are are plural forms, and had have is not a correct form.",
+     "why": "A shoal of fish is a collective noun phrase, and the subject is shoal, which is singular. So it takes a singular verb: A shoal of fish has been caught. The noun fish in the of-phrase does not change the number of the subject. \"Have\" and \"are\" are plural forms, and \"had have\" is not a correct form.",
      "wrong": {
       "1": "Have is plural, but shoal is singular.",
       "2": "Had have is not a correct verb form.",
@@ -34522,7 +34522,7 @@
       "is cold"
      ],
      "answer": 3,
-     "why": "The subject the days and nights is two nouns joined by and, so it is plural and needs the plural verb are: In winter, the days and nights are cold. In winter is a correct introductory phrase, and the days and and nights are correct. The error is the singular verb is.",
+     "why": "The subject the days and nights is two nouns joined by and, so it is plural and needs the plural verb are: In winter, the days and nights are cold. \"In winter\" is a correct introductory phrase, and \"the days\" and \"and nights\" are correct. The error is the singular verb is.",
      "wrong": {
       "0": "In winter is a correct introductory phrase.",
       "1": "The days is correct.",
@@ -36482,7 +36482,7 @@
      "subject": "Chemistry",
      "id": "CHE-11686",
      "topic": "Order of reaction",
-     "stem": "For the reaction 2NO + O₂ → 2NO₂, rate = k[NO]²[O2]. The overall order is:",
+     "stem": "For the reaction 2NO + O₂ → 2NO₂, rate = k[NO]²[O₂]. The overall order is:",
      "options": [
       "1",
       "2",
@@ -38276,10 +38276,10 @@
       "has"
      ],
      "answer": 0,
-     "why": "The sentence describes a single completed event in the past, so the passive needs the simple past form of be. The subject, it, is singular, so the form is was: \"the first time it was ever ploughed.\" Were is plural, is is present tense, and has would need a past participle such as been to make a passive.",
+     "why": "The sentence describes a single completed event in the past, so the passive needs the simple past form of be. The subject, it, is singular, so the form is was: \"the first time it was ever ploughed.\" \"Were\" is plural, \"is\" is present tense, and \"has\" would need a past participle such as been to make a passive.",
      "wrong": {
       "1": "Were is used with plural subjects, but it is singular.",
-      "2": "Is is present tense, but the event is in the past.",
+      "2": "\"Is\" is present tense, but the event is in the past.",
       "3": "Has would need \"been\" to make a passive."
      }
     },
@@ -40318,13 +40318,13 @@
      "topic": "Rate determining step",
      "stem": "A reaction takes place in two steps. Slow: PCl₅ + H₂O → POCl₃ + 2HCl. Fast: POCl₃ + 3H₂O → H₃PO₄ + 3HCl. What is the rate equation?",
      "options": [
-      "Rate = k[PCl5][H2O]",
-      "Rate = k[POCl3][H2O]³",
-      "Rate = k[PCl5][H2O]⁴",
-      "Rate = k[H3PO4][HCl]⁵"
+      "Rate = k[PCl₅][H₂O]",
+      "Rate = k[POCl₃][H₂O]³",
+      "Rate = k[PCl₅][H₂O]⁴",
+      "Rate = k[H₃PO₄][HCl]⁵"
      ],
      "answer": 0,
-     "why": "When a reaction goes in several steps, the overall rate cannot be faster than the slowest step, just as a queue moves at the speed of its slowest point. The slowest step is called the rate determining step, and the rate equation is written from the molecules that take part in it. Here the slow step involves one molecule of PCl₅ and one molecule of water, so rate = k[PCl5][H2O], and the reaction is second order overall. The fast step that follows does not affect the rate. The overall equation, with four molecules of water, cannot be used to write the rate law, and products never appear in it.",
+     "why": "When a reaction goes in several steps, the overall rate cannot be faster than the slowest step, just as a queue moves at the speed of its slowest point. The slowest step is called the rate determining step, and the rate equation is written from the molecules that take part in it. Here the slow step involves one molecule of PCl₅ and one molecule of water, so rate = k[PCl₅][H₂O], and the reaction is second order overall. The fast step that follows does not affect the rate. The overall equation, with four molecules of water, cannot be used to write the rate law, and products never appear in it.",
      "wrong": {
       "1": "This is the fast step, which does not control the rate.",
       "2": "The overall equation does not give the orders; the slow step does.",
@@ -46490,7 +46490,7 @@
      "answer": 0,
      "why": "An adjective forms its comparative in one of two ways, never both at once. Short adjectives of one syllable add er: wide becomes wider, tall becomes taller. Longer adjectives take more in front: more beautiful, more difficult. Putting more before a word that already ends in er gives a double comparative, which is an error. The sentence should read: this road is wider than the one near our school. The same rule applies to superlatives, so the most tallest is wrong and the tallest is right. Than the one is correct, since one stands for road and avoids repeating it.",
      "wrong": {
-      "1": "This road is is correct.",
+      "1": "\"This road is\" is correct.",
       "2": "Than the one is the correct way to complete the comparison.",
       "3": "Near our school is a correct phrase of place."
      }
@@ -47240,7 +47240,7 @@
      "subject": "Biology",
      "id": "BIO-9606",
      "topic": "Loop of Henle",
-     "stem": "Which part of the nephron is not permeable to water?",
+     "stem": "Which part of the nephron is NOT permeable to water?",
      "options": [
       "Proximal convoluted tubule",
       "Descending limb of the loop of Henle",
@@ -58104,7 +58104,7 @@
      "subject": "Chemistry",
      "id": "CHE-9834",
      "topic": "Denatured alcohol",
-     "stem": "Which substance is not used to denature ethanol?",
+     "stem": "Which substance is NOT used to denature ethanol?",
      "options": [
       "Methanol",
       "Lactic acid",
@@ -58332,7 +58332,7 @@
      "subject": "Chemistry",
      "id": "CHE-9846",
      "topic": "Nucleic acids",
-     "stem": "Which base is not found in DNA?",
+     "stem": "Which base is NOT found in DNA?",
      "options": [
       "Adenine",
       "Guanine",
@@ -62888,7 +62888,7 @@
      "subject": "Chemistry",
      "id": "CHE-9954",
      "topic": "Nucleic acids",
-     "stem": "Which base is not found in RNA?",
+     "stem": "Which base is NOT found in RNA?",
      "options": [
       "Cytosine",
       "Adenine",
@@ -64188,7 +64188,7 @@
       "The boy was afraid of going to the dentist."
      ],
      "answer": 3,
-     "why": "The adjective afraid is followed by of: afraid of the dark, afraid of dogs, afraid of failing. Since of is a preposition, a verb after it takes the ing form, so we say afraid of going. Other adjectives of feeling with the same preposition are frightened of, scared of, proud of, ashamed of, tired of and fond of. Off, with a double f, is a different word, meaning away from or not on, and is a common misspelling of of. Afraid can also take an infinitive, as in afraid to go, but never on or by.",
+     "why": "The adjective afraid is followed by of: afraid of the dark, afraid of dogs, afraid of failing. Since of is a preposition, a verb after it takes the ing form, so we say afraid of going. Other adjectives of feeling with the same preposition are frightened of, scared of, proud of, ashamed of, tired of and fond of. Off, with a double f, is a different word, meaning away from or not on, and is a common misspelling of \"of\". Afraid can also take an infinitive, as in afraid to go, but never on or by.",
      "wrong": {
       "0": "Off is a different word from of.",
       "1": "On is not used after afraid.",
@@ -68501,7 +68501,7 @@
       "A person whose job is to calculate insurance risks is called an actuary."
      ],
      "answer": 3,
-     "why": "Two points must be right. The relative pronoun stands before the noun job and shows that the job belongs to the person, so it must be the possessive whose. Which and who cannot be used before a noun to show possession. Then the main verb must agree with its subject. The subject is a person, which is singular, so the verb is is called. The words between the subject and the verb, whose job is to calculate insurance risks, do not change this. Only the last sentence has both whose and is.",
+     "why": "Two points must be right. The relative pronoun stands before the noun job and shows that the job belongs to the person, so it must be the possessive whose. Which and who cannot be used before a noun to show possession. Then the main verb must agree with its subject. The subject is a person, which is singular, so the verb is \"is called\". The words between the subject and the verb, whose job is to calculate insurance risks, do not change this. Only the last sentence has both whose and is.",
      "wrong": {
       "0": "Which cannot show possession before a noun.",
       "1": "Who cannot show possession before a noun.",
@@ -70138,7 +70138,7 @@
      "subject": "Biology",
      "id": "BIO-10161",
      "topic": "Nucleic acids",
-     "stem": "Which base pair is not found in a molecule of DNA?",
+     "stem": "Which base pair is NOT found in a molecule of DNA?",
      "options": [
       "A–T",
       "C–G",
@@ -70746,7 +70746,7 @@
      "subject": "Chemistry",
      "id": "CHE-10105",
      "topic": "Amino acids",
-     "stem": "Which of these is not an α-amino acid?",
+     "stem": "Which of these is NOT an α-amino acid?",
      "options": [
       "CH₃–CH(NH₂)–COOH",
       "H₂N–CH₂–CH₂–CH₂–CH₂–COOH",
@@ -71734,7 +71734,7 @@
      "subject": "Chemistry",
      "id": "CHE-10157",
      "topic": "Iodoform test",
-     "stem": "Which of these compounds does not give a positive iodoform test?",
+     "stem": "Which of these compounds does NOT give a positive iodoform test?",
      "options": [
       "Pentan-3-one, CH₃CH₂COCH₂CH₃",
       "Butanone, CH₃CH₂COCH₃",
@@ -72882,7 +72882,7 @@
       "Her father are an SP in the Punjab Police."
      ],
      "answer": 2,
-     "why": "The choice between a and an depends on the sound that follows, not on the letter. The abbreviation SP is read letter by letter as ess-pee, which begins with a vowel sound, so it takes an: an SP. Other examples are an MBA, an FIR, an hour and an honest man, set against a university and a European, which begin with a consonant sound. The verb must also agree with the singular subject her father, so it is is, not are.",
+     "why": "The choice between a and an depends on the sound that follows, not on the letter. The abbreviation SP is read letter by letter as ess-pee, which begins with a vowel sound, so it takes an: an SP. Other examples are an MBA, an FIR, an hour and an honest man, set against a university and a European, which begin with a consonant sound. The verb must also agree with the singular subject her father, so it is \"is\", not \"are\".",
      "wrong": {
       "0": "SP begins with a vowel sound and needs an.",
       "1": "Father is singular, and SP needs an.",
@@ -72904,8 +72904,8 @@
      "why": "In sentences that begin with there, the word there is not the subject. The real subject comes after the verb, and the verb must agree with it. Here the subject is many musical instruments, which is plural, so the verb must be plural: there were. Was and is are singular forms and do not agree. Has cannot be used at all, because there has does not express existence; the phrase would need to be there have been.",
      "wrong": {
       "0": "Was is singular and does not agree with instruments.",
-      "2": "There has is not a possible construction.",
-      "3": "Is is singular and does not agree with instruments."
+      "2": "\"There has\" is not a possible construction.",
+      "3": "\"Is\" is singular and does not agree with instruments."
      }
     },
     {
@@ -77299,9 +77299,9 @@
      "answer": 2,
      "why": "Affinity means a natural liking for, or a close likeness to, a person or thing. The noun is followed by with or for when it means a feeling of closeness: an affinity with nature, an affinity for music. Between is used when two things are compared, as in the affinity between the two languages. At, by and in are not used after this noun. Prepositions that follow particular nouns, adjectives and verbs are fixed by usage and are best learnt together with the word.",
      "wrong": {
-      "0": "Affinity is not followed by at.",
-      "1": "Affinity is not followed by by.",
-      "3": "Affinity is not followed by in."
+      "0": "\"Affinity\" is not followed by \"at\".",
+      "1": "\"Affinity\" is not followed by \"by\".",
+      "3": "\"Affinity\" is not followed by \"in\"."
      }
     },
     {
@@ -81580,7 +81580,7 @@
       "for use during the winter."
      ],
      "answer": 2,
-     "why": "The method by which something is done is expressed with by followed by an -ing form: he passed by working hard, she saved money by walking to work. The sentence states how the food was preserved, so it needs by drying or pickling them. In before an -ing form has a different meaning, close to while or in the process of, as in in trying to help, he made things worse. For use and during the winter are correct.",
+     "why": "The method by which something is done is expressed with by followed by an -ing form: he passed by working hard, she saved money by walking to work. The sentence states how the food was preserved, so it needs by drying or pickling them. In before an -ing form has a different meaning, close to while or in the process of, as in \"in trying to help, he made things worse\". For use and during the winter are correct.",
      "wrong": {
       "0": "Careful housewives preserved is correct.",
       "1": "Their fruit and vegetables is correct.",
@@ -87664,7 +87664,7 @@
      "subject": "Biology",
      "id": "BIO-10557",
      "topic": "Families of flowering plants",
-     "stem": "Which of these does not belong to the angiosperms?",
+     "stem": "Which of these does NOT belong to the angiosperms?",
      "options": [
       "Poaceae",
       "Picea",
@@ -88994,7 +88994,7 @@
      "subject": "Chemistry",
      "id": "CHE-10558",
      "topic": "Oxidation states of sulphur",
-     "stem": "Which of these is not an oxidation state shown by sulphur in its compounds?",
+     "stem": "Which of these is NOT an oxidation state shown by sulphur in its compounds?",
      "options": [
       "−2",
       "+4",
@@ -92897,7 +92897,7 @@
       "Pentane",
       "2-Methylbutane",
       "2,2-Dimethylpropane",
-      "All have the same boiling point."
+      "All have the same boiling point"
      ],
      "answer": 2,
      "why": "Branching makes an alkane molecule more compact, reducing its surface area and the van der Waals forces between molecules. So branched isomers boil lower than straight-chain ones; for example butane boils at −0.5 °C and isobutane at −11.7 °C. 2,2-Dimethylpropane is the most branched C₅H₁₂ isomer, so it boils lowest.",
@@ -93021,7 +93021,7 @@
      "stem": "The rate of addition of hydrogen halides to alkenes increases in the order",
      "options": [
       "HI < HBr < HCl < HF",
-      "All hydrogen halides add at the same rate.",
+      "All hydrogen halides add at the same rate",
       "HCl < HF < HI < HBr",
       "HF < HCl < HBr < HI"
      ],
@@ -97669,7 +97669,7 @@
       "CH₄ > NH₃ > H₂O",
       "H₂O > NH₃ > CH₄",
       "NH₃ > CH₄ > H₂O",
-      "All three are 109.5°."
+      "All three are 109.5°"
      ],
      "answer": 0,
      "why": "CH₄, NH₃ and H₂O all have four electron pairs around the central atom. CH₄ has no lone pair (109.5°), NH₃ has one (107°) and H₂O has two (104.5°). Each extra lone pair pushes the bond pairs closer, so the order is CH₄ > NH₃ > H₂O.",
@@ -106707,19 +106707,19 @@
     {
      "id": "PHY-0976",
      "topic": "Lenz's law",
-     "stem": "Lenz's law is a consequence of the law of conservation of:",
+     "stem": "A bar magnet is pushed towards a closed coil, and the person pushing it has to do work against the induced current. Where does this work go?",
      "options": [
-      "energy",
-      "charge",
-      "momentum",
-      "mass"
+      "Into the induced current's electrical energy, which heats the coil",
+      "Into extra charge that is created inside the coil's wire",
+      "Into the magnet's own field, which grows stronger as it moves closer",
+      "Nowhere, because an induced current cannot do any work"
      ],
      "answer": 0,
-     "why": "If the induced current helped the change that caused it, a magnet pushed into a coil would be pulled in faster and faster, gaining kinetic energy from nothing. By opposing the change, the induced current makes us do work, and that work becomes electrical energy. So Lenz's law follows from conservation of energy.",
+     "why": "By Lenz's law the induced current opposes the motion of the magnet, so a force is needed to keep pushing it in. The work done against this opposing force is not lost: it becomes the electrical energy of the induced current, which then turns into heat in the resistance of the coil. This energy balance is why Lenz's law is a consequence of the conservation of energy.",
      "wrong": {
-      "1": "Conservation of charge is the basis of Kirchhoff's first (junction) rule, not of Lenz's law.",
-      "2": "Lenz's law is about the energy balance between mechanical work and electrical energy, not about momentum.",
-      "3": "No mass is created or destroyed in electromagnetic induction, so conservation of mass does not explain the direction of induced current."
+      "1": "Charge is not created. The induced current only sets moving the charges already in the wire.",
+      "2": "Pushing a magnet does not make its own magnetic field any stronger.",
+      "3": "The induced current heats the coil, so it does do work, and that energy comes from the pushing."
      }
     },
     {
@@ -107431,19 +107431,19 @@
     {
      "id": "PHY-0727",
      "topic": "Kinetic theory of gases",
-     "stem": "A real gas behaves most like an ideal gas at:",
+     "stem": "Why does a real gas move away from ideal behaviour at high pressure?",
      "options": [
-      "high pressure and low temperature",
-      "high pressure and high temperature",
-      "low pressure and low temperature",
-      "low pressure and high temperature"
+      "The molecules stop moving randomly once the pressure is high enough",
+      "The molecules lose some of their mass when they are squeezed together",
+      "The temperature of a gas always falls when it is compressed quickly",
+      "The molecules' own volume is no longer small next to the gas volume"
      ],
      "answer": 3,
-     "why": "A real gas behaves like an ideal gas when its density is low. At low pressure and high temperature, the molecules are far apart, so the forces between them and their own volume become negligible. Real gases deviate most at high pressure and low temperature.",
+     "why": "The ideal gas model assumes that the molecules take up no space and do not attract each other. At high pressure the molecules are packed close together, so their own volume becomes a noticeable part of the space the gas fills, and the attractions between them start to matter as well. That is why real gases deviate most at high pressure and low temperature, and behave most like an ideal gas at low pressure and high temperature.",
      "wrong": {
-      "0": "High pressure and low temperature are the conditions where real gases deviate most, because intermolecular forces and molecular volume become important.",
-      "1": "High pressure squeezes the molecules close together, so their volume and attractions matter. A high temperature alone does not fix this.",
-      "2": "At low temperature molecules move slowly, and their mutual attraction becomes important, making the gas less ideal."
+      "0": "Molecules keep moving randomly at any pressure; how fast they move depends on the temperature.",
+      "1": "Squeezing a gas does not change the mass of its molecules.",
+      "2": "Compressing a gas quickly usually warms it, and the deviation is not caused by a fall in temperature."
      }
     },
     {
@@ -110888,7 +110888,7 @@
      "subject": "Physics",
      "id": "PHY-10615",
      "topic": "Potential energy",
-     "stem": "A 5 kg body falls from a height of 30 m and all its potential energy turns into heat when it lands. How much heat is produced? (g = 9.8 m/s^{2}",
+     "stem": "A 5 kg body falls from a height of 30 m and all its potential energy turns into heat when it lands. How much heat is produced? (g = 9.8 m/s^{2})",
      "options": [
       "1,270 J",
       "1,370 J",
@@ -111143,7 +111143,7 @@
       "Is greatest at the extreme position"
      ],
      "answer": 1,
-     "why": "In simple harmonic motion the speed is greatest at the mean position and zero at the extremes, where the body stops and turns back. So as it moves out from the centre, its kinetic energy falls steadily to zero, while its potential energy rises to a maximum. The total energy stays constant, which is the energy picture of SHM: K.E. = (1/2) k (x0^{2} - x^{2} and P.E. = (1/2) k x^{2}.",
+     "why": "In simple harmonic motion the speed is greatest at the mean position and zero at the extremes, where the body stops and turns back. So as it moves out from the centre, its kinetic energy falls steadily to zero, while its potential energy rises to a maximum. The total energy stays constant, which is the energy picture of SHM: K.E. = (1/2) k (x0^{2} - x^{2}) and P.E. = (1/2) k x^{2}.",
      "wrong": {
       "0": "The body slows down as it moves away from the mean position, so its kinetic energy falls.",
       "2": "Kinetic and potential energy keep trading; only their sum is constant.",
@@ -113285,7 +113285,7 @@
      "subject": "Chemistry",
      "id": "CHE-11405",
      "topic": "Subshells",
-     "stem": "Which subshell does not exist?",
+     "stem": "Which subshell does NOT exist?",
      "options": [
       "1p",
       "1s",
@@ -113456,7 +113456,7 @@
      "subject": "Chemistry",
      "id": "CHE-11414",
      "topic": "Stoichiometry",
-     "stem": "How many grams of CO₂ are produced by heating 10 moles of zinc carbonate (ZnCO3 → ZnO + CO2)?",
+     "stem": "How many grams of CO₂ are produced by heating 10 moles of zinc carbonate (ZnCO₃ → ZnO + CO₂)?",
      "options": [
       "320 g",
       "360 g",
@@ -118019,7 +118019,7 @@
      "subject": "Chemistry",
      "id": "CHE-10831",
      "topic": "Classification of alkyl halides",
-     "stem": "Which of these chloroalkanes is tertiary? W: (CH₃)₂CH-CHCl-CH3   X: CH₃CH₂Cl   Y: (CH₃)₂CH-CH2Cl   Z: (CH₃)₂CH-CCl(CH3)2",
+     "stem": "Which of these chloroalkanes is tertiary?\nW: (CH₃)₂CH-CHCl-CH₃\nX: CH₃CH₂Cl\nY: (CH₃)₂CH-CH₂Cl\nZ: (CH₃)₂CH-CCl(CH₃)₂",
      "options": [
       "W only",
       "X only",
@@ -118027,7 +118027,7 @@
       "Z only"
      ],
      "answer": 3,
-     "why": "An alkyl halide is classed by the carbon that holds the halogen. If that carbon is joined to one other carbon, it is primary; two, secondary; three, tertiary. In X (CH₃CH₂Cl) and Y (-CH2Cl), the C-Cl carbon has one carbon neighbour: primary. In W the C-Cl carbon has two carbon neighbours: secondary. In Z the C-Cl carbon carries two methyl groups and the isopropyl group, three carbon neighbours: tertiary.",
+     "why": "An alkyl halide is classed by the carbon that holds the halogen. If that carbon is joined to one other carbon, it is primary; two, secondary; three, tertiary. In X (CH₃CH₂Cl) and Y (-CH₂Cl), the C-Cl carbon has one carbon neighbour: primary. In W the C-Cl carbon has two carbon neighbours: secondary. In Z the C-Cl carbon carries two methyl groups and the isopropyl group, three carbon neighbours: tertiary.",
      "wrong": {
       "0": "W's C-Cl carbon has two carbon neighbours, so it is secondary.",
       "1": "X is ethyl chloride, a primary halide.",
@@ -118076,7 +118076,7 @@
      "subject": "Chemistry",
      "id": "CHE-10834",
      "topic": "Haber process",
-     "stem": "By Le Chatelier's principle, how can the equilibrium yield of ammonia in the Haber process (N2 + 3H₂ ⇌ 2NH₃, ΔH negative) be increased?",
+     "stem": "By Le Chatelier's principle, how can the equilibrium yield of ammonia in the Haber process (N₂ + 3H₂ ⇌ 2NH₃, ΔH negative) be increased?",
      "options": [
       "Lower the pressure and raise the temperature",
       "Raise the pressure and lower the temperature",
@@ -118331,7 +118331,7 @@
       "1:4"
      ],
      "answer": 0,
-     "why": "The projection of uniform circular motion is SHM with amplitude equal to the radius, r, and velocity v = omega times the square root of (r^{2} - x^{2}. At the centre, x = 0, so v = omega r, which is the maximum value. At that moment the particle on the circle is at the top or bottom, moving exactly parallel to the diameter, so its whole velocity is shown by the projection. The ratio is 1:1.",
+     "why": "The projection of uniform circular motion is SHM with amplitude equal to the radius, r, and velocity v = omega times the square root of (r^{2} - x^{2}). At the centre, x = 0, so v = omega r, which is the maximum value. At that moment the particle on the circle is at the top or bottom, moving exactly parallel to the diameter, so its whole velocity is shown by the projection. The ratio is 1:1.",
      "wrong": {
       "1": "The projection reaches its full speed at the centre, not half of it.",
       "2": "The speed can never be more than the maximum.",
@@ -118703,7 +118703,7 @@
      "subject": "Physics",
      "id": "PHY-10822",
      "topic": "Projectile motion",
-     "stem": "A football is kicked at 20 m/s at 30° above the horizontal. What is the maximum height it reaches? (g = 10 m/s^{2}",
+     "stem": "A football is kicked at 20 m/s at 30° above the horizontal. What is the maximum height it reaches? (g = 10 m/s^{2})",
      "options": [
       "5 m",
       "10 m",
@@ -122188,7 +122188,7 @@
      "subject": "Physics",
      "id": "PHY-11012",
      "topic": "Projectile motion",
-     "stem": "A stone is thrown horizontally at 12 m/s from the top of a cliff 45 m high. How long does it take to reach the ground? (g = 10 m/s^{2}",
+     "stem": "A stone is thrown horizontally at 12 m/s from the top of a cliff 45 m high. How long does it take to reach the ground? (g = 10 m/s^{2})",
      "options": [
       "2 s",
       "3 s",
@@ -125292,7 +125292,7 @@
      "subject": "Chemistry",
      "id": "CHE-11228",
      "topic": "Yield calculation",
-     "stem": "For N₂ + 3H₂ → 2NH₃, 56 g of N₂ reacts with 12 g of H₂ and 51 g of NH₃ is obtained. What are the theoretical yield and the percentage yield? (N2 = 28, H₂ = 2, NH₃ = 17 g mol⁻¹)",
+     "stem": "For N₂ + 3H₂ → 2NH₃, 56 g of N₂ reacts with 12 g of H₂ and 51 g of NH₃ is obtained. What are the theoretical yield and the percentage yield? (N₂ = 28, H₂ = 2, NH₃ = 17 g mol⁻¹)",
      "options": [
       "68 g and 75%",
       "34 g and 67%",
@@ -125406,7 +125406,7 @@
      "subject": "Chemistry",
      "id": "CHE-11234",
      "topic": "Stoichiometry",
-     "stem": "What mass of hydrogen is needed to make 51 g of ammonia? (N2 + 3H₂ → 2NH₃; H₂ = 2, NH₃ = 17 g mol⁻¹)",
+     "stem": "What mass of hydrogen is needed to make 51 g of ammonia? (N₂ + 3H₂ → 2NH₃; H₂ = 2, NH₃ = 17 g mol⁻¹)",
      "options": [
       "6 g",
       "9 g",
@@ -128955,7 +128955,7 @@
      "subject": "Chemistry",
      "id": "CHE-12128",
      "topic": "Enthalpy of neutralisation",
-     "stem": "For NaOH(aq) + HCl(aq) → NaCl(aq) + H2O(l), ΔH = −57.4 kJ mol⁻¹. This is the standard enthalpy of:",
+     "stem": "For NaOH(aq) + HCl(aq) → NaCl(aq) + H₂O(l), ΔH = −57.4 kJ mol⁻¹. This is the standard enthalpy of:",
      "options": [
       "combustion",
       "neutralisation",
@@ -128963,7 +128963,7 @@
       "solution"
      ],
      "answer": 1,
-     "why": "Enthalpy of neutralisation is the heat given out when an acid and a base react to form one mole of water. For any strong acid with a strong base it is about −57 kJ mol⁻¹, because the reaction is always H⁺ + OH⁻ → H2O.",
+     "why": "Enthalpy of neutralisation is the heat given out when an acid and a base react to form one mole of water. For any strong acid with a strong base it is about −57 kJ mol⁻¹, because the reaction is always H⁺ + OH⁻ → H₂O.",
      "wrong": {
       "0": "Combustion is burning in oxygen.",
       "2": "Formation is making a compound from its elements.",
@@ -129014,17 +129014,17 @@
      "topic": "Hydrogen bonding",
      "stem": "Which of these has the highest heat of vaporisation?",
      "options": [
-      "H2O",
+      "H₂O",
       "HF",
-      "PH3",
-      "H2S"
+      "PH₃",
+      "H₂S"
      ],
      "answer": 0,
      "why": "Each water molecule can form up to four hydrogen bonds (two through its H atoms and two through its lone pairs), more than HF can. So water needs the most energy to separate its molecules (about 40.7 kJ mol⁻¹).",
      "wrong": {
       "1": "HF forms strong but fewer hydrogen bonds per molecule.",
-      "2": "PH3 has only weak forces.",
-      "3": "H2S has no strong hydrogen bonding."
+      "2": "PH₃ has only weak forces.",
+      "3": "H₂S has no strong hydrogen bonding."
      }
     },
     {
@@ -129147,17 +129147,17 @@
      "topic": "Dipole moment",
      "stem": "Which of these molecules is least polar?",
      "options": [
-      "NF3",
-      "NH3",
-      "H2O",
-      "NCl3"
+      "NF₃",
+      "NH₃",
+      "H₂O",
+      "NCl₃"
      ],
      "answer": 0,
-     "why": "In NH3 the N–H bond dipoles and the lone pair point the same way, giving a large dipole moment (1.47 D). In NF3 the N–F bond dipoles point away from nitrogen, against the lone pair, so they largely cancel (0.23 D).",
+     "why": "In NH₃ the N–H bond dipoles and the lone pair point the same way, giving a large dipole moment (1.47 D). In NF₃ the N–F bond dipoles point away from nitrogen, against the lone pair, so they largely cancel (0.23 D).",
      "wrong": {
-      "1": "NH3 is strongly polar.",
+      "1": "NH₃ is strongly polar.",
       "2": "Water is very polar (1.85 D).",
-      "3": "NCl3 is more polar than NF3."
+      "3": "NCl₃ is more polar than NF₃."
      }
     },
     {
@@ -129221,7 +129221,7 @@
      "subject": "Chemistry",
      "id": "CHE-12142",
      "topic": "Hybridisation",
-     "stem": "What is the hybridisation of nitrogen in NH3?",
+     "stem": "What is the hybridisation of nitrogen in NH₃?",
      "options": [
       "sp",
       "No hybridisation",
@@ -129772,7 +129772,7 @@
      "subject": "Physics",
      "id": "PHY-12126",
      "topic": "Radioactivity",
-     "stem": "Which radiation is not deflected by an electric field?",
+     "stem": "Which radiation is NOT deflected by an electric field?",
      "options": [
       "Gamma rays",
       "Beta particles",
@@ -130198,11 +130198,11 @@
       "11"
      ],
      "answer": 0,
-     "why": "2 → 2×2−1 = 3 → 3×2−1 = 5 → 5×2−1 = 9.",
+     "why": "Apply the rule one step at a time, starting from the first term. Second term: 2 × 2 − 1 = 3. Third term: 3 × 2 − 1 = 5. Fourth term: 5 × 2 − 1 = 9. So the fourth term is 9. Each term is one more than a power of 2 (2, 3, 5, 9, 17 ...), which is a quick way to check.",
      "wrong": {
-      "1": "13 is not in this sequence.",
-      "2": "7 is not in this sequence.",
-      "3": "11 is not in this sequence."
+      "1": "13 is not in this sequence: after 9 the next term is 17.",
+      "2": "7 comes from adding 2 to 5, not from doubling 5 and taking away 1.",
+      "3": "11 is not in this sequence: after 9 the next term is 17."
      }
     },
     {
@@ -130217,11 +130217,11 @@
       "80"
      ],
      "answer": 2,
-     "why": "18 × 5 = 90.",
+     "why": "Files checked in a day = files an hour × hours a day = 18 × 5 = 90. A quick way to work it out: 20 × 5 = 100, and taking away 2 × 5 = 10 leaves 90.",
      "wrong": {
-      "0": "Wrong multiplication.",
-      "1": "Wrong multiplication.",
-      "3": "Wrong multiplication."
+      "0": "85 is 17 × 5, one file an hour too few.",
+      "1": "95 is 19 × 5, one file an hour too many.",
+      "3": "80 is 16 × 5, two files an hour too few."
      }
     },
     {
@@ -130915,14 +130915,14 @@
      "stem": "Which of these is NOT a job of haemoglobin?",
      "options": [
       "Regulating blood pressure under stress",
-      "Carrying some CO2 from tissues to lungs",
+      "Carrying some CO₂ from tissues to lungs",
       "Acting as a buffer for blood pH",
       "Carrying oxygen from lungs to tissues"
      ],
      "answer": 0,
-     "why": "Haemoglobin carries oxygen, carries some CO2 (as carbaminohaemoglobin) and buffers H⁺ ions. Blood pressure is controlled by the heart, blood vessels, nerves and hormones.",
+     "why": "Haemoglobin carries oxygen, carries some CO₂ (as carbaminohaemoglobin) and buffers H⁺ ions. Blood pressure is controlled by the heart, blood vessels, nerves and hormones.",
      "wrong": {
-      "1": "About a fifth of CO2 travels on haemoglobin.",
+      "1": "About a fifth of CO₂ travels on haemoglobin.",
       "2": "Haemoglobin binds H⁺ and buffers the blood.",
       "3": "This is its main job."
      }
@@ -132185,19 +132185,19 @@
      "subject": "Chemistry",
      "id": "CHE-12305",
      "topic": "Dipole moment",
-     "stem": "NH3 has a dipole moment but BF3 does not. Why?",
+     "stem": "NH₃ has a dipole moment but BF₃ does not. Why?",
      "options": [
-      "NH3 is pyramidal, while BF3 is flat and symmetrical",
+      "NH₃ is pyramidal, while BF₃ is flat and symmetrical",
       "B is less electronegative than N",
       "F is more electronegative than N",
-      "BF3 is pyramidal"
+      "BF₃ is pyramidal"
      ],
      "answer": 0,
-     "why": "In trigonal planar BF3 the three B–F dipoles point outward at 120° and cancel. NH3 is pyramidal with a lone pair, so its dipoles add up to a net moment.",
+     "why": "In trigonal planar BF₃ the three B–F dipoles point outward at 120° and cancel. NH₃ is pyramidal with a lone pair, so its dipoles add up to a net moment.",
      "wrong": {
       "1": "Electronegativity alone does not decide this; shape does.",
-      "2": "B–F bonds are polar, yet BF3 has no net dipole.",
-      "3": "BF3 is trigonal planar."
+      "2": "B–F bonds are polar, yet BF₃ has no net dipole.",
+      "3": "BF₃ is trigonal planar."
      }
     },
     {
@@ -132321,16 +132321,16 @@
      "stem": "Which molecule has a dipole moment?",
      "options": [
       "CO",
-      "CO2",
-      "CCl4",
-      "BF3"
+      "CO₂",
+      "CCl₄",
+      "BF₃"
      ],
      "answer": 0,
-     "why": "CO has one polar bond and nothing to cancel it, so it has a small dipole moment. In linear CO2, trigonal planar BF3 and tetrahedral CCl4 the bond dipoles cancel.",
+     "why": "CO has one polar bond and nothing to cancel it, so it has a small dipole moment. In linear CO₂, trigonal planar BF₃ and tetrahedral CCl₄ the bond dipoles cancel.",
      "wrong": {
-      "1": "CO2 is linear and symmetrical.",
-      "2": "CCl4 is tetrahedral.",
-      "3": "BF3 is trigonal planar."
+      "1": "CO₂ is linear and symmetrical.",
+      "2": "CCl₄ is tetrahedral.",
+      "3": "BF₃ is trigonal planar."
      }
     },
     {
@@ -132375,7 +132375,7 @@
      "subject": "Chemistry",
      "id": "CHE-12315",
      "topic": "Thermal stability",
-     "stem": "Which hydroxide does not decompose on ordinary heating?",
+     "stem": "Which hydroxide does NOT decompose on ordinary heating?",
      "options": [
       "NaOH",
       "LiOH",
@@ -132396,13 +132396,13 @@
      "topic": "Redox reactions",
      "stem": "Which reaction is NOT a redox reaction?",
      "options": [
-      "CH4 + 2O2 → CO2 + 2H2O",
-      "Zn + H2SO4 → ZnSO4 + H2",
+      "CH₄ + 2O₂ → CO₂ + 2H₂O",
+      "Zn + H₂SO₄ → ZnSO₄ + H₂",
       "Zn + Cu²⁺ → Zn²⁺ + Cu",
-      "CuO + H2SO4 → CuSO4 + H2O"
+      "CuO + H₂SO₄ → CuSO₄ + H₂O"
      ],
      "answer": 3,
-     "why": "In CuO + H2SO4 copper stays +2, sulphur +6, oxygen −2 and hydrogen +1: no oxidation number changes, so it is an acid–base reaction. The others all involve changes (C −4 to +4, Zn 0 to +2).",
+     "why": "In CuO + H₂SO₄ copper stays +2, sulphur +6, oxygen −2 and hydrogen +1: no oxidation number changes, so it is an acid–base reaction. The others all involve changes (C −4 to +4, Zn 0 to +2).",
      "wrong": {
       "0": "Carbon is oxidised.",
       "1": "Zinc is oxidised and hydrogen reduced.",
@@ -132907,7 +132907,7 @@
      "subject": "Chemistry",
      "id": "CHE-12343",
      "topic": "VSEPR",
-     "stem": "The F–N–F angle in NF3 (about 102°) is smaller than the H–N–H angle in NH3 (107°). Why?",
+     "stem": "The F–N–F angle in NF₃ (about 102°) is smaller than the H–N–H angle in NH₃ (107°). Why?",
      "options": [
       "Fluorine atoms are large",
       "Fluorine is very electronegative and pulls bond pairs away from nitrogen",

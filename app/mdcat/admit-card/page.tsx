@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import { faqData, ld, mdcat, next, nextChecked } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { pageMeta, firstFit } from "@/lib/public-meta";
 import { numsAdmit2026, portals } from "@/lib/test-day-2026";
 import "../../landing-new.css";
 import "../../public.css";
@@ -8,8 +8,8 @@ import "../../public.css";
 /* /mdcat/admit-card: where each body puts its MDCAT admit card (roll number slip), how to get it, and what to check.
    The 2027 dates are not out; the page says so and shows how 2026 went. Facts and sources: lib/test-day-2026.ts. */
 export const metadata = pageMeta({
-  title: `MDCAT Admit Card ${next.year} (Roll Number Slip): Download and Check`,
-  description: `MDCAT ${next.year} roll number slip: not issued yet (checked ${nextChecked}). Where UHS, KMU, STS, BUMHS and NUMS put admit cards, how to download, and what to check and bring.`,
+  title: `MDCAT Admit Card ${next.year}: Roll Number Slip Download`,
+  description: firstFit([`MDCAT ${next.year} roll number slip: not issued yet (checked ${nextChecked}). Where UHS, KMU, STS, BUMHS and NUMS put admit cards, how to download, and what to bring.`, `MDCAT ${next.year} roll number slip is not out yet (checked ${nextChecked}). Where each body posts admit cards, how to download, and what to bring.`]),
   path: "/mdcat/admit-card",
   updated: "2026-12-15",
 });

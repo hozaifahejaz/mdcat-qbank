@@ -11,6 +11,7 @@ import { ApiError } from "@/lib/api";
 import { friendlyError } from "@/lib/auth";
 import { clock, letters, script, span } from "@/lib/format";
 import { type OpenAttempt, type Stats, checkAnswer, finishTest, lockAnswer, peekAnswer, reportQuestion, saveAnswer, savePosition, setBookmark } from "@/lib/study";
+import { updateOpen } from "@/lib/open-copy";
 import type { Question } from "@/lib/bank";
 import type { AccountUser } from "@/lib/user";
 import { rich } from "@/lib/rich";
@@ -255,6 +256,19 @@ export default function TestPlayer({ user, attempt, note }: Props) {
     return () => clearTimeout(t);
   }, [i, tutor, revealed, attempt.id, items]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // This tab's copy of the test follows the answers, so a reload while offline shows them (lib/open-copy.ts).
+  useEffect(() => {
+    updateOpen(attempt.id, (x, k) => ({ ...x, answer: answers[k] ?? null, flagged: !!flagged[k], reveal: reveals[k] ?? null, checked: x.checked || !!reveals[k] }));
+  }, [answers, flagged, reveals, attempt.id]);
+
+  /* Answers whose result showed while offline, saved when the browser says the connection is back. */
+  const offlineLocks = useRef(new Map<number, { answer: number; secs: number }>());
+  useEffect(() => {
+    const back = () => { const w = [...offlineLocks.current]; offlineLocks.current.clear(); for (const [k, x] of w) lock(k, x.answer, x.secs); };
+    window.addEventListener("online", back);
+    return () => window.removeEventListener("online", back);
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+
   /* Locks an answer in after its result is already showing. A dropped connection is tried again; if it still can't
      be saved the result is taken back, so what's on screen always matches what the server has. */
   const lock = (k: number, answer: number, secs: number) => {
@@ -271,6 +285,12 @@ export default function TestPlayer({ user, attempt, note }: Props) {
             return;
           }
           if (e instanceof ApiError && (e.status === 0 || e.status >= 500) && tries < 3) { await new Promise((r) => setTimeout(r, 1200 * (tries + 1))); continue; }
+          // Still offline: the result stays on screen and the answer is saved as soon as the connection is back.
+          if (e instanceof ApiError && e.status === 0) {
+            offlineLocks.current.set(k, { answer, secs });
+            setProblem("You're offline. Your answers are kept and saved when you're back online.");
+            return;
+          }
           setReveals((x) => x.map((v, j) => (j === k ? null : v)));
           setProblem(`Your answer to question ${k + 1} didn't save. ${friendlyError(e)}`);
           return;
@@ -360,7 +380,12 @@ export default function TestPlayer({ user, attempt, note }: Props) {
      the last new question for the skipped ones). */
   const forward = (step = 0) => {
     // Practice: Next on an answer that was picked but not submitted shows its result first, so it is never lost.
-    if (canSubmit) { if (!busy) { checkedAt.current = Date.now(); check(); } return; }
+    if (canSubmit) {
+      // Offline with no result already fetched: the pick stays on this question, to submit once back online, and
+      // the student can carry on instead of being stuck.
+      if (!busy && !navigator.onLine && !peeks.current.has(i)) setProblem("You're offline. Your pick is kept here; submit it when you're back online.");
+      else { if (!busy) { checkedAt.current = Date.now(); check(); } return; }
+    }
     if (nextUp === null) return;
     if (oneWay && step < 1 && !returning && answers[i] === null && !warned.current) { setDialog("skip"); return; }
     if (step === 1) { warned.current = true; try { sessionStorage.setItem(warnedKey, "1"); } catch {} }

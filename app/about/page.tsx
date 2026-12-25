@@ -8,7 +8,7 @@ import "../public.css";
 const line = `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`;
 
 export const metadata = pageMeta({
-  title: "About Markhor Prep and How Questions Are Written and Checked",
+  title: "About Markhor Prep: How Questions Are Written and Checked",
   description: line,
   path: "/about",
 });
@@ -60,7 +60,7 @@ export default function About() {
         </ol>
 
         <h2>What it costs</h2>
-        <p>100 questions are free with no card. A paid plan is one payment for 1 month or 3 months, with no automatic charges. See <a href="/pricing">pricing</a>.</p>
+        <p>A new account gets 7 days of full access free, then keeps 100 free questions, with no card needed. A paid plan is one payment for 1 month or 3 months, with no automatic charges. See <a href="/pricing">pricing</a>.</p>
 
         <h2>Contact</h2>
         <p>Questions, corrections and feedback are welcome at <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</p>

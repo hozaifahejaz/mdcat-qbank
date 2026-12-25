@@ -5,7 +5,7 @@ import PaperDeck from "@/components/public/PaperDeck";
 import { chapterPapers, chapterPapersPath, repeatedTopics } from "@/lib/chapter-papers";
 import { signupHref } from "@/lib/exams";
 import { abs, faqData, ld, subjectBySlug, subjects } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { pageMeta, titleFits } from "@/lib/public-meta";
 import "../../../../landing-new.css";
 import "../../../../public.css";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const f = await find(params);
   if (!f) return {};
   return pageMeta({
-    title: [`${f.c.name} MDCAT Past Papers: ${f.n} Solved MCQs`, `${f.c.name} Past Papers: ${f.n} MDCAT MCQs`, `${f.c.name} MDCAT Past Papers`].find((t) => t.length <= 60) ?? `${f.c.name} Past Papers`,
+    title: [`${f.c.name} MDCAT Past Papers: ${f.n} Solved MCQs`, `${f.c.name} Past Papers: ${f.n} MDCAT MCQs`, `${f.c.name} MDCAT Past Papers`].find(titleFits) ?? `${f.c.name} Past Papers`,
     description: `Every ${/^[A-Z][a-z]/.test(f.c.name) ? f.c.name[0]!.toLowerCase() + f.c.name.slice(1) : f.c.name} question from ${f.list.length} MDCAT past papers (${f.from} to ${f.to}), solved with full explanations, plus the ideas asked again and again. Free, no sign-up.`,
     path: chapterPapersPath(f.s.slug, f.c.slug),
     /* A handful of questions makes a thin page next to the chapter's own: keep it for students, out of search. */

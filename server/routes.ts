@@ -2,7 +2,7 @@ import { hashPassword, randomCode, randomToken, sha256, timingSafeEqual, verifyP
 import { claimDevice, checkDevice, listDevices, releaseDevice, removeDevice } from "./devices";
 import type { Env } from "./env";
 import { HttpError, assertJson, assertSameOrigin, body, clientIp, cookie, fail, json, readCookie, redirect, safeNext, str } from "./http";
-import { linkEmail, mailConfigured, sendMail } from "./mail";
+import { codeEmail, linkEmail, mailConfigured, messageEmail, sendMail } from "./mail";
 import { type Provider, appleConfigured, clearStateCookie, finishOAuth, googleConfigured, startOAuth, verifyAppleIdToken, verifyGoogleIdToken } from "./oauth";
 import { hit, overLimit, rateLimit } from "./ratelimit";
 import { type NewSession, type Session, appPlatform, appVersion, bearer, clearSessionCookie, createSession, forgetReusedSessions, getSession, isAndroid, isApp, newSession, note, requireSession, reuseSession, rotateSession } from "./session";
@@ -46,10 +46,28 @@ async function humanCheck(c: Ctx, b: Record<string, unknown>): Promise<void> {
   await checkCaptcha(c.env, b.captcha, c.ip);
 }
 
+/* Passwords that are tried first when an account is attacked: the most common ones of 8 or more characters, plus the
+   site's own names. A password made of one character repeated, or of a plain run of digits or letters, counts too. */
+const COMMON = new Set([
+  "12345678", "123456789", "1234567890", "12345678910", "87654321", "11111111", "00000000", "password", "password1",
+  "password123", "passw0rd", "qwerty123", "qwertyuiop", "1q2w3e4r", "1qaz2wsx", "iloveyou", "pakistan", "pakistan1",
+  "pakistan123", "pakistan786", "abc12345", "abcd1234", "asdfghjkl", "zxcvbnm1", "welcome1", "welcome123", "football",
+  "baseball", "superman", "sunshine", "princess", "starwars", "trustno1", "letmein1", "computer", "internet", "whatever",
+  "admin123", "administrator", "allah786", "bismillah", "mdcat123", "mdcat2026", "mdcat2027", "markhor1", "markhorprep",
+  "doctor123", "medical1", "mbbs1234", "q1w2e3r4", "asdf1234", "qwer1234", "aa123456", "a1234567", "1234qwer", "11223344",
+  "12341234", "12121212", "11112222", "pass1234", "lahore123", "karachi123", "islamabad", "freedom1", "monkey12", "dragon12",
+]);
+const RUN = "0123456789012345678901234567890123456789abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz";
+export function tooEasy(p: string): boolean {
+  const l = p.toLowerCase();
+  return COMMON.has(l) || /^(.)\1+$/.test(l) || RUN.includes(l) || [...RUN].reverse().join("").includes(l);
+}
+
 function password(v: unknown): string {
   const p = typeof v === "string" ? v : "";
   if (p.length < 8) throw fail(400, "weak_password", "Use at least 8 characters for your password.");
   if (p.length > 200) throw fail(400, "weak_password", "That password is too long.");
+  if (tooEasy(p)) throw fail(400, "weak_password", "That password is one of the first ones people guess. Pick a harder one.");
   return p;
 }
 
@@ -85,6 +103,7 @@ async function enter(c: Ctx, b: Record<string, unknown>, who: string | { user: U
     if (!u) throw fail(401, "signed_out", "Please sign in.");
     known = { user: u, linked: linked!.results as { provider: string }[] };
   }
+  if (started) await welcome(c, known.user);
   const made = await newSession(c.db, known.user, c.request);
   // The session is new, so there is no older cookie to replace when this takes the account over from another device.
   const claim = await claimDevice(c.db, made.session, deviceKey, str(b.label, 80), { platform: "web", appVersion: null }, [made.save]);
@@ -92,6 +111,20 @@ async function enter(c: Ctx, b: Record<string, unknown>, who: string | { user: U
   // As the next request would read it from the database: on its device, and holding the account.
   if (claim.status === "active") c.fresh = { ...made.session, device_id: claim.device_id, active_session_id: made.session.id };
   return signedIn(c.request, made.out, { ...extra, user: await publicUser(c.db, known.user, known.linked), device });
+}
+
+/* One welcome email when a new account's free week starts, with the day it ends. Only to a confirmed address, and a
+   failed email never stops the sign-in. */
+async function welcome(c: Ctx, u: UserRow): Promise<void> {
+  if (!u.email || !u.email_verified_at || !u.trial_ends_at || !mailConfigured(c.env)) return;
+  const date = new Date(u.trial_ends_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Asia/Karachi" });
+  const first = u.name ? `Hi ${u.name.split(/\s+/)[0]},\n\n` : "";
+  const m = messageEmail(
+    `Welcome to ${site.name}`,
+    `${first}Everything on your account is open for free until ${date}: the full question bank, timed mocks and past papers. No card is needed and nothing is charged.\n\nAfter ${date} you keep 100 free questions and all your progress.`,
+    "Start practicing", `${c.origin}/dashboard`, site.name,
+  );
+  await sendMail(c.env, u.email, `Welcome to ${site.name}`, m.text, m.html, { replyTo: c.env.SUPPORT_EMAIL ?? site.supportEmail }).catch((e) => console.error("welcome email failed", e));
 }
 
 /* The name and password someone typed when signing up again with an address nobody has confirmed yet. They wait on the
@@ -137,7 +170,7 @@ async function useToken(db: D1Database, token: unknown, kind: "verify_email" | "
 async function sendVerifyEmail(c: Ctx, userId: string, to: string, next: string, pending?: Pending) {
   const token = await newToken(c.db, userId, "verify_email", 24 * HOUR, pending);
   const url = `${c.origin}/auth/callback?verify=${encodeURIComponent(token)}&next=${encodeURIComponent(next)}`;
-  const m = linkEmail("Confirm your email", "Tap the button to confirm your email and finish creating your account. The link works for 24 hours.", "Confirm my email", url);
+  const m = linkEmail("Confirm your email", "Tap the button to confirm your email and finish creating your account. Your 7 days of full access start when you first sign in. The link works for 24 hours.", "Confirm my email", url);
   await sendMail(c.env, to, "Confirm your email", m.text, m.html);
 }
 
@@ -155,8 +188,8 @@ async function secondStep(c: Ctx, u: UserRow, given: unknown): Promise<void> {
       const fresh = randomCode();
       await c.db.prepare("INSERT INTO signin_codes (user_id, code_hash, expires_at, tries) VALUES (?1, ?2, ?3, 0) ON CONFLICT (user_id) DO UPDATE SET code_hash = ?2, expires_at = ?3, tries = 0")
         .bind(u.id, await sha256(`${u.id}:${fresh}`), now + CODE_MINUTES * 60 * 1000).run();
-      const text = `Your ${site.name} sign-in code is ${fresh}. It works for ${CODE_MINUTES} minutes.\n\nIf you didn't just sign in, change your password.`;
-      await sendMail(c.env, u.email, `${fresh} is your ${site.name} sign-in code`, text, `<p style="font-family:Arial,Helvetica,sans-serif;font-size:16px">Your ${site.name} sign-in code is <b style="font-size:22px;letter-spacing:2px">${fresh}</b>. It works for ${CODE_MINUTES} minutes.</p><p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#64666d">If you didn't just sign in, change your password.</p>`);
+      const m = codeEmail(fresh, CODE_MINUTES);
+      await sendMail(c.env, u.email, `${fresh} is your ${site.name} sign-in code`, m.text, m.html);
       throw fail(401, "code_needed", "We emailed you a 6-digit code. Enter it to finish signing in.");
     }
     // Each try is counted in the same statement that reads the code, so tries sent together can't outrun the limit.

@@ -18,7 +18,7 @@ const pay = () => (site.payments
 /* Pre-medical is open, so its FAQ is the one the home page has always had (the home page reads it from here). */
 export const medicalFaqs = () => [
   { q: "Is this a coaching course?", a: "No. It's a practice tool: MCQs, explanations, timed mocks and past papers, for a fraction of a course." },
-  { q: "Is it free?", a: "100 questions are free with a full explanation on each, plus one mini mock. No card is needed. A paid plan opens the whole bank." },
+  { q: "Is it free?", a: "A new account gets 7 days of full access free: the whole bank, timed mocks and past papers. After that, 100 questions stay free, each with a full explanation, plus one mini mock. No card is needed, and a paid plan opens everything again." },
   { q: "How many questions are there?", a: `${bankSize} original MCQs across Biology, Chemistry, Physics, English, Logical Reasoning and Mathematics, sorted by chapter for the MDCAT, NUMS and AKU syllabi.` },
   { q: "Where do the questions come from?", a: "Every question is written for this bank from the syllabus and its textbooks, then checked against the textbook." },
   { q: "Which tests do you cover?", a: "MDCAT, NUMS and the AKU test, plus FSc chapter practice." },
@@ -48,7 +48,7 @@ export function areaMeta(t: Track) {
   return {
     title: `${t.name} Question Bank: ${short}${names.length > 3 ? " and more" : ""}`,
     description: isOpen(t)
-      ? `Practice MCQs for ${list(names.slice(0, 4))} by chapter, with a full explanation on every question, timed mocks and past papers. 100 questions free.`
+      ? `Practice MCQs for ${list(names.slice(0, 4))} by chapter, with a full explanation on every question, timed mocks and past papers. 7 days free, then 100 questions free.`
       : `${t.name} on ${site.name}: practice MCQs for ${list(names)}, with a full explanation on every question and timed mocks. Coming soon.`,
   };
 }

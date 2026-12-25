@@ -4,7 +4,7 @@ import Shell from "@/components/public/Shell";
 import QuizDeck from "@/components/public/QuizDeck";
 import StudyDeck from "@/components/public/StudyDeck";
 import { faqData, ld, papers, subjectBySlug } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { firstFit, pageMeta, titleFits } from "@/lib/public-meta";
 import { topicPath, topics, topicsOf } from "@/lib/topics";
 import { signupHref } from "@/lib/exams";
 import "../../../../landing-new.css";
@@ -31,8 +31,14 @@ export async function generateMetadata({ params }: { params: Params }) {
   const t = await find(params);
   if (!t) return {};
   return pageMeta({
-    title: [`${t.name} MCQs with answers | MDCAT ${t.subject.name}`, `${t.name} MCQs | MDCAT ${t.subject.name}`, `${t.name} MCQs for MDCAT`].find((x) => x.length <= 60) ?? `${t.name} MCQs`,
-    description: `${t.inPapers} ${lower(t.name)} questions came in ${span}. Solve ${t.samples.length} free MDCAT MCQs on ${t.aka.join(", ")}, each with a full explanation.`,
+    title: [`${t.name} MCQs for MDCAT ${t.subject.name}, with Answers`, `${t.name} MCQs for MDCAT ${t.subject.name}`, `${t.name} MCQs for MDCAT`].find(titleFits) ?? `${t.name} MCQs`,
+    // The longest wording that Google shows in full: with the other names the topic goes by when they fit.
+    description: firstFit([
+      `${t.inPapers} ${lower(t.name)} questions came in ${span}. Solve ${t.samples.length} free MDCAT MCQs on ${t.aka.join(", ")}, each with a full explanation.`,
+      `${t.inPapers} ${lower(t.name)} questions came in the ${papers.length} UHS papers since ${oldest}. Solve ${t.samples.length} free MDCAT MCQs on ${t.aka.join(", ")}, each explained.`,
+      `${t.inPapers} ${lower(t.name)} questions came in the ${papers.length} UHS MDCAT papers since ${oldest}. Solve ${t.samples.length} free MCQs, each with a full explanation.`,
+      `Solve ${t.samples.length} free MDCAT ${lower(t.name)} MCQs, each with a full explanation. ${t.inPapers} came in UHS papers since ${oldest}.`,
+    ]),
     path: topicPath(t),
   });
 }
@@ -54,7 +60,7 @@ export default async function TopicPage({ params }: { params: Params }) {
     { q: `Which chapter is ${lower(t.name)} in?`,
       a: `${t.name} is part of ${t.chapter.name} in the MDCAT ${s.name} syllabus. It also covers ${t.aka.join(" and ")}.` },
     { q: `Where can I practice ${lower(t.name)} MCQs with answers?`,
-      a: `This page has ${t.samples.length} free MCQs on ${lower(t.name)} with answers and explanations. The full bank has ${t.total} questions on it, and a free account opens 100 questions across the syllabus.` },
+      a: `This page has ${t.samples.length} free MCQs on ${lower(t.name)} with answers and explanations. The full bank has ${t.total} questions on it, and a free account gets 7 days of full access, then 100 free questions across the syllabus.` },
   ];
   return (
     <Shell trail={trail}>

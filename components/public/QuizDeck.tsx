@@ -2,6 +2,8 @@ import Question from "@/components/public/Question";
 import { MEMORY } from "@/lib/deck-memory";
 import type { PublicQuestion } from "@/lib/public";
 
+/* Submit sits under the options on every screen, as in the app's question screen; the foot's main button moves on
+   (and, with an answer picked, checks it first). */
 /* A set of sample MCQs as a small question player (2026-12-01, Huzaifa: "a proper mcq system, not the whole page
    filled with mcqs"): one question at a time with a numbered strip above it, pick an option, check it, read why,
    then the next; a score at the end. Every question and explanation stays in the page for search engines and for a
@@ -38,9 +40,9 @@ export default function QuizDeck({ questions, title, more }: { questions: Public
       <div className="qz-sub"><button type="button" className="qz-submit" data-qz-submit disabled>Submit</button></div>
       <div className="qz-foot">
         <button type="button" className="x3-btn hm-ghost" data-qz-prev>Previous</button>
-        <span className="qz-hint">Pick an answer, then check it.</span>
+        <span className="qz-hint">Pick an answer, then press Submit.</span>
         <button type="button" className="qz-pal" data-qz-pal aria-label="Navigator">Navigator</button>
-        <button type="button" className="x3-btn x3-blue" data-qz-main>Check answer</button>
+        <button type="button" className="x3-btn x3-blue" data-qz-main>Next question</button>
       </div>
       <div className="qz-done" hidden>
         <p className="qz-score"><b data-qz-score>0</b> <span>of {n} right</span></p>
@@ -61,7 +63,7 @@ const DECK = `(function(){${MEMORY}var s=document.currentScript,r=s&&s.closest("
 var cards=[].slice.call(r.querySelectorAll(".qz-cards .pq")),go=[].slice.call(r.querySelectorAll("[data-qz-go]")),N=cards.length,cur=0,sel=[],ok=[],done=[],rev=null;
 var main=r.querySelector("[data-qz-main]"),prev=r.querySelector("[data-qz-prev]"),count=r.querySelector("[data-qz-count]"),hint=r.querySelector(".qz-hint"),fin=r.querySelector(".qz-done"),nav=r.querySelector(".qz-nav"),bar=r.querySelector("[data-qz-bar]");
 var sub=r.querySelector("[data-qz-submit]"),subW=sub.parentNode,palB=r.querySelector("[data-qz-pal]"),ph=window.matchMedia("(max-width: 640px)");
-function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b> <span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>"}
+function verdict(c,a,s){var v=c.querySelector(".qz-verdict"),d=c.querySelector("details");if(!v){v=document.createElement("div");c.insertBefore(v,d)}var g=s===a;v.className="qz-verdict "+(g?"right":"wrong");v.innerHTML="<b>"+(g?"Correct":s==null?"Not answered":"Incorrect")+"</b> "+(g?"":"<span>Correct answer <b>"+"ABCDE".charAt(a)+"</b></span>")}
 var M=mem("quiz"),D=M.d,qid=cards.map(function(c){return c.querySelector("ol.pick").dataset.q}),wrB=r.querySelector("[data-qz-wrong]"),anB=r.querySelector("[data-qz-anew]"),info=r.querySelector("[data-qz-info]"),lastP=r.querySelector("[data-qz-last]");D.n=r.getAttribute("aria-label");
 function keep(){var s={},d=[];qid.forEach(function(q,i){if(sel[i]!=null)s[q]=sel[i];if(done[i])d.push(q)});D.s=s;D.d=d;D.c=cur;M.put()}
 function score(){return D.l?D.l.n+" of "+D.l.of+" right last time":""}
@@ -75,8 +77,8 @@ function btns(i){return [].slice.call(cards[i].querySelectorAll("ol.pick button"
 function show(i){cur=i;cards.forEach(function(c,k){c.classList.toggle("on",k===i)});go.forEach(function(g,k){if(k===i)g.setAttribute("aria-current","step");else g.removeAttribute("aria-current")});
 count.textContent="Question "+(i+1)+" of "+N;bar.style.width=(i+1)/N*100+"%";prev.disabled=i===0;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=go[i].getBoundingClientRect().left-nav.getBoundingClientRect().left-nav.clientWidth/2+18;
 if(done[i]){main.disabled=false;main.textContent=i<N-1?"Next question":"See your score";hint.textContent=ok[i]?"Right.":"Not quite. Read why below."}
-else{main.textContent="Check answer";main.disabled=sel[i]==null;hint.textContent="Pick an answer, then check it."}
-subW.hidden=!!done[i];sub.disabled=sel[i]==null;if(ph.matches&&!done[i]){main.disabled=false;main.textContent=i<N-1?"Next":"See your score"}if(ph.matches&&main.textContent==="Next question")main.textContent="Next";if(rev)main.textContent=rev.indexOf(i)<rev.length-1?(ph.matches?"Next":"Next wrong answer"):"Back to your score"}
+else{hint.textContent="Pick an answer, then press Submit."}
+subW.hidden=!!done[i];sub.disabled=sel[i]==null;if(!done[i]){main.disabled=false;main.textContent=i<N-1?(ph.matches?"Next":"Next question"):"See your score"}if(ph.matches&&main.textContent==="Next question")main.textContent="Next";if(rev)main.textContent=rev.indexOf(i)<rev.length-1?(ph.matches?"Next":"Next wrong answer"):"Back to your score"}
 function pick(i,k){if(done[i])return;sel[i]=k;btns(i).forEach(function(b,j){b.classList.toggle("on",j===k)});show(i);keep()}
 function grade(i){var a=+cards[i].querySelector("ol.pick").dataset.a,bs=btns(i);done[i]=1;ok[i]=sel[i]===a;
 bs.forEach(function(b,j){b.classList.remove("on");if(j===a)b.classList.add("right");else if(j===sel[i])b.classList.add("wrong");b.disabled=true});
@@ -98,7 +100,7 @@ if(t===sub){if(sel[cur]!=null&&!done[cur])check(cur);return}
 if(t.hasAttribute("data-qz-go")){rev=null;var w=r.classList.contains("sheet");sheet(false);r.classList.remove("over");fin.hidden=true;show(+t.dataset.qzGo);if(w)top();return}
 if(t===prev){var b0=rev?rev[rev.indexOf(cur)-1]:cur-1;if(b0>=0)show(b0);return}
 if(t===main&&rev){var n0=rev[rev.indexOf(cur)+1];if(n0==null)finish();else show(n0);top();return}
-if(t===main){if(!done[cur]&&(sel[cur]!=null||!ph.matches)){if(sel[cur]!=null)check(cur)}else if(cur<N-1){show(cur+1);top()}else{finish();top()}return}
+if(t===main){if(!done[cur]&&sel[cur]!=null){check(cur)}else if(cur<N-1){show(cur+1);top()}else{finish();top()}return}
 if(t.hasAttribute("data-qz-again"))reset()});
 r.addEventListener("keydown",function(e){if(e.target.closest("input,textarea,summary"))return;var k=e.key.toUpperCase(),m="ABCD".indexOf(k);if(m<0&&/^[1-4]$/.test(k))m=+k-1;
 if(m>=0&&m<btns(cur).length&&!r.classList.contains("over")){pick(cur,m);e.preventDefault()}else if(e.key==="Enter"&&e.target.tagName!=="A"&&!e.target.closest("ol.pick")&&e.target!==main){main.click();e.preventDefault()}});

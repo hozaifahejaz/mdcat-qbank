@@ -77,7 +77,7 @@ export default function ContactForm() {
           Message sent{sent.id ? <>, your ticket number is <b>#{sent.id}</b></> : ""}.
           {TICKET_EMAILS
             ? <> We&apos;ll reply to <b>{sent.email}</b>, usually within one working day.{sent.link && " Save your ticket's link below to see the conversation or add to it."}</>
-            : <> Our answer will be on your ticket page, usually within one working day. {signedIn ? "It is listed on this page under your messages: press Send another message to see the list." : "Open it below and bookmark it, so you can come back to it."}</>}
+            : <> Our answer will be on your ticket page. {signedIn ? "It is listed on this page under your messages: press Send another message to see the list." : "Open it below and bookmark it, so you can come back to it."}</>}
         </p>
         <div className="role-row">
           {sent.link && <a className="dpill dark small" href={sent.link}>See your ticket</a>}

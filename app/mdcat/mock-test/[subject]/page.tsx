@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Shell from "@/components/public/Shell";
 import MiniMock from "@/components/public/MiniMock";
-import { faqData, ld, mdcat, subjectBySlug, subjects } from "@/lib/public";
+import { chapterPage, data, faqData, ld, mdcat, subjectBySlug, subjects } from "@/lib/public";
 import { pageMeta } from "@/lib/public-meta";
 import { paper, site } from "@/lib/site";
 import { ToolHead, ToolHero } from "@/components/public/Drawn";
@@ -38,6 +38,7 @@ export default async function SubjectMock({ params }: Props) {
   const questions = s.chapters.flatMap((c) => c.samples).map(({ id, stem, figure, options, answer, why }) => ({ id, topic: "", stem, figure, options, answer, why, wrong: {} }));
   const pool = [{ subject: s.name, count: Math.min(n, questions.length), colour, questions }];
   const others = subjects.filter((x) => x.slug !== s.slug);
+  const weights = (data.paper.chapters[s.name] ?? []).filter((c) => c.n > 0);
   const faqs = [
     { q: `Is this MDCAT ${s.name} mock test free?`, a: `Yes, and it needs no account. Each start draws a new set of ${n} questions from all ${s.chapters.length} ${s.name} chapters on the syllabus.` },
     { q: `How many ${s.name} MCQs are in the real MDCAT?`, a: `${s.count} of the ${mdcat.mcqs} MCQs. The paper gives one minute per MCQ, and this mock keeps that pace.` },
@@ -52,6 +53,21 @@ export default async function SubjectMock({ params }: Props) {
           sub={<><b>{n} {s.name} MCQs in {n} minutes</b>, from every chapter. See your score and every answer explained at the end.</>} />
 
         <MiniMock pool={pool} minutes={n} fullMcqs={s.count} fullLabel={`In the real paper's ${s.name} section`} note={`One minute per MCQ, like the real paper. ${s.name} is ${s.count} of the ${mdcat.mcqs} MCQs. No negative marking.`} />
+
+        {/* What only this subject's page can say: where its marks came from in the last paper, chapter by chapter,
+            each linked to its practice page. */}
+        {weights.length > 0 && (
+          <section className="tl-sec">
+            <ToolHead title={`Where the ${s.name} marks came from in ${data.paper.year}`} />
+            <p className="tl-note">The {data.paper.year} paper&apos;s {weights.reduce((t, c) => t + c.n, 0)} {s.name} MCQs, by chapter. The mock draws from every chapter, so practice the top few first.</p>
+            <ul className="tl-list">
+              {weights.map((c) => {
+                const href = chapterPage(s.name, c.chapter);
+                return <li key={c.chapter}>{href ? <a href={href}>{c.chapter}</a> : c.chapter}: <b>{c.n}</b> MCQ{c.n === 1 ? "" : "s"}</li>;
+              })}
+            </ul>
+          </section>
+        )}
 
         <section className="tl-sec">
           <ToolHead title="Questions" />

@@ -13,8 +13,8 @@ const bank = bankById("nums")!;
 const size = round(data.banks.nums ?? 0);
 
 export const metadata = pageMeta({
-  title: "NUMS MDCAT 2027 (NUMS Entry Test): Date, Syllabus, MCQs",
-  description: `NUMS entry test (NUMS MDCAT) 2027 date and registration (2026: registration from 18 May, test on ${nums.held2026}), the syllabus unit by unit, the ${nums.mcqs}-MCQ paper pattern and ${size} practice MCQs.`,
+  title: "NUMS MDCAT 2027: Date, Syllabus and QBank MCQs by Unit",
+  description: `NUMS entry test 2027: the date (in 2026 it was ${nums.held2026}), the syllabus unit by unit, the ${nums.mcqs}-MCQ pattern and ${size} practice MCQs.`,
   path: "/nums-mdcat",
 });
 
@@ -47,7 +47,7 @@ export default function Nums() {
       path: "/nums-mdcat",
       name: "NUMS MDCAT",
       kicker: "Set by NUMS for the army and its affiliated medical colleges",
-      h1: ["NUMS MDCAT QBank", "MCQs by Unit and Full NUMS Mocks"],
+      h1: ["NUMS MDCAT 2027", "Date, syllabus and MCQs by unit, with full mocks"],
       lede: "Built on NUMS's own units, with every answer explained.",
       second: { label: "NUMS aggregate", href: "/mdcat/aggregate-calculator/nums" },
       stats: [
@@ -70,7 +70,7 @@ export default function Nums() {
             </div>
             <div className="xe-compare">
               <table>
-                <thead><tr><th></th><th>NUMS MDCAT</th><th>MDCAT</th></tr></thead>
+                <thead><tr><th><span className="sr-only">Compared</span></th><th>NUMS MDCAT</th><th>MDCAT</th></tr></thead>
                 <tbody>{rows.map(([k, a, b]) => <tr key={k}><th>{k}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
               </table>
             </div>

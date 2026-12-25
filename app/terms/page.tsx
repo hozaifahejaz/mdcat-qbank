@@ -12,7 +12,7 @@ export const metadata: Metadata = plainMeta("Terms", "The terms of using Markhor
 
 export default function Page() {
   return (
-    <LegalPage title="Terms and conditions" updated="21 November 2026">
+    <LegalPage title="Terms and conditions" updated="25 December 2026">
       <p>These terms apply when you use {site.name} (the website and, once released, the apps). By creating an account you agree to them. If you are under 18, a parent or guardian should read them with you.</p>
 
       <h2>1. What {site.name} is</h2>
@@ -36,7 +36,7 @@ export default function Page() {
       <ul>
         <li>A new account gets 7 days of full access from its first sign-in, once per person, with no card needed. After that the free plan gives limited access. A paid plan unlocks the full bank, mocks and past papers for the period shown when you buy it: 30 days for the 1-month plan, or 90 days for the 3-month plan.</li>
         <li>Plans are one-off payments. Nothing is charged automatically and we never charge you again without you buying again.</li>
-        <li>When you buy again while your plan is running, that is a renewal. A renewal costs 25% less than the listed price.</li>
+        <li>When you buy again while a paid plan is running, or any time after one has ended, that is a renewal. A renewal costs 25% less than the listed price. The free week is not a paid plan.</li>
         <li>Prices are in Pakistani rupees and are shown before you pay. Refunds follow our <a href="/refunds">Refund policy</a>.</li>
       </ul>
 

@@ -10,7 +10,7 @@ import "../../tools.css";
 const w = mdcat.weights;
 
 export const metadata = pageMeta({
-  title: `MDCAT Merit and Aggregate Calculator ${site.season} (UHS, KMU, NUMS)`,
+  title: `MDCAT Merit Calculator ${site.season}: UHS, KMU, NUMS Aggregate`,
   description: `Aggregate = ${w.mdcat}% MDCAT + ${w.hssc}% FSc + ${w.ssc}% matric. Enter your marks to get your MBBS or BDS merit for ${site.season}, with a worked example and the 2026 closing merit of every public college in Punjab.`,
   path: "/mdcat/aggregate-calculator",
   updated: "2026-12-11",

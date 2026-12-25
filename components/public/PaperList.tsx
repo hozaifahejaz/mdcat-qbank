@@ -7,7 +7,8 @@ import { paperMinutes } from "@/lib/site";
 export const paperHours = (p: PaperData) => (p.body ? mdcat.hours : paperMinutes(p.year) / 60);
 const hrs = (h: number) => `${String(h).replace(".5", "½")} ${h === 1 ? "hour" : "hours"}`;
 
-export default function PaperList({ current }: { current?: string }) {
+/* `level`: h2 when the list sits straight under the page's h1 (/mdcat/past-papers), h3 inside a section. */
+export default function PaperList({ current, level = "h3" }: { current?: string; level?: "h2" | "h3" }) {
   const groups = [
     { body: "UHS", region: "Punjab", items: papers.map((p) => ({ p, href: paperPath(p.year) })) },
     ...[...new Set(boards.map((b) => b.body!))].map((body) => ({
@@ -15,11 +16,12 @@ export default function PaperList({ current }: { current?: string }) {
       items: boards.filter((b) => b.body === body).sort((a, b) => b.year - a.year).map((p) => ({ p, href: boardPath(body, p.year) })),
     })),
   ];
+  const H = level;
   return (
     <div className="ppl">
       {groups.map((g) => (
         <section key={g.body} className="ppl-group">
-          <h3>{g.body} MDCAT<span>{g.region}</span></h3>
+          <H>{g.body} MDCAT<span>{g.region}</span></H>
           <ul>
             {g.items.map(({ p, href }) => (
               <li key={href}>

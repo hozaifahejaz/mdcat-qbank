@@ -19,13 +19,13 @@ export const vias: { id: Via; name: string }[] = [
 ];
 
 const rs = (s: string) => Number(s.replace(/,/g, ""));
-export const money = (n: number) => `Rs. ${n.toLocaleString("en-GB")}`;
+export const money = (n: number) => `Rs ${n.toLocaleString("en-GB")}`;
 
 export const renewOff = prices.renewOff;
-/* What a plan costs when it's a renewal, to the rupee below (Rs. 1,999 -> Rs. 1,499). */
+/* What a plan costs when it's a renewal, to the rupee below (Rs 1,999 -> Rs 1,499). */
 export const renewPrice = (price: number) => Math.floor(price * (100 - renewOff) / 100);
-/* A student renews when they already hold a paid plan. */
-export const isRenewal = (plan: StudentUser["plan"]) => plan === "season" || plan === "monthly";
+/* A student renews when they hold a paid plan, or held one that has ended (the server decides the price the same way). */
+export const isRenewal = (u: Pick<StudentUser, "plan" | "endedPlan">) => u.plan === "season" || u.plan === "monthly" || !!u.endedPlan;
 
 export const plans: Record<PlanId, { name: string; short: string; price: number; days: number; per: string; blurb: string }> = {
   season: { name: "3 months", short: "3 months", price: rs(prices.three), days: 90, per: "for 90 days", blurb: `One payment for 90 days, with no automatic charges. Renew for ${renewOff}% less` },
