@@ -971,7 +971,7 @@ export const guides: Guide[] = [
     slug: "how-to-register-for-mdcat",
     title: `How to Register for MDCAT ${site.season}: Steps, Fee and Dates`,
     description: `How MDCAT registration works on PMDC's portal: the steps, the fee (Rs 9,000 in 2026, Rs 13,000 late), choosing your test city, and when ${site.season} registration is expected.`,
-    answer: `You register online on PMDC's MDCAT portal, linked from pmdc.pk. In 2026 registration ran from 22 June to 8 July for Rs 9,000, and to 13 July with a late fee of Rs 13,000. PMDC has not announced the ${site.season} dates yet.`,
+    answer: `You register online on PMDC's MDCAT portal, linked from pmdc.pk. In 2026 registration ran from 22 June to 13 July for Rs 9,000 (extended from 8 July), and to 18 July with a late fee of Rs 13,000. PMDC has not announced the ${site.season} dates yet.`,
     updated: "2026-12-10",
     facts: [
       { b: "Rs 9,000", s: "fee in 2026" },
@@ -1012,8 +1012,8 @@ export const guides: Guide[] = [
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th></th><th>Centres in Pakistan</th><th>Riyadh</th></tr></thead>
           <tbody>
-            <tr><td>Registration, 22 June to 8 July</td><td>Rs 9,000</td><td>Rs 45,000</td></tr>
-            <tr><td>Late, to 13 July</td><td>Rs 13,000</td><td>Rs 55,000</td></tr>
+            <tr><td>Registration, 22 June to 13 July</td><td>Rs 9,000</td><td>Rs 45,000</td></tr>
+            <tr><td>Late, to 18 July</td><td>Rs 13,000</td><td>Rs 55,000</td></tr>
           </tbody>
         </table></div>
         <p>The fee is not refundable. The test was first set for 16 August and held on {mdcat.held2026}. Each province&apos;s paper was set by its admitting university:</p>

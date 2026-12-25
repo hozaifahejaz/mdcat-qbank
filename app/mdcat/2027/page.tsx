@@ -9,9 +9,9 @@ import "../../tools.css";
 
 export const metadata = pageMeta({
   title: `MDCAT ${next.year} Registration, Date and Syllabus: Latest Update`,
-  description: `MDCAT ${next.year} date: not announced by PMDC yet (checked ${checkedText}). The 2026 test was on 20 September, registration 22 June to 8 July. What changes if it moves next to FSc.`,
+  description: `MDCAT ${next.year} date: not announced by PMDC yet (checked ${checkedText}). The 2026 test was on 20 September, after registration from 22 June to 13 July.`,
   path: "/mdcat/2027",
-  updated: "2026-12-14",
+  updated: "2026-12-25",
 });
 
 /* A plan from December to the test. If PMDC moves the test closer to the FSc exams, the same steps hold, earlier. */
@@ -28,7 +28,7 @@ const faqs = [
   { q: `Will the MDCAT syllabus change in ${next.year}?`, a: "PMDC has announced no change. The current syllabus, issued in June 2025, is the one to prepare on." },
   { q: `How to prepare for MDCAT ${next.year}?`, a: `Start with Biology and Chemistry, which are ${subjects[0]!.count + subjects[1]!.count} of the ${mdcat.mcqs} MCQs. Practice MCQs on every chapter as you finish it, fix your weakest chapters next, and sit a full timed mock every week in the last two months.` },
   { q: "Can I clear MDCAT in one month?", a: `You can pass it, since passing needs ${mdcat.pass.mbbs}% for MBBS. A public medical college seat usually needs far more. With one month, do MCQs from the highest-weight Biology and Chemistry chapters and two or three full mocks.` },
-  { q: `When does MDCAT ${next.year} registration open?`, a: `Not announced: as of ${checkedText}, PMDC has issued no notice with registration dates, fee or test date. In 2026 registration ran from 22 June to 8 July, with a late fee to 13 July. If the test moves next to the FSc exams, registration will come earlier in the year.` },
+  { q: `When does MDCAT ${next.year} registration open?`, a: `Not announced: as of ${checkedText}, PMDC has issued no notice with registration dates, fee or test date. In 2026 registration ran from 22 June to 13 July (extended from 8 July), with a late fee to 18 July. If the test moves next to the FSc exams, registration will come earlier in the year.` },
   { q: `Will MDCAT ${next.year} be held right after the FSc exams?`, a: "Possibly. The federal health minister has said so, but PMDC has not confirmed it in a notice. If it happens, there is no gap after the board exams, so prepare for both together from now." },
 ];
 
@@ -51,7 +51,7 @@ export default function Mdcat2027() {
 
         <section className="tl-sec">
           <ToolHead title={`MDCAT ${next.year} registration`} sub={`Not open yet. Checked ${checkedText}.`} />
-          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test. In 2026 it ran from 22 June to 8 July for Rs 9,000, and to 13 July for Rs 13,000. Step by step: <a href="/guides/how-to-register-for-mdcat">how to register for MDCAT {next.year}</a>. After that come the <a href="/mdcat/admit-card">admit card</a>, the <a href="/mdcat/answer-key">answer key</a> and the <a href="/mdcat/result">result</a>.</p>
+          <p className="tl-note">PMDC opens registration online at <a href="https://pmdc.pk" rel="noopener">pmdc.pk</a> a few weeks before the test. In 2026 it ran from 22 June to 13 July for Rs 9,000 (extended from 8 July), and to 18 July for Rs 13,000. Step by step: <a href="/guides/how-to-register-for-mdcat">how to register for MDCAT {next.year}</a>. After that come the <a href="/mdcat/admit-card">admit card</a>, the <a href="/mdcat/answer-key">answer key</a> and the <a href="/mdcat/result">result</a>.</p>
           <p className="tl-note">Have these ready to apply on the first day:</p>
           <ul className="tl-list">
             <li>CNIC or B-form</li>
