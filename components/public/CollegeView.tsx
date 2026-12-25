@@ -1,7 +1,7 @@
 import Shell from "@/components/public/Shell";
 import { collegeIndexed, collegePages, collegePath, marksTable, type CollegePage } from "@/lib/college-pages";
 import { entry, faqData, ld, mdcat, mdcatNeeded, meritPrivate, provinces } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { firstFit, pageMeta, titleFits } from "@/lib/public-meta";
 import { collegeFees } from "@/lib/college-fees";
 import { applyBy, admissionChecked } from "@/lib/college-admission";
 import { lumhs, sindhRange } from "@/lib/merit-sindh";
@@ -57,8 +57,17 @@ export function collegeMeta(c: CollegePage) {
     ? [`${c.name}, ${c.city}: Fee ${fee.session}, Merit and Seats`, `${c.name}: Fee ${fee.session}, Merit and Seats`, `${c.name}: Fee Structure ${fee.session}`, `${c.name}: Fee and Admission`]
     : [`${c.name}, ${c.city}: Merit, Seats and Admission`, `${c.name}, ${c.city}: Admission and Merit`, `${c.name}: Merit, Seats and Admission`, `${c.name}: Admission and Merit`];
   return pageMeta({
-    title: titles.find((t) => t.length <= 60) ?? c.name,
-    description: [`${facts}.`, meritLine, feeLine, "Marks needed, hospitals and how to apply."].filter(Boolean).join(" "),
+    title: titles.find(titleFits) ?? c.name,
+    /* Fullest first; the merit and the fee matter more than the wording around them, so they are the last to go. */
+    description: firstFit([
+      [`${facts}.`, meritLine, feeLine, "Marks needed, hospitals and how to apply."],
+      [`${facts}.`, meritLine, feeLine],
+      [`${c.name}, ${c.city}: ${sector.toLowerCase()}${c.seats ? `, ${c.seats} MBBS seats` : ""}.`, meritLine, feeLine],
+      [`${c.name}, ${c.city}.`, meritLine, feeLine],
+      [`${facts}.`, meritLine],
+      [`${facts}.`, "Marks needed, hospitals and how to apply."],
+      [`${facts}.`],
+    ].map((parts) => parts.filter(Boolean).join(" "))),
     path: collegePath(c),
     updated,
     index: collegeIndexed(c, !!fee),

@@ -300,13 +300,24 @@ function PastPapers({ user }: { user: AccountUser }) {
   const paid = catalog?.paid ?? user.plan !== "free";
   const mine = useMyBanks();
   if (!mine.some((b) => b.id === "mdcat")) {
+    // NUMS doesn't release its papers, so a NUMS student is pointed to the full NUMS-pattern mocks instead.
+    const nums = mine.some((b) => b.id === "nums");
     return (
       <div className="dgrid">
         <PageHead title="Past papers" sub="Real MDCAT papers, rebuilt in our own words with a full explanation on every question." />
         <section className="dcard panel">
-          <Empty title="Past papers come with MDCAT" text="These are MDCAT papers. Add MDCAT to your exams to sit them.">
-            <a className="dpill dark small" href="/account/exams">My exams</a>
-          </Empty>
+          {nums ? (
+            <Empty title="NUMS doesn't release its papers" text="Sit a full NUMS-pattern mock instead. Or add MDCAT to your exams: its past papers cover the same syllabus.">
+              <span className="nothing-acts">
+                <a className="dpill dark small" href="/mocks">NUMS mocks</a>
+                <a className="dpill light small" href="/account/exams">My exams</a>
+              </span>
+            </Empty>
+          ) : (
+            <Empty title="Past papers come with MDCAT" text="These are MDCAT papers. Add MDCAT to your exams to sit them.">
+              <a className="dpill dark small" href="/account/exams">My exams</a>
+            </Empty>
+          )}
         </section>
       </div>
     );

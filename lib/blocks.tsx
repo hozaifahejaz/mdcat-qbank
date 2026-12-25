@@ -223,7 +223,7 @@ export function StemText({ text }: { text: string }) {
     // A reading passage: everything before the last line is the passage, set apart, and the last line is the question.
     const cut = text.trimEnd().lastIndexOf("\n");
     if (text.length > 400 && cut > 300) {
-      return <><span className="passage">{rich(text.slice(0, cut).trim())}</span><span>{rich(text.slice(cut + 1).trim())}</span></>;
+      return <><span className="passage">{rich(text.slice(0, cut).trim())}</span>{" "}<span>{rich(text.slice(cut + 1).trim())}</span></>;
     }
     return <>{rich(text)}</>;
   }

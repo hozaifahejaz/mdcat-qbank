@@ -683,7 +683,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "mdcat-mein-kitne-marks-chahiye",
-    title: "MDCAT mein kitne marks chahiye: pass marks aur MBBS ka merit",
+    title: "MDCAT mein kitne marks chahiye: pass marks aur merit",
     description: `MDCAT mein MBBS ke liye ${passMarks} aur BDS ke liye ${bdsMarks} marks pass hain. Government college ke liye kitne marks chahiye, Roman Urdu mein hisaab ke saath.`,
     answer: `MDCAT pass karne ke liye MBBS mein ${mdcat.pass.mbbs}% (${passMarks} / ${mdcat.mcqs}) aur BDS mein ${mdcat.pass.bds}% (${bdsMarks} / ${mdcat.mcqs}) chahiye. Lekin government college ke liye pass hona kaafi nahin: agar FSc aur matric mein 90% hon to Punjab ke sab se kam closing merit tak pohanchne ke liye MDCAT mein taqreeban ${needAt90} marks chahiye.`,
     updated: "2026-12-05",
@@ -838,7 +838,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "mdcat-passing-marks",
-    title: "MDCAT passing marks: MBBS, BDS and negative marking",
+    title: `MDCAT passing marks ${site.season}: ${mdcat.pass.mbbs}% for MBBS, ${mdcat.pass.bds}% for BDS`,
     description: `MDCAT passing marks are ${mdcat.pass.mbbs}% for MBBS and ${mdcat.pass.bds}% for BDS, which is ${Math.ceil(mdcat.mcqs * mdcat.pass.mbbs / 100)} and ${Math.ceil(mdcat.mcqs * mdcat.pass.bds / 100)} out of ${mdcat.mcqs}. No negative marking. What passing means for a government seat.`,
     answer: `You pass the MDCAT with ${mdcat.pass.mbbs}% for MBBS (${Math.ceil(mdcat.mcqs * mdcat.pass.mbbs / 100)} of ${mdcat.mcqs}) and ${mdcat.pass.bds}% for BDS (${Math.ceil(mdcat.mcqs * mdcat.pass.bds / 100)}). There is no negative marking. Passing only makes you eligible; a government seat needs a far higher aggregate.`,
     updated: "2026-12-07",
@@ -868,7 +868,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "top-medical-colleges-in-pakistan",
-    title: "Top Medical Colleges in Pakistan 2026: Ranked by Merit",
+    title: "Top Medical Colleges in Pakistan 2026-27, Ranked by Merit",
     description: `The top government medical colleges in Pakistan ranked by 2026 closing merit: all ${merit.colleges.length} in Punjab and ${meritKmu.colleges.length} in Khyber Pakhtunkhwa, the top 10 in each, and how private colleges compare.`,
     answer: `By 2026 closing merit, the top medical college in Pakistan is ${topAll[0]!.name}, ${topAll[0]!.city}, which closed at ${topAll[0]!.merit.toFixed(2)}%. In Punjab the top three are ${merit.colleges.slice(0, 3).map((c) => c[0]).join(", ")}.`,
     updated: "2026-12-10",
@@ -971,7 +971,7 @@ export const guides: Guide[] = [
     slug: "how-to-register-for-mdcat",
     title: `How to Register for MDCAT ${site.season}: Steps, Fee and Dates`,
     description: `How MDCAT registration works on PMDC's portal: the steps, the fee (Rs 9,000 in 2026, Rs 13,000 late), choosing your test city, and when ${site.season} registration is expected.`,
-    answer: `You register online on PMDC's MDCAT portal, linked from pmdc.pk. In 2026 registration ran from 22 June to 8 July for Rs 9,000, and to 13 July with a late fee of Rs 13,000. PMDC has not announced the ${site.season} dates yet.`,
+    answer: `You register online on PMDC's MDCAT portal, linked from pmdc.pk. In 2026 registration ran from 22 June to 13 July for Rs 9,000 (extended from 8 July), and to 18 July with a late fee of Rs 13,000. PMDC has not announced the ${site.season} dates yet.`,
     updated: "2026-12-10",
     facts: [
       { b: "Rs 9,000", s: "fee in 2026" },
@@ -1012,8 +1012,8 @@ export const guides: Guide[] = [
         <div className="pub-scroll"><table className="pub-table">
           <thead><tr><th></th><th>Centres in Pakistan</th><th>Riyadh</th></tr></thead>
           <tbody>
-            <tr><td>Registration, 22 June to 8 July</td><td>Rs 9,000</td><td>Rs 45,000</td></tr>
-            <tr><td>Late, to 13 July</td><td>Rs 13,000</td><td>Rs 55,000</td></tr>
+            <tr><td>Registration, 22 June to 13 July</td><td>Rs 9,000</td><td>Rs 45,000</td></tr>
+            <tr><td>Late, to 18 July</td><td>Rs 13,000</td><td>Rs 55,000</td></tr>
           </tbody>
         </table></div>
         <p>The fee is not refundable. The test was first set for 16 August and held on {mdcat.held2026}. Each province&apos;s paper was set by its admitting university:</p>

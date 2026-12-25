@@ -329,3 +329,9 @@
   .x3-foot ul a { display: inline-flex; align-items: center; min-height: 44px; }
   .x3-faq summary { min-height: 48px; }
 }
+
+/* A phone held sideways is short (about 360 px): two or three bars stuck to the top would cover half of it, so on
+   short screens the bars scroll away with the page. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .x3-nav { position: relative; }
+}

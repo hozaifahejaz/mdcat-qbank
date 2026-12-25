@@ -1,5 +1,18 @@
 import { site } from "@/lib/site";
-import { outdated } from "@/lib/cache";
+import { forgetAll, outdated } from "@/lib/cache";
+
+/* The pages behind sign-in (app/(app)). When the server says the session has ended on one of them, the student is
+   taken to sign in and brought back to the same place, instead of seeing "this didn't open" with no way forward.
+   Public pages never move: a signed-out visitor there is normal. */
+const APP_PAGES = /^\/(dashboard|practice|test|review|progress|mistakes|mocks|past-papers|history|account|checkout|welcome)(\/|$)/;
+let leaving = false;
+function signedOutHere() {
+  if (typeof window === "undefined" || leaving || !APP_PAGES.test(window.location.pathname)) return;
+  leaving = true;
+  const here = window.location.pathname + window.location.search;
+  forgetAll();
+  window.location.replace(`/signin?next=${encodeURIComponent(here)}`);
+}
 
 /* The browser side of the sign-in API (functions/api, server/). Cookies carry the session, so there is no
    token handling here: every call is a same-origin fetch. */
@@ -24,6 +37,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const e = (data as { error?: { code?: string; message?: string } } | null)?.error;
+    if (res.status === 401 && e?.code === "signed_out" && !path.startsWith("/api/auth/")) signedOutHere();
     throw new ApiError(res.status, e?.code ?? "server_error", e?.message ?? "Something went wrong. Please try again.", (e ?? {}) as Record<string, unknown>);
   }
   // Anything the student does (answering, finishing, bookmarking, settings) changes what pages show, so kept copies

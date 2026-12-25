@@ -8,3 +8,12 @@
 
 # The colleges guide merged into the full list of colleges (December 2026).
 /guides/medical-colleges-in-pakistan /medical-colleges 301
+
+# Addresses people guess for signing in and up, and for the question bank.
+/login /signin 301
+/log-in /signin 301
+/sign-in /signin 301
+/register /signup 301
+/sign-up /signup 301
+/app /dashboard 302
+/qbank /mdcat 301

@@ -19,10 +19,10 @@ type Data = {
 export const data = raw as unknown as Data;
 
 /* When the facts on these pages were last checked against the official notices. Shown on the pages and in the sitemap. */
-export const checked = "2026-11-30";
-export const checkedText = "30 November 2026";
+export const checked = "2026-12-25";
+export const checkedText = "25 December 2026";
 /* When the MDCAT 2027 news (PMDC notices, test date, registration) was last checked. */
-export const nextChecked = "14 December 2026";
+export const nextChecked = "25 December 2026";
 
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -108,11 +108,13 @@ export const merit = {
   listed: { now: "18 November 2026", before: "9 December 2025" },
   seats: 3796,
   /* The lowest open merit aggregate selected in each 2026-27 public MBBS list, with its date. The second list's figure is
-     from Bloom Pakistan, 25 November 2026; UHS published no college-wise figure for the second or third list. */
+     from Bloom Pakistan, 25 November 2026; UHS published no college-wise figure for the second, third or fourth list (the fourth, of 15 December, was
+     revised on 17 December: publicmbbs.uhs.edu.pk/merit-lists, checked 25 December 2026). */
   lists: [
     { name: "First", date: "18 November 2026", lowest: 93.297 },
     { name: "Second", date: "24 November 2026", lowest: 93.2165 },
     { name: "Third", date: "3 December 2026", lowest: null },
+    { name: "Fourth", date: "15 December 2026", lowest: null },
   ] as { name: string; date: string; lowest: number | null }[],
   /* Closing merit of the reserved MBBS seats in the 2026 first list (24 News and Zahid Notes, 18 and 19 November 2026). */
   reserved: [
@@ -230,7 +232,7 @@ export const meritPrivate = {
       "Watim Medical College": 71.8182,
     } },
   ] as { name: string; date: string; closing: Record<string, number> }[],
-  checkedLists: "14 December 2026",
+  checkedLists: "25 December 2026",
   colleges: [
     ["Al-Aleem Medical College", "Lahore", 91.6051, 150],
     ["Shalamar Medical and Dental College", "Lahore", 91.4768, 150],

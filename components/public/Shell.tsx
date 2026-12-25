@@ -16,8 +16,10 @@ import "@/app/book.css";
 export { PublicFooter, PublicNav };
 
 /* The reading face of the study pages (design 1, "Open book", Huzaifa 2026-12-14): the notes, answers and guides are
-   set in a serif; titles, numbers, tables and buttons stay in the site's sans. */
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+   set in a serif; titles, numbers, tables and buttons stay in the site's sans. Not preloaded: the build put its two
+   files (about 100 KB) at the top of every public page, the home page included, where they held back the heading on
+   slow phones. The serif text shows in the matched fallback first and changes over when the file arrives. */
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap", preload: false });
 
 /* The frame of a public study page since 2026-12-14 ("Open book"): the shared bar, then the page as one reading
    column with its head at the top, a contents list on the left that follows the reader (one bar under the site bar
@@ -78,7 +80,7 @@ export function Book({ children, start = "/signup", area, trail, plain = true, e
 }
 
 /* The line that closes a page: what the full bank gives, and the button. */
-export function BookEnd({ href = "/signup", title, text = "100 questions free, each with a full explanation. No card needed." }: { href?: string; title?: React.ReactNode; text?: string }) {
+export function BookEnd({ href = "/signup", title, text = "7 days of full access free, then 100 questions free, each with a full explanation. No card needed." }: { href?: string; title?: React.ReactNode; text?: string }) {
   return (
     <section className="bk-end" data-nosnippet data-notoc>
       <div>

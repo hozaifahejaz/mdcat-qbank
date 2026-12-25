@@ -24,7 +24,7 @@ const minutes = Math.round(pool.reduce((n, p) => n + p.count, 0) * (165 / nums.m
 const recent = [...papers].sort((a, b) => b.year - a.year).slice(0, 4);
 
 export const metadata = pageMeta({
-  title: "NUMS Past Papers: What Exists, and a Free NUMS-Pattern Paper",
+  title: "NUMS Past Papers and a Free NUMS-Pattern Paper",
   description: `NUMS does not publish its MDCAT papers. What the 2012 to 2020 "past papers" really are, a free ${pool.reduce((n, p) => n + p.count, 0)}-MCQ practice paper in the NUMS subject split, and solved papers on the same syllabus.`,
   path: "/nums-mdcat/past-papers",
   updated: "2026-12-15",

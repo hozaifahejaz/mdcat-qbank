@@ -2,7 +2,7 @@ import Shell from "@/components/public/Shell";
 import PaperDeck from "@/components/public/PaperDeck";
 import { paperPdf } from "@/lib/paper-pdfs";
 import { boardPath, boards, bodyInfo, chapterPage, paperPath, papers, slug, subjects, type PaperData } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { pageMeta, titleFits } from "@/lib/public-meta";
 import { signupHref } from "@/lib/exams";
 
 /* One subject of a solved past paper (/mdcat/past-paper-2015/biology): the same questions as on the whole paper's page,
@@ -27,7 +27,7 @@ export function paperSubjectRoute(p: PaperData) {
     if (!f) return {};
     const top = (p.chapters[f.s.name] ?? []).slice().sort((a, b) => b.n - a.n).slice(0, 3);
     return pageMeta({
-      title: [`${w.body} MDCAT ${p.year} ${f.s.name} MCQs with Answers (Solved)`, `${w.body} MDCAT ${p.year} ${f.s.name} MCQs, Solved`, `MDCAT ${p.year} ${f.s.name} MCQs`].find((t) => t.length <= 60)!,
+      title: [`${w.body} MDCAT ${p.year} ${f.s.name} MCQs with Answers (Solved)`, `${w.body} MDCAT ${p.year} ${f.s.name} MCQs, Solved`, `MDCAT ${p.year} ${f.s.name} MCQs`].find(titleFits)!,
       description: `All ${f.qs.length} ${f.s.name} MCQs of the ${w.body} MDCAT ${p.year} paper (${w.region}), solved with full explanations.${top.length ? ` Most came from ${list(top.map((c) => `${c.chapter} (${c.n})`))}.` : ""}`,
       path: `${w.path}/${f.s.slug}`,
       /* Every question here is also on the whole paper's page and on its chapter's past papers page, so search sees

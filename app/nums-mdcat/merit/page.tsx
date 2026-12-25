@@ -1,6 +1,6 @@
 import Shell from "@/components/public/Shell";
 import { faqData, ld, nums } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { firstFit, pageMeta } from "@/lib/public-meta";
 import { numsFee } from "@/lib/colleges";
 import { numsBds, numsFinal2025, numsLists2026, numsMbbs, numsMeritChecked, numsOverseas, numsQimsBalochistan } from "@/lib/merit-nums";
 import "../../landing-new.css";
@@ -16,7 +16,11 @@ const seats = numsMbbs.reduce((n, c) => n + c.seats, 0);
 
 export const metadata = pageMeta({
   title: "NUMS Merit List 2026-27: Closing Merit by College",
-  description: `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} at ${low.name} to ${fmt(last(top))} at ${top.name}. Every list, 2025-26 final merit, BDS and overseas seats.`,
+  description: firstFit([
+    `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} at ${low.name} to ${fmt(last(top))} at ${top.name}. Every list, 2025-26 final merit, BDS and overseas seats.`,
+    `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} to ${fmt(last(top))} by college. Every list, 2025-26 final merit, BDS and overseas seats.`,
+    `NUMS MBBS closing merit 2026-27, ${latest.name} list (${latest.date}): ${fmt(last(low))} to ${fmt(last(top))} by college, with every earlier list.`,
+  ]),
   path: "/nums-mdcat/merit",
   updated: numsMeritChecked.date,
 });
@@ -24,7 +28,7 @@ export const metadata = pageMeta({
 const faqs = [
   { q: "What is the NUMS closing merit for 2026-27?", a: `In the ${latest.name} open merit list (${latest.date}) NUMS's colleges closed between ${fmt(last(low))} at ${low.name} and ${fmt(last(top))} at ${top.name}. Each new list closes lower as students move up or leave.` },
   { q: "What was the NUMS closing merit in 2025?", a: `In the ${numsFinal2025.label} the last open merit seat went at between ${fmt(Math.min(...numsMbbs.map((c) => c.final2025)))} and ${fmt(Math.max(...numsMbbs.map((c) => c.final2025)))}. The 2026-27 lists are already above those figures, so final merit this year will probably end higher.` },
-  { q: "How many NUMS merit lists are there?", a: `NUMS put out four open merit lists between ${numsLists2026[0]!.date} and ${latest.date}. In 2025-26 it went to a sixth and final list in late January, so more lists are likely.` },
+  { q: "How many NUMS merit lists are there?", a: `NUMS put out ${numsLists2026.length} open merit lists between ${numsLists2026[0]!.date} and ${latest.date}. In 2025-26 it went to a sixth and final list in late January, so more lists may follow.` },
   { q: "Is NUMS merit higher than UHS?", a: "The figures cannot be compared one to one: NUMS ranks on its own test, while UHS and KMU rank on the provincial MDCAT. NUMS colleges are private colleges run by the armed forces, so their open merit sits between UHS's public and private lists." },
   { q: "What is the NUMS merit for Balochistan domicile seats?", a: `Quetta Institute of Medical Sciences keeps separate seats for Balochistan domicile. In 2026-27 the last candidate added in the ${latest.name} list had ${fmt(numsQimsBalochistan.closing.at(-1)!)}, against ${fmt(numsQimsBalochistan.final2025)} at the end of 2025-26.` },
   { q: "How much do I pay NUMS when selected?", a: `Rs ${numsFee.open.toLocaleString("en-GB")} admission confirmation fee to NUMS within two days of selection on open merit (Rs ${numsFee.foreign.toLocaleString("en-GB")} on foreign seats); the rest of the fee goes to the college.` },
@@ -36,7 +40,7 @@ export default function NumsMerit() {
     <Shell trail={trail}>
       <header className="pub-head">
         <h1>NUMS merit list 2026-27{" "}<br /><span>closing merit by college</span></h1>
-        <p className="asof">NUMS open merit lists 1 to 4, MBBS 2026-27. Checked {numsMeritChecked.text}.</p>
+        <p className="asof">NUMS open merit lists 1 to {numsLists2026.length}, MBBS 2026-27. Checked {numsMeritChecked.text}.</p>
       </header>
 
       <div className="pub-stats">

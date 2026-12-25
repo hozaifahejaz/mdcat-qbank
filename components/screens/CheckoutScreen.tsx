@@ -79,8 +79,8 @@ function Checkout({ user }: { user: AccountUser }) {
   }
 
   const plan = plans[planId];
-  // Buying while a paid plan is running is a renewal, at the renewal discount.
-  const renewing = isRenewal(user.plan);
+  // Buying while a paid plan is running, or after one has ended, is a renewal, at the renewal discount.
+  const renewing = isRenewal(user);
   const total = renewing ? renewPrice(plan.price) : plan.price;
   const lifetime = user.plan !== "free" && !user.planExpiresAt;
   const open = !!ways && (ways.card || ways.transfer);
@@ -101,6 +101,7 @@ function Checkout({ user }: { user: AccountUser }) {
     const f = e.target.files?.[0];
     if (!f) return;
     setError("");
+    if (f.type === "application/pdf") { setProof(""); setError("A PDF can't be added here. Please take a screenshot of the receipt and add that."); return; }
     try {
       setProof(await shrinkPicture(f));
     } catch (err) {
@@ -147,6 +148,9 @@ function Checkout({ user }: { user: AccountUser }) {
           We couldn&apos;t load the ways to pay. Check your connection and try again.{" "}
           <button type="button" className="link" onClick={() => load(true)}>Try again</button>
         </div>
+      )}
+      {!!info?.waiting && (
+        <p className="note-good" role="status">We are already checking a payment from you. Your plan opens as soon as it is approved, so there is no need to pay again. <a className="link" href="/account/billing">See your plan</a></p>
       )}
       {ways && !ways.failed && !open && (
         <p className="demo"><i /><span>Payments are paused for a short while. <a className="link" href={supportHref}>Message support</a> and we&apos;ll open your plan by hand.</span></p>
@@ -202,7 +206,7 @@ function Checkout({ user }: { user: AccountUser }) {
                         </li>
                         <li>
                           <b>Upload the screenshot</b>
-                          <span className="muted small">The screen your app shows after the payment, with the amount and time.</span>
+                          <span className="muted small">The screen your app shows after the payment, with the amount and time. A screenshot or photo, not a PDF: if your bank sent a PDF receipt, take a screenshot of it.</span>
                           <input ref={file} id="proof-file" type="file" accept="image/*" className="sr" onChange={pick} />
                           {proof ? (
                             <div className="proof">

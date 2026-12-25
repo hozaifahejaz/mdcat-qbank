@@ -5,7 +5,7 @@
    scoped to .x3.pub.bk and wins over the older card style. The question player keeps the app's look on phones; on wider
    screens it is set as lines on the page (bottom of this file). */
 
-.x3.pub.bk { --bk-serif: var(--font-serif), Georgia, "Times New Roman", serif; --bk-red: #c2410c; --bk-text: 760px; --bk-side: 220px; --bk-gap: 64px; --bk-body: color-mix(in srgb, var(--x-ink) 86%, var(--x-bg)); background: var(--x-bg); }
+.x3.pub.bk { --bk-serif: var(--font-serif), Georgia, "Times New Roman", serif; --bk-red: #b23a0a; --bk-text: 760px; --bk-side: 220px; --bk-gap: 64px; --bk-body: color-mix(in srgb, var(--x-ink) 86%, var(--x-bg)); background: var(--x-bg); }
 :root[data-theme="dark"] .x3.pub.bk, .dark .x3.pub.bk { --bk-red: #fb8b5b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x3.pub.bk { --bk-red: #fb8b5b; } }
 .x3.pub.bk { overflow-x: clip; }
@@ -182,7 +182,7 @@
 /* ---------- Past papers list, FSc rows, most repeated, tools ---------- */
 .x3.pub.bk .ppl { max-width: none; gap: 28px; }
 .x3.pub.bk .ppl-group { border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-.x3.pub.bk .pub .ppl h3, .x3.pub.bk .ppl h3 { padding: 0 0 8px; border-bottom: 2px solid var(--x-ink); }
+.x3.pub.bk .pub .ppl :is(h2, h3), .x3.pub.bk .ppl :is(h2, h3) { padding: 0 0 8px; border-bottom: 2px solid var(--x-ink); }
 .x3.pub.bk .ppl ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 20px; margin-right: 0; }
 .x3.pub.bk .ppl li { box-shadow: none; border-bottom: 1px solid var(--x-line); }
 .x3.pub.bk .ppl a { padding: 12px 0; }
@@ -285,9 +285,9 @@
 
 /* ---------- Calculator board tabs: underline tabs, like the past paper subject tabs ---------- */
 .x3.pub.bk .tl-tabs { width: auto; margin: 4px 0 24px; padding: 0; gap: 22px; justify-content: flex-start; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--x-line); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-.x3.pub.bk .tl-tabs a { height: 44px; padding: 0; border-radius: 0; background: none; color: var(--x-mute); border-bottom: 2px solid transparent; margin-bottom: -1px; flex: none; }
-.x3.pub.bk .tl-tabs a[aria-current] { background: none; color: var(--x-ink); border-bottom-color: var(--x-ink); }
-@media (hover: hover) { .x3.pub.bk .tl-tabs a:not([aria-current]):hover { background: none; color: var(--x-ink); } }
+.x3.pub.bk .tl-tabs a, .x3.pub.bk .tl-tabs button { height: 44px; min-width: 32px; padding: 0; border-radius: 0; background: none; color: var(--x-mute); border-bottom: 2px solid transparent; margin-bottom: -1px; flex: none; }
+.x3.pub.bk .tl-tabs a[aria-current], .x3.pub.bk .tl-tabs button[aria-pressed="true"] { background: none; color: var(--x-ink); border-bottom-color: var(--x-ink); }
+@media (hover: hover) { .x3.pub.bk .tl-tabs a:not([aria-current]):hover, .x3.pub.bk .tl-tabs button[aria-pressed="false"]:hover { background: none; color: var(--x-ink); } }
 
 /* ---------- Tables on phones: let long names wrap instead of pushing numbers off screen ---------- */
 @media (max-width: 640px) { .x3.pub.bk .pub-table td, .x3.pub.bk .pub-table th { white-space: normal; } .x3.pub.bk .pub-table td:first-child { min-width: 0; } }
@@ -300,3 +300,6 @@
 .x3.pub.bk .ad:has(ins[data-ad-status="filled"]) { margin: 40px 0; padding: 12px 0 16px; border-block: 1px solid var(--x-line); }
 .x3.pub.bk .ad:has(ins[data-ad-status="filled"]) .ad-label { display: block; margin-bottom: 8px; font-size: .75rem; letter-spacing: .04em; color: var(--x-mute); }
 .x3.pub.bk .ad ins[data-ad-status="unfilled"] { display: none !important; }
+
+/* Sideways phones: the contents bar scrolls away too (see the same rule for the top bar in landing-new.css). */
+@media (max-height: 500px) and (orientation: landscape) { .x3.pub.bk.bk-toc .bk-bar { position: static; } }

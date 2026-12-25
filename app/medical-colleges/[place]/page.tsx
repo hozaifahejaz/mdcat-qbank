@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Shell from "@/components/public/Shell";
 import { places } from "@/lib/colleges";
 import { faqData, ld, mdcat, provinces as mdcatProvinces } from "@/lib/public";
-import { pageMeta } from "@/lib/public-meta";
+import { pageMeta, titleFits } from "@/lib/public-meta";
 import { govFees, privateFee } from "@/lib/fees";
 import CollegeView, { collegeMeta } from "@/components/public/CollegeView";
 import { collegePage, collegePages, collegePath, type CollegePage } from "@/lib/college-pages";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const n = f.government.length + f.privates.length;
   const name = f.place.name;
   return pageMeta({
-    title: [`Medical Colleges in ${name}: List, Merit and Fee`, `Medical Colleges in ${name}: Full List`].find((t) => t.length <= 60) ?? `Medical Colleges in ${name}`,
+    title: [`Medical Colleges in ${name}: List, Merit and Fee`, `Medical Colleges in ${name}: Full List`].find(titleFits) ?? `Medical Colleges in ${name}`,
     description: `All ${n} MBBS colleges in ${name} on PMDC's list: ${f.government.length} government and ${f.privates.length} private, with closing merit where published, the fee and how admission works.`,
     path: `/medical-colleges/${f.place.slug}`,
     updated,

@@ -98,7 +98,7 @@ function Row({ t, onDone }: { t: Transfer; onDone: () => void }) {
         <div className="xfer-no">
           <label className="fld">
             <span>Reason the student will see</span>
-            <textarea id={`no-${t.id}`} value={note} maxLength={300} placeholder="For example: the amount received was Rs. 799, not Rs. 1,999." onChange={(e) => setNote(e.target.value)} />
+            <textarea id={`no-${t.id}`} value={note} maxLength={300} placeholder="For example: the amount received was Rs 799, not Rs 1,999." onChange={(e) => setNote(e.target.value)} />
           </label>
           <div className="xfer-acts">
             <button type="button" className="dpill danger small" disabled={!!busy || note.trim().length < 3} onClick={() => decide(false)}>{busy === "no" ? "Saving…" : "Mark as not accepted"}</button>

@@ -32,7 +32,7 @@ const cell = (d: PdfDoc) => (
       <b>{d.year ?? d.title.split(" ")[0]}</b>
       <span>{d.count} {d.slug.startsWith("aku") ? "Qs" : "MCQs"} · {d.pages} pages</span>
     </a>
-    <a className="pdl-get" href={d.file} download aria-label={`Download the ${d.title} PDF`}>Download PDF</a>
+    <a className="pdl-get" href={d.file} download aria-label={`Download PDF: ${d.title}`}>Download PDF</a>
   </li>
 );
 
@@ -47,7 +47,7 @@ export default function PdfHub() {
         <div className="ppl">
           {sets.map(({ set, items }) => (
             <section key={set} className="ppl-group">
-              <h3>{set === "Sample papers" ? set : `${set} MDCAT`}<span>{items[0]!.region ?? "Practice papers"}</span></h3>
+              <h2>{set === "Sample papers" ? set : `${set} MDCAT`}<span>{items[0]!.region ?? "Practice papers"}</span></h2>
               <ul>{items.map(cell)}</ul>
             </section>
           ))}

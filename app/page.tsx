@@ -6,7 +6,7 @@ import { startHref } from "@/lib/exams";
 import { PublicNav } from "@/components/public/Frame";
 import DeletedNote from "@/components/public/DeletedNote";
 import { abs, bankSize, data, faqData, ld, round } from "@/lib/public";
-import { hoursText, mockFormats, MOCKS, site } from "@/lib/site";
+import { freeOffer, hoursText, mockFormats, MOCKS, site } from "@/lib/site";
 import { medicalFaqs } from "@/lib/area-pages";
 import "./landing-new.css";
 import "./landing-hero.css";
@@ -64,7 +64,7 @@ const who = {
       "@type": "EducationalOrganization", "@id": `${site.url}/#org`, name: site.name, alternateName: "MarkhorPrep", url: `${site.url}/`, logo: abs("/icons/icon-512.png"), email: site.supportEmail, areaServed: "PK",
       description: `${site.name} is an online question bank for Pakistani medical entry tests, with ${bankSize} original MCQs for the MDCAT, NUMS MDCAT and AKU test, a full explanation on every question, timed mocks and past papers.`,
     },
-    { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, alternateName: ["MarkhorPrep", "Markhor Prep MDCAT", "markhorprep.com"], url: `${site.url}/`, inLanguage: "en", publisher: { "@id": `${site.url}/#org` } },
+    { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, alternateName: ["MarkhorPrep", "Markhor Prep MDCAT"], url: `${site.url}/`, inLanguage: "en", publisher: { "@id": `${site.url}/#org` } },
   ],
 };
 
@@ -83,7 +83,7 @@ export default function Home() {
             <a className="x3-btn x3-blue x3-big" href={startHref("medical")}>Start free</a>
             <a className="x3-btn hm-ghost x3-big" href="#exams">See the tests</a>
           </div>
-          <small className="hm-proof"><span data-nosnippet>100 questions free. No card needed.</span></small>
+          <small className="hm-proof"><span data-nosnippet>{freeOffer.line}</span></small>
           <ul className="hm-stats">
             <li><b>{bankSize}</b> <span>MCQs</span></li>
             <li><b>6</b> <span>subjects</span></li>

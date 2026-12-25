@@ -21,7 +21,7 @@ const w = mdcat.weights;
 
 export const metadata = pageMeta({
   title: "FSc Pre-Medical Subjects and Total Marks (1st and 2nd Year)",
-  description: `FSc pre-medical total marks are 1,200 in Punjab: 555 in each year plus 90 for practicals. The marks of every 1st and 2nd year subject, and fields after FSc.`,
+  description: `FSc pre-medical total marks are 1,200 in Punjab: 555 a year plus 90 for practicals. The marks of every 1st and 2nd year subject, and fields after FSc.`,
   path: "/fsc-pre-medical",
   updated,
 });
@@ -119,7 +119,7 @@ export default function FscPreMedical() {
           ))}
         </section>
       ))}
-      <p className="note">Chapters follow the current Punjab textbooks. The bank has {size} FSc MCQs sorted by these chapters, each with an explanation. A free account opens 100 questions. Board paper pattern: <a href="/fsc-pre-medical/pairing-scheme">FSc pairing scheme 2027</a>. Dates: <a href="/fsc-pre-medical/date-sheet">FSc date sheet</a> and <a href="/fsc-pre-medical/result">FSc result</a>.</p>
+      <p className="note">Chapters follow the current Punjab textbooks. The bank has {size} FSc MCQs sorted by these chapters, each with an explanation. A free account gets 7 days of full access, then 100 free questions. Board paper pattern: <a href="/fsc-pre-medical/pairing-scheme">FSc pairing scheme 2027</a>. Dates: <a href="/fsc-pre-medical/date-sheet">FSc date sheet</a> and <a href="/fsc-pre-medical/result">FSc result</a>.</p>
 
       <h2>From FSc to the MDCAT</h2>
       <div className="pub-grid">

@@ -16,7 +16,7 @@
    - Self-finance fees in Sindh: the joint Sindh MBBS and BDS prospectus 2025-26 (lib/college-fees.ts).
    - Studying abroad: PMDC's conditions for students joining foreign colleges (ProPakistani, 1 June 2026): 60% FSc,
      50% MDCAT, a college on PMDC's list, five years and 6,200 hours with 80% attendance, PMDC registration before
-     admission, and the National Registration Examination (NRE, two parts, 60% each: Dawn, 2 June 2025) to practise.
+     admission, and the National Registration Examination (NRE, two parts, 60% each: Dawn, 2 June 2025) to practice.
    - Test day (UHS MDCAT 2026 admit card notice, as Pak Admissions summarised it): report by 9 AM; original CNIC,
      juvenile card or passport only; clear clipboard, two blue ballpoint pens and a clear water bottle allowed;
      phones, calculators, smart watches and any device banned; no leaving before the end.
@@ -281,7 +281,7 @@ export const moreGuides: Guide[] = [
   },
   {
     slug: "army-medical-college-admission",
-    title: "Army Medical College admission: medical cadet and NUMS routes",
+    title: "Army Medical College admission: cadet and NUMS routes",
     description: "How to get into Army Medical College, Rawalpindi: the medical cadet entry for boys (age, 70% FSc, NUMS MDCAT), the civilian route through NUMS, and what the test involves.",
     answer: "Army Medical College admits mainly through Pakistan Army's Medical Cadet Entry: boys aged 17 to 21 with at least 70% in FSc pre-medical, who register with the army and sit the NUMS MDCAT. Its fee for open merit was Rs 1,210,000 a year in 2025-26.",
     updated: "2026-12-15",
@@ -466,7 +466,7 @@ export const moreGuides: Guide[] = [
     slug: "mbbs-abroad-vs-pakistan",
     title: "MBBS abroad or in Pakistan? What PMDC requires",
     description: "MBBS abroad vs in Pakistan: PMDC's conditions for foreign colleges (60% FSc, 50% MDCAT, recognised list, NRE licensing exam), costs, and when going abroad makes sense.",
-    answer: `To practise in Pakistan after MBBS abroad you need, before you go, ${entry.hssc}% in FSc and 50% in the MDCAT, a college on PMDC's recognised list and PMDC's registration certificate; after you graduate you must pass PMDC's National Registration Examination.`,
+    answer: `To practice in Pakistan after MBBS abroad you need, before you go, ${entry.hssc}% in FSc and 50% in the MDCAT, a college on PMDC's recognised list and PMDC's registration certificate; after you graduate you must pass PMDC's National Registration Examination.`,
     updated: "2026-12-15",
     facts: [
       { b: `${entry.hssc}%`, s: "FSc before going" },

@@ -37,7 +37,7 @@ export default async function FscHub({ params }: { params: Promise<{ hub: string
   const faqs = [
     { q: `How many chapters are in ${name}?`, a: `${ch.length} in the new Punjab textbook, ${h.book} (National Curriculum 2023), numbered ${h.first} to ${h.first + ch.length - 1}. Older books and other boards (FBISE, KPK, Sindh) number and split them differently.` },
     { q: `Which chapters of ${name} come in the MDCAT?`, a: `${tested.length} of the ${ch.length}: ${tested.map((c) => c.name).join(", ")}. The table on this page links each one to its MDCAT chapter.` },
-    { q: `Where can I practice ${name} MCQs chapter-wise?`, a: `Each chapter here links to free MCQs with answers and explanations on its MDCAT chapter page. The app's FSc bank sorts its MCQs by these same textbook chapters, and a free account opens 100 questions.` },
+    { q: `Where can I practice ${name} MCQs chapter-wise?`, a: `Each chapter here links to free MCQs with answers and explanations on its MDCAT chapter page. The app's FSc bank sorts its MCQs by these same textbook chapters, and a free account gets 7 days of full access, then 100 free questions.` },
     { q: `How much of the MDCAT is ${h.subject}?`, a: `${inPaper.count} of the ${mdcat.mcqs} MCQs, from both FSc years together.` },
   ];
   const trail = [{ name: "Home", href: "/" }, { name: "FSc pre-medical", href: "/fsc-pre-medical" }, { name, href: `/fsc-pre-medical/${h.slug}` }];

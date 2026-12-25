@@ -131,8 +131,21 @@ export function PublicNav({ inside = false, start = "/signup", home = "/" }: { i
               </>}
             </div>
           </details>
+          <script dangerouslySetInnerHTML={{ __html: MENU_KEYS }} />
         </div>
       </div>
     </nav>
   );
 }
+
+/* The phone menu in the bar is a <details>, which opens and closes without any script. These few lines add what a
+   menu is expected to do besides: Escape closes it and puts focus back on its button, and a tap anywhere outside
+   closes it. It is a small drop-down, not a full-screen sheet, so the page behind is left free to scroll. On a
+   keyboard, "/" outside a text box opens search, as on most sites with one. Plain inline script, because most study
+   pages carry no framework script (scripts/build-light.mjs); it binds once however many bars a page renders. */
+const MENU_KEYS = `(function(){if(window.__menuKeys)return;window.__menuKeys=1;
+function open(){return [].slice.call(document.querySelectorAll("details.x3-menu[open]"))}
+document.addEventListener("keydown",function(e){var t=e.target;
+if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();var box=document.querySelector(".srch input");if(box)box.focus();else location.href="/search";return}
+if(e.key!=="Escape")return;open().forEach(function(m){m.open=false;var s=m.querySelector("summary");if(s)s.focus()})});
+document.addEventListener("pointerdown",function(e){open().forEach(function(m){if(!m.contains(e.target))m.open=false})})})()`;

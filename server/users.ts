@@ -131,11 +131,26 @@ export const hasLifetimeAccess = (u: Pick<UserRow, "role">) => u.role === "admin
    Students who signed up before the trial existed got theirs in migration 0370. The plan column is left alone: the
    trial is its own end date. */
 export const TRIAL_DAYS = 7;
+/* One Gmail inbox has many spellings: dots in the name and anything after a + reach the same inbox, and so does
+   googlemail.com. The trial goes once per inbox, so an address is compared in this plain form. For other domains only
+   the +part is dropped. Written in SQL so the check runs inside the update. */
+const canonical = (col: string) => {
+  const at = `instr(${col}, '@')`;
+  const local = `substr(${col}, 1, ${at} - 1)`;
+  const domain = `lower(substr(${col}, ${at} + 1))`;
+  const bare = `CASE WHEN instr(${local}, '+') > 0 THEN substr(${local}, 1, instr(${local}, '+') - 1) ELSE ${local} END`;
+  return `(CASE WHEN ${col} IS NULL OR ${at} = 0 THEN NULL
+            WHEN ${domain} IN ('gmail.com', 'googlemail.com') THEN lower(replace(${bare}, '.', '')) || '@gmail.com'
+            ELSE lower(${bare}) || '@' || ${domain} END)`;
+};
+
 export async function startTrial(db: D1Database, userId: string, now = Date.now()): Promise<boolean> {
   try {
     const r = await db
       .prepare(`UPDATE users SET trial_ends_at = ?1, trial_mailed_at = ?2 WHERE id = ?3 AND trial_ends_at IS NULL
-                AND role = 'student' AND plan = 'free'`)
+                AND role = 'student' AND plan = 'free'
+                AND NOT EXISTS (SELECT 1 FROM users o WHERE o.id != users.id AND o.trial_ends_at IS NOT NULL
+                                AND ${canonical("o.email")} = ${canonical("users.email")})`)
       .bind(now + TRIAL_DAYS * 86_400_000, now, userId)
       .run();
     return r.meta.changes > 0;
@@ -152,6 +167,10 @@ export const effectivePlan = (u: Pick<UserRow, "plan" | "plan_expires_at" | "rol
   hasLifetimeAccess(u) ? "bundle" :
   u.plan !== "free" && (u.plan_expires_at === null || u.plan_expires_at > now) ? u.plan :
   onTrial(u, now) ? "trial" : "free";
+
+/* A paid plan (1 month or 3 months) that has run out, while the account is not on another one. */
+const endedPlan = (u: Pick<UserRow, "plan" | "plan_expires_at" | "role" | "test" | "trial_ends_at">, now = Date.now()) =>
+  !testing(u) && (u.plan === "season" || u.plan === "monthly") && u.plan_expires_at !== null && u.plan_expires_at <= now && effectivePlan(u, now) === "free";
 
 /* The account as the pages see it (matches StudentUser in lib/user.ts, plus sign-in methods). */
 export async function publicUser(db: D1Database, u: UserRow, linked?: { provider: string }[]) {
@@ -170,6 +189,8 @@ export async function publicUser(db: D1Database, u: UserRow, linked?: { provider
     role: u.role,
     planExpiresAt: effectivePlan(u) === "trial" ? new Date(u.trial_ends_at!).toISOString()
       : u.plan_expires_at && !hasLifetimeAccess(u) && effectivePlan(u) !== "free" ? new Date(u.plan_expires_at).toISOString() : undefined,
+    /* A paid plan that has ended: which one and when. Buying again is then a renewal (server/pay.ts, priceFor). */
+    ...(endedPlan(u) ? { endedPlan: u.plan as "season" | "monthly", planEndedAt: new Date(u.plan_expires_at!).toISOString() } : {}),
     methods,
     ...chosen(u),
     ...(testing(u) ? { testing: true } : {}),

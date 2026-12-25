@@ -35,7 +35,7 @@ export default async function Subject({ params }: { params: Promise<{ subject: s
   const faqs = [
     { q: `How many ${s.name} MCQs are in the MDCAT?`, a: `${s.name} has ${s.count} of the ${mdcat.mcqs} MCQs, which is ${Math.round((s.count / mdcat.mcqs) * 100)}% of the paper. Each carries one mark and there is no negative marking.` },
     ...(heavy.length ? [{ q: `Which ${s.name} chapters are most important for MDCAT?`, a: `In the UHS MDCAT ${data.paper.year} paper the most tested ${s.name} chapters were ${heavy.map((h) => `${h.chapter} (${h.n})`).join(", ")}. Every chapter on the syllabus can be tested, so cover all ${s.chapters.length}.` }] : []),
-    { q: `Where can I practice MDCAT ${s.name} MCQs chapter wise?`, a: `Each of the ${s.chapters.length} chapters on this page opens free sample MCQs with answers and explanations. The full bank has ${s.total.toLocaleString("en-GB")} ${s.name} MCQs sorted by chapter, and a free account opens 100 questions.` },
+    { q: `Where can I practice MDCAT ${s.name} MCQs chapter wise?`, a: `Each of the ${s.chapters.length} chapters on this page opens free sample MCQs with answers and explanations. The full bank has ${s.total.toLocaleString("en-GB")} ${s.name} MCQs sorted by chapter, and a free account gets 7 days of full access, then 100 free questions.` },
   ];
   return (
     <Shell trail={trail}>

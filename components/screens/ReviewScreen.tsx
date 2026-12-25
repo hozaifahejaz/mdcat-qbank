@@ -12,7 +12,7 @@ import { friendlyError } from "@/lib/auth";
 import { type Question, subjects } from "@/lib/bank";
 import { type Review as Data, type Scored, setBookmark, testHref, watchReview } from "@/lib/study";
 import { band, clock, day, kindNames, letters, pct, script } from "@/lib/format";
-import { NEG_MARK, mockFormats, paper } from "@/lib/site";
+import { NEG_MARK, mockFormats, paper, site } from "@/lib/site";
 import { REASONING } from "@/lib/banks";
 import { useMyBanks } from "@/lib/my-banks";
 import type { AccountUser } from "@/lib/user";
@@ -96,10 +96,11 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
   const mine = useMyBanks();
   const weak = attempt.mode !== "mock" || !mine.some((b) => b.id === "mdcat") ? [] : [...rows.reduce((m, r) => {
     const k = `${r.q.subject}|${r.q.chapter}`;
-    const c = m.get(k) ?? { subject: r.q.subject as string, chapter: r.q.chapter, n: 0, right: 0 };
-    c.n++; if (r.status === "correct") c.right++;
+    const c = m.get(k) ?? { subject: r.q.subject as string, chapter: r.q.chapter, n: 0, right: 0, skipped: 0 };
+    /* Skipped questions say nothing about what the student knows, so they are not counted as wrong. */
+    if (r.status === "skipped") c.skipped++; else { c.n++; if (r.status === "correct") c.right++; }
     return m.set(k, c);
-  }, new Map<string, { subject: string; chapter: string; n: number; right: number }>()).values()]
+  }, new Map<string, { subject: string; chapter: string; n: number; right: number; skipped: number }>()).values()]
     .filter((c) => c.n > c.right && c.chapter !== REASONING)
     .sort((a, b) => (b.n - b.right) - (a.n - a.right) || a.right / a.n - b.right / b.n)
     .slice(0, 3);
@@ -127,6 +128,9 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
           <div className="hello-ctas">
             {retry.length > 0 && <a className="dpill dark" href={testHref({ kind: "practice", ids: retry, title: `Retry: ${attempt.title}` })}>Retry {retry.length} wrong{skipped > 0 ? " and skipped" : ""}</a>}
             <a className="dpill light" href="/history">All results</a>
+            {(attempt.kind === "mock" || attempt.kind === "past-paper") && rows.length > 0 && (
+              <ShareScore text={`I scored ${Number.isInteger(shownScore) ? shownScore : shownScore.toFixed(2)}/${rows.length} on ${attempt.title} at ${site.name}.`} />
+            )}
           </div>
         </div>
         <dl className="result-facts">
@@ -171,7 +175,7 @@ function Result({ user, data }: { user: AccountUser; data: Data }) {
           <ul className="weak">
             {weak.map((w) => (
               <li key={`${w.subject}|${w.chapter}`}>
-                <div><b>{w.chapter}</b><span className="muted">{w.subject} · {w.right} of {w.n} right</span></div>
+                <div><b>{w.chapter}</b><span className="muted">{w.subject} · {w.right} of {w.n} right{w.skipped ? `, ${w.skipped} skipped` : ""}</span></div>
                 <a className="dpill light small" aria-label={`Practice ${w.chapter}`} href={user.plan === "free"
                   ? `/practice?${new URLSearchParams({ subject: w.subject, chapter: w.chapter })}`
                   : testHref({ kind: "practice", subject: w.subject, chapters: [w.chapter], count: 15 })}>Practice</a>
@@ -226,4 +230,17 @@ function ReviewItem({ r, n, open, saved, onSave, onReport }: { r: Scored & { sta
       </details>
     </li>
   );
+}
+
+/* After a full mock or a past paper: the score, ready to send to friends. Phones open their own share sheet (WhatsApp
+   is on it); elsewhere WhatsApp opens with the message written. Only the score and the test's name go out. */
+function ShareScore({ text }: { text: string }) {
+  const share = async () => {
+    const url = site.url;
+    if (typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ text, url }); return; } catch (e) { if ((e as Error)?.name === "AbortError") return; }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, "_blank", "noopener");
+  };
+  return <button type="button" className="dpill light" onClick={share}>Share score</button>;
 }

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { fresh } from "@/lib/cache";
 import { type Device, formatPhone, friendlyError, myDevices, removeDevice, signOut } from "@/lib/auth";
-import { planNames } from "@/lib/format";
+import { fullDay, planNames } from "@/lib/format";
 import { type AccountUser, forgetUser, getCurrentUser, knowUser } from "@/lib/user";
 import AppShell, { AccountTabs, PageHead } from "@/components/app/AppShell";
 import DeviceList from "@/components/auth/DeviceList";
@@ -28,7 +28,7 @@ function AccountBody({ me }: { me: AccountUser }) {
   const [askId, setAskId] = useState("");
   const [pw, setPw] = useState({ current: "", next: "", note: "", bad: "", busy: false });
   // The plan may have opened a moment ago (a card payment, an approved transfer): ask the server, not the copy kept.
-  useEffect(() => { forgetUser(); getCurrentUser().then((u) => { if (u && u.id === me.id) setUser((x) => ({ ...x, plan: u.plan, planExpiresAt: u.planExpiresAt })); }); }, [me.id]);
+  useEffect(() => { forgetUser(); getCurrentUser().then((u) => { if (u && u.id === me.id) setUser((x) => ({ ...x, plan: u.plan, planExpiresAt: u.planExpiresAt, endedPlan: u.endedPlan, planEndedAt: u.planEndedAt })); }); }, [me.id]);
 
   useEffect(() => {
     // The list as last seen shows at once; the fresh one follows.
@@ -89,7 +89,7 @@ function AccountBody({ me }: { me: AccountUser }) {
           {user.email && <><dt>Email</dt><dd>{user.email}</dd></>}
           {user.phone && <><dt>Phone</dt><dd>{formatPhone(user.phone)}</dd></>}
           <dt>Signs in with</dt><dd>{user.methods.map((m) => providerName[m] ?? m).join(", ")}</dd>
-          <dt>Plan</dt><dd>{planNames[user.plan]}</dd>
+          <dt>Plan</dt><dd>{planNames[user.plan]}{user.planExpiresAt && user.plan !== "free" ? <span className="muted"> · until {fullDay(user.planExpiresAt)}</span> : user.endedPlan && user.planEndedAt ? <span className="muted"> · {planNames[user.endedPlan]} ended {fullDay(user.planEndedAt)}</span> : null} <a className="link" href="/account/billing">Plan and billing</a></dd>
         </dl>
         <form className="fld" onSubmit={saveName}>
           <label htmlFor="acct-name">Name</label>
@@ -101,7 +101,7 @@ function AccountBody({ me }: { me: AccountUser }) {
         </form>
         {user.methods.includes("email") && (
           <form className="fld" onSubmit={changePassword}>
-            <span>Change password <button type="button" className="link quiet" onClick={() => setShowPw(!showPw)} aria-label={showPw ? "Hide passwords" : "Show passwords"}>{showPw ? "Hide" : "Show"}</button></span>
+            <span className="fld-head"><span>Change password</span><button type="button" className="link quiet small" onClick={() => setShowPw(!showPw)} aria-label={showPw ? "Hide passwords" : "Show passwords"}>{showPw ? "Hide passwords" : "Show passwords"}</button></span>
             <input type={showPw ? "text" : "password"} autoComplete="current-password" placeholder="Current password" aria-label="Current password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value, note: "", bad: "" })} />
             <div className="inline">
               <input type={showPw ? "text" : "password"} maxLength={200} autoComplete="new-password" placeholder="New password" aria-label="New password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value, note: "", bad: "" })} />

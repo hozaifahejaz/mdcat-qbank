@@ -9,7 +9,7 @@ import "../exam.css";
 /* The MDCAT page: the test as PMDC sets it, its 180 questions drawn square by square, the five subjects with every
    chapter linking to its sample MCQs, the MDCAT tools, pricing and the FAQ (components/exam/ExamLanding.tsx). */
 export const metadata = pageMeta({
-  title: `MDCAT MCQs ${site.season}: Question Bank by Chapter, with Answers`,
+  title: `MDCAT QBank ${site.season}: MCQs by Chapter with Answers`,
   description: `${bankSize} MDCAT MCQs with answers and full explanations, by chapter for all 5 subjects. Free samples for every chapter and timed online mocks.`,
   path: "/mdcat",
 });
@@ -28,7 +28,7 @@ const faqs = [
   { q: "Who is eligible for the MDCAT?", a: `You need FSc pre-medical or an equivalent qualification with at least ${entry.hssc}% marks, a rule PMDC confirmed in October 2026. You sit the test in the province of your domicile.` },
   { q: "For how many years is an MDCAT result valid?", a: `${entry.validYears === 3 ? "Three" : entry.validYears} years. PMDC has confirmed that a result can be used for admission for ${entry.validYears} years, so you can apply again on the same score or sit the test again to improve it.` },
   { q: "Is MDCAT required for Pharm-D, DPT or nursing?", a: "PMDC requires the MDCAT for MBBS and BDS. Pharm-D and BS Nursing do not need it. DPT and allied health in Punjab's public colleges under UHS do ask for a valid MDCAT. The guides on Pharm-D, DPT and nursing admission have the details." },
-  { q: "Where can I practice MDCAT MCQs with answers for free?", a: "Every chapter page here has free sample MCQs with answers and explanations, every UHS past paper is solved free on the past papers page, and a free account opens 100 questions in the app. A paid plan opens the whole bank." },
+  { q: "Where can I practice MDCAT MCQs with answers for free?", a: "Every chapter page here has free sample MCQs with answers and explanations, every UHS past paper is solved free on the past papers page, and a free account gets 7 days of full access in the app, then 100 free questions. A paid plan opens the whole bank." },
   { q: "Are there chapter-wise MDCAT MCQs?", a: "Yes. The bank is arranged by the PMDC syllabus chapter by chapter, and you can build a test from any mix of chapters, or practice the past paper questions of a single chapter." },
   { q: "Are there MDCAT notes on this site?", a: "Yes. Every Biology, Chemistry and Physics chapter page has short revision notes on what the MDCAT asks from it, next to its free MCQs." },
   { q: "Is there an online MDCAT mock test?", a: `Yes. A free mini mock runs on this site with no sign-up. The ${MOCKS} full mocks have ${mdcat.mcqs} MCQs in ${mdcat.hours} hours, timed and marked like the real paper, and every question is explained after you finish.` },
@@ -43,7 +43,7 @@ export default function Mdcat() {
       path: "/mdcat",
       name: "MDCAT",
       kicker: "Set by PMDC, held once a year",
-      h1: ["MDCAT QBank", "MCQs by Chapter and Full Mock Tests"],
+      h1: ["MDCAT QBank", "MCQs by chapter with answers, and full mocks"],
       lede: "Every answer explained. Mocks timed like the real paper.",
       second: { label: "See the syllabus", href: "/mdcat/syllabus" },
       stats: [

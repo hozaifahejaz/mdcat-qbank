@@ -98,9 +98,9 @@
 
 /* Calculators: university tabs over the calculator, and the sum as three parts */
 .tl-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 14px; background: var(--x-card); box-shadow: var(--x-shadow); width: fit-content; margin: 0 auto 24px; }
-.tl-tabs a { height: 38px; padding-inline: 16px; display: inline-flex; align-items: center; border-radius: 10px; font-weight: 600; font-size: .9375rem; color: var(--x-mute); }
-.tl-tabs a[aria-current] { background: var(--x-ink); color: var(--x-bg); }
-@media (hover: hover) { .tl-tabs a:not([aria-current]):hover { color: var(--x-ink); background: var(--x-bg); } }
+.tl-tabs a, .tl-tabs button { height: 38px; min-width: 44px; justify-content: center; padding-inline: 16px; display: inline-flex; align-items: center; border: 0; background: none; font: inherit; cursor: pointer; border-radius: 10px; font-weight: 600; font-size: .9375rem; color: var(--x-mute); }
+.tl-tabs a[aria-current], .tl-tabs button[aria-pressed="true"] { background: var(--x-ink); color: var(--x-bg); }
+@media (hover: hover) { .tl-tabs a:not([aria-current]):hover, .tl-tabs button[aria-pressed="false"]:hover { color: var(--x-ink); background: var(--x-bg); } }
 .tl .calc { max-width: 1000px; margin-inline: auto; }
 .tl .calc .out { position: sticky; top: 84px; }
 .tl-sum { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
@@ -116,7 +116,7 @@
 .tl .tl-list li + li { margin-top: 4px; }
 @media (max-width: 560px) {
   .tl-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
-  .tl-tabs a { flex: none; padding-inline: 14px; }
+  .tl-tabs a, .tl-tabs button { flex: none; padding-inline: 14px; }
   .tl-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .tl-sum > i { display: none; }
   .tl-sum div { min-width: 0; padding: 14px 8px; }

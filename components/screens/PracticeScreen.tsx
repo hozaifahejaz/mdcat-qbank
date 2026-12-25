@@ -1,12 +1,11 @@
 "use client";
 
 import { type MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { seen } from "@/lib/cache";
 import AppShell, { PageHead } from "@/components/app/AppShell";
 import Icon from "@/components/app/Icon";
 import { type Bank, toneOf } from "@/lib/banks";
 import { bankArea } from "@/lib/exams";
-import { myBank, myBanks, myFirstBank, useMyBanks } from "@/lib/my-banks";
+import { myBank, myFirstBank, useMyBanks } from "@/lib/my-banks";
 import { ExamMark, SubjectMark } from "@/components/Marks";
 import { band, judged, pct } from "@/lib/format";
 import { type Catalog, type ChapterPool, type Filter, type Pool, doneCount, filters, getPool, openCount, poolMatch, sumPools, testHref, totalCount, warmCatalog, warmPools, watchCatalog, watchPools } from "@/lib/study";
@@ -37,13 +36,8 @@ function Practice() {
     if (picked) { try { localStorage.setItem(BANK_KEY, picked.id); } catch {} }
     setBank(b);
   }, []);
-  // The other banks' numbers, fetched once in a quiet moment where this browser has never seen them, so the first
-  // switch to each has them too. After that the copy kept from the last visit is shown and refreshed on the switch.
-  useEffect(() => {
-    if (!bank) return;
-    const t = window.setTimeout(() => { for (const b of myBanks()) if (b.id !== bank.id) warmBank(b.id, true); }, 400);
-    return () => window.clearTimeout(t);
-  }, [bank]);
+  // The other banks' numbers are fetched only when the student points at or touches their tab (BankPractice), so
+  // opening Practice asks for one bank, not every bank the account has.
   function pick(b: Bank) {
     try { localStorage.setItem(BANK_KEY, b.id); } catch {}
     window.history.replaceState(window.history.state, "", `/practice?bank=${b.id}`);
@@ -53,9 +47,9 @@ function Practice() {
   return <BankPractice bank={bank} onBank={pick} />;
 }
 
-function warmBank(id: string, onlyNew = false) {
-  if (!onlyNew || seen(`catalog:${id}`, true) === undefined) warmCatalog(id);
-  if (!onlyNew || seen(`pools:${id}`, true) === undefined) warmPools(id);
+function warmBank(id: string) {
+  warmCatalog(id);
+  warmPools(id);
 }
 
 /* The student's banks as big buttons. The phone home screen uses the same ones. */
@@ -85,7 +79,7 @@ function BankPractice({ bank, onBank }: { bank: Bank; onBank: (b: Bank) => void 
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [tutor, setTutor] = useState(true);
   const [timed, setTimed] = useState(false);
-  const [count, setCount] = useState(25);
+  const [count, setCount] = useState(10);
   // Unused is ticked to start with, so a new test serves questions the student has not seen yet.
   const [picked, setPicked] = useState<Filter[]>(["unused"]);
   const [pools, setPools] = useState<ChapterPool[] | null>(null);

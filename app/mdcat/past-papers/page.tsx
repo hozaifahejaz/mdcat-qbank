@@ -21,6 +21,15 @@ export const metadata = pageMeta({
   path: "/mdcat/past-papers",
 });
 
+/* The UHS years between the first and the last paper that have no paper here (2020 and 2021, when the Pakistan
+   Medical Commission set one national test, computer-based in 2021). */
+const gaps = (() => {
+  const have = new Set(papers.map((x) => x.year));
+  const out: number[] = [];
+  for (let y = Math.min(...have); y <= Math.max(...have); y++) if (!have.has(y)) out.push(y);
+  return out;
+})();
+
 const faqs = [
   { q: "Where can I find MDCAT past papers with answers?", a: `The UHS MDCAT ${years} papers${otherList ? `, and the ${otherList} paper${boards.length > 1 ? "s" : ""}` : ""}, are here with answers and explanations for every question.` },
   { q: "Are these the real past paper questions?", a: "They are the questions of the published paper, rewritten in our own words with our own answers and full explanations. Every question of each paper is free to solve." },
@@ -28,6 +37,7 @@ const faqs = [
   { q: "Can I download MDCAT past papers as a PDF?", a: "Yes. Every paper is a free PDF with the answer key and every answer explained: see MDCAT past papers PDF. Each paper page also has a Download PDF button and a Print button." },
   { q: "Do MDCAT questions repeat?", a: "Exact questions rarely repeat, but the same topics come up year after year. The chart above shows where the marks in the last paper came from." },
   { q: "Are other provinces' past papers here?", a: `Yes: ${otherList ? `the ${otherList} paper${boards.length > 1 ? "s are" : " is"} here too, solved in full` : "they are being added"}, and more are being added. NUMS has not published its papers, so the NUMS bank follows the NUMS syllabus chapter by chapter instead.` },
+  ...(gaps.join() === "2020,2021" ? [{ q: "Why are there no 2020 and 2021 papers?", a: "UHS set no MDCAT paper in those two years. The Pakistan Medical Commission ran one national test instead, and in 2021 it was computer-based, with different questions at each sitting, so there is no single paper to solve. UHS has set the Punjab paper again since 2022." }] : []),
 ];
 
 export default function PastPapers() {
@@ -41,7 +51,7 @@ export default function PastPapers() {
         <ToolHero kicker="Solved, chapter by chapter" title="MDCAT past papers" accent="with answers" left="papers" right="pencil"
           sub={<>Every question answered and explained, so you see <b>where the marks come from</b>.</>} />
 
-        <PaperList />
+        <PaperList level="h2" />
         <p className="tl-dl"><a className="x3-btn hm-ghost" href={pdfHub}>Download papers as PDF</a><span>Every paper, with the answer key and every answer explained.</span></p>
 
         <section className="tl-sec">

@@ -68,9 +68,9 @@ export default function MarksNeeded({ groups, weights, total, pass }: { groups: 
 
       <section className="tl-sec">
         <nav className="tl-tabs" aria-label="Colleges in">
-          {groups.map((x) => <a key={x.key} href={`#${x.key}`} aria-current={x.key === g ? "page" : undefined} onClick={(e) => { e.preventDefault(); setG(x.key); }}>{x.name}</a>)}
+          {groups.map((x) => <button type="button" key={x.key} aria-pressed={x.key === g} onClick={() => setG(x.key)}>{x.name}</button>)}
         </nav>
-        <table className="pub-table tight" id={group.key}>
+        <table className="pub-table tight">
           <thead><tr><th>College<small>{group.label}</small></th><th className="n">Closing merit</th><th className="n">MDCAT needed</th></tr></thead>
           <tbody>
             {group.colleges.map(([name, agg]) => {
